@@ -1,5 +1,6 @@
 "use client";
 
+import { DocsFooter } from "@/components/docs-footer";
 import { TableOfContents } from "@/components/table-of-contents";
 import {
   Box,
@@ -44,76 +45,79 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
   );
 
   return (
-    <Flex gap="4" className="relative sm:px-20 px-4">
-      {/* Mobile sidebar via Portal */}
-      <Portal.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
-        <Portal.Trigger asChild>
-          <button
-            aria-label="Open sidebar"
-            className="md:hidden fixed bottom-4 left-4 z-50 p-2 rounded-lg bg-[rgb(var(--surface-1))] border border-[rgb(var(--surface-1))]"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
+    <Flex className="min-h-screen" direction="column">
+      <Flex gap="4" className="relative flex-1 sm:px-20 px-4">
+        {/* Mobile sidebar via Portal */}
+        <Portal.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
+          <Portal.Trigger asChild>
+            <button
+              aria-label="Open sidebar"
+              className="md:hidden fixed bottom-4 left-4 z-50 p-2 rounded-lg bg-[rgb(var(--surface-1))] border border-[rgb(var(--surface-1))]"
             >
-              <line x1="3" y1="5" x2="17" y2="5" />
-              <line x1="3" y1="10" x2="17" y2="10" />
-              <line x1="3" y1="15" x2="17" y2="15" />
-            </svg>
-          </button>
-        </Portal.Trigger>
-        <Portal.Backdrop variant="shadow" />
-        <Portal.Content position="tl">
-          <Flex
-            gap="2"
-            p="4"
-            direction="column"
-            className="h-dvh w-64 bg-[rgb(var(--bg-1))] overflow-y-auto"
-          >
-            {sidebar}
-          </Flex>
-        </Portal.Content>
-      </Portal.Root>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <line x1="3" y1="5" x2="17" y2="5" />
+                <line x1="3" y1="10" x2="17" y2="10" />
+                <line x1="3" y1="15" x2="17" y2="15" />
+              </svg>
+            </button>
+          </Portal.Trigger>
+          <Portal.Backdrop variant="shadow" />
+          <Portal.Content position="tl">
+            <Flex
+              gap="2"
+              p="4"
+              direction="column"
+              className="h-dvh w-64 bg-[rgb(var(--bg-1))] overflow-y-auto"
+            >
+              {sidebar}
+            </Flex>
+          </Portal.Content>
+        </Portal.Root>
 
-      {/* Desktop sidebar */}
-      <Flex
-        gap="2"
-        direction="column"
-        className="flex-1 md:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
-      >
-        {sidebar}
+        {/* Desktop sidebar */}
+        <Flex
+          gap="2"
+          direction="column"
+          className="flex-1 md:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
+        >
+          {sidebar}
+        </Flex>
+
+        <Separator direction="vertical" className="sm:block hidden" />
+
+        <Flex
+          data-docs-content
+          direction="column"
+          className="flex-4 min-w-0 min-h-fit lg:px-8 bg-[rgb(var(--bg-1))]"
+        >
+          {children}
+        </Flex>
+
+        <Separator
+          direction="vertical"
+          variant="dashed"
+          className="lg:flex hidden opacity-20"
+        />
+
+        <Flex
+          px="4"
+          pt="8"
+          className="flex-1 min-w-0 lg:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
+        >
+          <TableOfContents />
+        </Flex>
+
+        <ThemeControl />
       </Flex>
-
-      <Separator direction="vertical" className="sm:block hidden" />
-
-      <Flex
-        data-docs-content
-        direction="column"
-        className="flex-4 min-w-0 min-h-fit lg:px-8 bg-[rgb(var(--bg-1))]"
-      >
-        {children}
-      </Flex>
-
-      <Separator
-        direction="vertical"
-        variant="dashed"
-        className="lg:flex hidden opacity-20"
-      />
-
-      <Flex
-        px="4"
-        pt="8"
-        className="flex-1 min-w-0 lg:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
-      >
-        <TableOfContents />
-      </Flex>
-
-      <ThemeControl />
+      <DocsFooter />
     </Flex>
   );
 };

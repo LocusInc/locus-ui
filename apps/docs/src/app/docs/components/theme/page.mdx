@@ -19,15 +19,11 @@ The Theme component provides global and scoped theming for your application. It 
 
 ## Anatomy
 
-Import the component and its parts:
-
-```jsx code
-import { Theme, useTheme, ThemeControl } from "@locus-ui/components";
-
+```jsx code no-header
 <Theme appearance="light">
   <ThemeControl />
   {children}
-</Theme>;
+</Theme>
 ```
 
 - **`Theme`** — Root provider that manages theme state and CSS variables.

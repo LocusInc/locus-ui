@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
 // Use the JavaScript MDX pipeline to compile preview fences as pure JSX.
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [path.resolve("scripts/remark-code-preview.mjs")],
+    remarkPlugins: [[path.resolve("scripts/remark-code-preview.mjs"), {}]],
   },
 });
 

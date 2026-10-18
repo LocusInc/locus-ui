@@ -30,13 +30,14 @@ Import the UI components used by each page at the top of its MDX file, including
 
 - `jsx` fences containing markup render a preview automatically.
 - `jsx featured` adds the gradient background to the live preview.
+- Add `no-header` to a code-only fence (for example, `jsx code no-header`) to hide its title bar, as used for Anatomy snippets.
 - `jsx code` displays source only, useful for anatomy examples.
 - A `css preview` fence immediately after a JSX preview adds a `styles.css` tab to that preview. Ordinary `css` fences remain standalone code blocks.
 - `tsx` fences display source only by default; use `tsx preview` for JSX markup that should render a preview.
 - Complete modules, functions, imports, and setup belong outside preview fences or in code-only examples.
 - Other languages such as `bash` and `css` remain highlighted code blocks.
 
-All documentation previews use fenced JSX. CSS examples appear in preview source tabs. Client component implementations are kept in expandable sections where needed. `PreviewBox` and `CodeBox` render the previews and highlighted source behind the scenes. Shared documentation components remain in `src/components`.
+All documentation previews use fenced JSX. CSS examples can appear in preview source tabs. `PreviewBox` and `CodeBox` render the previews and highlighted source behind the scenes. Shared documentation components remain in `src/components`.
 
 ## Markdown view
 

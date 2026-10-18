@@ -11,6 +11,12 @@ export default function remarkCodePreview() {
           continue;
         }
         const options = new Set((node.meta ?? "").split(/\s+/));
+        if (options.has("no-header")) {
+          node.data = {
+            ...node.data,
+            hProperties: { ...node.data?.hProperties, "data-no-header": true },
+          };
+        }
         const preview =
           node.lang === "jsx" ||
           (node.lang === "tsx" && options.has("preview"));

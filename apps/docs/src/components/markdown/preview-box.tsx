@@ -28,8 +28,17 @@ export const PreviewBox = ({
   const [activeTab, setActiveTab] = useState(0);
   const id = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const hasStyles = styles !== undefined;
-  const selectedTab = hasStyles ? activeTab : 0;
+  const sources = [
+    {
+      title: title ?? "index.tsx",
+      language: "typescript",
+      code,
+    },
+    ...(styles !== undefined ? [{ title: "styles.css", language: "css", code: styles }] : []),
+  ];
+  const hasTabs = sources.length > 1;
+  const selectedTab = activeTab < sources.length ? activeTab : 0;
+  const selectedSource = sources[selectedTab];
 
   function handleTabKey(
     event: KeyboardEvent<HTMLButtonElement>,
@@ -38,16 +47,16 @@ export const PreviewBox = ({
     let next: number;
     switch (event.key) {
       case "ArrowRight":
-        next = (index + 1) % 2;
+        next = (index + 1) % sources.length;
         break;
       case "ArrowLeft":
-        next = (index + 1) % 2;
+        next = (index - 1 + sources.length) % sources.length;
         break;
       case "Home":
         next = 0;
         break;
       case "End":
-        next = 1;
+        next = sources.length - 1;
         break;
       default:
         return;
@@ -73,13 +82,13 @@ export const PreviewBox = ({
       </Flex>
       {code !== undefined && (
         <div className="docs-preview-source">
-          {hasStyles && (
+          {hasTabs && (
             <div
               className="docs-preview-tabs"
               role="tablist"
               aria-label="Example source"
             >
-              {[title ?? "index.tsx", "styles.css"].map((label, index) => (
+              {sources.map((source, index) => (
                 <button
                   key={index}
                   ref={(element) => {
@@ -94,23 +103,23 @@ export const PreviewBox = ({
                   onClick={() => setActiveTab(index)}
                   onKeyDown={(event) => handleTabKey(event, index)}
                 >
-                  {label}
+                  {source.title}
                 </button>
               ))}
             </div>
           )}
           <div
-            id={hasStyles ? `${id}-panel` : undefined}
-            role={hasStyles ? "tabpanel" : undefined}
-            aria-labelledby={hasStyles ? `${id}-tab-${selectedTab}` : undefined}
+            id={hasTabs ? `${id}-panel` : undefined}
+            role={hasTabs ? "tabpanel" : undefined}
+            aria-labelledby={hasTabs ? `${id}-tab-${selectedTab}` : undefined}
           >
             <CodeBox
               key={selectedTab}
-              title={selectedTab === 1 ? "styles.css" : title}
-              language={selectedTab === 1 ? "css" : "typescript"}
+              title={hasTabs ? selectedSource.title : title}
+              language={selectedSource.language}
               embedded
             >
-              {selectedTab === 1 ? (styles ?? "") : code}
+              {selectedSource.code ?? ""}
             </CodeBox>
           </div>
         </div>

@@ -1,29 +1,31 @@
 import { Badge, Button, Input, Flex } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
 
 import SearchField from "@/components/examples/input-controlled";
 
-# Input Component
+# Input
 
 A native text field with optional content at the start and end. Supports standard input attributes, events, form submission, controlled values, and refs.
 
-## Usage
-
-```jsx
-<Flex
-  gap="4"
-  wrap="wrap"
-  align="center"
-  justify="center"
-  className="w-full"
-  direction="column"
->
-  <Input.Root name="email" type="email" placeholder="you@example.com">
-    <Input.Label position="left">Email</Input.Label>
-  </Input.Root>
-</Flex>
+```jsx featured
+<Input.Root type="email" placeholder="you@example.com">
+  <Input.Label position="left">Email</Input.Label>
+</Input.Root>
 ```
 
-## Labels
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/input" />
+
+## Anatomy
+
+```jsx code no-header
+<Input.Root startSlot={<Input.Slot />} endSlot={<Input.Slot />}>
+  <Input.Label />
+</Input.Root>
+```
+
+## Examples
+
+### Labels
 
 Use an `Input.Label` child with `position="top"`, `"left"`, `"right"`, `"bottom"`, or `"inside"`, following the same pattern as Select and Checkbox. The default is `top`. Place the label directly inside `Input.Root`; it is automatically associated with the native input, including when you supply your own `id`.
 
@@ -54,7 +56,7 @@ Use an `Input.Label` child with `position="top"`, `"left"`, `"right"`, `"bottom"
 </Flex>
 ```
 
-## Slots
+### Slots
 
 Use `startSlot` and `endSlot` for icons, text, or other components. Components inside slots retain their own spacing. Interactive slot content stays keyboard accessible. Give icon buttons an accessible name, use `type="button"` for actions that should not submit a form, and hide decorative icons with `aria-hidden="true"`.
 
@@ -95,7 +97,7 @@ Use `startSlot` and `endSlot` for icons, text, or other components. Components i
 </Flex>
 ```
 
-### Slot Variants
+#### Slot Variants
 
 Wrap either slot's content in `Input.Slot` to give it an independent `outlined`, `solid`, `muted`, or `clear` treatment. Slots inherit the `Input.Root` variant by default; set a slot’s `variant` to override it, including `variant="clear"` for an unstyled slot. Slots keep zero margin and padding by default; use spacing props such as `px="2"` when you want padding. Outlined slots draw only an inner divider in the field’s border color, and solid slots use the base solid background. Muted slots inherit the field’s accent color unless you set their own `color`. The field clips slot content to its outer rounded corners.
 
@@ -128,7 +130,7 @@ Wrap either slot's content in `Input.Slot` to give it an independent `outlined`,
 </Flex>
 ```
 
-### Inheriting the Field Variant
+#### Inheriting the Field Variant
 
 The start slot below inherits the field’s variant. The end slot explicitly uses `clear`.
 
@@ -158,7 +160,7 @@ The start slot below inherits the field’s variant. The end slot explicitly use
 </Flex>
 ```
 
-### Custom Slot Styles
+#### Custom Slot Styles
 
 `Input.Slot` accepts `className`, `style`, standard div attributes, a forwarded ref, and the shared color, margin, and padding props. The `.input-slot-content` class styles the slot content; `.input-slot[data-side="start"]` and `.input-slot[data-side="end"]` identify the layout wrappers.
 
@@ -189,7 +191,7 @@ The start slot below inherits the field’s variant. The end slot explicitly use
 </Flex>
 ```
 
-## Variants
+### Variants
 
 The default variant is `outlined`. Color, size, radius, margin, and padding use the same props as other components.
 
@@ -213,7 +215,7 @@ The default variant is `outlined`. Color, size, radius, margin, and padding use 
 </Flex>
 ```
 
-## Sizes
+### Sizes
 
 Use `size="xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"` for the visual size. Use `htmlSize` to set the native input width in characters.
 
@@ -237,7 +239,7 @@ Use `size="xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"` for the visual size. Use `htm
 </Flex>
 ```
 
-## States
+### States
 
 Use native `disabled` and `readOnly` props. Set `aria-invalid` and associate error text with `aria-describedby` for invalid values. Set `disabled` on any slot buttons separately when they should be disabled too.
 
@@ -262,7 +264,7 @@ Use native `disabled` and `readOnly` props. Set `aria-invalid` and associate err
 </Flex>
 ```
 
-## Controlled Values and Refs
+### Controlled Values and Refs
 
 Use `value` with `onChange` for controlled inputs or `defaultValue` for uncontrolled inputs. The forwarded ref points to the native input.
 
@@ -271,44 +273,3 @@ Use `value` with `onChange` for controlled inputs or `defaultValue` for uncontro
   <SearchField />
 </Flex>
 ```
-
-<details>
-<summary>Implementation</summary>
-
-```tsx
-"use client";
-
-import { useRef, useState } from "react";
-import { Button, Input } from "@locus-ui/components";
-
-export default function SearchField() {
-  const [value, setValue] = useState("");
-  const ref = useRef<HTMLInputElement>(null);
-
-  return (
-    <Input.Root
-      ref={ref}
-      aria-label="Search"
-      value={value}
-      onChange={(event) => setValue(event.target.value)}
-      endSlot={
-        <Input.Slot>
-          <Button
-            type="button"
-            variant="muted"
-            radius="none"
-            onClick={() => {
-              setValue("");
-              ref.current?.focus();
-            }}
-          >
-            Clear
-          </Button>
-        </Input.Slot>
-      }
-    />
-  );
-}
-```
-
-</details>

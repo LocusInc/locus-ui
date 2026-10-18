@@ -12,6 +12,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       const code = children as ReactElement<{
         children: string;
         className?: string;
+        "data-no-header"?: boolean;
       }>;
       const language =
         code.props.className?.replace("language-", "") ?? "plaintext";
@@ -24,7 +25,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       };
       return (
         <CodeBox
-          title={language === "bash" || language === "sh" ? "Terminal" : "Code"}
+          title={code.props["data-no-header"] ? undefined : language === "bash" || language === "sh" ? "Terminal" : "Code"}
           language={aliases[language] ?? language}
           className="my-2"
         >
@@ -42,6 +43,11 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <h3 id={slugify(props.children)}>
         <Text mt="8" mb="4" className="text-xl font-semibold" {...props} />
       </h3>
+    ),
+    h4: (props) => (
+      <h4 id={slugify(props.children)}>
+        <Text mt="6" mb="3" className="text-lg font-semibold" {...props} />
+      </h4>
     ),
     p: (props) => <Text as="span" {...props} />,
     code: (props) => (
