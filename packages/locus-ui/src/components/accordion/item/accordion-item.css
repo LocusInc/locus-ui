@@ -4,12 +4,12 @@
   overflow: hidden;
 
   &[data-variant="solid"] {
-    background-color: rgba(var(--bg-2), 0.95);
+    background-color: rgba(var(--surface-1), 0.95);
   }
 
   &[data-variant="outlined"],
   &[data-variant="muted"] {
-    background-color: rgba(var(--bg-2), 0.6);
+    background-color: rgba(var(--surface-1), 0.6);
   }
 
   & + .accordion-item[data-variant="solid"],
