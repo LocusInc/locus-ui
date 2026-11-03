@@ -2,7 +2,64 @@
   --text-color: var(--color, var(--text));
   color: rgb(var(--text-color));
 
-  &[disabled] {
+  &[data-size] {
+    font-size: var(--custom-size);
+  }
+
+  &[data-size="xs"] {
+    font-size: 8px;
+  }
+  &[data-size="sm"] {
+    font-size: 12px;
+  }
+  &[data-size="md"] {
+    font-size: 16px;
+  }
+  &[data-size="lg"] {
+    font-size: 20px;
+  }
+  &[data-size="xl"] {
+    font-size: 24px;
+  }
+
+  &[data-weight="thin"],
+  &[data-weight="100"] {
+    font-weight: 100;
+  }
+  &[data-weight="extralight"],
+  &[data-weight="200"] {
+    font-weight: 200;
+  }
+  &[data-weight="light"],
+  &[data-weight="300"] {
+    font-weight: 300;
+  }
+  &[data-weight="normal"],
+  &[data-weight="400"] {
+    font-weight: 400;
+  }
+  &[data-weight="medium"],
+  &[data-weight="500"] {
+    font-weight: 500;
+  }
+  &[data-weight="semibold"],
+  &[data-weight="600"] {
+    font-weight: 600;
+  }
+  &[data-weight="bold"],
+  &[data-weight="700"] {
+    font-weight: 700;
+  }
+  &[data-weight="extrabold"],
+  &[data-weight="800"] {
+    font-weight: 800;
+  }
+  &[data-weight="black"],
+  &[data-weight="900"] {
+    font-weight: 900;
+  }
+
+  &[data-disabled] {
     color: rgb(var(--text-dark));
   }
 }

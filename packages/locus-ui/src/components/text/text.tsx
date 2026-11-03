@@ -7,40 +7,61 @@ import {
   MarginProps,
   PaddingPropDefs,
   PaddingProps,
+  SizeProp,
+  SizePropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
-import { TextInternalProps, TextPropsDefs } from "./text.props";
+import { TextElement, TextInternalProps, TextPropsDefs } from "./text.props";
 
-interface TextExternalProps extends MarginProps, PaddingProps, ColorProp {}
+interface TextExternalProps
+  extends MarginProps, PaddingProps, ColorProp, SizeProp {}
 
-type TextProps = TextInternalProps &
-  TextExternalProps &
-  React.HTMLAttributes<HTMLParagraphElement>;
+export type TextProps<T extends TextElement = "p"> = Omit<
+  TextInternalProps,
+  "as"
+> &
+  TextExternalProps & { as?: T } & Omit<
+    React.ComponentPropsWithoutRef<T>,
+    keyof TextInternalProps | keyof TextExternalProps
+  >;
+
+type TextComponent = <T extends TextElement = "p">(
+  props: TextProps<T> & { ref?: React.ComponentPropsWithRef<T>["ref"] },
+) => React.ReactElement | null;
 
 /**
  * A component for displaying text with customizable styling and layout.
  */
-export const Text = React.forwardRef<HTMLParagraphElement, TextProps>(
+const TextComponent = React.forwardRef<HTMLElement, TextProps<TextElement>>(
   (props, ref) => {
-    const { as, className, dataAttrs, children, ...rest } = getComponentProps(
+    const {
+      as,
+      size,
+      weight,
+      color,
+      disabled,
+      className,
+      dataAttrs,
+      children,
+      ...rest
+    } = getComponentProps(
       props,
       TextPropsDefs,
       MarginPropDefs,
       PaddingPropDefs,
       ColorPropDef,
+      SizePropDef,
     );
 
     const Component = as || "p";
 
-    return (
-      <Component
-        ref={ref}
-        className={clsx("text", className)}
-        {...dataAttrs}
-        {...rest}
-      >
-        {children}
-      </Component>
+    return React.createElement(
+      Component,
+      { ref, className: clsx("text", className), ...dataAttrs, ...rest },
+      children,
     );
   },
 );
+TextComponent.displayName = "Text";
+
+export const Text = TextComponent;

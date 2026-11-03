@@ -201,6 +201,7 @@ const components = [
   { name: "Skeleton", path: "/docs/components/skeleton" },
   { name: "Separator", path: "/docs/components/separator" },
   { name: "Switch", path: "/docs/components/switch" },
+  { name: "Text", path: "/docs/components/text" },
   { name: "Theme", path: "/docs/components/theme" },
   { name: "Tooltip", path: "/docs/components/tooltip" },
 ];

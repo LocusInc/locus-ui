@@ -1,6 +1,47 @@
 import { GetPropDefTypes, PropDef } from "../../props/prop-def";
 
-const TextAs = ["p", "span", "div"] as const;
+const TextAs = [
+  "p",
+  "span",
+  "div",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "strong",
+  "em",
+  "small",
+  "s",
+  "b",
+  "i",
+  "u",
+  "mark",
+  "sub",
+  "sup",
+] as const;
+
+const TextWeights = [
+  "thin",
+  "extralight",
+  "light",
+  "normal",
+  "medium",
+  "semibold",
+  "bold",
+  "extrabold",
+  "black",
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+] as const;
 
 const TextPropsDefs = {
   disabled: {
@@ -8,20 +49,34 @@ const TextPropsDefs = {
     dataAttr: "disabled",
   } satisfies PropDef<boolean>,
   /**
-   * Defines whether the Text is rendered as a **p**, **span** or **div**.
+   * Sets the semantic element of the text such as **p**, **span**, or **strong**.
    *
    * @example
    * as="p"
    * as="span"
-   * as="div"
+   * as="em"
    */
   as: {
     type: "enum",
     values: TextAs,
     default: "p",
   } satisfies PropDef<(typeof TextAs)[number]>,
+  /** Sets the font weight using a named weight or a number from 100 to 900.
+   *
+   * @example
+   * weight="bold"
+   * weight="900"
+   */
+  weight: {
+    type: "enum",
+    values: TextWeights,
+    dataAttr: "weight",
+  } satisfies PropDef<(typeof TextWeights)[number]>,
 };
 
 type TextInternalProps = GetPropDefTypes<typeof TextPropsDefs>;
 
+type TextElement = (typeof TextAs)[number];
+
 export { TextInternalProps, TextPropsDefs };
+export type { TextElement };
