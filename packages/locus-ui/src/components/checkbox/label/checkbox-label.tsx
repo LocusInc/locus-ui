@@ -21,7 +21,7 @@ type CheckboxLabelProps = AllCheckboxLabelProps &
 const CheckboxLabel = React.forwardRef<HTMLLabelElement, CheckboxLabelProps>(
   (props, ref) => {
     const context = useCheckboxContext();
-    const { className, children, position } = getComponentProps(
+    const { className, children, position, dataAttrs, ...rest } = getComponentProps(
       props,
       CheckboxLabelPropDefs,
     );
@@ -32,6 +32,7 @@ const CheckboxLabel = React.forwardRef<HTMLLabelElement, CheckboxLabelProps>(
 
     return (
       <label
+        {...rest}
         ref={ref}
         htmlFor={context.labelId}
         className={clsx("checkbox-label", className)}

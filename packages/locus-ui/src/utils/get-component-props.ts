@@ -1,6 +1,11 @@
 import clsx from "clsx";
 import { PropDef } from "../props";
 
+/**
+ * Resolves component props and provides an `ariaProps` view for child controls.
+ * ARIA attributes also remain in the native props for ordinary rest forwarding.
+ * The grouped view is non-enumerable, so rest/spread forwards only native props.
+ */
 export function getComponentProps<
   P extends {
     className?: string;
@@ -12,6 +17,7 @@ export function getComponentProps<
   let style: React.CSSProperties = props.style ?? {};
   const classNames: string[] = props.className ? [props.className] : [];
   const dataAttrs: Record<string, string> = {};
+  const ariaProps: React.AriaAttributes = {};
   const extractedProps: Record<string, any> = {};
 
   const allProps = Object.assign({}, ...propDefs);
@@ -21,6 +27,12 @@ export function getComponentProps<
   const restProps = { ...props };
   delete restProps.className;
   delete restProps.style;
+
+  for (const key of Object.keys(restProps)) {
+    if (key.startsWith("aria-")) {
+      Object.assign(ariaProps, { [key]: restProps[key] });
+    }
+  }
 
   for (const key of propKeys) {
     const prop = allProps[key];
@@ -139,11 +151,18 @@ export function getComponentProps<
     } else applyValue(value);
   }
 
-  return {
+  const componentProps = {
     ...restProps,
     ...extractedProps,
     style,
     dataAttrs,
+    ariaProps,
     className: clsx(classNames),
   };
+
+  // Allow direct access/destructuring without leaking the grouped object to DOM
+  // elements when consumers spread the result or collect the remaining props.
+  Object.defineProperty(componentProps, "ariaProps", { enumerable: false });
+
+  return componentProps;
 }

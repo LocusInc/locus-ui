@@ -25,10 +25,15 @@ type SelectTriggerProps = AllSelectTriggerProps &
 const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   (props, forwardedRef) => {
     const {
+      ariaProps,
       className,
       disabled: disabledProp,
       dataAttrs,
-    } = getComponentProps(props, SelectTriggerPropsDefs);
+    } = getComponentProps(
+      props,
+
+      SelectTriggerPropsDefs,
+    );
     const context = useSelectContext();
 
     const disabled = disabledProp ?? context.disabled;
@@ -66,6 +71,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           data-variant={context.triggerVariant}
           className={clsx("select-trigger", className)}
           {...dataAttrs}
+          {...ariaProps}
         >
           <SelectValue />
           <SelectTriggerIcon />
@@ -78,6 +84,8 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         ref={composedRef}
         type="button"
         role="combobox"
+        {...context.ariaProps}
+        {...ariaProps}
         aria-expanded={context.open}
         aria-haspopup="listbox"
         aria-disabled={disabled}

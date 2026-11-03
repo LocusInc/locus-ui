@@ -4,6 +4,7 @@ import React from "react";
 import { LabelPosition } from "./label/checkbox-label.props";
 
 export interface CheckboxContextValue {
+  ariaProps: React.AriaAttributes;
   value: boolean;
   setValue: (value: boolean) => void;
   onCheckedChange?: (value: boolean) => void;

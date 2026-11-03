@@ -62,6 +62,7 @@ type SwitchRootProps = AllSwitchRootProps &
 
 const SwitchRoot: FC<SwitchRootProps> = (props) => {
   const {
+    ariaProps,
     name,
     size,
     color,
@@ -78,6 +79,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
     defaultChecked = false,
   } = getComponentProps(
     props,
+
     SwitchRootPropsDefs,
     AlignPropDef,
     MarginPropDefs,
@@ -128,6 +130,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
 
   const contextValue = useMemo(
     () => ({
+      ariaProps,
       name,
       value,
       color,
@@ -146,6 +149,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
       required,
     }),
     [
+      ariaProps,
       name,
       value,
       color,

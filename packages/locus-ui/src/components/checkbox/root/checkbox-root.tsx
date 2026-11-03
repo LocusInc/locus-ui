@@ -61,6 +61,7 @@ type CheckboxRootProps = AllCheckboxRootProps &
 
 const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
   const {
+    ariaProps,
     name,
     size,
     color,
@@ -77,6 +78,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
     defaultChecked = false,
   } = getComponentProps(
     props,
+
     CheckboxRootPropsDefs,
     AlignPropDef,
     MarginPropDefs,
@@ -121,6 +123,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
 
   const contextValue = useMemo(
     () => ({
+      ariaProps,
       name,
       value,
       color,
@@ -139,6 +142,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
       highContrast,
     }),
     [
+      ariaProps,
       name,
       value,
       color,

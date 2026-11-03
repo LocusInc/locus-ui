@@ -26,6 +26,7 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
   CheckboxIndicatorProps
 >((props, ref) => {
   const {
+    ariaProps: rootAriaProps,
     value,
     setValue,
     hovered,
@@ -36,11 +37,14 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
     indeterminate,
     variant: contextVariant,
   } = useCheckboxContext();
-  const { size, variant, className, style, dataAttrs } = getComponentProps(
-    props,
-    CheckboxIndicatorPropDefs,
-    SizePropDef,
-  );
+
+  const { ariaProps, size, variant, className, style, dataAttrs } =
+    getComponentProps(
+      props,
+
+      CheckboxIndicatorPropDefs,
+      SizePropDef,
+    );
 
   const indicatorVariant = variant || contextVariant;
 
@@ -69,6 +73,8 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
       role="checkbox"
       data-color={color}
       data-hovered={hovered}
+      {...rootAriaProps}
+      {...ariaProps}
       aria-disabled={disabled}
       aria-readonly={readonly}
       aria-checked={indeterminate ? "mixed" : value}

@@ -25,6 +25,7 @@ const SwitchIndicator: React.FC<SwitchIndicatorProps> = React.forwardRef<
   SwitchIndicatorProps
 >((props, ref) => {
   const {
+    ariaProps: rootAriaProps,
     value,
     setValue,
     hovered,
@@ -34,11 +35,14 @@ const SwitchIndicator: React.FC<SwitchIndicatorProps> = React.forwardRef<
     focused,
     variant: contextVariant,
   } = useSwitchContext();
-  const { size, variant, className, style, dataAttrs } = getComponentProps(
-    props,
-    SwitchIndicatorPropDefs,
-    SizePropDef,
-  );
+
+  const { ariaProps, size, variant, className, style, dataAttrs } =
+    getComponentProps(
+      props,
+
+      SwitchIndicatorPropDefs,
+      SizePropDef,
+    );
 
   const indicatorVariant = variant || contextVariant;
 
@@ -66,6 +70,9 @@ const SwitchIndicator: React.FC<SwitchIndicatorProps> = React.forwardRef<
       data-size={size}
       data-color={color}
       data-hovered={hovered}
+      {...rootAriaProps}
+      {...ariaProps}
+      aria-checked={value}
       aria-disabled={disabled}
       data-focused={focused}
       aria-readonly={readonly}

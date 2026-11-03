@@ -4,6 +4,7 @@ import React from "react";
 import { LabelPosition } from "./label/switch-label.props";
 
 export interface SwitchContextValue {
+  ariaProps: React.AriaAttributes;
   value: boolean;
   setValue: (value: boolean) => void;
   onCheckedChange?: (value: boolean) => void;

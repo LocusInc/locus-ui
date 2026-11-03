@@ -5,6 +5,7 @@ import { LabelPosition } from "./label/select-label.props";
 import { SelectTriggerVariant } from "./trigger/select-trigger.props";
 
 export interface SelectContextValue {
+  ariaProps: React.AriaAttributes;
   open: boolean;
   value: string;
   displayValue: React.ReactNode;

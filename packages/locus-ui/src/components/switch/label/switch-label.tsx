@@ -21,7 +21,7 @@ type SwitchLabelProps = AllSwitchLabelProps &
 const SwitchLabel = React.forwardRef<HTMLLabelElement, SwitchLabelProps>(
   (props, ref) => {
     const context = useSwitchContext();
-    const { className, children, position } = getComponentProps(
+    const { className, children, position, dataAttrs, ...rest } = getComponentProps(
       props,
       SwitchLabelPropDefs,
     );
@@ -32,6 +32,7 @@ const SwitchLabel = React.forwardRef<HTMLLabelElement, SwitchLabelProps>(
 
     return (
       <label
+        {...rest}
         ref={ref}
         htmlFor={context.labelId}
         className={clsx("switch-label", className)}

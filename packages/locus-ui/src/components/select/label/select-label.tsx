@@ -21,7 +21,7 @@ type SelectLabelProps = AllSelectLabelProps &
 const SelectLabel = React.forwardRef<HTMLLabelElement, SelectLabelProps>(
   (props, ref) => {
     const context = useSelectContext();
-    const { className, children, position, dataAttrs } = getComponentProps(
+    const { className, children, position, dataAttrs, ...rest } = getComponentProps(
       props,
       SelectLabelPropDefs,
     );
@@ -32,6 +32,7 @@ const SelectLabel = React.forwardRef<HTMLLabelElement, SelectLabelProps>(
 
     return (
       <label
+        {...rest}
         ref={ref}
         htmlFor={context.labelId}
         className={clsx("select-label", className)}

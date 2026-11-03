@@ -53,6 +53,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       className,
       dataAttrs,
       style,
+      ...rest
     } = getComponentProps(props, PortalContentPropsDefs, AlignPropDef);
 
     // Determine anchor element (custom anchorRef or triggerRef)
@@ -187,6 +188,8 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
           anchored ? undefined : () => portalContext.onOpenChange?.(false)
         }
         style={combinedStyle}
+
+        {...rest}
         {...dataAttrs}
       >
         <div className="portal-content" onClick={(e) => e.stopPropagation()}>

@@ -56,6 +56,7 @@ type SelectRootProps = AllSelectRootProps &
 
 const SelectRoot: FC<SelectRootProps> = (props) => {
   const {
+    ariaProps,
     children,
     className,
     dataAttrs,
@@ -69,6 +70,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     name,
   } = getComponentProps(
     props,
+
     SelectRootPropsDefs,
     MarginPropDefs,
     RadiusPropDefs,
@@ -99,6 +101,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
 
   const contextValue = useMemo(
     () => ({
+      ariaProps,
       open,
       value,
       displayValue,
@@ -123,6 +126,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
       itemValues,
     }),
     [
+      ariaProps,
       open,
       value,
       displayValue,
@@ -174,6 +178,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
         <button
           type="button"
           role="combobox"
+          {...ariaProps}
           aria-expanded={open}
           aria-haspopup="listbox"
           aria-disabled={disabled}
