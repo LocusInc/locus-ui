@@ -1,4 +1,6 @@
-import { Theme } from "@locus-ui/components";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { Box, Flex, Theme } from "@locus-ui/components";
 import "@locus-ui/components/styles";
 import type { Metadata } from "next";
 import { Geist_Mono, Open_Sans } from "next/font/google";
@@ -16,7 +18,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Locus UI",
-  description: "An (optionally) unstyled React component library",
+  description:
+    "React components and email tools. Build interfaces with Locus UI and emails with Locus Mail.",
   icons: {
     icon: "/locus.svg",
   },
@@ -33,7 +36,14 @@ export default function RootLayout({
         className={`${openSans.variable} ${geistMono.variable} antialiased`}
       >
         <Theme appearance="dark" radius="md" roundness="3" spacing="md">
-          <div className="bg-[rgb(var(--bg-1))] min-h-screen">{children}</div>
+          <Flex
+            direction="column"
+            className="bg-[rgb(var(--bg-1))] min-h-screen"
+          >
+            <Header />
+            <Box className="flex-1">{children}</Box>
+            <Footer />
+          </Flex>
         </Theme>
       </body>
     </html>

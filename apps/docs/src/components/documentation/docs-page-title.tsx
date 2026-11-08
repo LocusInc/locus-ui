@@ -3,10 +3,14 @@
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
 
-export function DocsPageTitle({ children, className, ...props }: ComponentProps<"h1">) {
+export function DocsPageTitle({
+  children,
+  className,
+  ...props
+}: ComponentProps<"h1">) {
   const pathname = usePathname();
   return (
-    <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-4">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
       <h1 {...props} className={`text-4xl font-bold ${className ?? ""}`}>
         {children}
       </h1>

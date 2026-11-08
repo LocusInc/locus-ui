@@ -1,7 +1,7 @@
 import { Text } from "@locus-ui/components";
 import type { MDXComponents } from "mdx/types";
 import type { ReactElement, ReactNode } from "react";
-import { DocsPageTitle } from "./src/components/docs-page";
+import { DocsPageTitle } from "./src/components/documentation/docs-page-title";
 import { CodeBox } from "./src/components/markdown/code-box";
 import { PreviewBox } from "./src/components/markdown/preview-box";
 
@@ -25,7 +25,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       };
       return (
         <CodeBox
-          title={code.props["data-no-header"] ? undefined : language === "bash" || language === "sh" ? "Terminal" : "Code"}
+          title={
+            code.props["data-no-header"]
+              ? undefined
+              : language === "bash" || language === "sh"
+                ? "Terminal"
+                : "Code"
+          }
           language={aliases[language] ?? language}
           className="my-2"
         >
@@ -49,7 +55,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         <Text mt="6" mb="3" className="text-lg font-semibold" {...props} />
       </h4>
     ),
-    p: (props) => <Text as="span" {...props} />,
+    p: (props) => <Text as="p" className="my-4 leading-7" {...props} />,
     code: (props) => (
       <code
         className="bg-[rgb(var(--surface-1))] text-[rgb(var(--text))] px-1 py-0.5 rounded text-sm font-mono"

@@ -22,19 +22,29 @@ export const TableOfContents = () => {
   const [headings, setHeadings] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>("");
   const linksRef = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<{ top: number; height: number } | null>(null);
+  const [indicator, setIndicator] = useState<{
+    top: number;
+    height: number;
+  } | null>(null);
 
   useLayoutEffect(() => {
     const links = linksRef.current;
     if (!links) return;
 
     const updateIndicator = () => {
-      const activeLink = links.querySelector<HTMLAnchorElement>('[aria-current="location"]');
+      const activeLink = links.querySelector<HTMLAnchorElement>(
+        '[aria-current="location"]',
+      );
       if (!activeLink) return;
 
-      const next = { top: activeLink.offsetTop, height: activeLink.offsetHeight };
+      const next = {
+        top: activeLink.offsetTop,
+        height: activeLink.offsetHeight,
+      };
       setIndicator((previous) =>
-        previous?.top === next.top && previous.height === next.height ? previous : next,
+        previous?.top === next.top && previous.height === next.height
+          ? previous
+          : next,
       );
     };
 
@@ -114,7 +124,10 @@ export const TableOfContents = () => {
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 w-px bg-[rgb(var(--primary))] transition-[transform,height] duration-200 ease-out motion-reduce:transition-none"
-            style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}
+            style={{
+              transform: `translateY(${indicator.top}px)`,
+              height: indicator.height,
+            }}
           />
         )}
         {headings.map((heading) => {
@@ -125,7 +138,7 @@ export const TableOfContents = () => {
               href={`#${heading.id}`}
               aria-current={isActive ? "location" : undefined}
               onClick={(event) => handleLinkClick(event, heading.id)}
-              className={`block min-w-0 border-l border-transparent py-0.5 whitespace-normal [overflow-wrap:anywhere] transition-colors hover:text-[rgb(var(--primary))] ${
+              className={`${heading.level === 1 ? "min-h-10 flex items-center" : "block py-0.5"} min-w-0 border-l border-transparent whitespace-normal wrap-anywhere transition-colors hover:text-[rgb(var(--primary))] ${
                 isActive
                   ? "text-[rgb(var(--primary))]"
                   : "text-[rgb(var(--text))]"

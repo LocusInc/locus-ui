@@ -1,7 +1,6 @@
 "use client";
 
-import { DocsFooter } from "@/components/docs-footer";
-import { TableOfContents } from "@/components/table-of-contents";
+import { TableOfContents } from "@/components/documentation/table-of-contents";
 import {
   Box,
   Flex,
@@ -17,36 +16,55 @@ import { useState } from "react";
 type DocsLayoutProps = React.PropsWithChildren & {};
 
 const DocsLayout = ({ children }: DocsLayoutProps) => {
+  const pathname = usePathname();
+  const isIndex = pathname === "/docs";
+  const isMail =
+    pathname === "/docs/mail" || pathname.startsWith("/docs/mail/");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const sidebar = (
     <>
       <SideBarLinks
-        title="Overview"
-        components={overview}
+        title="Documentation"
+        components={packages}
         onNavigate={() => setSidebarOpen(false)}
       />
-      <SideBarLinks
-        title="Layout"
-        components={layout}
-        onNavigate={() => setSidebarOpen(false)}
-      />
-      <SideBarLinks
-        title="Components"
-        components={components}
-        onNavigate={() => setSidebarOpen(false)}
-      />
-      <SideBarLinks
-        title="Properties"
-        components={properties}
-        onNavigate={() => setSidebarOpen(false)}
-      />
+      {isMail ? (
+        <SideBarLinks
+          title="Locus Mail"
+          components={mail}
+          onNavigate={() => setSidebarOpen(false)}
+        />
+      ) : !isIndex ? (
+        <>
+          <SideBarLinks
+            title="Overview"
+            components={overview}
+            onNavigate={() => setSidebarOpen(false)}
+          />
+          <SideBarLinks
+            title="Layout"
+            components={layout}
+            onNavigate={() => setSidebarOpen(false)}
+          />
+          <SideBarLinks
+            title="Components"
+            components={components}
+            onNavigate={() => setSidebarOpen(false)}
+          />
+          <SideBarLinks
+            title="Properties"
+            components={properties}
+            onNavigate={() => setSidebarOpen(false)}
+          />
+        </>
+      ) : null}
     </>
   );
 
   return (
-    <Flex className="min-h-screen" direction="column">
-      <Flex gap="4" className="relative flex-1 sm:px-20 px-4">
+    <Flex direction="column">
+      <Flex gap="4" pt="8" className="site-container relative flex-1">
         {/* Mobile sidebar via Portal */}
         <Portal.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <Portal.Trigger asChild>
@@ -86,7 +104,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         <Flex
           gap="2"
           direction="column"
-          className="flex-1 md:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
+          className="flex-1 md:flex! hidden! self-start"
         >
           {sidebar}
         </Flex>
@@ -109,15 +127,13 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
         <Flex
           px="4"
-          pt="8"
-          className="flex-1 min-w-0 lg:flex! hidden! sticky top-0 self-start max-h-screen overflow-y-auto"
+          className="w-56 flex-none min-w-0 lg:flex! hidden! sticky top-12 self-start max-h-[calc(100dvh-3rem)] overflow-y-auto"
         >
           <TableOfContents />
         </Flex>
 
         <ThemeControl />
       </Flex>
-      <DocsFooter />
     </Flex>
   );
 };
@@ -135,7 +151,10 @@ const SideBarLinks = ({
 
   return (
     <>
-      <Text className="font-bold text-lg" mt="2">
+      <Text
+        className={`font-bold text-lg ${title === "Documentation" ? "min-h-10 flex items-center" : ""}`}
+        mt={title === "Documentation" ? "0" : "2"}
+      >
         {title}
       </Text>
 
@@ -147,6 +166,7 @@ const SideBarLinks = ({
             <Link
               key={component.name}
               href={component.path}
+              aria-current={isActive ? "page" : undefined}
               onClick={onNavigate}
               className="focus:outline-0 focus:outline-[rgba(var(--primary),0.4)] focus:outline-border-[rgba(var(--primary),_0.4)] focus:bg-[rgba(var(--primary),0.2)] focus:border-[rgba(var(--primary),0.4)] rounded-r-lg"
             >
@@ -175,6 +195,19 @@ const SideBarLinks = ({
 };
 
 export default DocsLayout;
+
+const packages = [
+  { name: "All packages", path: "/docs" },
+  { name: "Locus UI", path: "/docs/overview/about" },
+  { name: "Locus Mail", path: "/docs/mail" },
+];
+
+const mail = [
+  { name: "Getting started", path: "/docs/mail" },
+  { name: "Local preview", path: "/docs/mail/preview" },
+  { name: "Sending emails", path: "/docs/mail/sending" },
+  { name: "API reference", path: "/docs/mail/api" },
+];
 
 const overview = [
   { name: "About", path: "/docs/overview/about" },

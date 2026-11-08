@@ -1,8 +1,6 @@
-# Locus UI documentation
+# Locus Inc website and documentation
 
 Run `npm run dev` from the repository root, or `npm run dev --workspace apps/docs` to run only the documentation app.
-
-Each route has a single `src/app/docs/<section>/<name>/page.mdx` file. Keep prose, live React examples, example data, and code snippets together. Shared documentation components remain in `src/components`.
 
 ## Writing a page
 

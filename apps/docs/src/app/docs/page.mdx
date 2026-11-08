@@ -1,7 +1,69 @@
-# Locus UI
+import { DocsLinkCards } from "@/components/documentation/link-cards";
 
-Locus UI is an (optionally) unstyled React component library for building accessible and customizable user interfaces. It provides a set of components that can be easily styled and composed to create unique designs while ensuring accessibility and usability.
+# Documentation
 
-Our goal is to provide optional theme capabilities for out of the box use, while also allowing for complete customization and control over the components. We believe that by providing a solid foundation of accessible components, developers can focus on creating great user experiences without worrying about the underlying implementation details.
+Choose a package to start building. The showcase pages introduce what each project does; these guides cover installation, usage, and API behavior.
 
-To interact with our theme control, you can press <kbd>Alt</kbd> + <kbd>T</kbd> or <kbd>⌥ Option</kbd> + <kbd>T</kbd> to open the theme control panel.
+## Locus UI
+
+An optionally unstyled React component library for interfaces, layouts, and controls.
+
+<DocsLinkCards
+  links={[
+    {
+      title: "Getting started",
+      description: "Installation and the Theme provider.",
+      href: "/docs/overview/getting-started",
+    },
+    {
+      title: "About Locus UI",
+      description: "The library's approach.",
+      href: "/docs/overview/about",
+    },
+    {
+      title: "Components",
+      description: "Controls, variants, and examples.",
+      href: "/docs/components/button",
+    },
+    {
+      title: "Explore the showcase",
+      description: "See Locus UI in action.",
+      href: "/components",
+    },
+  ]}
+/>
+
+## Locus Mail
+
+React email templates, a local preview app, and a typed sending API with swappable transports.
+
+<DocsLinkCards
+  links={[
+    {
+      title: "Getting started",
+      description: "Install the package and write your first template.",
+      href: "/docs/mail",
+    },
+    {
+      title: "Local preview",
+      description:
+        "Discover templates, edit props, export HTML, and send tests.",
+      href: "/docs/mail/preview",
+    },
+    {
+      title: "Sending emails",
+      description: "Map inputs, configure Resend, and handle results.",
+      href: "/docs/mail/sending",
+    },
+    {
+      title: "API reference",
+      description: "Definitions, rendering, configuration, and transports.",
+      href: "/docs/mail/api",
+    },
+    {
+      title: "Explore the showcase",
+      description: "See the Locus Mail workflow.",
+      href: "/mail",
+    },
+  ]}
+/>

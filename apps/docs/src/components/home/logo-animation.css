@@ -1,0 +1,110 @@
+.logo-animation {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+}
+.logo-animation-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14%,
+    black 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14%,
+    black 86%,
+    transparent
+  );
+}
+.logo-animation-layer {
+  position: absolute;
+  left: 24%;
+  bottom: 8%;
+  width: 52%;
+  height: 52%;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 90%;
+  will-change: transform, opacity;
+  animation: locus-dock 18s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+}
+.logo-animation-mark {
+  width: 100%;
+}
+.logo-animation-ui .logo-animation-mark {
+  padding: 10%;
+}
+.logo-animation-mail {
+  animation-delay: -12s;
+}
+.logo-animation-lock {
+  animation-delay: -6s;
+}
+@keyframes locus-dock {
+  0%,
+  18%,
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+  }
+  33.333%,
+  51.333% {
+    transform: translateX(-65%) scale(0.5);
+    opacity: 0.65;
+    z-index: 1;
+  }
+  58.5% {
+    transform: translateX(-150%) scale(0.35);
+    opacity: 0;
+    z-index: 0;
+  }
+  58.501% {
+    transform: translateX(150%) scale(0.35);
+    opacity: 0;
+    z-index: 0;
+  }
+  66.667%,
+  84.667% {
+    transform: translateX(65%) scale(0.5);
+    opacity: 0.65;
+    z-index: 1;
+  }
+}
+.logo-animation[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+.logo-animation-control {
+  opacity: 0.45;
+}
+.logo-animation-control:hover,
+.logo-animation-control:focus-visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-animation-layer {
+    animation: none;
+    opacity: 1;
+    will-change: auto;
+  }
+  .logo-animation-ui {
+    transform: translateX(-65%) scale(0.5);
+  }
+  .logo-animation-mail {
+    transform: scale(0.5);
+  }
+  .logo-animation-lock {
+    transform: translateX(65%) scale(0.5);
+  }
+  .logo-animation-control {
+    display: none;
+  }
+}

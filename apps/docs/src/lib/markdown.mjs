@@ -70,6 +70,10 @@ export function toMarkdown(source) {
         const styles = attribute(node, "styles");
         return fence(attribute(node, "code")) + (styles === undefined ? "" : "\n\n" + fence(styles, "css"));
       }
+      if (node.name === "DocsLinkCards") {
+        return attribute(node, "links").map((link) =>
+          `- [${link.title}](${link.href}) — ${link.description}`).join("\n");
+      }
       if (node.name === "PropertyTable") {
         return ["| Property | Type | Values | Default |", "| --- | --- | --- | --- |",
           ...attribute(node, "properties").map((property) =>
