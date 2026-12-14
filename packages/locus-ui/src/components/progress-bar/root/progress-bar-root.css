@@ -1,26 +1,38 @@
 .progress-bar-root[data-variant] {
   box-shadow: var(--lcs-shadow, none);
-  backdrop-filter: var(--blur, none);
-  --progress-bar-base: var(--lcs-color, var(--surface-1));
-  --progress-bar-color: var(--color, var(--primary));
+  --progress-track: var(--gray-6);
+  --progress-muted: var(--gray-5);
+  --progress-outline: var(--gray-8);
+  --progress-opacity: calc(100% - var(--transparency, 0%));
 
+  backdrop-filter: var(--blur, none);
   display: flex;
   overflow: hidden;
   min-height: 1px;
   border-radius: var(--lcs-radius, 1);
   height: calc(4px * var(--lcs-spacing, 1));
 
+  &[data-color] {
+    --progress-track: var(--color-4, var(--gray-4));
+    --progress-muted: var(--color-5, var(--gray-5));
+    --progress-outline: var(--color-8, var(--gray-8));
+  }
+
   &[data-variant="solid"] {
-    background-color: rgba(var(--progress-bar-base), 0.8);
+    background-color: rgb(
+      from var(--progress-track) r g b / calc(0.8 * var(--progress-opacity))
+    );
   }
 
   &[data-variant="outlined"] {
     background-color: transparent;
-    border: 1px solid rgba(var(--progress-bar-color), 0.8);
+    border: 1px solid var(--progress-outline);
   }
 
   &[data-variant="muted"] {
-    background-color: rgba(var(--progress-bar-color), 0.2);
+    background-color: rgb(
+      from var(--progress-muted) r g b / calc(0.4 * var(--progress-opacity))
+    );
   }
 
   &[data-size="xs"] {

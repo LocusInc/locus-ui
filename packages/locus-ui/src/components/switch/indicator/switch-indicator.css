@@ -1,6 +1,4 @@
 .switch-indicator[data-variant] {
-  --switch-color: var(--color, var(--primary));
-
   position: relative;
   display: flex;
   align-items: center;
@@ -12,10 +10,9 @@
   min-height: calc(12px * var(--lcs-spacing, 1));
   border: 1px solid transparent;
   border-radius: 100%;
-  transition:
-    background-color 100ms,
-    border-color 100ms,
-    margin 100ms;
+  outline: none;
+  background-color: light-dark(var(--gray-1), var(--gray-11));
+  transition: margin 100ms;
 
   /* Sizes */
   &[data-size="xs"] {
@@ -43,6 +40,21 @@
     margin-left: 50%;
   }
 
+  &[data-variant="muted"] {
+    --switch-thumb: var(--primary-9);
+    --switch-thumb-alpha: 0.6;
+
+    background-color: rgb(from var(--switch-thumb) r g b / var(--switch-thumb-alpha));
+
+    &[data-color] {
+      --switch-thumb: var(--color-9, var(--primary-9));
+    }
+
+    &[data-checked="true"] {
+      --switch-thumb-alpha: 1;
+    }
+  }
+
   /* Disabled and Readonly */
   &[data-disabled="true"],
   &[data-readonly="true"] {
@@ -50,27 +62,6 @@
     opacity: 0.6;
   }
 
-  /* Indicator background */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-100%, -50%);
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    opacity: 0;
-    transition:
-      opacity 100ms,
-      background-color 100ms;
-  }
-
-  &[data-checked="true"]::before {
-    opacity: 1;
-  }
-
-  /* Indicator face (renders above ::before track fill) */
   &::after {
     content: "";
     position: absolute;
@@ -79,73 +70,5 @@
     background-color: inherit;
     pointer-events: none;
     transition: background-color 100ms;
-  }
-
-  &[data-variant="solid"] {
-    outline: none;
-    background-color: rgb(222, 222, 222);
-
-    &::before {
-      background-color: rgba(var(--switch-color));
-    }
-
-    &[data-checked="true"] {
-      background-color: rgb(222, 222, 222);
-    }
-
-    &:not([data-disabled="true"], [data-readonly="true"]) {
-      &[data-hovered="true"],
-      &[data-focused="true"] {
-        &::before {
-          background-color: rgba(var(--switch-color), 0.7);
-        }
-      }
-    }
-  }
-
-  &[data-variant="outlined"] {
-    outline: none;
-    background-color: rgb(222, 222, 222);
-
-    &::before {
-      background-color: rgba(var(--switch-color));
-    }
-
-    &[data-checked="true"] {
-      background-color: rgb(222, 222, 222);
-    }
-
-    &:not([data-disabled="true"], [data-readonly="true"]) {
-      &[data-hovered="true"],
-      &[data-focused="true"] {
-        &::before {
-          background-color: rgba(var(--switch-color), 0.7);
-        }
-      }
-    }
-  }
-
-  &[data-variant="muted"] {
-    outline: none;
-    background-color: rgba(var(--switch-color), 0.6);
-
-    &::before {
-      background-color: rgba(var(--switch-color), 0.4);
-    }
-
-    &[data-checked="true"] {
-      background-color: rgb(var(--switch-color)) !important;
-    }
-
-    &:not([data-disabled="true"], [data-readonly="true"]) {
-      &[data-hovered="true"],
-      &[data-focused="true"] {
-        background-color: rgba(var(--switch-color), 0.7);
-
-        &::before {
-          background-color: rgb(var(--switch-color), 0.4);
-        }
-      }
-    }
   }
 }

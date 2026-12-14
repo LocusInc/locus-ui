@@ -1,6 +1,10 @@
 .text {
-  --text-color: var(--color, var(--text));
-  color: rgb(var(--text-color));
+  --text-color: var(--gray-12);
+  color: var(--text-color);
+
+  &[data-color] {
+    --text-color: var(--color-11, var(--gray-12));
+  }
 
   &[data-size] {
     font-size: var(--custom-size);
@@ -60,6 +64,6 @@
   }
 
   &[data-disabled] {
-    color: rgb(var(--text-dark));
+    --text-color: var(--gray-11);
   }
 }

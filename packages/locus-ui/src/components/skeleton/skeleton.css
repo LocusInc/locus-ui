@@ -18,6 +18,8 @@
 }
 
 .skeleton[data-variant] {
+  --skeleton-fill: var(--gray-4);
+
   min-width: fit-content;
   min-height: fit-content;
   border-radius: min(32px, var(--lcs-radius, 0px));
@@ -26,23 +28,22 @@
     visibility: hidden;
   }
 
+  &:is([data-variant="solid"], [data-variant="pulse"]) {
+    background-color: var(--skeleton-fill);
+  }
+
   &[data-variant="pulse"] {
-    background-color: rgb(var(--surface-1));
     animation: skeleton-pulse 1.8s ease-in-out infinite;
   }
 
   &[data-variant="shimmer"] {
     background: linear-gradient(
       90deg,
-      rgb(var(--surface-1)) 25%,
-      rgba(var(--surface-1), 0.4) 50%,
-      rgb(var(--surface-1)) 75%
+      var(--skeleton-fill) 25%,
+      var(--gray-6) 50%,
+      var(--skeleton-fill) 75%
     );
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.8s linear infinite;
-  }
-
-  &[data-variant="solid"] {
-    background-color: rgb(var(--surface-1));
   }
 }

@@ -8,6 +8,7 @@ import {
   BlurProps,
   ShadowProps,
   ColorProp,
+  ColorPropDef,
   MarginPropDefs,
   MarginProps,
   SizeProp,
@@ -47,6 +48,7 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
       ProgressBarRootPropsDefs,
       BlurPropDefs,
       ShadowPropDefs,
+      ColorPropDef,
       MarginPropDefs,
       SizePropDef,
     );
@@ -79,16 +81,15 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
     }
 
     return {
-      fills: [<ProgressBarFill color={color} value={value} />],
+      fills: [<ProgressBarFill value={value} />],
       totalValue: value ?? 0,
     };
-  }, [validChildren, color, value]);
+  }, [validChildren, value]);
 
   return (
     <ProgressBarContext.Provider value={{ color, variant, totalValue }}>
       <div
         data-size={size}
-        data-color={color}
         data-variant={variant}
         className={clsx("progress-bar-root", className)}
         {...dataAttrs}

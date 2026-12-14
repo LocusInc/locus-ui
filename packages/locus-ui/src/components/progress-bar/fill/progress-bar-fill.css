@@ -1,8 +1,16 @@
 .progress-bar-fill[data-variant] {
-  --progress-bar-fill-color: var(--color, var(--primary));
+  --progress-fill: var(--primary-9);
+  --progress-alpha: 1;
 
   height: 100%;
   border-radius: 0;
+  background-color: rgb(
+    from var(--progress-fill) r g b / calc(var(--progress-alpha) * var(--progress-opacity))
+  );
+
+  &[data-color] {
+    --progress-fill: var(--color-9, var(--primary-9));
+  }
 
   &:only-child {
     border-radius: var(--lcs-radius, 1);
@@ -18,15 +26,11 @@
     border-bottom-right-radius: var(--lcs-radius, 1);
   }
 
-  &[data-variant="solid"] {
-    background-color: rgba(var(--progress-bar-fill-color), 1);
-  }
-
   &[data-variant="outlined"] {
-    background-color: rgba(var(--progress-bar-fill-color), 0.8);
+    --progress-alpha: 0.8;
   }
 
   &[data-variant="muted"] {
-    background-color: rgba(var(--progress-bar-fill-color), 0.6);
+    --progress-alpha: 0.6;
   }
 }

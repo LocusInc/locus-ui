@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import React from "react";
-import { SizeProp, SizePropDef } from "../../../props";
+import { ColorPropDef, SizeProp, SizePropDef } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { useSwitchContext } from "../switch-context";
 import {
@@ -38,9 +38,10 @@ const SwitchIndicator: React.FC<SwitchIndicatorProps> = React.forwardRef<
 
   const { ariaProps, size, variant, className, style, dataAttrs } =
     getComponentProps(
-      props,
+      { ...props, color },
 
       SwitchIndicatorPropDefs,
+      ColorPropDef,
       SizePropDef,
     );
 
@@ -70,7 +71,6 @@ const SwitchIndicator: React.FC<SwitchIndicatorProps> = React.forwardRef<
       style={style}
       role="switch"
       data-size={size}
-      data-color={color}
       data-hovered={hovered}
       {...rootAriaProps}
       {...ariaProps}
