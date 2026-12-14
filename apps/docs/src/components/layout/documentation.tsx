@@ -7,11 +7,12 @@ import {
   Portal,
   Separator,
   Text,
-  ThemeControl,
 } from "@locus-ui/components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import styles from "./documentation.module.css";
+import layoutStyles from "./site-layout.module.css";
 
 type DocsLayoutProps = React.PropsWithChildren & {};
 
@@ -64,13 +65,13 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
   return (
     <Flex direction="column">
-      <Flex gap="4" pt="8" className="site-container relative flex-1">
+      <Flex gap="4" pt="8" className={`${layoutStyles.container} relative flex-1`}>
         {/* Mobile sidebar via Portal */}
         <Portal.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <Portal.Trigger asChild>
             <button
               aria-label="Open sidebar"
-              className="md:hidden fixed bottom-4 left-4 z-50 p-2 rounded-lg bg-[rgb(var(--surface-1))] border border-[rgb(var(--surface-1))]"
+              className="md:hidden fixed bottom-4 left-4 z-50 p-2 rounded-lg bg-(--gray-3) border border-(--gray-3)"
             >
               <svg
                 width="20"
@@ -93,7 +94,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
               gap="2"
               p="4"
               direction="column"
-              className="h-dvh w-64 bg-[rgb(var(--bg-1))] overflow-y-auto"
+              className="h-dvh w-64 bg-(--gray-1) overflow-y-auto"
             >
               {sidebar}
             </Flex>
@@ -114,7 +115,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         <Flex
           data-docs-content
           direction="column"
-          className="flex-4 min-w-0 min-h-fit lg:px-8 bg-[rgb(var(--bg-1))]"
+          className={`${styles.content} flex-4 min-w-0 min-h-fit lg:px-8 bg-(--gray-1)`}
         >
           {children}
         </Flex>
@@ -131,8 +132,6 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         >
           <TableOfContents />
         </Flex>
-
-        <ThemeControl />
       </Flex>
     </Flex>
   );
@@ -176,7 +175,7 @@ const SideBarLinks = ({
                 className={`border-l-2 hover:border-[rgb(var(--primary))] hover:bg-[rgba(var(--primary),0.2)] pl-2 ${
                   isActive
                     ? "border-[rgb(var(--primary))]"
-                    : "border-[rgb(var(--surface-1))]"
+                    : "border-(--gray-3)"
                 }`}
               >
                 <Text
@@ -240,10 +239,13 @@ const components = [
 ];
 
 const properties = [
+  { name: "Blur", path: "/docs/properties/blur" },
   { name: "Color", path: "/docs/properties/color" },
   { name: "Margin", path: "/docs/properties/margin" },
+  { name: "Opacity", path: "/docs/properties/opacity" },
   { name: "Padding", path: "/docs/properties/padding" },
   { name: "Radius", path: "/docs/properties/radius" },
+  { name: "Shadow", path: "/docs/properties/shadow" },
   { name: "Size", path: "/docs/properties/size" },
   { name: "Spacing", path: "/docs/properties/spacing" },
 ];

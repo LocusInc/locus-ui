@@ -7,7 +7,7 @@ Controls margin for elements. Supports scaled values, custom values, directional
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box m="4" className="border border-[rgb(var(--border-1))]">
+  <Box m="4" className="border border-(--gray-7)">
     <Text>Margin of 4</Text>
   </Box>
 </Flex>
@@ -27,7 +27,7 @@ The `m` prop accepts scale values `0`–`8` and `auto`.
     {[0, 1, 2, 3, 4, 5, 6, 8, "auto"].map((num) => (
       <Box
         key={num}
-        className="border border-[rgb(var(--border-1))] h-fit"
+        className="border border-(--gray-7) h-fit"
         m={`${num}`}
       >
         {num}
@@ -47,7 +47,7 @@ Margin supports negative values for overlapping layouts.
     {[-8, -6, -5, -4, -3, -2, -1].map((num) => (
       <Box
         key={num}
-        className="border border-[rgb(var(--border-1))] h-fit"
+        className="border border-(--gray-7) h-fit"
         mb={`${num}`}
       >
         {num}
@@ -64,25 +64,25 @@ Use `m`, `mt`, `mb`, `ml`, `mr`, `mx`, and `my` for directional margin control.
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Flex gap="2" align="center">
-    <Box m="2" className="border border-[rgb(var(--border-1))]">
+    <Box m="2" className="border border-(--gray-7)">
       m = 2
     </Box>
-    <Box mt="2" className="border border-[rgb(var(--border-1))]">
+    <Box mt="2" className="border border-(--gray-7)">
       mt = 2
     </Box>
-    <Box mb="2" className="border border-[rgb(var(--border-1))]">
+    <Box mb="2" className="border border-(--gray-7)">
       mb = 2
     </Box>
-    <Box ml="2" className="border border-[rgb(var(--border-1))]">
+    <Box ml="2" className="border border-(--gray-7)">
       ml = 2
     </Box>
-    <Box mr="2" className="border border-[rgb(var(--border-1))]">
+    <Box mr="2" className="border border-(--gray-7)">
       mr = 2
     </Box>
-    <Box mx="2" className="border border-[rgb(var(--border-1))]">
+    <Box mx="2" className="border border-(--gray-7)">
       mx = 2
     </Box>
-    <Box my="2" className="border border-[rgb(var(--border-1))]">
+    <Box my="2" className="border border-(--gray-7)">
       my = 2
     </Box>
   </Flex>
@@ -95,7 +95,7 @@ Margin also accepts custom CSS values.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box className="border border-[rgb(var(--border-1))] w-fit" m="17px">
+  <Box className="border border-(--gray-7) w-fit" m="17px">
     m = 17px
   </Box>
 </Flex>

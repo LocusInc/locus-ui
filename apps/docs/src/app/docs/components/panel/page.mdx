@@ -1,5 +1,5 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Box, Flex, Panel, Text } from "@locus-ui/components";
+import { Flex, Panel, Text } from "@locus-ui/components";
 
 # Panel
 
@@ -14,15 +14,23 @@ A versatile container used to provide layout and styling capabilities.
 ```
 
 ```css preview
-.panel[data-variant] {
-  --panel-custom-color: var(--color, var(--panel-color));
+.panel[data-variant="outlined"] {
+  --panel-fill: var(--gray-3);
+  --panel-outline: var(--gray-8);
+  --panel-alpha: 0.8;
+  --panel-opacity: var(
+    --opacity,
+    calc(var(--panel-alpha) * (100% - var(--transparency, 0%)))
+  );
 
+  border: 1px solid var(--panel-outline);
   border-radius: min(32px, var(--lcs-radius, 0px));
-  backdrop-filter: blur(var(--panel-blur, 0px));
+  backdrop-filter: var(--surface-blur);
+  background-color: rgb(from var(--panel-fill) r g b / var(--panel-opacity));
 
-  &[data-variant="outlined"] {
-    background-color: rgba(var(--panel-custom-color), 0.8);
-    border: 1px solid rgba(var(--color, var(--border-color)));
+  &[data-color] {
+    --panel-fill: var(--color-3, var(--gray-3));
+    --panel-outline: var(--color-8, var(--gray-8));
   }
 }
 ```
@@ -48,31 +56,6 @@ Panel components come with three built in variants, `solid`, `outlined`, and `mu
       <Text>{variant.charAt(0).toUpperCase() + variant.slice(1)} Panel</Text>
     </Panel>
   ))}
-</Flex>
-```
-
-### Blurring
-
-The `blur` prop applies a backdrop blur effect to the panel content.
-
-```jsx
-<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box className="relative">
-    <Box className="absolute">
-      <Text px="2" py="2">
-        Test Text Test Text Test Text Test Text Test Test Text Test Text Test
-        Text Test Text Test
-      </Text>
-    </Box>
-
-    <Flex gap="3">
-      {["0px", "2px", "4px"].map((blur) => (
-        <Panel key={blur} blur={blur} p="4" variant="muted">
-          <Text>Blur: {blur}</Text>
-        </Panel>
-      ))}
-    </Flex>
-  </Box>
 </Flex>
 ```
 

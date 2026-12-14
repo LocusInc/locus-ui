@@ -143,25 +143,6 @@ a:focus-visible {
   }
 }
 
-[data-docs-content] :is(ul, ol) {
-  padding-left: 1.5rem;
-  margin-block: 1rem;
-  line-height: 1.8;
-}
-[data-docs-content] ul {
-  list-style: disc;
-}
-[data-docs-content] ol {
-  list-style: decimal;
-}
-[data-docs-content] li + li {
-  margin-top: 0.5rem;
-}
-[data-docs-content] a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .marketing-background {
   background:
     radial-gradient(
@@ -197,13 +178,5 @@ a:focus-visible {
   border-color: color-mix(in srgb, rgb(var(--surface-1)), #9172a7 18%);
 }
 .marketing-background .site-product-card:hover {
-  border-color: rgba(var(--primary), 0.65);
-}
-
-[data-docs-content] a.docs-link-card {
-  text-decoration: none;
-  border-radius: 12px;
-}
-.docs-link-card:hover > .panel {
   border-color: rgba(var(--primary), 0.65);
 }

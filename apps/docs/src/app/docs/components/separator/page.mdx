@@ -18,20 +18,18 @@ A component for visually separating content with a line.
 ```
 
 ```css preview
-.separator[data-direction] {
-  &[data-direction="horizontal"] {
-    width: 100%;
-    height: 1px;
+.separator[data-direction="horizontal"][data-variant="solid"] {
+  --separator-line: var(--gray-7);
+  --separator-opacity: var(--opacity, calc(100% - var(--transparency, 0%)));
+
+  &[data-color] {
+    --separator-line: var(--color-7, var(--gray-7));
   }
 
-  &[data-direction="vertical"] {
-    height: 100%;
-    width: 1px;
-  }
-
-  &[data-variant="solid"]:not([data-direction="vertical"]) {
-    border-top: 1px solid rgb(var(--border-color));
-  }
+  width: 100%;
+  height: 1px;
+  border-top: 1px solid
+    rgb(from var(--separator-line) r g b / var(--separator-opacity));
 }
 ```
 

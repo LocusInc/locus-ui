@@ -18,24 +18,25 @@ A versatile Tooltip, managing state, context, and styling.
 ```
 
 ```css preview
-.tooltip-content[data-variant] {
-  position: relative;
-  border-radius: min(32px, var(--lcs-radius, 0px));
-  padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
+.tooltip-content[data-variant="outlined"] {
+  --tooltip-surface: var(--gray-3);
+  --tooltip-outline: var(--gray-8);
+  --tooltip-opacity: var(--opacity, calc(0.8 * (100% - var(--transparency, 0%))));
+  --tooltip-fill: rgb(from var(--tooltip-surface) r g b / var(--tooltip-opacity));
 
-  &[data-variant="solid"] {
-    background-color: rgb(var(--surface-1));
-    border: 1px solid transparent;
+  background-color: var(--tooltip-fill);
+  border: 1px solid var(--tooltip-outline);
+  color: var(--gray-12);
+  backdrop-filter: var(--surface-blur);
+
+  &[data-color] {
+    --tooltip-surface: var(--color-3, var(--gray-3));
+    --tooltip-outline: var(--color-8, var(--gray-8));
   }
 
-  &[data-variant="outlined"] {
-    background-color: rgba(var(--surface-1), 0.8);
-    border: 1px solid rgba(var(--color, var(--border-1)));
-  }
-
-  &[data-variant="muted"] {
-    background-color: rgba(var(--surface-1), 0.6);
-    border: 1px solid transparent;
+  .tooltip-arrow {
+    background-color: var(--tooltip-fill);
+    border: 1px solid var(--tooltip-outline);
   }
 }
 ```

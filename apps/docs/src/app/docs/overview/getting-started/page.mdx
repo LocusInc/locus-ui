@@ -1,3 +1,6 @@
+import { ColorScaleTable } from "@/components/color-scale-table";
+import { Button, Flex, Theme } from "@locus-ui/components";
+
 # Getting Started
 
 ## Installation
@@ -24,3 +27,31 @@ export default function App({ children }) {
   );
 }
 ```
+
+## Custom Color Palette
+
+Pass your base colors to `Theme` through the `colors` prop. Components inside the theme can refer to each color by name.
+
+```jsx
+<Theme colors={{
+  gray: "#78818d",
+  primary: "#008577",
+  secondary: "#7947cf",
+  mix: 25,
+}}>
+  <Flex gap="3" wrap="wrap">
+    <Button variant="solid">Save changes</Button>
+    <Button variant="muted" color="secondary">Cancel</Button>
+  </Flex>
+</Theme>
+```
+
+The `gray` prop sets the neutral base and `mix` controls how much of each color blends into that base. At `25`, the first eight steps use 25% color and 75% gray. Increase it for stronger tints. Omitted colors come from the parent theme or the library defaults.
+
+Locus UI generates 12 steps per color for light and dark mode.
+
+<Theme colors={{ gray: "#78818d", primary: "#008577", secondary: "#7947cf", mix: 25 }}>
+  <ColorScaleTable />
+</Theme>
+
+Try different values in the [Sandbox](/components/sandbox#color-theme) or see [Theme](/docs/components/theme#custom-colors) for separate light and dark palettes.

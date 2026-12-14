@@ -1,6 +1,6 @@
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { Box, Flex, Theme } from "@locus-ui/components";
+import { Box, Flex, Theme, ThemeControl } from "@locus-ui/components";
 import "@locus-ui/components/styles";
 import type { Metadata } from "next";
 import { Geist_Mono, Open_Sans } from "next/font/google";
@@ -36,14 +36,12 @@ export default function RootLayout({
         className={`${openSans.variable} ${geistMono.variable} antialiased`}
       >
         <Theme appearance="dark" radius="md" roundness="3" spacing="md">
-          <Flex
-            direction="column"
-            className="bg-[rgb(var(--bg-1))] min-h-screen"
-          >
+          <Flex direction="column" className="bg-(--gray-1) min-h-screen">
             <Header />
             <Box className="flex-1">{children}</Box>
             <Footer />
           </Flex>
+          <ThemeControl />
         </Theme>
       </body>
     </html>

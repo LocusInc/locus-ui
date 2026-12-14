@@ -3,7 +3,7 @@ import { ViewSourceLink } from "@/components/markdown/view-source-link";
 
 # Text
 
-Display text with semantic elements, font sizes, colours, and font weights.
+Display text with semantic elements, font sizes, colors, and font weights.
 
 ```jsx featured
 <Text as="h2" size="xl" color="primary" weight="bold">
@@ -13,11 +13,15 @@ Display text with semantic elements, font sizes, colours, and font weights.
 
 ```css preview
 .text {
-  --text-color: var(--color, var(--text));
-  color: rgb(var(--text-color));
+  --text-color: var(--gray-12);
+  color: var(--text-color);
+
+  &[data-color] {
+    --text-color: var(--color-11, var(--gray-12));
+  }
 
   &[data-size="xl"] {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   &[data-weight="bold"] {
@@ -72,16 +76,16 @@ Choose the element for its meaning. Use `size` and `weight` to control its appea
 </Flex>
 ```
 
-### Colours
+### Colors
 
-Use the existing `color` prop with a theme colour, hex value, RGB function, or raw RGB channels. See the [colour property](/docs/properties/color) for the full palette.
+Use the existing `color` prop with a theme color, hex value, RGB function, or raw RGB channels. See the [color property](/docs/properties/color) for the full palette.
 
 ```jsx
 <Flex direction="column" gap="2">
-  <Text color="primary">Primary colour</Text>
-  <Text color="success">Success colour</Text>
-  <Text color="#34baeb">Custom hex colour</Text>
-  <Text color="rgb(235, 52, 226)">Custom RGB colour</Text>
+  <Text color="primary">Primary color</Text>
+  <Text color="success">Success color</Text>
+  <Text color="#34baeb">Custom hex color</Text>
+  <Text color="rgb(235, 52, 226)">Custom RGB color</Text>
 </Flex>
 ```
 
@@ -102,7 +106,7 @@ Use the existing `color` prop with a theme colour, hex value, RGB function, or r
 
 ### Spacing and disabled appearance
 
-`Text` also supports the shared margin and padding props. `disabled` applies a muted text colour; it is a visual treatment and does not disable interaction.
+`Text` also supports the shared margin and padding props. `disabled` applies a muted text color; it is a visual treatment and does not disable interaction.
 
 ```jsx
 <Text size="sm" mt="2" disabled>

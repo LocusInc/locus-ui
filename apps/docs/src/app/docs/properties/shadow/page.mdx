@@ -1,0 +1,30 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Flex, Panel, Text } from "@locus-ui/components";
+
+# Shadow Property
+
+Adds a shadow around a component without changing its fill opacity or backdrop blur.
+
+```jsx featured
+<Panel variant="outlined" shadow="lg" p="4">
+  <Text>Raised panel</Text>
+</Panel>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/props/shadow.prop.ts" />
+
+## Examples
+
+### Shadow Scale
+
+Choose a size from `xs` to `xl`, or use `none` to remove the shadow.
+
+```jsx featured
+<Flex gap="4" wrap="wrap" justify="center" p="4">
+  {["none", "xs", "sm", "md", "lg", "xl"].map((shadow) => (
+    <Panel key={shadow} variant="solid" shadow={shadow} p="4">
+      <Text>{shadow}</Text>
+    </Panel>
+  ))}
+</Flex>
+```

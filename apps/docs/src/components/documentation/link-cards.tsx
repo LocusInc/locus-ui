@@ -1,5 +1,6 @@
 import { Flex, Grid, Panel, Text } from "@locus-ui/components";
 import Link from "next/link";
+import styles from "./link-cards.module.css";
 
 type DocumentationLink = {
   title: string;
@@ -11,7 +12,7 @@ export function DocsLinkCards({ links }: { links: DocumentationLink[] }) {
   return (
     <Grid gap="3" mt="4" mb="6" className="grid-cols-1 sm:grid-cols-2">
       {links.map(({ title, description, href }) => (
-        <Link key={href} href={href} className="docs-link-card">
+        <Link key={href} href={href} className={styles.card}>
           <Panel variant="outlined" p="4" radius="lg" className="h-full">
             <Flex direction="column" gap="2">
               <Flex align="center" justify="between" gap="2">

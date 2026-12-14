@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "@locus-ui/components";
+import { Button, useTheme } from "@locus-ui/components";
 import hljs from "highlight.js/lib/core";
 import bash from "highlight.js/lib/languages/bash";
 import css from "highlight.js/lib/languages/css";
@@ -24,6 +24,7 @@ interface CodeBoxProps {
   children: string;
   language?: string;
   showLineNumbers?: boolean;
+  themedCopyButton?: boolean;
   maxLines?: number;
   className?: string;
   /** Render inside a preview panel without another border or title bar. */
@@ -35,7 +36,8 @@ export const CodeBox = ({
   children,
   language = "plaintext",
   showLineNumbers = false,
-  maxLines = 0,
+  themedCopyButton = false,
+  maxLines = 12,
   className,
   embedded = false,
 }: CodeBoxProps) => {
@@ -64,8 +66,11 @@ export const CodeBox = ({
       className={`code-panel ${embedded ? "code-panel-embedded" : ""} ${className ?? ""}`}
     >
       {title && !embedded && <div className="code-panel-title">{title}</div>}
-      <div className="code-panel-body">
-        <CopyCodeButton code={children} />
+      <div
+        className="code-panel-body"
+        data-themed-copy={themedCopyButton || undefined}
+      >
+        <CopyCodeButton code={children} themed={themedCopyButton} />
         <pre
           className="code-box"
           tabIndex={0}
@@ -108,7 +113,13 @@ export const CodeBox = ({
   );
 };
 
-function CopyCodeButton({ code }: { code: string }) {
+function CopyCodeButton({
+  code,
+  themed = false,
+}: {
+  code: string;
+  themed?: boolean;
+}) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
@@ -126,11 +137,21 @@ function CopyCodeButton({ code }: { code: string }) {
         ? "Copy failed. Try again."
         : "Copy code to clipboard";
 
+  const Control = themed ? Button : "button";
+  const controlProps = themed
+    ? {
+        variant: "clear" as const,
+        size: "sm" as const,
+        className:
+          "absolute top-1/2 right-2 z-10 grid min-h-8 min-w-8 -translate-y-1/2 place-items-center",
+      }
+    : { className: "code-copy" };
+
   return (
     <>
-      <button
+      <Control
         type="button"
-        className="code-copy"
+        {...controlProps}
         aria-label={label}
         title={label}
         onClick={async () => {
@@ -162,7 +183,7 @@ function CopyCodeButton({ code }: { code: string }) {
             </>
           )}
         </svg>
-      </button>
+      </Control>
       <span className="sr-only" role="status">
         {status === "idle" ? "" : label}
       </span>

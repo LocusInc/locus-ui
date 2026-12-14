@@ -1,13 +1,13 @@
 .docs-preview,
 .code-panel {
   min-width: 0;
-  border: 1px solid rgb(var(--border-1));
+  border: 1px solid var(--gray-7);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .docs-preview-content {
-  background: rgb(var(--bg-1));
+  background: var(--gray-1);
 }
 
 .docs-preview-featured {
@@ -19,7 +19,7 @@
 }
 
 .docs-preview-source {
-  border-top: 1px solid rgb(var(--border-1));
+  border-top: 1px solid var(--gray-7);
 }
 
 .code-panel-embedded {
@@ -29,10 +29,10 @@
 
 .code-panel-title {
   padding: 8px 16px;
-  border-bottom: 1px solid rgb(var(--border-1));
-  background: rgb(var(--bg-1));
+  border-bottom: 1px solid var(--gray-7);
+  background: var(--gray-1);
   font-size: 0.8125rem;
-  color: rgb(var(--text-light));
+  color: var(--gray-11);
 }
 
 /* Match the nearest Theme provider, including nested appearance overrides. */
@@ -82,6 +82,10 @@
   color: var(--code-text);
 }
 
+.code-panel-body[data-themed-copy] {
+  padding-right: 48px;
+}
+
 .code-box {
   margin: 0;
   padding: 16px;
@@ -100,9 +104,13 @@
   display: block;
   width: max-content;
   min-width: 100%;
-  padding: 0 36px 0 0;
+  padding: 0;
   background: transparent;
   font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.code-panel-body:has(> .code-copy) .code-box code.hljs {
+  padding-right: 36px;
 }
 
 .code-box-line {
@@ -267,26 +275,26 @@
   gap: 4px;
   overflow-x: auto;
   padding: 0 12px;
-  background: rgb(var(--bg-1));
-  border-bottom: 1px solid rgb(var(--border-1));
+  background: var(--gray-1);
+  border-bottom: 1px solid var(--gray-7);
 }
 
 .docs-preview-tabs [role="tab"] {
   padding: 8px 12px;
   border-bottom: 2px solid transparent;
-  color: rgb(var(--text-light));
+  color: var(--gray-11);
   font-size: 0.8125rem;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .docs-preview-tabs [aria-selected="true"] {
-  color: rgb(var(--text));
+  color: var(--gray-12);
   border-bottom-color: rgb(var(--primary));
 }
 
 .docs-preview-tabs [role="tab"]:hover {
-  color: rgb(var(--text));
+  color: var(--gray-12);
 }
 .docs-preview-tabs [role="tab"]:focus-visible {
   outline: 2px solid rgb(var(--primary));

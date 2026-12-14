@@ -1,0 +1,8 @@
+a.card {
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.card:hover > :global(.panel) {
+  border-color: rgba(var(--primary), 0.65);
+}

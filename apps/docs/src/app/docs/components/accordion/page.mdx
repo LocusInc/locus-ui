@@ -39,23 +39,48 @@ A versatile Accordion component, managing state, context, and styling.
 ```
 
 ```css preview
-.accordion-root[data-variant] {
+.accordion-root[data-variant="muted"] {
+  --accordion-surface: var(--gray-3);
+  --accordion-rest: var(--gray-4);
+  --accordion-hover: var(--primary-5);
+  --accordion-open: var(--gray-6);
+  --accordion-divider: var(--gray-7);
   display: flex;
   flex-direction: column;
   width: 100%;
   border-radius: min(var(--lcs-radius, 0), 24px);
   overflow: hidden;
+  backdrop-filter: var(--surface-blur);
+}
 
-  &[data-variant="solid"] {
-    border: 1px solid rgba(var(--border-color), 0.2);
-  }
+.accordion-item[data-variant="muted"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 
-  &[data-variant="outlined"] {
-    border: 1px solid rgb(var(--border-color));
+  background-color: rgb(
+    from var(--accordion-surface) r g b /
+      var(--opacity, calc(0.6 * (100% - var(--transparency, 0%))))
+  );
+
+  & + .accordion-item[data-variant="muted"] {
+    border-top: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 20%, transparent);
   }
 }
 
-.accordion-header[data-variant] {
+.accordion-header[data-variant="muted"] {
+  --accordion-header: var(--accordion-rest);
+  --accordion-header-fill: var(--accordion-header);
+  --accordion-header-alpha: 0.6;
+
+  background-color: rgb(
+    from var(--accordion-header-fill) r g b /
+      var(
+        --opacity,
+        calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
+      )
+  );
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,10 +89,53 @@ A versatile Accordion component, managing state, context, and styling.
   user-select: none;
   transition: background-color 150ms ease;
 
-  &[data-variant="solid"]:hover,
-  &[data-variant="outlined"]:hover,
-  &[data-variant="muted"]:hover {
-    background-color: rgba(var(--primary), 0.2);
+  &:hover {
+    --accordion-header-fill: var(--accordion-hover);
+    --accordion-header-alpha: 0.2;
+  }
+
+  &:focus {
+    outline: none;
+    --accordion-header-fill: var(--accordion-hover);
+    --accordion-header-alpha: 0.15;
+  }
+
+  .accordion-header-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 200ms ease;
+    flex-shrink: 0;
+    margin-left: calc(8px * var(--lcs-spacing, 1));
+  }
+
+  &[data-open="true"] {
+    --accordion-header: var(--accordion-open);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 20%, transparent);
+
+    .accordion-header-indicator {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.accordion-content[data-variant="muted"] {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease;
+
+  .accordion-item[data-open="true"] > & {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion-content-inner {
+    overflow: hidden;
+  }
+
+  .accordion-content-inner > * {
+    padding: calc(8px * var(--lcs-spacing, 1))
+      calc(12px * var(--lcs-spacing, 1));
   }
 }
 ```
@@ -89,7 +157,7 @@ A versatile Accordion component, managing state, context, and styling.
 
 ### Variants
 
-Accordion components come with three built in variants, `solid`, `outlined`, and `muted`.
+Accordion supports `solid`, `outlined`, `muted`, and `clear`.
 
 ```jsx
 <Flex
@@ -100,7 +168,7 @@ Accordion components come with three built in variants, `solid`, `outlined`, and
   className="w-full"
   direction="column"
 >
-  {["solid", "outlined", "muted"].map((variant) => (
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
     <Accordion.Root key={variant} variant={variant}>
       <Accordion.Item value="item-1">
         <Accordion.Header>

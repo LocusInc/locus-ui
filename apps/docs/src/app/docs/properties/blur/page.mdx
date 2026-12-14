@@ -1,0 +1,30 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Flex, Panel, Text } from "@locus-ui/components";
+
+# Blur Property
+
+Softens the background behind a translucent component while keeping its content sharp.
+
+```jsx featured
+<Panel variant="outlined" opacity={50} blur={8} p="4">
+  <Text>Backdrop blur</Text>
+</Panel>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/props/blur.prop.ts" />
+
+## Examples
+
+### Blur Scale
+
+Set `blur` in pixels. Use `blur={0}` to disable the effect. Panel and Portal.Backdrop also accept CSS lengths such as `"4px"`.
+
+```jsx featured
+<Flex gap="3" wrap="wrap" justify="center">
+  {[0, 4, 12].map((blur) => (
+    <Panel key={blur} variant="outlined" opacity={50} blur={blur} p="4">
+      <Text>{blur}px</Text>
+    </Panel>
+  ))}
+</Flex>
+```

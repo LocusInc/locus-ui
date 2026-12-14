@@ -145,6 +145,7 @@ export const TableOfContents = () => {
         )}
         {headings.map((heading) => {
           const isActive = heading.id === (activeId || headings[0]?.id);
+
           return (
             <a
               key={heading.id}
@@ -152,9 +153,7 @@ export const TableOfContents = () => {
               aria-current={isActive ? "location" : undefined}
               onClick={(event) => handleLinkClick(event, heading.id)}
               className={`${heading.level === 1 ? "min-h-10 flex items-center" : "block py-0.5"} min-w-0 border-l border-transparent whitespace-normal wrap-anywhere transition-colors hover:text-[rgb(var(--primary))] ${
-                isActive
-                  ? "text-[rgb(var(--primary))]"
-                  : "text-[rgb(var(--text))]"
+                isActive ? "text-[rgb(var(--primary))]" : "text-(--gray-12)"
               }`}
               style={{ paddingLeft: `${8 + (heading.level - 1) * 12}px` }}
             >

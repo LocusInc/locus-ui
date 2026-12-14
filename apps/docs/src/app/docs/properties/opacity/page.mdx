@@ -1,0 +1,32 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Badge, Flex } from "@locus-ui/components";
+
+# Opacity Property
+
+Controls the opacity of a component’s fill without fading its text or icons.
+
+```jsx featured
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  <Badge variant="solid" opacity={50}>
+    50% opacity
+  </Badge>
+</Flex>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/props/opacity.prop.ts" />
+
+## Examples
+
+### Opacity Scale
+
+The `opacity` prop accepts numbers from `0` (transparent) to `100` (opaque).
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {[0, 25, 50, 75, 100].map((opacity) => (
+    <Badge key={opacity} variant="solid" opacity={opacity}>
+      {opacity}%
+    </Badge>
+  ))}
+</Flex>
+```

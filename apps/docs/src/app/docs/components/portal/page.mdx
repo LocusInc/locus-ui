@@ -18,7 +18,7 @@ A portal component for rendering content in an overlay, supporting fixed positio
       <Box
         p="4"
         m="4"
-        className="bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))]"
+        className="bg-(--gray-2) border border-(--gray-7)"
       >
         <Text>Portal Content</Text>
       </Box>
@@ -28,17 +28,19 @@ A portal component for rendering content in an overlay, supporting fixed positio
 ```
 
 ```css preview
-.portal-backdrop[data-variant] {
+.portal-backdrop[data-variant="shadow"] {
+  --backdrop-alpha: var(
+    --opacity,
+    var(--backdrop-opacity, calc(0.3 * (100% - var(--transparency, 0%))))
+  );
+
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: 999;
-
-  &[data-variant="clear"] {
-    background-color: transparent;
-  }
+  background-color: rgb(0 0 0 / var(--backdrop-alpha));
 }
 
 .portal:not([data-anchored="true"]) {
@@ -89,7 +91,7 @@ The `position` prop on `Portal.Content` controls where the content appears on sc
           <Box
             p="4"
             m="4"
-            className="bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))]"
+            className="bg-(--gray-2) border border-(--gray-7)"
           >
             <Text>{position.toUpperCase()}</Text>
           </Box>
@@ -138,7 +140,7 @@ When the `anchored` prop is set on `Portal.Content`, the content is positioned r
     </Portal.Trigger>
     <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="end">
-      <Box className="p-4 bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))] rounded">
+      <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Anchor</Text>
       </Box>
     </Portal.Content>
@@ -161,7 +163,7 @@ The `side` prop controls which side of the trigger the anchored content appears 
       </Portal.Trigger>
       <Portal.Backdrop />
       <Portal.Content anchored side={side}>
-        <Box className="p-4 bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))] rounded">
+        <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
           <Text>{side.charAt(0).toUpperCase() + side.slice(1)}</Text>
         </Box>
       </Portal.Content>
@@ -185,7 +187,7 @@ The `align` prop controls the alignment of the anchored content relative to the 
       </Portal.Trigger>
       <Portal.Backdrop />
       <Portal.Content anchored side="bottom" align={align}>
-        <Box className="p-4 bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))] rounded">
+        <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
           <Text>{align.charAt(0).toUpperCase() + align.slice(1)}</Text>
         </Box>
       </Portal.Content>
@@ -208,7 +210,7 @@ Use `sideOffset` and `alignOffset` to fine-tune the position of anchored content
     </Portal.Trigger>
     <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="start" sideOffset="32">
-      <Box className="p-4 bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))] rounded">
+      <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Side Offset of 32px</Text>
       </Box>
     </Portal.Content>
@@ -221,7 +223,7 @@ Use `sideOffset` and `alignOffset` to fine-tune the position of anchored content
     </Portal.Trigger>
     <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="start" alignOffset="32">
-      <Box className="p-4 bg-[rgb(var(--bg-2))] border border-[rgb(var(--border-1))] rounded">
+      <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Align Offset of 32px</Text>
       </Box>
     </Portal.Content>

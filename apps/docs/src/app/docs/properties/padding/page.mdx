@@ -7,7 +7,7 @@ Controls padding for elements. Supports scaled values, custom values, and direct
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box p="4" className="border border-[rgb(var(--border-1))]">
+  <Box p="4" className="border border-(--gray-7)">
     <Text>Padding of 4</Text>
   </Box>
 </Flex>
@@ -27,7 +27,7 @@ The `p` prop accepts scale values `0`–`8` for consistent spacing.
     {[0, 1, 2, 3, 4, 5, 6, 8].map((num) => (
       <Box
         key={num}
-        className="border border-[rgb(var(--border-1))] h-fit"
+        className="border border-(--gray-7) h-fit"
         p={`${num}`}
       >
         {num}
@@ -44,25 +44,25 @@ Use `p`, `pt`, `pb`, `pl`, `pr`, `px`, and `py` for directional padding control.
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Flex gap="2" align="center">
-    <Box p="2" className="border border-[rgb(var(--border-1))]">
+    <Box p="2" className="border border-(--gray-7)">
       p = 2
     </Box>
-    <Box pt="2" className="border border-[rgb(var(--border-1))]">
+    <Box pt="2" className="border border-(--gray-7)">
       pt = 2
     </Box>
-    <Box pb="2" className="border border-[rgb(var(--border-1))]">
+    <Box pb="2" className="border border-(--gray-7)">
       pb = 2
     </Box>
-    <Box pl="2" className="border border-[rgb(var(--border-1))]">
+    <Box pl="2" className="border border-(--gray-7)">
       pl = 2
     </Box>
-    <Box pr="2" className="border border-[rgb(var(--border-1))]">
+    <Box pr="2" className="border border-(--gray-7)">
       pr = 2
     </Box>
-    <Box px="2" className="border border-[rgb(var(--border-1))]">
+    <Box px="2" className="border border-(--gray-7)">
       px = 2
     </Box>
-    <Box py="2" className="border border-[rgb(var(--border-1))]">
+    <Box py="2" className="border border-(--gray-7)">
       py = 2
     </Box>
   </Flex>
@@ -75,7 +75,7 @@ Padding also accepts custom CSS values.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box className="border border-[rgb(var(--border-1))] w-fit" p="17px">
+  <Box className="border border-(--gray-7) w-fit" p="17px">
     p = 17px
   </Box>
 </Flex>

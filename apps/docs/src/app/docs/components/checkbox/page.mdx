@@ -35,7 +35,15 @@ A versatile Checkbox, managing state, context, and styling.
 }
 
 .checkbox-indicator[data-variant="outlined"] {
-  --checkbox-color: var(--color, var(--primary));
+  --checkbox-hover: var(--primary-5);
+  --checkbox-accent: var(--primary-9);
+  --checkbox-text: var(--primary-11);
+  --checkbox-fill: var(--gray-6);
+  --checkbox-alpha: 0.8;
+  --checkbox-opacity: var(
+    --opacity,
+    calc(var(--checkbox-alpha) * (100% - var(--transparency, 0%)))
+  );
 
   position: relative;
   display: flex;
@@ -48,32 +56,35 @@ A versatile Checkbox, managing state, context, and styling.
   border: 1px solid transparent;
   border-radius: max(5px, var(--lcs-radius, 0px));
   overflow: hidden;
+  background-color: rgb(from var(--checkbox-fill) r g b / var(--checkbox-opacity));
   transition:
     background-color 100ms,
     border-color 100ms;
 
-  background-color: rgba(var(--panel-color), 0.8);
-
-  &:not([data-checked="true"]) {
-    border-color: rgb(var(--border-color));
+  &[data-color] {
+    --checkbox-hover: var(--color-5, var(--primary-5));
+    --checkbox-accent: var(--color-9, var(--primary-9));
+    --checkbox-text: var(--color-11, var(--primary-11));
   }
 
-  &[data-checked="true"],
-  &[data-indeterminate="true"] {
-    border-color: rgb(var(--checkbox-color));
-
-    & > svg > path {
-      fill: rgb(var(--checkbox-color));
-    }
+  & > svg > path {
+    fill: var(--checkbox-mark, var(--checkbox-text));
   }
 
-  &[data-hovered="true"]:not([data-disabled="true"], [data-readonly="true"]) {
-    border-color: rgba(var(--checkbox-color), 0.7);
+  &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+    --checkbox-fill: var(--checkbox-hover);
   }
 
-  &:focus:not([data-disabled="true"], [data-readonly="true"]) {
-    outline: 1px solid rgba(var(--checkbox-color), 0.9);
-    border-color: rgba(var(--checkbox-color), 0.7);
+  &:focus-visible {
+    outline: 2px solid var(--checkbox-accent);
+    outline-offset: 2px;
+  }
+
+  border-color: var(--gray-8);
+
+  &:is([data-checked="true"], [data-indeterminate="true"]),
+  &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+    border-color: var(--checkbox-accent);
   }
 }
 ```

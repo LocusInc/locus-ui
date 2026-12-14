@@ -48,7 +48,7 @@ export default function App({ children }) {
 ```tsx
 import { Button } from "@locus-ui/components";
 
-<Button variant="solid" color="primary" size="md">
+<Button variant="solid" size="md">
   Click me
 </Button>;
 ```
@@ -90,10 +90,7 @@ import { Accordion } from "@locus-ui/components";
 ```tsx
 import { Checkbox } from "@locus-ui/components";
 
-<Checkbox.Root
-  color="primary"
-  onCheckedChange={(checked) => console.log(checked)}
->
+<Checkbox.Root onCheckedChange={(checked) => console.log(checked)}>
   <Checkbox.Indicator />
   <Checkbox.Label>Accept terms</Checkbox.Label>
 </Checkbox.Root>;

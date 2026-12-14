@@ -7,7 +7,7 @@ Controls the border-radius of elements. Supports scaled values, custom values, r
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box p="2" radius="md" className="border border-[rgb(var(--border-1))]">
+  <Box p="2" radius="md" className="border border-(--gray-7)">
     <Text>Medium Radius</Text>
   </Box>
 </Flex>
@@ -32,7 +32,7 @@ The `radius` prop accepts values `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full
             key={radius}
             radius={radius}
             roundness={number}
-            className="border border-[rgb(var(--border-1))]"
+            className="border border-(--gray-7)"
           >
             <Text>
               {radius}, {number}
@@ -51,41 +51,32 @@ Radius values can be inherited from parent elements using `radius="inherit"`, or
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box radius="none" p="2" className="border border-[rgb(var(--border-1))]">
+  <Box radius="none" p="2" className="border border-(--gray-7)">
     <Text>No Radius</Text>
-    <Box radius="xl" p="2" className="border border-[rgb(var(--border-1))]">
+    <Box radius="xl" p="2" className="border border-(--gray-7)">
       <Text>XL Radius</Text>
-      <Box p="2" className="border border-[rgb(var(--border-1))]">
+      <Box p="2" className="border border-(--gray-7)">
         <Text>Default/Theme</Text>
       </Box>
     </Box>
-    <Box
-      radius="inherit"
-      p="2"
-      className="border mt-2 border-[rgb(var(--border-1))]"
-    >
+    <Box radius="inherit" p="2" className="border mt-2 border-(--gray-7)">
       <Text>Inherit</Text>
-      <Box p="2" className="border border-[rgb(var(--border-1))]">
+      <Box p="2" className="border border-(--gray-7)">
         <Text>Default/Theme</Text>
       </Box>
     </Box>
   </Box>
-  <Box
-    radius="9px"
-    p="2"
-    mt="4"
-    className="border border-[rgb(var(--border-1))]"
-  >
+  <Box radius="9px" p="2" mt="4" className="border border-(--gray-7)">
     <Text>This box has a custom radius (9px)</Text>
     <Box
       radius="inherit"
       p="2"
       mt="2"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>Inherit</Text>
     </Box>
-    <Box p="2" mt="2" className="border border-[rgb(var(--border-1))]">
+    <Box p="2" mt="2" className="border border-(--gray-7)">
       <Text>Default/Theme</Text>
     </Box>
   </Box>
@@ -102,7 +93,7 @@ Radius supports responsive values using breakpoint objects.
     p="2"
     my="4"
     radius={{ initial: "xs", sm: "xl", md: "full" }}
-    className="border border-[rgb(var(--border-1))]"
+    className="border border-(--gray-7)"
   >
     <Text>
       This box has breakpoint-specific radii (xs initial, xl on sm, full on md)
@@ -122,7 +113,7 @@ Use `radius-t`, `radius-r`, `radius-b`, and `radius-l` to set radius on specific
       p="2"
       radius-t="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL top radius only</Text>
     </Box>
@@ -130,7 +121,7 @@ Use `radius-t`, `radius-r`, `radius-b`, and `radius-l` to set radius on specific
       p="2"
       radius-l="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL left radius only</Text>
     </Box>
@@ -138,7 +129,7 @@ Use `radius-t`, `radius-r`, `radius-b`, and `radius-l` to set radius on specific
       p="2"
       radius-b="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL bottom radius only</Text>
     </Box>
@@ -146,7 +137,7 @@ Use `radius-t`, `radius-r`, `radius-b`, and `radius-l` to set radius on specific
       p="2"
       radius-r="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL right radius only</Text>
     </Box>
@@ -165,7 +156,7 @@ Use `radius-tl`, `radius-tr`, `radius-br`, and `radius-bl` to set radius on indi
       p="2"
       radius-tl="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL top-left radius only</Text>
     </Box>
@@ -173,7 +164,7 @@ Use `radius-tl`, `radius-tr`, `radius-br`, and `radius-bl` to set radius on indi
       p="2"
       radius-tr="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL top-right radius only</Text>
     </Box>
@@ -181,7 +172,7 @@ Use `radius-tl`, `radius-tr`, `radius-br`, and `radius-bl` to set radius on indi
       p="2"
       radius-br="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL bottom-right radius only</Text>
     </Box>
@@ -189,7 +180,7 @@ Use `radius-tl`, `radius-tr`, `radius-br`, and `radius-bl` to set radius on indi
       p="2"
       radius-bl="xl"
       radius="none"
-      className="border border-[rgb(var(--border-1))]"
+      className="border border-(--gray-7)"
     >
       <Text>XL bottom-left radius only</Text>
     </Box>

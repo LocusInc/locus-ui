@@ -19,12 +19,13 @@ Sets the color of a component. Uses predefined theme colors or accepts custom va
 
 ### Theme Colors
 
-The `color` prop accepts semantic theme values: `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`, and `info`.
+Use `primary`, `secondary`, `tertiary`, `info`, `warning`, `danger`, or `success` to select a theme palette. Use `gray` for the neutral scale. Components can read the base color from `--color-value` and palette steps from `--color-1` through `--color-12`.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Flex gap="2" align="center" wrap="wrap">
     {[
+      "gray",
       "primary",
       "secondary",
       "tertiary",
@@ -41,40 +42,9 @@ The `color` prop accepts semantic theme values: `primary`, `secondary`, `tertiar
 </Flex>
 ```
 
-### Palette Colors
-
-Additional named palette colors are available: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `gray`, `maroon`, `cyan`, `navy`, `teal`, `lime`, `magenta`, and `white`.
-
-```jsx
-<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center" wrap="wrap">
-    {[
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "blue",
-      "purple",
-      "gray",
-      "maroon",
-      "cyan",
-      "navy",
-      "teal",
-      "lime",
-      "magenta",
-      "white",
-    ].map((color) => (
-      <Badge key={color} color={color} variant="solid">
-        {color}
-      </Badge>
-    ))}
-  </Flex>
-</Flex>
-```
-
 ### Custom Colors
 
-The `color` prop also accepts custom values in hex, `rgb()`, or raw RGB formats.
+The `color` prop also accepts hex, `rgb()`, and raw RGB values. Custom colors use the theme’s gray mix to generate the same 12 steps.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">

@@ -14,103 +14,49 @@ A versatile Switch, managing state, context, and styling.
 ```
 
 ```css preview
-.switch-root[data-variant="outlined"] {
+.switch-root[data-variant="outlined"] .switch-container {
+  --switch-track: light-dark(var(--gray-6), transparent);
+  --switch-border: var(--gray-8);
+  --switch-active: light-dark(var(--primary-7), var(--primary-5));
+  --switch-accent: var(--primary-9);
+  --switch-opacity: calc(0.8 * (100% - var(--transparency, 0%)));
+
   display: flex;
-  flex-direction: row;
-  gap: calc(12px * var(--lcs-spacing, 1));
-  cursor: pointer;
+  overflow: hidden;
+  border-radius: 32px;
+  width: calc(44px * var(--lcs-spacing, 1));
+  border: 2px solid var(--switch-border);
+  background-color: rgb(from var(--switch-track) r g b / calc(alpha * var(--switch-opacity)));
+  transition: background-color 100ms;
 
-  .switch-container {
-    overflow: hidden;
-    border-radius: 32px;
-    width: calc(44px * var(--lcs-spacing, 1));
-    min-width: calc(44px * var(--lcs-spacing, 1));
+  &[data-color] {
+    --switch-active: light-dark(
+      var(--color-7, var(--primary-7)),
+      var(--color-5, var(--primary-5))
+    );
+    --switch-accent: var(--color-9, var(--primary-9));
+  }
 
-    &[data-focused="true"] {
-      outline: 1px solid rgba(var(--switch-color), 0.8);
-      outline-offset: 0.5px;
-    }
+  &[data-checked="true"] {
+    --switch-track: var(--switch-active);
+    --switch-border: var(--switch-accent);
+  }
 
-    &[data-variant="outlined"] {
-      background-color: rgba(var(--panel-color), 0.4);
-      border: 2px solid rgb(var(--panel-color));
-      transition: background-color 100ms;
-    }
+  &[data-focused="true"] {
+    outline: 2px solid var(--switch-accent);
+    outline-offset: 0;
   }
 }
 
 .switch-indicator[data-variant="outlined"] {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
   width: calc(20px * var(--lcs-spacing, 1));
   height: calc(20px * var(--lcs-spacing, 1));
-  min-width: calc(12px * var(--lcs-spacing, 1));
-  min-height: calc(12px * var(--lcs-spacing, 1));
-  border: 1px solid transparent;
   border-radius: 100%;
-  transition:
-    background-color 100ms,
-    border-color 100ms,
-    margin 100ms;
+  background-color: light-dark(var(--gray-1), var(--gray-11));
+  transition: margin 100ms;
 
   &[data-checked="true"] {
     margin-left: 50%;
-  }
-
-  /* Indicator background */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-100%, -50%);
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    opacity: 0;
-    transition:
-      opacity 100ms,
-      background-color 100ms;
-  }
-
-  &[data-checked="true"]::before {
-    opacity: 1;
-  }
-
-  /* Indicator face (renders above ::before track fill) */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    background-color: inherit;
-    pointer-events: none;
-    transition: background-color 100ms;
-  }
-
-  &[data-variant="outlined"] {
-    outline: none;
-    background-color: rgb(222, 222, 222);
-
-    &::before {
-      background-color: rgba(var(--switch-color), 0.2);
-    }
-
-    &[data-checked="true"] {
-      background-color: rgb(222, 222, 222);
-    }
-
-    &:not([data-disabled="true"], [data-readonly="true"]) {
-      &[data-hovered="true"],
-      &[data-focused="true"] {
-        &::before {
-          background-color: rgba(var(--switch-color), 0.7);
-        }
-      }
-    }
   }
 }
 ```

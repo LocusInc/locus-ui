@@ -12,9 +12,17 @@ A versatile Button component for triggering actions and events.
 ```
 
 ```css preview
-.button[data-variant] {
-  --button-color: var(--color, var(--primary));
+.button[data-variant="solid"] {
+  --button-accent: var(--primary-9);
+  --button-accent-hover: var(--primary-10);
+  --button-fill: var(--button-accent);
+  --button-alpha: 0.9;
+  --button-opacity: var(
+    --opacity,
+    calc(var(--button-alpha) * (100% - var(--transparency, 0%)))
+  );
 
+  font-weight: bold;
   height: fit-content;
   font-size: medium;
   border-radius: var(--lcs-radius, 1);
@@ -22,9 +30,29 @@ A versatile Button component for triggering actions and events.
   gap: calc(8px * var(--lcs-spacing, 1));
   cursor: pointer;
 
-  &[data-variant="solid"] {
-    border: 1px solid rgba(var(--button-color), 0.8);
-    background-color: rgba(var(--button-color), 0.9);
+  border: 1px solid rgb(from var(--button-accent) r g b / 80%);
+  background-color: rgb(
+    from var(--button-fill) r g b / calc(alpha * var(--button-opacity))
+  );
+  color: var(--gray-12);
+
+  @supports (color: contrast-color(white)) {
+    color: contrast-color(
+      color-mix(in srgb, var(--button-fill) var(--button-opacity), var(--gray-1))
+    );
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--button-accent);
+    outline-offset: 2px;
+  }
+
+  &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+    --button-fill: var(--button-accent-hover);
+  }
+
+  &:where(:not(:disabled)):active {
+    --button-alpha: 0.7;
   }
 }
 ```
@@ -119,12 +147,14 @@ Each variant has its own disabled styling.
 
 ### High Contrast
 
-The `highContrast` prop enables high contrast mode for better visibility. High contrast button styles are only available with the `solid` variant.
+The `highContrast` prop is available on every variant. Solid uses a neutral fill with contrasting text. Outlined uses stronger text and borders. Muted and Clear use stronger text.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Button highContrast variant="solid">
-    <span>High Contrast</span>
-  </Button>
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Button key={variant} highContrast variant={variant}>
+      {variant.charAt(0).toUpperCase() + variant.slice(1)}
+    </Button>
+  ))}
 </Flex>
 ```

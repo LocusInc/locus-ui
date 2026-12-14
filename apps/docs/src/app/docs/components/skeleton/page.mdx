@@ -12,22 +12,23 @@ A placeholder component used to indicate loading state before content is availab
 ```
 
 ```css preview
-.skeleton[data-variant] {
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.skeleton[data-variant="pulse"] {
   min-width: fit-content;
   min-height: fit-content;
   border-radius: min(32px, var(--lcs-radius, 0px));
-
-  &[data-variant="solid"] {
-    background-color: rgb(var(--border-1));
-  }
-
-  &[data-variant="pulse"] {
-    /* add pulse animation */
-  }
-
-  &[data-variant="shimmer"] {
-    /* add shimmer animation */
-  }
+  background-color: var(--gray-4);
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
 }
 ```
 

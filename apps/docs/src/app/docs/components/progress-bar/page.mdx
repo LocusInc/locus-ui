@@ -12,45 +12,36 @@ A progress bar component to display single or stacked progress indicators.
 ```
 
 ```css preview
-.progress-bar-root[data-variant] {
-  --progress-bar-base: var(--lcs-color, var(--panel-color));
-  --progress-bar-color: var(--color, var(--primary));
+.progress-bar-root[data-variant="muted"] {
+  --progress-muted: var(--gray-5);
+  --progress-opacity: calc(100% - var(--transparency, 0%));
 
   display: flex;
   overflow: hidden;
   min-height: 1px;
   border-radius: var(--lcs-radius, 1);
   height: calc(4px * var(--lcs-spacing, 1));
+  background-color: rgb(
+    from var(--progress-muted) r g b / calc(0.4 * var(--progress-opacity))
+  );
 
-  &[data-variant="solid"] {
-    background-color: rgba(var(--progress-bar-base), 0.8);
-  }
-
-  &[data-variant="outlined"] {
-    background-color: transparent;
-    border: 1px solid rgba(var(--progress-bar-color), 0.8);
-  }
-
-  &[data-variant="muted"] {
-    background-color: rgba(var(--progress-bar-color), 0.2);
+  &[data-color] {
+    --progress-muted: var(--color-5, var(--gray-5));
   }
 }
 
-.progress-bar-fill[data-variant] {
-  --progress-bar-fill-color: var(--color, var(--primary));
+.progress-bar-fill[data-variant="muted"] {
+  --progress-fill: var(--primary-9);
+  --progress-alpha: 0.6;
 
   height: 100%;
+  border-radius: var(--lcs-radius, 1);
+  background-color: rgb(
+    from var(--progress-fill) r g b / calc(var(--progress-alpha) * var(--progress-opacity))
+  );
 
-  &[data-variant="solid"] {
-    background-color: rgba(var(--progress-bar-fill-color), 1);
-  }
-
-  &[data-variant="outlined"] {
-    background-color: rgba(var(--progress-bar-fill-color), 0.8);
-  }
-
-  &[data-variant="muted"] {
-    background-color: rgba(var(--progress-bar-fill-color), 0.6);
+  &[data-color] {
+    --progress-fill: var(--color-9, var(--primary-9));
   }
 }
 ```
@@ -137,7 +128,7 @@ Use `ProgressBar.Fill` children to create stacked progress bars with multiple se
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <ProgressBar.Root className="w-48" variant="solid" size="xl">
-    <ProgressBar.Fill value={0.3} color="primary" />
+    <ProgressBar.Fill value={0.3} />
     <ProgressBar.Fill value={0.2} color="secondary" />
     <ProgressBar.Fill value={0.1} color="tertiary" />
   </ProgressBar.Root>
@@ -151,7 +142,7 @@ When stacked fill values exceed 1, the progress bar gracefully handles overflow.
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <ProgressBar.Root className="w-48" variant="solid" size="xl">
-    <ProgressBar.Fill value={0.5} color="primary" />
+    <ProgressBar.Fill value={0.5} />
     <ProgressBar.Fill value={0.4} color="secondary" />
     <ProgressBar.Fill value={0.3} color="tertiary" />
   </ProgressBar.Root>

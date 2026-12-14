@@ -58,7 +58,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     p: (props) => <Text as="p" className="my-4 leading-7" {...props} />,
     code: (props) => (
       <code
-        className="bg-[rgb(var(--surface-1))] text-[rgb(var(--text))] px-1 py-0.5 rounded text-sm font-mono"
+        className="rounded bg-(--gray-3) px-1 py-0.5 text-[0.875em] text-(--gray-12) [font-family:ui-monospace,monospace]"
         {...props}
       />
     ),
