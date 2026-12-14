@@ -1,15 +1,34 @@
 .accordion-root[data-variant] {
+  --accordion-surface: var(--gray-3);
+  --accordion-rest: var(--gray-4);
+  --accordion-hover: var(--primary-5);
+  --accordion-open: var(--gray-6);
+  --accordion-divider: var(--gray-7);
+  --accordion-outline: var(--gray-8);
+  --accordion-focus: var(--primary-9);
+
   display: flex;
   flex-direction: column;
   width: 100%;
   border-radius: min(var(--lcs-radius, 0), 24px);
   overflow: hidden;
 
+  &[data-color] {
+    --accordion-surface: var(--color-3, var(--gray-3));
+    --accordion-rest: var(--color-4, var(--gray-4));
+    --accordion-hover: var(--color-5, var(--primary-5));
+    --accordion-open: var(--color-6, var(--gray-6));
+    --accordion-divider: var(--color-7, var(--gray-7));
+    --accordion-outline: var(--color-8, var(--gray-8));
+    --accordion-focus: var(--color-9, var(--primary-9));
+  }
+
   &[data-variant="solid"] {
-    border: 1px solid rgba(var(--border-1), 0.2);
+    border: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 20%, transparent);
   }
 
   &[data-variant="outlined"] {
-    border: 1px solid rgb(var(--border-1));
+    border: 1px solid var(--accordion-outline);
   }
 }

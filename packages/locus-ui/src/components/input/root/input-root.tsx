@@ -15,6 +15,8 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   PaddingPropDefs,
   PaddingProps,
   RadiusPropDefs,
@@ -30,6 +32,7 @@ import type { InputLabel, InputLabelProps } from "../label/input-label";
 type InputRootProps = InputRootInternalProps &
   ColorProp &
   MarginProps &
+  OpacityProps &
   PaddingProps &
   RadiusProps &
   SizeProp &
@@ -50,6 +53,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     style,
     dataAttrs,
     color,
+    opacity,
     variant = "outlined",
     size,
     startSlot,
@@ -66,6 +70,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     InputRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,
     SizePropDef,
@@ -85,7 +90,6 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
       className={clsx("input", className)}
       style={style}
       {...dataAttrs}
-      data-color={color ?? true}
       data-size={size}
       data-variant={variant}
       data-disabled={disabled ? true : undefined}

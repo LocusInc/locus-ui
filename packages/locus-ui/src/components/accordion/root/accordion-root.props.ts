@@ -5,11 +5,11 @@ import {
   ValueOrArrayPropDef,
 } from "../../../props/prop-def";
 
-const AccordionVariants = ["solid", "outlined", "muted"] as const;
+const AccordionVariants = ["solid", "outlined", "muted", "clear"] as const;
 
 const AccordionRootPropsDefs = {
   /**
-   * Sets the variant style of the accordion ("solid", "outlined", or "muted").
+   * Sets the variant style of the accordion ("solid", "outlined", "muted", or "clear").
    */
   variant: {
     type: "enum",

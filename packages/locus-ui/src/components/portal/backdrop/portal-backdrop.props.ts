@@ -17,18 +17,6 @@ const PortalBackdropPropsDefs = {
   } satisfies PropDef<(typeof variants)[number]>,
 
   /**
-   * The opacity level of the backdrop.
-   *
-   * @example opacity="0.5" // Sets the backdrop opacity to 50%
-   * @default "0.3"
-   */
-  opacity: {
-    type: "string",
-    default: "0.3",
-    cssProperty: "--backdrop-opacity",
-  } satisfies PropDef<string>,
-
-  /**
    * The blur amount applied to the backdrop when the "blurred" variant is used.
    *
    * @example blur="4px" // Sets the backdrop blur to 4 pixels
@@ -49,14 +37,6 @@ type PortalBackdropInternalProps = {
    * @default "clear"
    */
   variant?: (typeof variants)[number];
-
-  /**
-   * The opacity level of the backdrop.
-   *
-   * @example opacity="0.5" // Sets the backdrop opacity to 50%
-   * @default "0.3"
-   */
-  opacity?: string;
 
   /**
    * The blur amount applied to the backdrop when the "blurred" variant is used.

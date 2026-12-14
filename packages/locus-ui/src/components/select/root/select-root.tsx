@@ -13,8 +13,12 @@ import {
   useState,
 } from "react";
 import {
+  ColorProp,
+  ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   RadiusPropDefs,
   RadiusProps,
   RoundnessPropDef,
@@ -39,7 +43,9 @@ import {
 
 interface AllSelectRootProps
   extends SelectRootInternalProps,
+    ColorProp,
     MarginProps,
+    OpacityProps,
     RadiusProps {}
 
 const ALLOWED_CHILDREN = [
@@ -59,7 +65,10 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     ariaProps,
     children,
     className,
+    color,
     dataAttrs,
+    opacity,
+    style,
     value: valueProp,
     defaultValue = "",
     onValueChange,
@@ -72,7 +81,9 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     props,
 
     SelectRootPropsDefs,
+    ColorPropDef,
     MarginPropDefs,
+    OpacityPropDefs,
     RadiusPropDefs,
     RoundnessPropDef
   );
@@ -102,6 +113,8 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
   const contextValue = useMemo(
     () => ({
       ariaProps,
+      color,
+      opacity,
       open,
       value,
       displayValue,
@@ -127,6 +140,8 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     }),
     [
       ariaProps,
+      color,
+      opacity,
       open,
       value,
       displayValue,
@@ -189,6 +204,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
           data-state={open ? "open" : "closed"}
           data-disabled={disabled ? "" : undefined}
           className={clsx("select-root", className)}
+          style={style}
           onClick={handleClick}
           onKeyDown={handleKeyDown}
           {...dataAttrs}
@@ -205,6 +221,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
       <Box
         ref={rootRef as RefObject<HTMLDivElement>}
         className={clsx("select-root", className)}
+        style={style}
         {...dataAttrs}
       >
         {validChildren}

@@ -6,6 +6,8 @@ import { SelectTriggerVariant } from "./trigger/select-trigger.props";
 
 export interface SelectContextValue {
   ariaProps: React.AriaAttributes;
+  color?: string;
+  opacity?: number;
   open: boolean;
   value: string;
   displayValue: React.ReactNode;

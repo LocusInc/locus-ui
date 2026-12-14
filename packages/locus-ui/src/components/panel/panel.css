@@ -1,29 +1,29 @@
 .panel[data-variant] {
-  --panel-color: var(--color, var(--surface-1));
+  --panel-fill: var(--gray-3);
+  --panel-outline: var(--gray-8);
+  --panel-alpha: 1;
+  --panel-opacity: var(
+    --opacity,
+    calc(var(--panel-alpha) * (100% - var(--transparency, 0%)))
+  );
 
+  border: 1px solid transparent;
   border-radius: min(32px, var(--lcs-radius, 0px));
   backdrop-filter: blur(var(--panel-blur, 0px));
+  background-color: rgb(from var(--panel-fill) r g b / var(--panel-opacity));
 
-  &[data-variant="solid"] {
-    background-color: rgb(var(--panel-color));
-    border: 1px solid transparent;
+  &[data-color] {
+    --panel-fill: var(--color-3, var(--gray-3));
+    --panel-outline: var(--color-8, var(--gray-8));
   }
 
   &[data-variant="outlined"] {
-    background-color: rgba(var(--panel-color), 0.8);
-    border: 1px solid rgba(var(--color, var(--border-1)));
+    --panel-alpha: 0.8;
 
-    &[data-color] {
-      background-color: rgba(var(--panel-color), 0.1);
-    }
+    border-color: var(--panel-outline);
   }
 
   &[data-variant="muted"] {
-    background-color: rgba(var(--panel-color), 0.6);
-    border: 1px solid transparent;
-
-    &[data-color] {
-      background-color: rgba(var(--panel-color), 0.2);
-    }
+    --panel-alpha: 0.6;
   }
 }

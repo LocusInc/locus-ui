@@ -4,20 +4,27 @@
   overflow: hidden;
 
   &[data-variant="solid"] {
-    background-color: rgba(var(--surface-1), 0.95);
+    background-color: rgb(
+      from var(--accordion-surface) r g b /
+        var(--opacity, calc(0.95 * (100% - var(--transparency, 0%))))
+    );
   }
 
   &[data-variant="outlined"],
   &[data-variant="muted"] {
-    background-color: rgba(var(--surface-1), 0.6);
+    background-color: rgb(
+      from var(--accordion-surface) r g b /
+        var(--opacity, calc(0.6 * (100% - var(--transparency, 0%))))
+    );
   }
 
   & + .accordion-item[data-variant="solid"],
   & + .accordion-item[data-variant="muted"] {
-    border-top: 1px solid rgba(var(--border-1), 0.2);
+    border-top: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 20%, transparent);
   }
 
   & + .accordion-item[data-variant="outlined"] {
-    border-top: 1px solid rgba(var(--border-1), 1);
+    border-top: 1px solid var(--accordion-divider);
   }
 }

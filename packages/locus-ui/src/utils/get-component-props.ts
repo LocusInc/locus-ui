@@ -25,6 +25,7 @@ export function getComponentProps<
 
   // Create a copy of props excluding the component-specific props
   const restProps = { ...props };
+
   delete restProps.className;
   delete restProps.style;
 
@@ -52,8 +53,13 @@ export function getComponentProps<
     ) {
       extractedProps[key] = value;
 
+      const isNumeric = prop.type === "number";
+      const hasValue = isNumeric
+        ? Number.isFinite(value)
+        : value !== undefined && value !== null;
+
       if (prop.cssProperty) {
-        if (value !== undefined && value !== null) {
+        if (hasValue) {
           style = {
             ...style,
             [prop.cssProperty]:
@@ -73,8 +79,10 @@ export function getComponentProps<
       }
 
       if (prop.dataAttr) {
-        if (value) {
+        if (isNumeric ? hasValue : value) {
           dataAttrs[`data-${prop.dataAttr}`] = value;
+        } else if (prop.type === "number" && prop.dataAttrDefault !== undefined) {
+          dataAttrs[`data-${prop.dataAttr}`] = prop.dataAttrDefault;
         } else if (prop.default !== undefined) {
           dataAttrs[`data-${prop.dataAttr}`] = prop.default;
         }
@@ -131,6 +139,7 @@ export function getComponentProps<
           if (!breakpoint) {
             extractedProps[key] = prop.default;
           }
+
           if (prop.dataAttr) {
             dataAttrs[`data-${prop.dataAttr}${usedBreakpoint}`] = prop.default;
           }

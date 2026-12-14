@@ -24,6 +24,9 @@ type NumberPropDef = {
   type: "number";
   default?: number;
   required?: boolean;
+  cssProperty?: string;
+  dataAttr?: string;
+  dataAttrDefault?: string;
 };
 
 type ReactNodePropDef<T = React.ReactNode> = {

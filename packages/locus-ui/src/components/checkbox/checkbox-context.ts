@@ -9,6 +9,7 @@ export interface CheckboxContextValue {
   setValue: (value: boolean) => void;
   onCheckedChange?: (value: boolean) => void;
   color?: string;
+  opacity?: number;
   labelId: string;
   labelPosition?: LabelPosition;
   setLabelPosition?: (position: LabelPosition) => void;

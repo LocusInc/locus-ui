@@ -15,6 +15,8 @@ import {
   ColorProp,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   SizeProp,
   SizePropDef,
 } from "../../../props";
@@ -43,6 +45,7 @@ interface AllCheckboxRootProps
     AlignProp,
     ColorProp,
     MarginProps,
+    OpacityProps,
     SizeProp {}
 
 const ALLOWED_CHILDREN = [
@@ -65,6 +68,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
     name,
     size,
     color,
+    opacity,
     variant,
     checked,
     dataAttrs,
@@ -82,6 +86,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
     CheckboxRootPropsDefs,
     AlignPropDef,
     MarginPropDefs,
+    OpacityPropDefs,
     SizePropDef,
   );
 
@@ -127,6 +132,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
       name,
       value,
       color,
+      opacity,
       setValue,
       onCheckedChange,
       labelId,
@@ -146,6 +152,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
       name,
       value,
       color,
+      opacity,
       onCheckedChange,
       setValue,
       labelId,

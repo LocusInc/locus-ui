@@ -5,6 +5,8 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   PaddingPropDefs,
   PaddingProps,
   RadiusPropDefs,
@@ -20,6 +22,7 @@ import { PanelInternalProps, PanelPropsDefs } from "./panel.props";
 interface PanelExternalProps
   extends
     MarginProps,
+    OpacityProps,
     PaddingProps,
     SpacingProp,
     RadiusProps,
@@ -34,10 +37,11 @@ type PanelProps = PanelInternalProps &
  * A versatile container used to provide layout and styling capabilities.
  */
 const Panel = React.forwardRef<HTMLDivElement, PanelProps>((props, ref) => {
-  const { className, dataAttrs, children, ...rest } = getComponentProps(
+  const { className, dataAttrs, children, color, opacity, ...rest } = getComponentProps(
     props,
     PanelPropsDefs,
     MarginPropDefs,
+    OpacityPropDefs,
     PaddingPropDefs,
     SpacingPropDef,
     RadiusPropDefs,

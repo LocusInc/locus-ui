@@ -2,7 +2,14 @@
 
 import clsx from "clsx";
 import { FC, HTMLAttributes, ReactElement, useMemo, useRef } from "react";
-import { SizeProp, SizePropDef } from "../../../props";
+import {
+  ColorProp,
+  ColorPropDef,
+  OpacityPropDefs,
+  OpacityProps,
+  SizeProp,
+  SizePropDef,
+} from "../../../props";
 import {
   filterChildren,
   WithStrictChildren,
@@ -16,7 +23,11 @@ import {
   AccordionRootPropsDefs,
 } from "./accordion-root.props";
 
-interface AllAccordionRootProps extends AccordionRootInternalProps, SizeProp {}
+interface AllAccordionRootProps
+  extends AccordionRootInternalProps, ColorProp, OpacityProps, SizeProp {
+  /** @deprecated Use opacity instead. Opacity is 100 minus transparency. */
+  transparency?: number;
+}
 
 const ALLOWED_CHILDREN = [AccordionItem.displayName!];
 
@@ -24,19 +35,37 @@ const ALLOWED_CHILDREN = [AccordionItem.displayName!];
  * A versatile Accordion component, managing state, context, and styling.
  */
 type AccordionRootProps = AllAccordionRootProps &
-  WithStrictChildren<HTMLAttributes<HTMLDivElement>, AccordionItemProps>;
+  WithStrictChildren<
+    Omit<HTMLAttributes<HTMLDivElement>, "color">,
+    AccordionItemProps
+  >;
 
 const AccordionRoot: FC<AccordionRootProps> = (props) => {
+  const { transparency, ...rootProps } = props;
+  const fillOpacity =
+    rootProps.opacity ??
+    (typeof transparency === "number" && Number.isFinite(transparency)
+      ? 100 - transparency
+      : undefined);
   const {
     variant,
+    color,
+    opacity,
     multiple,
     size,
     value: propValue,
     onValueChange,
     className,
     dataAttrs,
+    style,
     ...rest
-  } = getComponentProps(props, AccordionRootPropsDefs, SizePropDef);
+  } = getComponentProps(
+    { ...rootProps, opacity: fillOpacity },
+    AccordionRootPropsDefs,
+    OpacityPropDefs,
+    ColorPropDef,
+    SizePropDef,
+  );
 
   const [value, setValue] = useControllableState({
     value: propValue,
@@ -68,6 +97,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     <AccordionContext.Provider value={contextValue}>
       <div
         className={clsx("accordion-root", className)}
+        style={style}
         {...dataAttrs}
         {...rest}
       >
@@ -84,6 +114,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     </AccordionContext.Provider>
   );
 };
+
 AccordionRoot.displayName = "Accordion";
 
 export { AccordionRoot, AccordionRootProps, AllAccordionRootProps };

@@ -19,27 +19,8 @@
     border-bottom-right-radius: 0 !important;
   }
 
-  &[data-variant="outlined"] {
-    &:focus {
-      outline: 1px solid rgba(var(--primary), 0.6);
-    }
-  }
-
-  &[data-variant="solid"] {
-    background-color: rgba(var(--bg-2), 0.95);
-
-    &:focus {
-      background-color: rgba(var(--primary), 0.2);
-    }
-  }
-
-  &[data-variant="clear"] {
-    border: 1px solid transparent;
-    background-color: transparent;
-
-    &:focus {
-      background-color: rgba(var(--primary), 0.2);
-    }
+  .select-value[data-placeholder] > .text {
+    color: var(--gray-11);
   }
 
   .select-trigger-icon {
@@ -50,5 +31,40 @@
     .select-trigger-icon {
       transform: rotate(-180deg);
     }
+  }
+}
+
+.select-root[data-variant][data-state],
+button.select-trigger[data-variant] {
+  --select-fill: transparent;
+  --select-alpha: 0.95;
+
+  background-color: rgb(
+    from var(--select-fill) r g b /
+      calc(alpha * var(--opacity, calc(var(--select-alpha) * var(--select-theme-opacity))))
+  );
+
+  &[data-variant="solid"],
+  &[data-variant="outlined"] {
+    --select-fill: var(--select-surface);
+  }
+
+  &[data-variant="outlined"] {
+    --select-alpha: 0.9;
+
+    border: 1px solid var(--select-outline);
+  }
+
+  &[data-variant="clear"] {
+    border: 1px solid transparent;
+  }
+
+  &:not(:disabled):hover {
+    --select-fill: var(--select-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--select-focus);
+    outline-offset: 0;
   }
 }

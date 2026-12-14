@@ -1,5 +1,17 @@
 .button[data-variant] {
-  --button-color: var(--color, var(--primary));
+  --button-rest: var(--primary-4);
+  --button-hover: var(--primary-5);
+  --button-active: var(--primary-6);
+  --button-border: var(--button-text);
+  --button-accent: var(--primary-9);
+  --button-accent-hover: var(--primary-10);
+  --button-text: var(--color-value, rgb(var(--primary)));
+  --button-fill: transparent;
+  --button-alpha: 0;
+  --button-opacity: var(
+    --opacity,
+    calc(var(--button-alpha) * (100% - var(--transparency, 0%)))
+  );
 
   font-weight: bold;
   height: fit-content;
@@ -8,6 +20,24 @@
   padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
   gap: calc(8px * var(--lcs-spacing, 1));
   cursor: pointer;
+  border: 1px solid transparent;
+  background-color: rgb(
+    from var(--button-fill) r g b / calc(alpha * var(--button-opacity))
+  );
+  color: var(--button-text);
+
+  &[data-color] {
+    --button-rest: var(--color-4, var(--primary-4));
+    --button-hover: var(--color-5, var(--primary-5));
+    --button-active: var(--color-6, var(--primary-6));
+    --button-accent: var(--color-9, var(--primary-9));
+    --button-accent-hover: var(--color-10, var(--primary-10));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--button-accent);
+    outline-offset: 2px;
+  }
 
   &[data-disabled="true"],
   &[data-readonly="true"] {
@@ -38,119 +68,92 @@
   }
 
   &[data-variant="solid"] {
-    color: black;
-    border: 1px solid rgba(var(--button-color), 0.8);
-    background-color: rgba(var(--button-color), 0.9);
+    --button-fill: var(--button-accent);
+    --button-alpha: 0.9;
 
-    &[data-hovered="true"] {
-      border: 1px solid rgba(var(--button-color), 0.2);
-      background-color: rgba(var(--button-color), 0.7);
+    border-color: rgb(from var(--button-accent) r g b / 80%);
+    color: var(--gray-12);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(
+        color-mix(in srgb, var(--button-fill) var(--button-opacity), var(--gray-1))
+      );
     }
 
-    &:focus {
-      outline: 2px solid rgba(var(--button-color), 0.5);
-      background-color: rgba(var(--button-color), 0.7);
+    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+      --button-fill: var(--button-accent-hover);
     }
 
-    &[data-disabled="true"] {
-      color: rgb(var(--text-dark));
-      border: 1px solid rgba(var(--surface-1), 0.2);
-      background-color: rgba(var(--surface-1), 0.5);
-      opacity: 0.8;
-    }
-
-    &[data-high-contrast="true"] {
-      position: relative;
-      overflow: hidden;
-
-      &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-color: white;
-        z-index: 0;
-      }
-
-      & > *:not(span) {
-        z-index: 1;
-        position: relative;
-        background-color: rgba(var(--button-color), 0.2);
-      }
-
-      & > span {
-        z-index: 1;
-        position: relative;
-      }
+    &:where(:not(:disabled)):active {
+      --button-alpha: 0.7;
     }
   }
 
   &[data-variant="outlined"] {
-    border: 1px solid rgba(var(--button-color));
-    background-color: transparent;
-    color: rgba(var(--button-color));
-
-    &[data-hovered="true"] {
-      border: 1px solid rgba(var(--button-color), 0.7);
-      background-color: rgba(var(--button-color), 0.1);
-    }
-
-    &:focus {
-      outline: 2px solid rgba(var(--button-color), 0.5);
-      background-color: rgba(var(--button-color), 0.1);
-    }
-
-    &[data-disabled="true"] {
-      color: rgb(var(--text-dark));
-      border: 1px solid rgba(var(--surface-2), 0.7);
-      background-color: rgba(var(--surface-1), 0.1);
-      opacity: 0.9;
-    }
+    border-color: var(--button-border);
   }
 
   &[data-variant="muted"] {
-    border: 1px solid transparent;
-    background-color: rgba(var(--button-color), 0.2);
-    color: rgba(var(--button-color));
+    --button-fill: var(--button-rest);
+    --button-alpha: 0.6;
+  }
 
-    [data-appearance="light"] & {
-      background-color: rgba(var(--button-color), 0.3);
-      color: color-mix(in srgb, rgb(var(--button-color)), black 40%);
+  &:is([data-variant="outlined"], [data-variant="muted"], [data-variant="clear"]) {
+    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+      --button-fill: var(--button-hover);
+      --button-alpha: 0.6;
     }
 
-    &[data-hovered="true"] {
-      background-color: rgba(var(--button-color), 0.3);
-    }
-
-    &:focus {
-      outline: 2px solid rgba(var(--button-color), 0.5);
-      background-color: rgba(var(--button-color), 0.3);
-    }
-
-    &[data-disabled="true"] {
-      color: rgb(var(--text-dark));
-      border: 1px solid rgba(var(--surface-1), 0.2);
-      background-color: rgba(var(--surface-1), 0.3);
-      opacity: 0.8;
+    &:where(:not(:disabled)):active {
+      --button-fill: var(--button-active);
+      --button-alpha: 0.75;
     }
   }
 
-  &[data-variant="clear"] {
-    border: 1px solid transparent;
-    background-color: transparent;
-    color: rgba(var(--button-color));
+  &[data-high-contrast="true"] {
+    color: var(--gray-12);
+  }
 
-    &[data-hovered="true"] {
-      background-color: rgba(var(--button-color), 0.2);
+  &[data-high-contrast="true"][data-variant="solid"] {
+    --button-fill: var(--gray-12);
+    --button-alpha: 1;
+
+    color: var(--gray-1);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(
+        color-mix(in srgb, var(--button-fill) var(--button-opacity), var(--gray-1))
+      );
     }
 
-    &:focus {
-      outline: 2px solid rgba(var(--button-color), 0.5);
-      background-color: rgba(var(--button-color), 0.2);
+    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+      --button-fill: var(--gray-11);
+    }
+  }
+
+  &[data-high-contrast="true"][data-variant="outlined"] {
+    border-color: var(--gray-12);
+  }
+
+  &[data-disabled="true"] {
+    color: var(--gray-12);
+    opacity: 0.8;
+
+    &[data-variant="solid"] {
+      color: var(--gray-12);
+      border-color: color-mix(in srgb, var(--gray-3) 20%, transparent);
+      background-color: color-mix(in srgb, var(--gray-3) 50%, transparent);
     }
 
-    &[data-disabled="true"] {
-      color: rgb(var(--text-dark));
-      opacity: 0.8;
+    &[data-variant="outlined"] {
+      border-color: color-mix(in srgb, var(--gray-8) 70%, transparent);
+      background-color: color-mix(in srgb, var(--gray-3) 10%, transparent);
+      opacity: 0.9;
+    }
+
+    &[data-variant="muted"] {
+      border-color: color-mix(in srgb, var(--gray-3) 20%, transparent);
+      background-color: color-mix(in srgb, var(--gray-3) 30%, transparent);
     }
   }
 }

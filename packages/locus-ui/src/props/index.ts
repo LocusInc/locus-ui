@@ -2,6 +2,7 @@ export { AlignProp, AlignPropDef } from "./align.prop";
 export { ColorProp, ColorPropDef } from "./color.prop";
 export { DirectionPropDef } from "./direction.prop";
 export { MarginPropDefs, MarginProps } from "./margin.prop";
+export { OpacityPropDefs, OpacityProps } from "./opacity.prop";
 export { PaddingPropDefs, PaddingProps } from "./padding.prop";
 export {
   Breakpoint,

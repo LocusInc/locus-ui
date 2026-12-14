@@ -7,6 +7,8 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   PaddingPropDefs,
   PaddingProps,
   RadiusPropDefs,
@@ -22,6 +24,7 @@ interface AllButtonRootProps
     ButtonRootInternalProps,
     ColorProp,
     MarginProps,
+    OpacityProps,
     PaddingProps,
     RadiusProps,
     SizeProp {}
@@ -32,6 +35,7 @@ type ButtonRootProps = AllButtonRootProps &
 const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   const {
     color,
+    opacity,
     variant,
     className,
     dataAttrs,
@@ -45,6 +49,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     ButtonRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,
     SizePropDef,
@@ -56,7 +61,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     <button
       ref={ref}
       className={clsx("button", className)}
-      data-color={color ?? true}
       data-variant={variant}
       data-disabled={disabled ? true : undefined}
       data-high-contrast={highContrast ? true : undefined}

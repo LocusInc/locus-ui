@@ -1,4 +1,15 @@
 .accordion-header[data-variant] {
+  --accordion-header: var(--accordion-rest);
+  --accordion-header-fill: var(--accordion-header);
+  --accordion-header-alpha: 0.6;
+
+  background-color: rgb(
+    from var(--accordion-header-fill) r g b /
+      var(
+        --opacity,
+        calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
+      )
+  );
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9,28 +20,40 @@
 
   &[data-variant="solid"]:hover,
   &[data-variant="outlined"]:hover,
-  &[data-variant="muted"]:hover {
-    background-color: rgba(var(--primary, --bg-3), 0.2);
+  &[data-variant="muted"]:hover,
+  &[data-variant="clear"]:hover {
+    --accordion-header-fill: var(--accordion-hover);
+    --accordion-header-alpha: 0.2;
   }
 
   &[data-variant="solid"] {
-    background-color: rgba(var(--surface-1), 0.95);
+    --accordion-header-alpha: 0.95;
   }
 
   &[data-variant="outlined"],
   &[data-variant="muted"] {
-    background-color: rgba(var(--surface-1), 0.6);
+    --accordion-header-alpha: 0.6;
+  }
+
+  &[data-variant="clear"]:not(:hover) {
+    background-color: transparent;
   }
 
   &[data-variant="solid"]:focus,
   &[data-variant="muted"]:focus {
     outline: none;
-    background-color: rgba(var(--primary), 0.15);
+    --accordion-header-fill: var(--accordion-hover);
+    --accordion-header-alpha: 0.15;
   }
 
   &[data-variant="outlined"]:focus {
-    background-color: rgba(var(--primary), 0.1);
-    outline: 2px solid rgba(var(--primary), 0.5);
+    --accordion-header-fill: var(--accordion-hover);
+    --accordion-header-alpha: 0.1;
+  }
+
+  &[data-variant="outlined"]:focus,
+  &[data-variant="clear"]:focus-visible {
+    outline: 2px solid rgb(from var(--accordion-focus) r g b / 50%);
     outline-offset: -2px;
   }
 
@@ -44,13 +67,17 @@
   }
 
   &[data-open="true"] {
+    --accordion-header: var(--accordion-open);
+
     &[data-variant="solid"],
     &[data-variant="muted"] {
-      border-bottom: 1px solid rgba(var(--border-1), 0.2);
+      border-bottom: 1px solid
+        color-mix(in srgb, var(--accordion-divider) 20%, transparent);
     }
 
     &[data-variant="outlined"] {
-      border-bottom: 1px solid rgba(var(--border-1), 0.5);
+      border-bottom: 1px solid
+        color-mix(in srgb, var(--accordion-divider) 50%, transparent);
     }
 
     .accordion-header-indicator {

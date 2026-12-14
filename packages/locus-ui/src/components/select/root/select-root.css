@@ -1,3 +1,23 @@
+.select-root,
+.select-content {
+  --select-surface: var(--gray-5);
+  --select-menu: var(--gray-3);
+  --select-hover: var(--primary-5);
+  --select-outline: var(--gray-8);
+  --select-divider: var(--gray-7);
+  --select-focus: var(--primary-9);
+  --select-theme-opacity: calc(100% - var(--transparency, 0%));
+
+  &[data-color] {
+    --select-surface: var(--color-4, var(--gray-4));
+    --select-menu: var(--color-3, var(--gray-3));
+    --select-hover: var(--color-5, var(--primary-5));
+    --select-outline: var(--color-8, var(--gray-8));
+    --select-divider: var(--color-7, var(--gray-7));
+    --select-focus: var(--color-9, var(--primary-9));
+  }
+}
+
 .select-root[data-variant] {
   flex: 1;
   display: flex;
@@ -37,55 +57,7 @@
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-  }
-
-  &[data-variant="outlined"] {
-    &:focus {
-      outline: 1px solid rgba(var(--primary), 0.6);
-    }
-
-    &:has(.select-label[data-position="inside"]) {
-      background-color: rgba(var(--surface-1), 0.9);
-      border: 1px solid rgb(var(--border-1));
-      border-radius: var(--lcs-radius);
-      padding: 0 0 0 calc(8px * var(--lcs-spacing, 1));
-    }
-
-    &:not(:has(.select-label[data-position="inside"])) {
-      .select-trigger {
-        border: 1px solid rgb(var(--border-1));
-        background-color: rgba(var(--surface-1), 0.9);
-      }
-    }
-  }
-
-  &[data-variant="solid"] {
-    &:focus {
-      background-color: rgba(var(--primary), 0.2) !important;
-    }
-
-    &:has(.select-label[data-position="inside"]) {
-      background-color: rgba(var(--bg-2), 0.95);
-      padding: 0 0 0 calc(8px * var(--lcs-spacing, 1));
-
-      &:focus {
-        .select-trigger {
-          border: transparent !important;
-          background-color: transparent !important;
-        }
-      }
-    }
-  }
-
-  &[data-variant="clear"] {
-    &:focus {
-      background-color: rgba(var(--primary), 0.2) !important;
-    }
-
-    &:has(.select-label[data-position="inside"]) {
-      border: 1px solid transparent;
-      background-color: transparent;
-      padding: 0 0 0 calc(8px * var(--lcs-spacing, 1));
-    }
+    border-radius: var(--lcs-radius);
+    padding: 0 0 0 calc(8px * var(--lcs-spacing, 1));
   }
 }

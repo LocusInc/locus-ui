@@ -2,7 +2,13 @@
 
 import clsx from "clsx";
 import * as React from "react";
-import { RadiusProps, SpacingProp } from "../../../props";
+import {
+  ColorPropDef,
+  OpacityPropDefs,
+  RadiusProps,
+  SpacingProp,
+} from "../../../props";
+import { getComponentProps } from "../../../utils/get-component-props";
 import { Portal } from "../../portal/portal";
 import { useSelectContext } from "../select-context";
 import { useComposedRefs } from "../utils/user-composed-refs";
@@ -19,16 +25,24 @@ type SelectContentProps = AllSelectContentProps &
 
 const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
   (props, forwardedRef) => {
+    const context = useSelectContext();
     const {
       className,
       children,
-      position = "popper",
+      position,
       side = "bottom",
       offset,
       align = "center",
+      color,
+      opacity,
+      dataAttrs,
+      style,
       ...rest
-    } = props;
-    const context = useSelectContext();
+    } = getComponentProps(
+      { ...props, color: context.color, opacity: context.opacity },
+      ColorPropDef,
+      OpacityPropDefs,
+    );
 
     const composedRef = useComposedRefs(forwardedRef, context.contentRef);
 
@@ -157,7 +171,8 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
             data-align={align}
             data-trigger-variant={context.triggerVariant}
             className={clsx("select-content", className)}
-            style={{ width: contentWidth }}
+            style={{ width: contentWidth, ...style }}
+            {...dataAttrs}
             {...rest}
           >
             <SelectViewport>{children}</SelectViewport>

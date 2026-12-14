@@ -20,9 +20,19 @@
 }
 
 .input[data-variant] {
-  --input-color: var(--color, var(--primary));
-  --input-outline-color: rgba(var(--color, var(--surface-2)), 0.7);
-  --input-solid-background: rgb(var(--bg-2));
+  --input-surface: var(--gray-4);
+  --input-muted: var(--gray-5);
+  --input-outline: var(--gray-8);
+  --input-focus: var(--primary-9);
+  --input-placeholder: var(--gray-11);
+  --input-slot-muted: var(--primary-5);
+  --input-slot-text: var(--primary-11);
+  --input-fill: transparent;
+  --input-alpha: 0.85;
+  --input-opacity: var(
+    --opacity,
+    calc(var(--input-alpha) * (100% - var(--transparency, 0%)))
+  );
   --input-padding-y: calc(4px * var(--lcs-spacing, 1));
   --input-padding-x: calc(8px * var(--lcs-spacing, 1));
 
@@ -35,9 +45,21 @@
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--lcs-radius, 4px);
-  color: inherit;
+  background-color: rgb(
+    from var(--input-fill) r g b / calc(alpha * var(--input-opacity))
+  );
+  color: var(--gray-12, currentColor);
   font-size: medium;
   line-height: 1.5;
+
+  &[data-color] {
+    --input-surface: var(--color-4, var(--gray-4));
+    --input-muted: var(--color-5, var(--gray-5));
+    --input-outline: var(--color-8, var(--gray-8));
+    --input-focus: var(--color-9, var(--primary-9));
+    --input-slot-muted: var(--color-5, var(--primary-5));
+    --input-slot-text: var(--color-11, var(--primary-11));
+  }
 
   /* Sizes */
   &[data-size="xs"] {
@@ -64,63 +86,35 @@
     font-size: x-large;
   }
 
-  /* Solid variant */
   &[data-variant="solid"] {
-    background-color: var(--input-solid-background);
-    border-color: transparent;
-
-    &:focus-within {
-      --input-outline-color: rgb(var(--input-color));
-      outline: 2px solid rgba(var(--input-color), 0.5);
-      outline-offset: 2px;
-      border-color: rgb(var(--input-color));
-    }
+    --input-fill: var(--input-surface);
   }
 
-  /* Outlined variant */
   &[data-variant="outlined"] {
-    background-color: transparent;
-    border-color: var(--input-outline-color);
-
-    &:focus-within {
-      --input-outline-color: rgb(var(--input-color));
-      outline: 2px solid rgba(var(--input-color), 0.5);
-      outline-offset: 2px;
-      border-color: rgb(var(--input-color));
-    }
+    border-color: var(--input-outline);
   }
 
-  /* Muted variant */
   &[data-variant="muted"] {
-    background-color: rgba(var(--input-color), 0.15);
-    border-color: rgb(var(--input-color), 0.15);
+    --input-fill: var(--input-muted);
+    --input-alpha: 0.45;
 
-    &:focus-within {
-      --input-outline-color: rgb(var(--input-color));
-      outline: 2px solid rgba(var(--input-color), 0.5);
-      outline-offset: 2px;
-      border-color: rgb(var(--input-color));
-    }
-  }
-
-  /* Clear variant */
-  &[data-variant="clear"] {
-    background-color: transparent;
-    border-color: transparent;
-
-    &:focus-within {
-      --input-outline-color: rgb(var(--input-color));
-      outline: 2px solid rgba(var(--input-color), 0.5);
-      outline-offset: 2px;
-      border-color: rgb(var(--input-color));
-    }
+    border-color: color-mix(in srgb, var(--input-outline) 25%, transparent);
   }
 
   /* Shared states */
+  &:focus-within {
+    --input-outline: var(--input-focus);
+
+    outline: 2px solid var(--input-focus);
+    outline-offset: 0;
+    border-color: var(--input-outline);
+  }
+
   &[data-invalid="true"] {
-    --input-color: var(--danger);
-    --input-outline-color: rgb(var(--input-color));
-    border-color: rgb(var(--input-color));
+    --input-focus: var(--danger-9);
+    --input-outline: var(--input-focus);
+
+    border-color: var(--input-outline);
   }
 
   &[data-disabled="true"] {
@@ -141,9 +135,8 @@
     font: inherit;
 
     &::placeholder {
-      --placeholder-color: var(--color, var(--text));
-      color: rgb(var(--placeholder-color));
-      opacity: 0.5;
+      color: var(--input-placeholder);
+      opacity: 1;
     }
 
     &:disabled {

@@ -9,7 +9,14 @@ import {
   useCallback,
   useEffect,
 } from "react";
-import { PaddingPropDefs, PaddingProps } from "../../../props";
+import {
+  ColorProp,
+  ColorPropDef,
+  OpacityPropDefs,
+  OpacityProps,
+  PaddingPropDefs,
+  PaddingProps,
+} from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { Portal } from "../../portal/portal";
 import { DropdownVariant, useDropdownContext } from "../dropdown-context";
@@ -23,7 +30,7 @@ import {
  * and padding options.
  */
 interface AllDropdownContentProps
-  extends DropdownContentInternalProps, PaddingProps {}
+  extends DropdownContentInternalProps, ColorProp, OpacityProps, PaddingProps {}
 
 /**
  * Props for the portal-backed dropdown content container.
@@ -42,6 +49,8 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     const {
       mode = "menu",
       variant,
+      color,
+      opacity,
       side,
       align = "start",
       sideOffset = "4",
@@ -52,7 +61,13 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       children,
       onKeyDown,
       ...rest
-    } = getComponentProps(props, DropdownContentPropsDefs, PaddingPropDefs);
+    } = getComponentProps(
+      props,
+      DropdownContentPropsDefs,
+      ColorPropDef,
+      OpacityPropDefs,
+      PaddingPropDefs,
+    );
     const context = useDropdownContext();
     const resolvedVariant = variant ?? context.variant;
     const contentSide = side ?? (context.parentDropdown ? "right" : "bottom");

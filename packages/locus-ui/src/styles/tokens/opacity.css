@@ -1,0 +1,13 @@
+[data-opacity] {
+  --opacity: calc(clamp(0, var(--custom-opacity), 100) * 1%);
+}
+
+@supports (opacity: attr(data-opacity type(<number>))) {
+  [data-opacity] {
+    --opacity: calc(clamp(0, attr(data-opacity type(<number>)), 100) * 1%);
+  }
+}
+
+[data-opacity="theme"] {
+  --opacity: initial;
+}

@@ -1,5 +1,15 @@
 .checkbox-indicator[data-variant] {
-  --checkbox-color: var(--color, var(--primary));
+  --checkbox-hover: var(--primary-5);
+  --checkbox-active: var(--primary-6);
+  --checkbox-accent: var(--primary-9);
+  --checkbox-accent-hover: var(--primary-10);
+  --checkbox-text: var(--primary-11);
+  --checkbox-fill: var(--gray-6);
+  --checkbox-alpha: 0.8;
+  --checkbox-opacity: var(
+    --opacity,
+    calc(var(--checkbox-alpha) * (100% - var(--transparency, 0%)))
+  );
 
   position: relative;
   display: flex;
@@ -12,9 +22,31 @@
   border: 1px solid transparent;
   border-radius: max(5px, var(--lcs-radius, 0px));
   overflow: hidden;
+  background-color: rgb(from var(--checkbox-fill) r g b / var(--checkbox-opacity));
   transition:
     background-color 100ms,
     border-color 100ms;
+
+  &[data-color] {
+    --checkbox-hover: var(--color-5, var(--primary-5));
+    --checkbox-active: var(--color-6, var(--primary-6));
+    --checkbox-accent: var(--color-9, var(--primary-9));
+    --checkbox-accent-hover: var(--color-10, var(--primary-10));
+    --checkbox-text: var(--color-11, var(--primary-11));
+  }
+
+  & > svg > path {
+    fill: var(--checkbox-mark, var(--checkbox-text));
+  }
+
+  &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+    --checkbox-fill: var(--checkbox-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--checkbox-accent);
+    outline-offset: 2px;
+  }
 
   /* Sizes */
   &[data-size="xs"] {
@@ -54,90 +86,50 @@
     opacity: 0.6;
   }
 
-  /* Solid variant */
-  &[data-variant="solid"] {
-    &:not([data-checked="true"]) {
-      background-color: rgba(var(--surface-1), 0.8);
+  &[data-variant="solid"]:is([data-checked="true"], [data-indeterminate="true"]) {
+    --checkbox-fill: var(--checkbox-accent);
+    --checkbox-alpha: 0.9;
+    --checkbox-mark: var(--gray-12);
+
+    &:where(:not([data-disabled="true"], [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
+      --checkbox-fill: var(--checkbox-accent-hover);
     }
 
-    &[data-checked="true"],
-    &[data-indeterminate="true"] {
-      background-color: rgb(var(--checkbox-color));
+    &[data-high-contrast="true"] {
+      --checkbox-fill: var(--gray-12);
+      --checkbox-alpha: 1;
+      --checkbox-mark: var(--gray-1);
     }
 
-    &[data-hovered="true"]:not([data-disabled="true"], [data-readonly="true"]) {
-      background-color: rgba(var(--checkbox-color), 0.7);
-    }
-
-    &:focus:not([data-disabled="true"], [data-readonly="true"]) {
-      outline: 1px solid rgba(var(--checkbox-color), 1);
-      background-color: rgba(var(--checkbox-color), 0.7);
-    }
-
-    &[data-checked="true"][data-high-contrast="true"],
-    &[data-indeterminate="true"][data-high-contrast="true"] {
-      &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-color: white;
-        z-index: 0;
-      }
-
-      & > * {
-        z-index: 1;
-        position: relative;
-        background-color: rgba(var(--checkbox-color), 0.2);
+    @supports (color: contrast-color(white)) {
+      &,
+      &[data-high-contrast="true"] {
+        --checkbox-mark: contrast-color(
+          color-mix(in srgb, var(--checkbox-fill) var(--checkbox-opacity), var(--gray-1))
+        );
       }
     }
   }
 
-  /* Outlined variant */
   &[data-variant="outlined"] {
-    background-color: rgba(var(--surface-1), 0.8);
+    border-color: var(--gray-8);
 
-    &:not([data-checked="true"]) {
-      border-color: rgb(var(--border-color));
-    }
-
-    &[data-checked="true"],
-    &[data-indeterminate="true"] {
-      border-color: rgb(var(--checkbox-color));
-
-      & > svg > path {
-        fill: rgb(var(--checkbox-color));
-      }
-    }
-
-    &[data-hovered="true"]:not([data-disabled="true"], [data-readonly="true"]) {
-      border-color: rgba(var(--checkbox-color), 0.7);
-    }
-
-    &:focus:not([data-disabled="true"], [data-readonly="true"]) {
-      outline: 1px solid rgba(var(--checkbox-color), 0.9);
-      border-color: rgba(var(--checkbox-color), 0.7);
+    &:is([data-checked="true"], [data-indeterminate="true"]),
+    &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+      border-color: var(--checkbox-accent);
     }
   }
 
   &[data-variant="muted"] {
-    background-color: rgba(var(--surface-2), 0.4);
+    --checkbox-alpha: 0.4;
 
-    &[data-checked="true"],
-    &[data-indeterminate="true"] {
-      background-color: rgba(var(--checkbox-color), 0.2);
+    &:is([data-checked="true"], [data-indeterminate="true"]) {
+      --checkbox-fill: var(--checkbox-active);
+      --checkbox-alpha: 0.65;
 
-      & > svg > path {
-        fill: rgb(var(--checkbox-color));
+      &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+        --checkbox-alpha: 0.85;
       }
-    }
-
-    &[data-hovered="true"]:not([data-disabled="true"], [data-readonly="true"]) {
-      background-color: rgba(var(--checkbox-color), 0.4);
-    }
-
-    &:focus:not([data-disabled="true"], [data-readonly="true"]) {
-      outline: 1px solid rgba(var(--checkbox-color), 0.6);
-      background-color: rgba(var(--checkbox-color), 0.4);
     }
   }
 }

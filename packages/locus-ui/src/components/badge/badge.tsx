@@ -1,8 +1,11 @@
 import clsx from "clsx";
 import {
   ColorProp,
+  ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
   PaddingPropDefs,
   PaddingProps,
   RadiusPropDefs,
@@ -18,6 +21,7 @@ interface AllBadgeRootProps
     BadgeRootInternalProps,
     ColorProp,
     MarginProps,
+    OpacityProps,
     PaddingProps,
     RadiusProps,
     SizeProp {}
@@ -25,10 +29,12 @@ interface AllBadgeRootProps
 type BadgeRootProps = AllBadgeRootProps & React.HTMLAttributes<HTMLDivElement>;
 
 const Badge: React.FC<BadgeRootProps> = (props) => {
-  const { color, variant, className, dataAttrs, ...rest } = getComponentProps(
+  const { color, opacity, variant, className, dataAttrs, ...rest } = getComponentProps(
     props,
     BadgeRootPropsDefs,
+    ColorPropDef,
     MarginPropDefs,
+    OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,
     SizePropDef,
@@ -37,7 +43,6 @@ const Badge: React.FC<BadgeRootProps> = (props) => {
   return (
     <div
       className={clsx("badge", className)}
-      data-color={color ?? true}
       data-variant={variant}
       {...dataAttrs}
       {...rest}

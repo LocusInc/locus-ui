@@ -2,7 +2,14 @@
 
 import clsx from "clsx";
 import { FC, HTMLAttributes, useContext } from "react";
-import { ColorProp, MarginProps, SizeProp } from "../../../props";
+import {
+  ColorProp,
+  ColorPropDef,
+  MarginProps,
+  OpacityPropDefs,
+  OpacityProps,
+  SizeProp,
+} from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { TooltipContext } from "../tooltip-context";
 import {
@@ -11,7 +18,7 @@ import {
 } from "./tooltip-content.props";
 
 interface AllTooltipContentProps
-  extends TooltipContentInternalProps, ColorProp, MarginProps, SizeProp {}
+  extends TooltipContentInternalProps, ColorProp, MarginProps, OpacityProps, SizeProp {}
 
 /**
  * A TooltipContent.
@@ -21,10 +28,8 @@ type TooltipContentProps = AllTooltipContentProps &
 
 const TooltipContent: FC<TooltipContentProps> = (props) => {
   const context = useContext(TooltipContext);
-  const { variant, style, className, dataAttrs, ...rest } = getComponentProps(
-    props,
-    TooltipContentPropsDefs,
-  );
+  const { variant, color, opacity, style, className, dataAttrs, ...rest } =
+    getComponentProps(props, TooltipContentPropsDefs, ColorPropDef, OpacityPropDefs);
 
   const arrowSide =
     context?.side === "top"
@@ -40,6 +45,7 @@ const TooltipContent: FC<TooltipContentProps> = (props) => {
       data-variant={variant}
       data-side={context?.side}
       className={clsx("tooltip-content", className)}
+      style={style}
       {...dataAttrs}
       {...rest}
     >

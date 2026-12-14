@@ -1,14 +1,28 @@
 .badge[data-variant] {
-  --badge-color: var(--color, var(--primary));
+  --badge-surface: var(--primary-6);
+  --badge-outline: var(--primary-8);
+  --badge-accent: var(--primary-9);
+  --badge-text: var(--color-value, rgb(var(--primary)));
+  --badge-opacity: var(
+    --opacity,
+    calc(var(--badge-alpha) * (100% - var(--transparency, 0%)))
+  );
 
   display: flex;
   align-items: center;
   height: fit-content;
+  border: 1px solid transparent;
   border-radius: var(--lcs-radius, 1);
 
   padding: calc(1px * var(--lcs-spacing, 1)) calc(6px * var(--lcs-spacing, 1));
   gap: calc(5px * var(--lcs-spacing, 1));
   font-size: small;
+
+  &[data-color] {
+    --badge-surface: var(--color-6, var(--primary-6));
+    --badge-outline: var(--color-8, var(--primary-8));
+    --badge-accent: var(--color-9, var(--primary-9));
+  }
 
   &[data-size="xs"] {
     padding: calc(1px * var(--lcs-spacing, 1)) calc(4px * var(--lcs-spacing, 1));
@@ -32,26 +46,43 @@
   }
 
   &[data-variant="solid"] {
-    border: 1px solid rgba(var(--badge-color), 0.8);
-    background-color: rgba(var(--badge-color), 0.7);
-    color: white;
+    --badge-alpha: 0.7;
+
+    border-color: rgb(from var(--badge-accent) r g b / 80%);
+    background-color: rgb(from var(--badge-accent) r g b / var(--badge-opacity));
+    color: var(--gray-12);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(
+        color-mix(in srgb, var(--badge-accent) var(--badge-opacity), var(--gray-1))
+      );
+    }
   }
 
   &[data-variant="outlined"] {
-    border: 1px solid rgba(var(--badge-color));
-    background-color: rgba(var(--badge-color), 0.12);
-    color: rgba(var(--badge-color));
+    --badge-alpha: 0.12;
+
+    border-color: var(--badge-text);
+    background-color: rgb(from var(--badge-surface) r g b / var(--badge-opacity));
   }
 
   &[data-variant="muted"] {
-    border: 1px solid rgba(var(--badge-color), 0.1);
-    background-color: rgba(var(--badge-color), 0.2);
-    color: rgba(var(--badge-color));
+    --badge-surface: var(--primary-4);
+    --badge-alpha: 0.2;
+
+    &[data-color] {
+      --badge-surface: var(--color-4, var(--primary-4));
+    }
+
+    border-color: rgb(from var(--badge-outline) r g b / 10%);
+    background-color: rgb(from var(--badge-surface) r g b / var(--badge-opacity));
   }
 
   &[data-variant="clear"] {
-    border: 1px solid transparent;
     background-color: transparent;
-    color: rgba(var(--badge-color));
+  }
+
+  &:is([data-variant="outlined"], [data-variant="muted"], [data-variant="clear"]) {
+    color: var(--badge-text);
   }
 }

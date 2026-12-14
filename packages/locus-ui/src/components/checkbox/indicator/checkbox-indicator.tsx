@@ -3,7 +3,12 @@
 import clsx from "clsx";
 import React from "react";
 import { CheckMark, Minus } from "../../../icons";
-import { SizeProp, SizePropDef } from "../../../props";
+import {
+  ColorPropDef,
+  OpacityPropDefs,
+  SizeProp,
+  SizePropDef,
+} from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { useCheckboxContext } from "../checkbox-context";
 import {
@@ -31,6 +36,7 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
     setValue,
     hovered,
     color,
+    opacity,
     disabled,
     readonly,
     highContrast,
@@ -38,11 +44,12 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
     variant: contextVariant,
   } = useCheckboxContext();
 
-  const { ariaProps, size, variant, className, style, dataAttrs } =
+  const { ariaProps, variant, className, style, dataAttrs } =
     getComponentProps(
-      props,
-
+      { ...props, color, opacity },
       CheckboxIndicatorPropDefs,
+      ColorPropDef,
+      OpacityPropDefs,
       SizePropDef,
     );
 
@@ -73,7 +80,6 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
       ref={ref}
       style={style}
       role="checkbox"
-      data-color={color}
       data-hovered={hovered}
       {...rootAriaProps}
       {...ariaProps}
@@ -86,21 +92,8 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
       {...indicatorProps}
       {...dataAttrs}
     >
-      {indeterminate && !value && (
-        <Minus
-          color={
-            highContrast && indicatorVariant === "solid" ? "black" : "white"
-          }
-        />
-      )}
-
-      {value && (
-        <CheckMark
-          color={
-            highContrast && indicatorVariant === "solid" ? "black" : "white"
-          }
-        />
-      )}
+      {indeterminate && !value && <Minus color="white" />}
+      {value && <CheckMark color="white" />}
     </span>
   );
 });
