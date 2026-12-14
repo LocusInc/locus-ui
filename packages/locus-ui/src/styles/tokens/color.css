@@ -18,6 +18,15 @@
   --gray: 128, 128, 128;
 }
 
+[data-appearance="light"],
+[data-appearance="inherit"] {
+  color-scheme: light;
+}
+
+[data-appearance="dark"] {
+  color-scheme: dark;
+}
+
 [data-color] {
   --color: var(--custom-color);
   --color-value: rgb(var(--color));

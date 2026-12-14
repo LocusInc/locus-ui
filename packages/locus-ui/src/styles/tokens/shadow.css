@@ -1,5 +1,6 @@
-:root {
-  --lcs-shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.36));
+:root,
+[data-appearance] {
+  --lcs-shadow-color: rgb(0 0 0 / 0.12);
   --lcs-shadow-none: none;
   --lcs-shadow-xs: 0 1px 2px var(--lcs-shadow-color);
   --lcs-shadow-sm: 0 2px 4px -1px var(--lcs-shadow-color);
@@ -9,6 +10,10 @@
     0 4px 6px -4px var(--lcs-shadow-color);
   --lcs-shadow-xl: 0 20px 25px -5px var(--lcs-shadow-color),
     0 8px 10px -6px var(--lcs-shadow-color);
+}
+
+[data-appearance="dark"] {
+  --lcs-shadow-color: rgb(0 0 0 / 0.36);
 }
 
 /* A component override stays local even when surfaces are nested. */
