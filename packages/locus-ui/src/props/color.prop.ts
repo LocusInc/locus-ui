@@ -1,35 +1,15 @@
+import { ThemeColors } from "../components/theme/theme-colors";
 import { parseColor } from "../utils/parse-color";
 import { GetPropDefTypes, PropDef } from "./prop-def";
 
-const Colors = [
-  "primary",
-  "secondary",
-  "tertiary",
-  "success",
-  "warning",
-  "danger",
-  "info",
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "blue",
-  "purple",
-  "gray",
-  "maroon",
-  "cyan",
-  "navy",
-  "teal",
-  "lime",
-  "magenta",
-  "white",
-] as const;
+const Colors = [...ThemeColors, "error"] as const;
 
 const ColorPropDef = {
   /**
    * Sets the color of the component.
    *
-   * Uses predefined theme colors ("primary", "secondary", etc.) or accepts custom color values in hex, rgb, or raw rgb formats.
+   * Accepts a theme color, a hex color, or an RGB color. The shared color
+   * tokens provide a base color and a 12-step palette.
    *
    * @example color="primary" // primary color
    * @example color="#7BEB34" // hex color

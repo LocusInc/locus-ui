@@ -4,6 +4,8 @@ type ExtractSinglePropValue<T> = T extends { type: "boolean" }
   ? boolean
   : T extends { type: "string" }
   ? string
+  : T extends { type: "number" }
+  ? number
   : T extends { type: "enum"; values: readonly (infer V)[] }
   ? V
   : T extends { type: "enum | string"; values: readonly (infer V)[] }

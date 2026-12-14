@@ -18,6 +18,7 @@ export {
   Switch,
   Text,
   Theme,
+  ThemeColors,
   ThemeControl,
   Tooltip,
   useTheme,
@@ -26,7 +27,6 @@ export {
 export type {
   ThemeAppearance,
   ThemeColorConfig,
-  ThemeColors,
   ThemeRadius,
   ThemeRoundness,
   ThemeSpacing,

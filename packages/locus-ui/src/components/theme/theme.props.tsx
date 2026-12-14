@@ -4,22 +4,6 @@ import { roundness } from "../../props/roundness.prop";
 import { spacingValues } from "../../props/spacing.prop";
 
 const appearances = ["inherit", "light", "dark"] as const;
-const Colors = [
-  "red",
-  "orange",
-  "yellow",
-  "green",
-  "blue",
-  "purple",
-  "gray",
-  "maroon",
-  "cyan",
-  "navy",
-  "teal",
-  "lime",
-  "magenta",
-  "white",
-] as const;
 
 const ThemePropsDefs = {
   appearance: {
@@ -46,20 +30,29 @@ const ThemePropsDefs = {
     default: "md",
   } satisfies PropDef<(typeof spacingValues)[number]>,
 
+  gray: {
+    type: "string",
+  } satisfies PropDef,
+
+  mix: {
+    type: "number",
+  } satisfies PropDef,
+
+  transparency: {
+    type: "number",
+  } satisfies PropDef,
+
   primary: {
-    type: "enum",
-    values: Colors,
-  } satisfies PropDef<(typeof Colors)[number] | string>,
+    type: "string",
+  } satisfies PropDef,
 
   secondary: {
-    type: "enum",
-    values: Colors,
-  } satisfies PropDef<(typeof Colors)[number] | string>,
+    type: "string",
+  } satisfies PropDef,
 
   tertiary: {
-    type: "enum",
-    values: Colors,
-  } satisfies PropDef<(typeof Colors)[number] | string>,
+    type: "string",
+  } satisfies PropDef,
 };
 
-export { Colors, ThemePropsDefs };
+export { ThemePropsDefs };

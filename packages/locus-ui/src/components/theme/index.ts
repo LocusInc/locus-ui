@@ -1,5 +1,6 @@
+export { ThemeColors } from "./theme-colors";
 export { Theme } from "./theme";
-export type { ThemeColors, ThemeColorConfig, ThemeColorProp } from "./theme-colors";
+export type { ThemeColorConfig, ThemeColorProp } from "./theme-colors";
 export { useTheme } from "./theme-context";
 export type {
   ThemeAppearance,

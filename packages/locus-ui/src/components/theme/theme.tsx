@@ -8,7 +8,12 @@ import {
   useState,
 } from "react";
 import { GetProps } from "../../utils/get-props";
-import { ThemeColorProp, themeColorsToStyle } from "./theme-colors";
+import {
+  resolveColors,
+  ThemeColorProp,
+  ThemeColors,
+  themeColorsToStyle,
+} from "./theme-colors";
 import {
   ThemeAppearance,
   ThemeContext,
@@ -23,6 +28,71 @@ export type ThemeProps = GetProps<typeof ThemePropsDefs> &
     colors?: ThemeColorProp;
   };
 
+function mergeColorProps(
+  colors: ThemeColorProp | undefined,
+  colorProps: Partial<ThemeColors>,
+): ThemeColorProp {
+  const definedProps = Object.fromEntries(
+    Object.entries(colorProps).filter(([, value]) => value != null),
+  );
+
+  if (colors && ("light" in colors || "dark" in colors)) {
+    return {
+      light: { ...colors.light, ...definedProps },
+      dark: { ...colors.dark, ...definedProps },
+    };
+  }
+
+  return { ...colors, ...definedProps };
+}
+
+function useThemeColors(
+  appearance: "light" | "dark",
+  colors: ThemeColorProp | undefined,
+  { primary, secondary, tertiary, gray, mix, transparency }: Partial<ThemeColors>,
+  inherited?: ThemeContextProps["resolvedColors"],
+) {
+  const resolvedColors = useMemo(() => {
+    const localColors = mergeColorProps(colors, {
+      primary,
+      secondary,
+      tertiary,
+      gray,
+      mix,
+      transparency,
+    });
+
+    return {
+      light: resolveColors("light", localColors, inherited?.light),
+      dark: resolveColors("dark", localColors, inherited?.dark),
+    };
+  }, [colors, primary, secondary, tertiary, gray, mix, transparency, inherited]);
+
+  return useMemo(() => {
+    const active = resolvedColors[appearance];
+
+    return {
+      primary: active.primary,
+      secondary: active.secondary,
+      tertiary: active.tertiary,
+      gray: active.gray,
+      mix: active.mix,
+      transparency: active.transparency,
+      resolvedColors,
+    };
+  }, [appearance, resolvedColors]);
+}
+
+function useThemeStyle(
+  appearance: "light" | "dark",
+  colors: ThemeColors,
+) {
+  return useMemo(
+    () => themeColorsToStyle(appearance, colors),
+    [appearance, colors],
+  );
+}
+
 const Theme = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const context = useContext(ThemeContext);
   const isRoot = context === undefined;
@@ -33,6 +103,7 @@ const Theme = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
 
   return <ThemeSub {...props} ref={ref} />;
 });
+
 Theme.displayName = "Theme";
 
 const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
@@ -44,6 +115,9 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     primary: themePrimary,
     secondary: themeSecondary,
     tertiary: themeTertiary,
+    gray: themeGray,
+    mix: themeMix,
+    transparency: themeTransparency,
     colors,
 
     children,
@@ -59,22 +133,26 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     themeRoundness ?? "3",
   );
   const [spacing, setSpacing] = useState(themeSpacing ?? "md");
-  const [primary, setPrimary] = useState(themePrimary);
-  const [secondary, setSecondary] = useState(themeSecondary);
-  const [tertiary, setTertiary] = useState(themeTertiary);
+  const [primaryOverride, setPrimary] = useState(themePrimary);
+  const [secondaryOverride, setSecondary] = useState(themeSecondary);
+  const [tertiaryOverride, setTertiary] = useState(themeTertiary);
+  const [grayOverride, setGray] = useState(themeGray);
+  const [mixOverride, setMix] = useState(themeMix);
+  const [transparencyOverride, setTransparency] = useState(themeTransparency);
 
   const currentAppearance = appearance === "inherit" ? "light" : appearance;
 
-  const colorStyle = useMemo(
-    () =>
-      themeColorsToStyle(
-        currentAppearance,
-        colors,
-        primary,
-        secondary,
-        tertiary,
-      ),
-    [colors, currentAppearance, primary, secondary, tertiary],
+  const themeColors = useThemeColors(currentAppearance, colors, {
+    primary: primaryOverride,
+    secondary: secondaryOverride,
+    tertiary: tertiaryOverride,
+    gray: grayOverride,
+    mix: mixOverride,
+    transparency: transparencyOverride,
+  });
+  const colorStyle = useThemeStyle(
+    currentAppearance,
+    themeColors.resolvedColors[currentAppearance],
   );
 
   const value = useMemo(
@@ -83,10 +161,9 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
       radius,
       roundness,
       spacing,
-      primary,
-      secondary,
-      tertiary,
+      ...themeColors,
       colors,
+      colorStyle,
       onAppearanceChange: setAppearance,
       onRadiusChange: setRadius,
       onRoundnessChange: setRoundness,
@@ -94,16 +171,18 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
       onPrimaryChange: setPrimary,
       onSecondaryChange: setSecondary,
       onTertiaryChange: setTertiary,
+      onGrayChange: setGray,
+      onMixChange: setMix,
+      onTransparencyChange: setTransparency,
     }),
     [
       appearance,
       radius,
       roundness,
       spacing,
-      primary,
-      secondary,
-      tertiary,
+      themeColors,
       colors,
+      colorStyle,
     ],
   );
 
@@ -123,16 +202,10 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     </ThemeContext.Provider>
   );
 });
+
 ThemeRoot.displayName = "ThemeRoot";
 
-const ThemeSub = forwardRef<
-  HTMLDivElement,
-  Partial<ThemeContextProps> &
-    HTMLAttributes<HTMLDivElement> & {
-      isRoot?: boolean;
-      colors?: ThemeColorProp;
-    }
->((props, ref) => {
+const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const context = useContext(ThemeContext)!;
 
   const {
@@ -144,13 +217,9 @@ const ThemeSub = forwardRef<
     primary,
     secondary,
     tertiary,
-    onAppearanceChange,
-    onRadiusChange,
-    onRoundnessChange,
-    onSpacingChange,
-    onPrimaryChange,
-    onSecondaryChange,
-    onTertiaryChange,
+    gray,
+    mix,
+    transparency,
 
     children,
     style,
@@ -167,16 +236,15 @@ const ThemeSub = forwardRef<
     [context.colors, colors],
   );
 
-  const colorStyle = useMemo(
-    () =>
-      themeColorsToStyle(
-        currentAppearance,
-        colors,
-        primary,
-        secondary,
-        tertiary,
-      ),
-    [colors, currentAppearance, primary, secondary, tertiary],
+  const themeColors = useThemeColors(
+    currentAppearance,
+    colors,
+    { primary, secondary, tertiary, gray, mix, transparency },
+    context.resolvedColors,
+  );
+  const colorStyle = useThemeStyle(
+    currentAppearance,
+    themeColors.resolvedColors[currentAppearance],
   );
 
   const contextProps: ThemeContextProps = {
@@ -185,9 +253,8 @@ const ThemeSub = forwardRef<
     roundness: roundness ?? context.roundness,
     spacing: spacing ?? context.spacing,
     colors: mergedColors,
-    primary: primary ?? context.primary,
-    secondary: secondary ?? context.secondary,
-    tertiary: tertiary ?? context.tertiary,
+    ...themeColors,
+    colorStyle,
 
     onAppearanceChange: context.onAppearanceChange,
     onRadiusChange: context.onRadiusChange,
@@ -196,6 +263,9 @@ const ThemeSub = forwardRef<
     onPrimaryChange: context.onPrimaryChange,
     onSecondaryChange: context.onSecondaryChange,
     onTertiaryChange: context.onTertiaryChange,
+    onGrayChange: context.onGrayChange,
+    onMixChange: context.onMixChange,
+    onTransparencyChange: context.onTransparencyChange,
   };
 
   return (
@@ -215,6 +285,7 @@ const ThemeSub = forwardRef<
     </ThemeContext.Provider>
   );
 });
+
 ThemeSub.displayName = "ThemeSub";
 
 export { Theme };

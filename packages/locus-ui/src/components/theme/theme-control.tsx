@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { parseColor } from "../../utils/parse-color";
 import { Box } from "../box";
 import { Button } from "../button";
 import { Flex } from "../flex";
+import { Input } from "../input";
 import { Panel } from "../panel";
 import { Portal } from "../portal";
 import { Separator } from "../separator";
 import { Text } from "../text";
+import { themeColorPresets } from "./theme-colors";
 import { useTheme } from "./theme-context";
 
 const ThemeControlPosition = [
@@ -38,30 +41,16 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
     onSpacingChange,
     primary,
     onPrimaryChange,
-    secondary,
-    onSecondaryChange,
-    tertiary,
-    onTertiaryChange,
+    gray,
+    onGrayChange,
+    mix,
+    onMixChange,
+    transparency,
+    onTransparencyChange,
   } = useTheme();
 
   const [visible, setVisible] = useState(false);
-
-  const colors = [
-    "red",
-    "orange",
-    "yellow",
-    "green",
-    "blue",
-    "purple",
-    "gray",
-    "maroon",
-    "magenta",
-    "cyan",
-    "lime",
-    "navy",
-    "teal",
-    "white",
-  ] as const;
+  const primaryRgb = parseColor(primary).replace(/\s/g, "");
 
   const radii = ["none", "xs", "sm", "md", "lg", "xl", "full"] as const;
 
@@ -106,7 +95,12 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
             variant="outlined"
             m="4"
             p="4"
-            style={{ backgroundColor: "rgb(var(--bg-1))" }}
+            style={{
+              backgroundColor: "var(--gray-1)",
+              maxWidth: "calc(100dvw - 2rem)",
+              maxHeight: "calc(100dvh - 2rem)",
+              overflowY: "auto",
+            }}
           >
             <Flex direction="column" gap="2">
               <Flex justify="between" align="center">
@@ -136,32 +130,96 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
               <Flex direction="column" gap="2">
                 <Text>Primary Color</Text>
 
-                <Flex
-                  gap="1"
-                  wrap="wrap"
-                  style={{
-                    maxWidth: 400,
-                  }}
-                >
-                  {colors.map((color) => (
-                    <Box
-                      color={color}
-                      key={color}
-                      p="1"
-                      className={
-                        primary === color
-                          ? "border"
-                          : "border border-transparent"
-                      }
-                    >
-                      <Button
-                        className="w-10 min-h-10"
-                        variant="solid"
-                        color={color}
-                        onClick={() => onPrimaryChange?.(color)}
-                      />
-                    </Box>
-                  ))}
+                <Flex gap="1" wrap="wrap" className="max-w-[25rem]">
+                  {Object.entries(themeColorPresets).map(([name, hex]) => {
+                    const selected = primaryRgb === parseColor(hex).replace(/\s/g, "");
+                    const label = name[0].toUpperCase() + name.slice(1);
+
+                    return (
+                      <Box
+                        key={name}
+                        p="1"
+                        className={selected ? "border" : "border border-transparent"}
+                      >
+                        <Button
+                          className="w-10 min-h-10"
+                          variant="solid"
+                          color={hex}
+                          aria-label={label}
+                          aria-pressed={selected}
+                          title={label}
+                          onClick={() => onPrimaryChange?.(hex)}
+                        />
+                      </Box>
+                    );
+                  })}
+                </Flex>
+              </Flex>
+
+              <Flex gap="4" wrap="wrap" align="end" mt="2">
+                <Flex gap="2" align="end">
+                  <Input.Root
+                    type="color"
+                    value={gray}
+                    variant="outlined"
+                    onInput={(event) =>
+                      onGrayChange?.(event.currentTarget.value)
+                    }
+                    className="w-16 [&_.input-field]:h-8 [&_.input-field]:p-1"
+                  >
+                    <Input.Label position="top">gray</Input.Label>
+                  </Input.Root>
+                  <Text as="span" size="sm" className="self-end pb-2 font-mono">
+                    {gray}
+                  </Text>
+                </Flex>
+
+                <Flex gap="2" align="end">
+                  <Input.Root
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={mix}
+                    aria-valuetext={`${mix}% primary`}
+                    variant="outlined"
+                    onChange={(event) =>
+                      onMixChange?.(event.target.valueAsNumber)
+                    }
+                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
+                  >
+                    <Input.Label position="top">Mix percentage</Input.Label>
+                  </Input.Root>
+                  <Text
+                    as="span"
+                    size="sm"
+                    className="min-w-10 self-end pb-2 tabular-nums"
+                  >
+                    {mix}%
+                  </Text>
+                </Flex>
+
+                <Flex gap="2" align="end">
+                  <Input.Root
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={transparency}
+                    aria-valuetext={`${transparency}% transparent`}
+                    variant="outlined"
+                    onChange={(event) =>
+                      onTransparencyChange?.(event.target.valueAsNumber)
+                    }
+                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
+                  >
+                    <Input.Label position="top">Transparency</Input.Label>
+                  </Input.Root>
+                  <Text
+                    as="span"
+                    size="sm"
+                    className="min-w-10 self-end pb-2 tabular-nums"
+                  >
+                    {transparency}%
+                  </Text>
                 </Flex>
               </Flex>
 

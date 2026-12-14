@@ -8,14 +8,12 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
 import ReactDOM from "react-dom";
 import { AlignProp, AlignPropDef } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { themeColorsToStyle } from "../../theme/theme-colors";
 import { ThemeContext } from "../../theme/theme-context";
 import { usePortalContext } from "../portal-context";
 import {
@@ -138,30 +136,6 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       anchored,
     ]);
 
-    // Resolve theme color overrides as inline styles
-    const colorStyle = useMemo(() => {
-      if (!themeContext) {
-        return {};
-      }
-      const appearance =
-        themeContext.appearance === "inherit"
-          ? "light"
-          : themeContext.appearance;
-      return themeColorsToStyle(
-        appearance,
-        themeContext.colors,
-        themeContext.primary,
-        themeContext.secondary,
-        themeContext.tertiary,
-      );
-    }, [
-      themeContext?.colors,
-      themeContext?.appearance,
-      themeContext?.primary,
-      themeContext?.secondary,
-      themeContext?.tertiary,
-    ]);
-
     const container =
       portalContext.open && mounted && globalThis?.document?.body;
 
@@ -171,7 +145,8 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     // Build style for anchored positioning
     const combinedStyle: CSSProperties = {
-      ...colorStyle,
+      colorScheme: themeContext?.appearance === "inherit" ? "light" : themeContext?.appearance,
+      ...themeContext?.colorStyle,
       ...style,
       ...(anchored && anchorPosition
         ? {

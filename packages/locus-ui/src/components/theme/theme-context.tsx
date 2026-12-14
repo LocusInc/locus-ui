@@ -1,14 +1,14 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import { ThemeColorProp } from "./theme-colors";
+import { createContext, type CSSProperties, useContext } from "react";
+import { ThemeColorProp, ThemeColors } from "./theme-colors";
 import { ThemePropsDefs } from "./theme.props";
 
 export type ThemeAppearance = (typeof ThemePropsDefs.appearance.values)[number];
 export type ThemeRadius = (typeof ThemePropsDefs.radius.values)[number];
 export type ThemeRoundness = (typeof ThemePropsDefs.roundness.values)[number];
 export type ThemeSpacing = (typeof ThemePropsDefs.spacing.values)[number];
-export type ThemeColor = (typeof ThemePropsDefs.primary.values)[number];
+export type ThemeColor = ThemeColors["primary"];
 
 interface ThemeChangeHandlers {
   onAppearanceChange?: (appearance: ThemeAppearance) => void;
@@ -18,17 +18,24 @@ interface ThemeChangeHandlers {
   onPrimaryChange?: (primary: ThemeColor) => void;
   onSecondaryChange?: (secondary: ThemeColor) => void;
   onTertiaryChange?: (tertiary: ThemeColor) => void;
+  onGrayChange?: (gray: string) => void;
+  onMixChange?: (mix: number) => void;
+  onTransparencyChange?: (transparency: number) => void;
 }
 
-interface ThemeContextValue extends ThemeChangeHandlers {
+interface ThemeContextValue
+  extends ThemeChangeHandlers,
+    Pick<
+      ThemeColors,
+      "primary" | "secondary" | "tertiary" | "gray" | "mix" | "transparency"
+    > {
   appearance: ThemeAppearance;
   radius: ThemeRadius;
   roundness: ThemeRoundness;
   spacing: ThemeSpacing;
-  primary?: ThemeColor;
-  secondary?: ThemeColor;
-  tertiary?: ThemeColor;
   colors?: ThemeColorProp;
+  resolvedColors: Record<"light" | "dark", ThemeColors>;
+  colorStyle: CSSProperties;
 }
 
 interface ThemeContextProps extends ThemeContextValue, ThemeChangeHandlers {}

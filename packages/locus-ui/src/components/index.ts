@@ -16,11 +16,10 @@ export { Separator } from "./separator";
 export { Skeleton } from "./skeleton";
 export { Switch } from "./switch";
 export { Text } from "./text";
-export { Theme, ThemeControl, useTheme } from "./theme";
+export { Theme, ThemeColors, ThemeControl, useTheme } from "./theme";
 export type {
   ThemeAppearance,
   ThemeColorConfig,
-  ThemeColors,
   ThemeRadius,
   ThemeRoundness,
   ThemeSpacing,

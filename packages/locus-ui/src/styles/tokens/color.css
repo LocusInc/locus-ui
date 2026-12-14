@@ -1,86 +1,232 @@
+/* A component's base color belongs to the element with the color prop. */
+@property --color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --color-value {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --custom-color {
+  syntax: "*";
+  inherits: false;
+}
+
 :root {
-  --red: 255, 0, 0;
-  --orange: 255, 127, 0;
-  --yellow: 255, 255, 0;
-  --green: 0, 128, 0;
-  --blue: 0, 0, 255;
-  --purple: 139, 0, 255;
   --gray: 128, 128, 128;
-  --maroon: 128, 0, 0;
-  --cyan: 0, 255, 255;
-  --navy: 0, 0, 128;
-  --teal: 0, 128, 128;
-  --lime: 0, 255, 0;
-  --magenta: 255, 0, 255;
-  --white: 255, 255, 255;
 }
 
 [data-color] {
   --color: var(--custom-color);
+  --color-value: rgb(var(--color));
+
+  --color-1: color-mix(
+    in srgb,
+    var(--gray-1),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-2: color-mix(
+    in srgb,
+    var(--gray-2),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-3: color-mix(
+    in srgb,
+    var(--gray-3),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-4: color-mix(
+    in srgb,
+    var(--gray-4),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-5: color-mix(
+    in srgb,
+    var(--gray-5),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-6: color-mix(
+    in srgb,
+    var(--gray-6),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-7: color-mix(
+    in srgb,
+    var(--gray-7),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-8: color-mix(
+    in srgb,
+    var(--gray-8),
+    var(--color-value) var(--mix-percentage, 30%)
+  );
+  --color-9: color-mix(
+    in srgb,
+    var(--gray-9),
+    var(--color-value) var(--palette-mix-9, var(--mix-percentage, 30%))
+  );
+  --color-10: color-mix(
+    in srgb,
+    var(--gray-10),
+    var(--color-value) var(--palette-mix-10, var(--mix-percentage, 30%))
+  );
+  --color-11: color-mix(
+    in srgb,
+    var(--gray-11),
+    var(--color-value) var(--palette-mix-11, var(--mix-percentage, 30%))
+  );
+  --color-12: color-mix(
+    in srgb,
+    var(--gray-12),
+    var(--color-value) var(--palette-mix-12, var(--mix-percentage, 30%))
+  );
 }
+
 [data-color="primary"] {
   --color: var(--primary);
+}
+
+[data-color="primary"] {
+  --color-1: var(--primary-1);
+  --color-2: var(--primary-2);
+  --color-3: var(--primary-3);
+  --color-4: var(--primary-4);
+  --color-5: var(--primary-5);
+  --color-6: var(--primary-6);
+  --color-7: var(--primary-7);
+  --color-8: var(--primary-8);
+  --color-9: var(--primary-9);
+  --color-10: var(--primary-10);
+  --color-11: var(--primary-11);
+  --color-12: var(--primary-12);
 }
 [data-color="secondary"] {
   --color: var(--secondary);
 }
+
+[data-color="secondary"] {
+  --color-1: var(--secondary-1);
+  --color-2: var(--secondary-2);
+  --color-3: var(--secondary-3);
+  --color-4: var(--secondary-4);
+  --color-5: var(--secondary-5);
+  --color-6: var(--secondary-6);
+  --color-7: var(--secondary-7);
+  --color-8: var(--secondary-8);
+  --color-9: var(--secondary-9);
+  --color-10: var(--secondary-10);
+  --color-11: var(--secondary-11);
+  --color-12: var(--secondary-12);
+}
 [data-color="tertiary"] {
   --color: var(--tertiary);
+}
+
+[data-color="tertiary"] {
+  --color-1: var(--tertiary-1);
+  --color-2: var(--tertiary-2);
+  --color-3: var(--tertiary-3);
+  --color-4: var(--tertiary-4);
+  --color-5: var(--tertiary-5);
+  --color-6: var(--tertiary-6);
+  --color-7: var(--tertiary-7);
+  --color-8: var(--tertiary-8);
+  --color-9: var(--tertiary-9);
+  --color-10: var(--tertiary-10);
+  --color-11: var(--tertiary-11);
+  --color-12: var(--tertiary-12);
 }
 [data-color="success"] {
   --color: var(--success);
 }
-[data-color="danger"] {
+
+[data-color="success"] {
+  --color-1: var(--success-1);
+  --color-2: var(--success-2);
+  --color-3: var(--success-3);
+  --color-4: var(--success-4);
+  --color-5: var(--success-5);
+  --color-6: var(--success-6);
+  --color-7: var(--success-7);
+  --color-8: var(--success-8);
+  --color-9: var(--success-9);
+  --color-10: var(--success-10);
+  --color-11: var(--success-11);
+  --color-12: var(--success-12);
+}
+[data-color="danger"],
+[data-color="error"] {
   --color: var(--danger);
+}
+
+[data-color="danger"],
+[data-color="error"] {
+  --color-1: var(--danger-1);
+  --color-2: var(--danger-2);
+  --color-3: var(--danger-3);
+  --color-4: var(--danger-4);
+  --color-5: var(--danger-5);
+  --color-6: var(--danger-6);
+  --color-7: var(--danger-7);
+  --color-8: var(--danger-8);
+  --color-9: var(--danger-9);
+  --color-10: var(--danger-10);
+  --color-11: var(--danger-11);
+  --color-12: var(--danger-12);
 }
 [data-color="warning"] {
   --color: var(--warning);
 }
+
+[data-color="warning"] {
+  --color-1: var(--warning-1);
+  --color-2: var(--warning-2);
+  --color-3: var(--warning-3);
+  --color-4: var(--warning-4);
+  --color-5: var(--warning-5);
+  --color-6: var(--warning-6);
+  --color-7: var(--warning-7);
+  --color-8: var(--warning-8);
+  --color-9: var(--warning-9);
+  --color-10: var(--warning-10);
+  --color-11: var(--warning-11);
+  --color-12: var(--warning-12);
+}
 [data-color="info"] {
   --color: var(--info);
 }
-[data-color="red"] {
-  --color: var(--red);
-}
-[data-color="orange"] {
-  --color: var(--orange);
-}
-[data-color="yellow"] {
-  --color: var(--yellow);
-}
-[data-color="green"] {
-  --color: var(--green);
-}
-[data-color="blue"] {
-  --color: var(--blue);
-}
-[data-color="purple"] {
-  --color: var(--purple);
+
+[data-color="info"] {
+  --color-1: var(--info-1);
+  --color-2: var(--info-2);
+  --color-3: var(--info-3);
+  --color-4: var(--info-4);
+  --color-5: var(--info-5);
+  --color-6: var(--info-6);
+  --color-7: var(--info-7);
+  --color-8: var(--info-8);
+  --color-9: var(--info-9);
+  --color-10: var(--info-10);
+  --color-11: var(--info-11);
+  --color-12: var(--info-12);
 }
 [data-color="gray"] {
   --color: var(--gray);
 }
-[data-color="maroon"] {
-  --color: var(--maroon);
-}
-[data-color="cyan"] {
-  --color: var(--cyan);
-}
-[data-color="olive"] {
-  --color: var(--olive);
-}
-[data-color="teal"] {
-  --color: var(--teal);
-}
-[data-color="navy"] {
-  --color: var(--navy);
-}
-[data-color="lime"] {
-  --color: var(--lime);
-}
-[data-color="magenta"] {
-  --color: var(--magenta);
-}
-[data-color="white"] {
-  --color: var(--white);
+
+[data-color="gray"] {
+  --color-1: var(--gray-1);
+  --color-2: var(--gray-2);
+  --color-3: var(--gray-3);
+  --color-4: var(--gray-4);
+  --color-5: var(--gray-5);
+  --color-6: var(--gray-6);
+  --color-7: var(--gray-7);
+  --color-8: var(--gray-8);
+  --color-9: var(--gray-9);
+  --color-10: var(--gray-10);
+  --color-11: var(--gray-11);
+  --color-12: var(--gray-12);
 }

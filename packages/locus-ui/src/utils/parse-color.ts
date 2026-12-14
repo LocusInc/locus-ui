@@ -27,10 +27,15 @@ export function parseColor(value: string): string {
 
   // rgb(r, g, b) or rgb(r g b)
   const rgbMatch = trimmed.match(
-    /^rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/,
+    /^rgba?\(\s*(\d{1,3}(?:\.\d+)?%?)\s*[,\s]\s*(\d{1,3}(?:\.\d+)?%?)\s*[,\s]\s*(\d{1,3}(?:\.\d+)?%?)\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/,
   );
   if (rgbMatch) {
-    return `${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}`;
+    return rgbMatch
+      .slice(1)
+      .map((channel) =>
+        channel.endsWith("%") ? (Number.parseFloat(channel) / 100) * 255 : channel,
+      )
+      .join(", ");
   }
 
   // Already raw "r, g, b" or unknown — return as-is
