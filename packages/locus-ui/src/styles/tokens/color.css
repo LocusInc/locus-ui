@@ -156,13 +156,11 @@
   --color-11: var(--success-11);
   --color-12: var(--success-12);
 }
-[data-color="danger"],
-[data-color="error"] {
+[data-color="danger"] {
   --color: var(--danger);
 }
 
-[data-color="danger"],
-[data-color="error"] {
+[data-color="danger"] {
   --color-1: var(--danger-1);
   --color-2: var(--danger-2);
   --color-3: var(--danger-3);

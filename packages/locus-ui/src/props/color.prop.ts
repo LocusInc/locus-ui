@@ -2,7 +2,7 @@ import { ThemeColors } from "../components/theme/theme-colors";
 import { parseColor } from "../utils/parse-color";
 import { GetPropDefTypes, PropDef } from "./prop-def";
 
-const Colors = [...ThemeColors, "error"] as const;
+const Colors = ThemeColors;
 
 const ColorPropDef = {
   /**
