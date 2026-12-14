@@ -159,7 +159,9 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) return;
+    if (disabled) {
+      return;
+    }
 
     switch (event.key) {
       case "Enter":

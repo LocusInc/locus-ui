@@ -112,7 +112,9 @@ function CopyCodeButton({ code }: { code: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   useEffect(() => {
-    if (status === "idle") return;
+    if (status === "idle") {
+      return;
+    }
     const timer = setTimeout(() => setStatus("idle"), 2000);
     return () => clearTimeout(timer);
   }, [status]);

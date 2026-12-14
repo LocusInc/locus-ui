@@ -60,12 +60,16 @@ const AccordionItem: FC<AccordionItemProps> = (props) => {
   }, [validChildren]);
 
   useEffect(() => {
-    if (!value) return;
+    if (!value) {
+      return;
+    }
 
     return () => {
       const values = context.itemValues.current;
       const index = values.indexOf(value);
-      if (index > -1) values.splice(index, 1);
+      if (index > -1) {
+        values.splice(index, 1);
+      }
     };
   }, [value]);
 

@@ -27,7 +27,9 @@ const Theme = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const context = useContext(ThemeContext);
   const isRoot = context === undefined;
 
-  if (isRoot) return <ThemeRoot {...props} ref={ref} />;
+  if (isRoot) {
+    return <ThemeRoot {...props} ref={ref} />;
+  }
 
   return <ThemeSub {...props} ref={ref} />;
 });

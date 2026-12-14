@@ -19,7 +19,9 @@ export function useControllableState<T>({
 
   const set = React.useCallback(
     (value: T) => {
-      if (!isControlled) setState(value);
+      if (!isControlled) {
+        setState(value);
+      }
       onChange?.(value);
     },
     [isControlled, onChange],

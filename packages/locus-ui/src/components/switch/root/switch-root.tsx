@@ -166,7 +166,9 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
   );
 
   const handleClick = () => {
-    if (disabled || readonly) return;
+    if (disabled || readonly) {
+      return;
+    }
     setValue(!value);
   };
 

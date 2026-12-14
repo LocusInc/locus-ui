@@ -29,13 +29,17 @@ export const TableOfContents = () => {
 
   useLayoutEffect(() => {
     const links = linksRef.current;
-    if (!links) return;
+    if (!links) {
+      return;
+    }
 
     const updateIndicator = () => {
       const activeLink = links.querySelector<HTMLAnchorElement>(
         '[aria-current="location"]',
       );
-      if (!activeLink) return;
+      if (!activeLink) {
+        return;
+      }
 
       const next = {
         top: activeLink.offsetTop,
@@ -76,14 +80,18 @@ export const TableOfContents = () => {
   }, [pathname]);
 
   useEffect(() => {
-    if (headings.length === 0) return;
+    if (headings.length === 0) {
+      return;
+    }
 
     const handleScroll = () => {
       let currentId = headings[0]?.id ?? "";
 
       for (const { id } of headings) {
         const el = document.getElementById(id);
-        if (!el) continue;
+        if (!el) {
+          continue;
+        }
         if (el.getBoundingClientRect().top <= 20) {
           currentId = id;
         } else {
@@ -115,7 +123,9 @@ export const TableOfContents = () => {
     setActiveId(id);
   };
 
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <nav aria-label="On this page" className="w-full min-w-0">

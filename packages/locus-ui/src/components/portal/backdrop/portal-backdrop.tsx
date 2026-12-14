@@ -26,7 +26,9 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
     );
 
     const container = context.open && globalThis?.document?.body;
-    if (!container) return null;
+    if (!container) {
+      return null;
+    }
 
     return ReactDOM.createPortal(
       <div

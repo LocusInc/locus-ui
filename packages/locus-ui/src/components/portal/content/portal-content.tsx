@@ -84,7 +84,9 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     );
 
     useEffect(() => {
-      if (!portalContext.open) return;
+      if (!portalContext.open) {
+        return;
+      }
 
       function onKeyDown(e: KeyboardEvent) {
         if (e.key === "Escape") {
@@ -101,7 +103,9 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     // Click outside listener for anchored portals
     useEffect(() => {
-      if (!portalContext.open || !anchored) return;
+      if (!portalContext.open || !anchored) {
+        return;
+      }
 
       function onClickOutside(e: MouseEvent) {
         const target = e.target as Node;
@@ -158,7 +162,10 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     const container =
       portalContext.open && mounted && globalThis?.document?.body;
-    if (!container) return null;
+
+    if (!container) {
+      return null;
+    }
 
     // Build style for anchored positioning
     const combinedStyle: CSSProperties = {

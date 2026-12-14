@@ -119,7 +119,9 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
 
     const handleMouseEnter = useCallback(
       (event: MouseEvent<HTMLElement>) => {
-        if (!disabled) context.setHighlightedId(id);
+        if (!disabled) {
+          context.setHighlightedId(id);
+        }
         onMouseEnter?.(event);
       },
       [context, disabled, id, onMouseEnter],
@@ -127,7 +129,9 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
 
     const handleMouseLeave = useCallback(
       (event: MouseEvent<HTMLElement>) => {
-        if (context.highlightedId === id) context.setHighlightedId(null);
+        if (context.highlightedId === id) {
+          context.setHighlightedId(null);
+        }
         onMouseLeave?.(event);
       },
       [context, id, onMouseLeave],
@@ -154,7 +158,9 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
 
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLElement>) => {
-        if (disabled) return;
+        if (disabled) {
+          return;
+        }
 
         if (
           !isDropdownTrigger &&

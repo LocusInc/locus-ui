@@ -160,7 +160,9 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
   );
 
   const handleClick = () => {
-    if (disabled || readonly) return;
+    if (disabled || readonly) {
+      return;
+    }
     setValue(!value);
   };
 

@@ -38,17 +38,23 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
 
     // Register item value
     React.useEffect(() => {
-      if (!value) return;
+      if (!value) {
+        return;
+      }
 
       if (!disabled) {
         const values = context.itemValues.current;
-        if (!values.includes(value)) values.push(value);
+        if (!values.includes(value)) {
+          values.push(value);
+        }
       }
 
       return () => {
         const values = context.itemValues.current;
         const index = values.indexOf(value);
-        if (index > -1) values.splice(index, 1);
+        if (index > -1) {
+          values.splice(index, 1);
+        }
       };
     }, [value, disabled]);
 
@@ -68,7 +74,9 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
     };
 
     const handleMouseEnter = () => {
-      if (!disabled) context.setHighlightedIndex(itemIndex);
+      if (!disabled) {
+        context.setHighlightedIndex(itemIndex);
+      }
     };
 
     return (

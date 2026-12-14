@@ -39,7 +39,9 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
 
     // Handle click outside
     React.useEffect(() => {
-      if (!context.open) return;
+      if (!context.open) {
+        return;
+      }
 
       const handleClickOutside = (event: MouseEvent) => {
         const target = event.target as Node;
@@ -60,7 +62,9 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
 
     // Handle keyboard navigation
     React.useEffect(() => {
-      if (!context.open) return;
+      if (!context.open) {
+        return;
+      }
 
       const handleKeyDown = (event: KeyboardEvent) => {
         const items = context.itemValues.current;
@@ -99,7 +103,9 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
               if (selectedValue) {
                 context.onValueChange(selectedValue);
                 const displayText = children;
-                if (displayText) context.setDisplayValue(displayText);
+                if (displayText) {
+                  context.setDisplayValue(displayText);
+                }
                 context.onOpenChange(false);
               }
             }

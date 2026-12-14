@@ -71,7 +71,9 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     );
 
     useEffect(() => {
-      if (!context.open) return;
+      if (!context.open) {
+        return;
+      }
 
       const handleClickOutside = (event: MouseEvent) => {
         const target = event.target as Node;
@@ -101,7 +103,9 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     const moveHighlight = useCallback(
       (direction: 1 | -1) => {
         const items = context.itemsRef.current.filter((item) => !item.disabled);
-        if (!items.length) return;
+        if (!items.length) {
+          return;
+        }
 
         const currentEnabledIndex = context.highlightedId
           ? items.findIndex((item) => item.id === context.highlightedId)

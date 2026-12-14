@@ -113,7 +113,9 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
   }, []);
 
   useEffect(() => {
-    if (!open) setHighlightedId(null);
+    if (!open) {
+      setHighlightedId(null);
+    }
   }, [open]);
 
   const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {

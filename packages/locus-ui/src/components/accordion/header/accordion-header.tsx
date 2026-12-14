@@ -32,7 +32,9 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
     : context.value === value;
 
   const handleClick = () => {
-    if (!value) return;
+    if (!value) {
+      return;
+    }
 
     if (context.multiple) {
       const current = (context.value as string[]) ?? [];

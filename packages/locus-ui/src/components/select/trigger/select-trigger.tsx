@@ -48,7 +48,9 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
     };
 
     const handleKeyDown = (event: React.KeyboardEvent) => {
-      if (disabled) return;
+      if (disabled) {
+        return;
+      }
 
       switch (event.key) {
         case "Enter":

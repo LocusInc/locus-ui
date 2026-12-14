@@ -82,7 +82,9 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
 
         switch (event.key) {
           case "Tab": {
-            if (!context.open || event.shiftKey) break;
+            if (!context.open || event.shiftKey) {
+              break;
+            }
 
             const firstItem = context.itemsRef.current.find(
               (item) => !item.disabled,
@@ -119,7 +121,9 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     const handleMouseEnter = useCallback(
       (event: MouseEvent<HTMLElement>) => {
         context.triggerRef.current = event.currentTarget;
-        if (isNested) context.onOpenChange(true);
+        if (isNested) {
+          context.onOpenChange(true);
+        }
         onMouseEnter?.(event as MouseEvent<HTMLButtonElement>);
       },
       [context, isNested, onMouseEnter],

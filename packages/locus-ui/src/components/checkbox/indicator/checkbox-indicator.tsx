@@ -49,7 +49,9 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
   const indicatorVariant = variant || contextVariant;
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>) => {
-    if (disabled || readonly) return;
+    if (disabled || readonly) {
+      return;
+    }
 
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
