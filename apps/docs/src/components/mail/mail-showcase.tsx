@@ -80,7 +80,7 @@ export function MailShowcase() {
             Welcome, {name || "friend"}.
           </Text>
           <Text color={textColor} mt="4">
-            A new idea starts here. We're glad you're building with us.
+            A new idea starts here. We&apos;re glad you&apos;re building with us.
           </Text>
           <Box
             mt="6"

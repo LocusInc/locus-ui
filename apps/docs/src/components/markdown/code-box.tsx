@@ -187,7 +187,7 @@ function escapeHtml(text: string): string {
 function splitHighlightedLines(html: string): string[] {
   const raw = html.split("\n");
   const result: string[] = [];
-  let openTags: string[] = [];
+  const openTags: string[] = [];
 
   for (const line of raw) {
     const prefix = openTags.join("");

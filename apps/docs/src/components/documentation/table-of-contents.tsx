@@ -60,23 +60,26 @@ export const TableOfContents = () => {
   }, [activeId, headings]);
 
   useEffect(() => {
-    const content = document.querySelector("[data-docs-content]");
-    if (!content) return;
+    const frame = requestAnimationFrame(() => {
+      const content = document.querySelector("[data-docs-content]");
+      const elements = content?.querySelectorAll("h1, h2, h3") ?? [];
+      const items: TocItem[] = Array.from(elements).map((el) => {
+        if (!el.id) {
+          el.id = slugify(el.textContent ?? "");
+        }
 
-    const elements = content.querySelectorAll("h1, h2, h3");
-    const items: TocItem[] = Array.from(elements).map((el) => {
-      if (!el.id) {
-        el.id = slugify(el.textContent ?? "");
-      }
-      return {
-        id: el.id,
-        text: el.textContent ?? "",
-        level: Number(el.tagName[1]),
-      };
+        return {
+          id: el.id,
+          text: el.textContent ?? "",
+          level: Number(el.tagName[1]),
+        };
+      });
+
+      setHeadings(items);
+      setActiveId("");
     });
 
-    setHeadings(items);
-    setActiveId("");
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   useEffect(() => {

@@ -73,8 +73,9 @@ export function getComponentProps<
       }
 
       if (prop.dataAttr) {
-        if (value) dataAttrs[`data-${prop.dataAttr}`] = value;
-        else if (prop.default !== undefined) {
+        if (value) {
+          dataAttrs[`data-${prop.dataAttr}`] = value;
+        } else if (prop.default !== undefined) {
           dataAttrs[`data-${prop.dataAttr}`] = prop.default;
         }
       }
@@ -127,7 +128,9 @@ export function getComponentProps<
             dataAttrs[`data-${prop.dataAttr}${usedBreakpoint}`] = propValue;
           }
         } else if (prop.dataAttr && prop.default) {
-          if (!breakpoint) extractedProps[key] = prop.default;
+          if (!breakpoint) {
+            extractedProps[key] = prop.default;
+          }
           if (prop.dataAttr) {
             dataAttrs[`data-${prop.dataAttr}${usedBreakpoint}`] = prop.default;
           }
@@ -150,7 +153,9 @@ export function getComponentProps<
       if ("dataAttr" in prop && prop.dataAttr) {
         dataAttrs[`data-${prop.dataAttr}`] = "";
       }
-    } else applyValue(value);
+    } else {
+      applyValue(value);
+    }
   }
 
   const componentProps = {

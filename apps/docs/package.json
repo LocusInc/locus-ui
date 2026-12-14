@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "npm run build --prefix ../../packages/locus-ui && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@locus-ui/components": "*",

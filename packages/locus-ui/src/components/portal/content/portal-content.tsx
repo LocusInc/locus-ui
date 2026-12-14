@@ -140,7 +140,9 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     // Resolve theme color overrides as inline styles
     const colorStyle = useMemo(() => {
-      if (!themeContext) return {};
+      if (!themeContext) {
+        return {};
+      }
       const appearance =
         themeContext.appearance === "inherit"
           ? "light"
