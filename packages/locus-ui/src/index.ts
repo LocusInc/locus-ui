@@ -29,6 +29,7 @@ export type {
   ThemeColorConfig,
   ThemeRadius,
   ThemeRoundness,
+  ThemeShadow,
   ThemeSpacing,
 } from "./components";
 

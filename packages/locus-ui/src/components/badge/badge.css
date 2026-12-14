@@ -1,4 +1,5 @@
 .badge[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --badge-surface: var(--primary-6);
   --badge-outline: var(--primary-8);
   --badge-accent: var(--primary-9);

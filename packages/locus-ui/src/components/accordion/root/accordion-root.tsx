@@ -6,8 +6,10 @@ import {
   ColorProp,
   ColorPropDef,
   BlurPropDefs,
+  ShadowPropDefs,
   OpacityPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityProps,
   SizeProp,
   SizePropDef,
@@ -26,7 +28,7 @@ import {
 } from "./accordion-root.props";
 
 interface AllAccordionRootProps
-  extends AccordionRootInternalProps, ColorProp, BlurProps, OpacityProps, SizeProp {
+  extends AccordionRootInternalProps, ColorProp, BlurProps, ShadowProps, OpacityProps, SizeProp {
   /** @deprecated Use opacity instead. Opacity is 100 minus transparency. */
   transparency?: number;
 }
@@ -53,6 +55,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     variant,
     color,
     blur,
+    shadow,
     opacity,
     multiple,
     size,
@@ -66,6 +69,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     { ...rootProps, opacity: fillOpacity },
     AccordionRootPropsDefs,
     BlurPropDefs,
+    ShadowPropDefs,
     OpacityPropDefs,
     ColorPropDef,
     SizePropDef,

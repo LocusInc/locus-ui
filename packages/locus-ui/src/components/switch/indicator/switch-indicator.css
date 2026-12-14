@@ -84,7 +84,6 @@
   &[data-variant="solid"] {
     outline: none;
     background-color: rgb(222, 222, 222);
-    box-shadow: var(--shadow-md);
 
     &::before {
       background-color: rgba(var(--switch-color));

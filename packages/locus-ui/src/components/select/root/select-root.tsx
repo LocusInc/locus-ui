@@ -19,8 +19,10 @@ import {
   MarginPropDefs,
   MarginProps,
   BlurPropDefs,
+  ShadowPropDefs,
   OpacityPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityProps,
   RadiusPropDefs,
   RadiusProps,
@@ -50,6 +52,7 @@ interface AllSelectRootProps
     ColorProp,
     MarginProps,
     BlurProps,
+    ShadowProps,
     OpacityProps,
     RadiusProps {}
 
@@ -98,11 +101,13 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     {
       ...props,
       blur: triggerProps?.blur ?? props.blur,
+      shadow: triggerProps?.shadow ?? props.shadow,
     },
     SelectRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
     BlurPropDefs,
+    ShadowPropDefs,
     OpacityPropDefs,
     RadiusPropDefs,
     RoundnessPropDef
@@ -135,6 +140,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
       ariaProps,
       color,
       blur: props.blur,
+      shadow: props.shadow,
       opacity,
       open,
       value,
@@ -163,6 +169,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
       ariaProps,
       color,
       props.blur,
+      props.shadow,
       opacity,
       open,
       value,

@@ -13,7 +13,9 @@ import {
   AlignProp,
   AlignPropDef,
   BlurPropDefs,
+  ShadowPropDefs,
   BlurProps,
+  ShadowProps,
   ColorProp,
   ColorPropDef,
   MarginPropDefs,
@@ -45,6 +47,7 @@ interface AllSwitchRootProps
     SwitchRootInternalProps,
     AlignProp,
     BlurProps,
+    ShadowProps,
     ColorProp,
     MarginProps,
     SizeProp {}
@@ -88,6 +91,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
     MarginPropDefs,
     SizePropDef,
     BlurPropDefs,
+    ShadowPropDefs,
     ColorPropDef,
   );
 

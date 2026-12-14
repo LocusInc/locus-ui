@@ -1,4 +1,5 @@
 .panel[data-variant] {
+  box-shadow: var(--lcs-shadow, var(--theme-shadow, var(--lcs-shadow-md)));
   --panel-fill: var(--gray-3);
   --panel-outline: var(--gray-8);
   --panel-alpha: 1;

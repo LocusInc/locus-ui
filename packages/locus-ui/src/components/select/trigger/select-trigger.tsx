@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import * as React from "react";
-import { BlurProps, RadiusProps, RoundnessProp } from "../../../props";
+import { BlurProps, ShadowProps, RadiusProps, RoundnessProp } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { useSelectContext } from "../select-context";
 import { useComposedRefs } from "../utils/user-composed-refs";
@@ -14,7 +14,7 @@ import {
 } from "./select-trigger.props";
 
 interface AllSelectTriggerProps
-  extends SelectTriggerInternalProps, BlurProps, RadiusProps, RoundnessProp {}
+  extends SelectTriggerInternalProps, BlurProps, ShadowProps, RadiusProps, RoundnessProp {}
 
 type SelectTriggerProps = AllSelectTriggerProps &
   Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {

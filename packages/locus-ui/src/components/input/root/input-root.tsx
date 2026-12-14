@@ -16,8 +16,10 @@ import {
   MarginPropDefs,
   MarginProps,
   BlurPropDefs,
+  ShadowPropDefs,
   OpacityPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
@@ -35,6 +37,7 @@ type InputRootProps = InputRootInternalProps &
   ColorProp &
   MarginProps &
   BlurProps &
+  ShadowProps &
   OpacityProps &
   PaddingProps &
   RadiusProps &
@@ -57,6 +60,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     dataAttrs,
     color,
     blur,
+    shadow,
     opacity,
     variant = "outlined",
     size,
@@ -75,6 +79,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     ColorPropDef,
     MarginPropDefs,
     BlurPropDefs,
+    ShadowPropDefs,
     OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,

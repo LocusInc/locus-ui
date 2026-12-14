@@ -5,7 +5,9 @@ import * as React from "react";
 import {
   ColorPropDef,
   BlurPropDefs,
+  ShadowPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityPropDefs,
   RadiusProps,
   SpacingProp,
@@ -18,7 +20,7 @@ import { SelectViewport } from "../viewport/select-viewport";
 import { SelectContentInternalProps } from "./select-content.props";
 
 interface AllSelectContentProps
-  extends SelectContentInternalProps, BlurProps, RadiusProps, SpacingProp {}
+  extends SelectContentInternalProps, BlurProps, ShadowProps, RadiusProps, SpacingProp {}
 
 type SelectContentProps = AllSelectContentProps &
   Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
@@ -37,6 +39,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
       align = "center",
       color,
       blur,
+      shadow,
       opacity,
       dataAttrs,
       style,
@@ -46,10 +49,12 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         ...props,
         color: context.color,
         blur: props.blur ?? context.blur,
+        shadow: props.shadow ?? context.shadow,
         opacity: context.opacity,
       },
       ColorPropDef,
       BlurPropDefs,
+      ShadowPropDefs,
       OpacityPropDefs,
     );
 

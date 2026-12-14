@@ -6,6 +6,7 @@ export type {
   ThemeAppearance,
   ThemeRadius,
   ThemeRoundness,
+  ThemeShadow,
   ThemeSpacing,
 } from "./theme-context";
 export { ThemeControl } from "./theme-control";

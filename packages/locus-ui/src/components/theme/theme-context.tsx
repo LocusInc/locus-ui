@@ -7,6 +7,7 @@ import { ThemePropsDefs } from "./theme.props";
 export type ThemeAppearance = (typeof ThemePropsDefs.appearance.values)[number];
 export type ThemeRadius = (typeof ThemePropsDefs.radius.values)[number];
 export type ThemeRoundness = (typeof ThemePropsDefs.roundness.values)[number];
+export type ThemeShadow = (typeof ThemePropsDefs.shadow.values)[number];
 export type ThemeSpacing = (typeof ThemePropsDefs.spacing.values)[number];
 export type ThemeColor = ThemeColors["primary"];
 
@@ -20,6 +21,7 @@ interface ThemeChangeHandlers {
   onTertiaryChange?: (tertiary: ThemeColor) => void;
   onGrayChange?: (gray: string) => void;
   onMixChange?: (mix: number) => void;
+  onShadowChange?: (shadow: ThemeShadow) => void;
   onBlurChange?: (blur: number) => void;
   onTransparencyChange?: (transparency: number) => void;
 }
@@ -30,6 +32,7 @@ interface ThemeContextValue
       ThemeColors,
       "primary" | "secondary" | "tertiary" | "gray" | "mix" | "transparency"
     > {
+  shadow: ThemeShadow;
   blur: number;
   appearance: ThemeAppearance;
   radius: ThemeRadius;

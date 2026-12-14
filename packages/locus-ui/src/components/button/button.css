@@ -1,4 +1,5 @@
 .button[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --button-rest: var(--primary-4);
   --button-hover: var(--primary-5);
   --button-active: var(--primary-6);

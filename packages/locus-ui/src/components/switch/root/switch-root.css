@@ -36,6 +36,7 @@
 
   /* Container */
   .switch-container {
+    box-shadow: var(--lcs-shadow, none);
     backdrop-filter: var(--blur, none);
     display: flex;
     overflow: hidden;

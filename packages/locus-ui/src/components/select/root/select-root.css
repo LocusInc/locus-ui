@@ -34,9 +34,6 @@
     padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
   }
 
-  &[data-state="open"] {
-    box-shadow: var(--shadow-md);
-  }
 
   &:has(.select-trigger[data-state="open"]) {
     border-bottom-left-radius: 0 !important;

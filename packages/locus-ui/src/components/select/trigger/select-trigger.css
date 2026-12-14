@@ -36,6 +36,7 @@
 
 .select-root[data-variant][data-state],
 button.select-trigger[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --select-fill: transparent;
   --select-alpha: 0.95;
 

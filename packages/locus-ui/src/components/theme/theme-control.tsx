@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { shadows } from "../../props/shadow.prop";
 import { parseColor } from "../../utils/parse-color";
 import { Box } from "../box";
 import { Button } from "../button";
@@ -49,6 +50,8 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
     onTransparencyChange,
     blur,
     onBlurChange,
+    shadow,
+    onShadowChange,
   } = useTheme();
 
   const [visible, setVisible] = useState(false);
@@ -284,6 +287,25 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
               <Separator />
 
               <Flex direction="column" gap="2">
+                <Text>Shadow</Text>
+
+                <Flex gap="2" wrap="wrap" role="group" aria-label="Shadow">
+                  {shadows.map((level) => (
+                    <Button
+                      key={level}
+                      variant={shadow === level ? "solid" : "outlined"}
+                      aria-pressed={shadow === level}
+                      onClick={() => onShadowChange?.(level)}
+                    >
+                      {level === "none" ? "None" : level.toUpperCase()}
+                    </Button>
+                  ))}
+                </Flex>
+              </Flex>
+
+              <Separator />
+
+              <Flex direction="column" gap="2">
                 <Text>Spacing</Text>
 
                 <Flex gap="2" wrap="wrap">
@@ -295,6 +317,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                       <Panel
                         px="4"
                         color={space === spacing ? "primary" : undefined}
+                        shadow="none"
                         spacing={space}
                         variant="outlined"
                       >

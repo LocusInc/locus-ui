@@ -16,8 +16,10 @@ import {
   MarginPropDefs,
   MarginProps,
   BlurPropDefs,
+  ShadowPropDefs,
   OpacityPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityProps,
   SizeProp,
   SizePropDef,
@@ -48,6 +50,7 @@ interface AllCheckboxRootProps
     ColorProp,
     MarginProps,
     BlurProps,
+    ShadowProps,
     OpacityProps,
     SizeProp {}
 
@@ -91,6 +94,7 @@ const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
     AlignPropDef,
     MarginPropDefs,
     BlurPropDefs,
+    ShadowPropDefs,
     OpacityPropDefs,
     SizePropDef,
   );

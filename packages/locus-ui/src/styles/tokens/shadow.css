@@ -1,0 +1,41 @@
+:root {
+  --lcs-shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.36));
+  --lcs-shadow-none: none;
+  --lcs-shadow-xs: 0 1px 2px var(--lcs-shadow-color);
+  --lcs-shadow-sm: 0 2px 4px -1px var(--lcs-shadow-color);
+  --lcs-shadow-md: 0 4px 6px -1px var(--lcs-shadow-color),
+    0 2px 4px -2px var(--lcs-shadow-color);
+  --lcs-shadow-lg: 0 10px 15px -3px var(--lcs-shadow-color),
+    0 4px 6px -4px var(--lcs-shadow-color);
+  --lcs-shadow-xl: 0 20px 25px -5px var(--lcs-shadow-color),
+    0 8px 10px -6px var(--lcs-shadow-color);
+}
+
+/* A component override stays local even when surfaces are nested. */
+[data-shadow="theme"] {
+  --lcs-shadow: initial;
+}
+
+[data-shadow="none"] {
+  --lcs-shadow: none;
+}
+
+[data-shadow="xs"] {
+  --lcs-shadow: var(--lcs-shadow-xs);
+}
+
+[data-shadow="sm"] {
+  --lcs-shadow: var(--lcs-shadow-sm);
+}
+
+[data-shadow="md"] {
+  --lcs-shadow: var(--lcs-shadow-md);
+}
+
+[data-shadow="lg"] {
+  --lcs-shadow: var(--lcs-shadow-lg);
+}
+
+[data-shadow="xl"] {
+  --lcs-shadow: var(--lcs-shadow-xl);
+}

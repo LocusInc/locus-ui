@@ -20,6 +20,7 @@
 }
 
 .input[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --input-surface: var(--gray-4);
   --input-muted: var(--gray-5);
   --input-outline: var(--gray-8);

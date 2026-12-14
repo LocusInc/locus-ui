@@ -7,8 +7,10 @@ import {
   ColorPropDef,
   MarginProps,
   BlurPropDefs,
+  ShadowPropDefs,
   OpacityPropDefs,
   BlurProps,
+  ShadowProps,
   OpacityProps,
   SizeProp,
 } from "../../../props";
@@ -20,7 +22,7 @@ import {
 } from "./tooltip-content.props";
 
 interface AllTooltipContentProps
-  extends TooltipContentInternalProps, ColorProp, MarginProps, BlurProps, OpacityProps, SizeProp {}
+  extends TooltipContentInternalProps, ColorProp, MarginProps, BlurProps, ShadowProps, OpacityProps, SizeProp {}
 
 /**
  * A TooltipContent.
@@ -30,12 +32,13 @@ type TooltipContentProps = AllTooltipContentProps &
 
 const TooltipContent: FC<TooltipContentProps> = (props) => {
   const context = useContext(TooltipContext);
-  const { variant, color, blur, opacity, style, className, dataAttrs, ...rest } =
+  const { variant, color, blur, shadow, opacity, style, className, dataAttrs, ...rest } =
     getComponentProps(
       props,
       TooltipContentPropsDefs,
       ColorPropDef,
       BlurPropDefs,
+      ShadowPropDefs,
       OpacityPropDefs,
     );
 

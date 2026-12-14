@@ -14,7 +14,7 @@
   padding: calc(4px * var(--lcs-spacing, 1));
   border: 1px solid transparent;
   border-radius: min(var(--lcs-radius), 16px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--lcs-shadow, var(--theme-shadow, var(--lcs-shadow-md)));
   backdrop-filter: var(--surface-blur);
   outline: none;
   background-color: rgb(from var(--dropdown-fill) r g b / var(--dropdown-opacity));

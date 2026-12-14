@@ -1,4 +1,5 @@
 .checkbox-indicator[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --checkbox-hover: var(--primary-5);
   --checkbox-active: var(--primary-6);
   --checkbox-accent: var(--primary-9);

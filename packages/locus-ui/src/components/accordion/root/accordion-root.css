@@ -1,4 +1,5 @@
 .accordion-root[data-variant] {
+  box-shadow: var(--lcs-shadow, none);
   --accordion-surface: var(--gray-3);
   --accordion-rest: var(--gray-4);
   --accordion-hover: var(--primary-5);

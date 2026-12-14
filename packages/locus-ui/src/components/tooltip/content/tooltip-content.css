@@ -1,4 +1,5 @@
 .tooltip-content[data-variant] {
+  box-shadow: var(--lcs-shadow, var(--theme-shadow, var(--lcs-shadow-md)));
   --tooltip-arrow-size: 12px;
   --tooltip-surface: var(--gray-3);
   --tooltip-outline: var(--gray-8);

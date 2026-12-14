@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
+import type { ShadowProps } from "../../props";
 import { LabelPosition } from "./label/select-label.props";
 import { SelectTriggerVariant } from "./trigger/select-trigger.props";
 
-export interface SelectContextValue {
+export interface SelectContextValue extends ShadowProps {
   ariaProps: React.AriaAttributes;
   color?: string;
   blur?: number;

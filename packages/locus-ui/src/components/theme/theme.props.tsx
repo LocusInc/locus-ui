@@ -1,6 +1,7 @@
 import { PropDef } from "../../props";
 import { radii } from "../../props/radius.prop";
 import { roundness } from "../../props/roundness.prop";
+import { shadows } from "../../props/shadow.prop";
 import { spacingValues } from "../../props/spacing.prop";
 
 const appearances = ["inherit", "light", "dark"] as const;
@@ -37,6 +38,12 @@ const ThemePropsDefs = {
   mix: {
     type: "number",
   } satisfies PropDef,
+
+  shadow: {
+    type: "enum",
+    values: shadows,
+    default: "md",
+  } satisfies PropDef<(typeof shadows)[number]>,
 
   blur: {
     type: "number",

@@ -6,7 +6,7 @@
       var(--opacity, calc(var(--select-alpha) * var(--select-theme-opacity)))
   );
   border-radius: min(var(--lcs-radius), 24px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--lcs-shadow, var(--theme-shadow, var(--lcs-shadow-md)));
   backdrop-filter: var(--surface-blur);
   overflow: hidden;
 }

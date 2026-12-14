@@ -22,6 +22,7 @@ export type {
   ThemeColorConfig,
   ThemeRadius,
   ThemeRoundness,
+  ThemeShadow,
   ThemeSpacing,
 } from "./theme";
 export { Tooltip } from "./tooltip";
