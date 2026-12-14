@@ -1,25 +1,27 @@
 "use client";
 
-import { Box, Button, Flex, Input, Text } from "@locus-ui/components";
+import { Box, Button, Flex, Grid, Input, Panel, Separator, Text } from "@locus-ui/components";
 import { useState } from "react";
 
 export function MailShowcase() {
   const [name, setName] = useState("Wally");
+  const [message, setMessage] = useState(
+    "A new idea starts here. We're glad you're building with us.",
+  );
   const [dark, setDark] = useState(true);
   const textColor = dark ? "#f5f5f5" : "#242424";
   const mutedColor = dark ? "#c4c4c8" : "#525252";
 
   return (
-    <Box className="site-demo overflow-hidden">
+    <Panel variant="outlined" opacity={45} radius="lg" className="min-w-0 overflow-hidden">
       <Flex
         p="4"
         gap="4"
         justify="between"
         align="center"
         wrap="wrap"
-        className="border-b border-[rgb(var(--surface-1))]"
       >
-        <Text className="text-sm font-mono">welcome.email.tsx</Text>
+        <Text size="sm" weight="semibold" className="font-mono">welcome.email.tsx</Text>
 
         <Button
           variant="clear"
@@ -50,19 +52,34 @@ export function MailShowcase() {
           </svg>
         </Button>
       </Flex>
-      <Box p="4">
+      <Separator variant="solid" />
+      <Grid
+        p="4"
+        gap="4"
+        className="grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
+      >
         <Input.Root
+          className="w-full"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={60}
         >
-          <Input.Label>Preview firstName</Input.Label>
+          <Input.Label>Name</Input.Label>
         </Input.Root>
-      </Box>
+        <Input.Root
+          className="w-full"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          maxLength={240}
+        >
+          <Input.Label>Message</Input.Label>
+        </Input.Root>
+      </Grid>
       <Box p="4" className="bg-black/10">
         <Box
           p="6"
-          className="mail-example max-w-150"
+          radius="lg"
+          className="mx-auto min-h-65 max-w-150"
           style={{ backgroundColor: dark ? "#242429" : "#faf9f6" }}
         >
           <Text
@@ -75,13 +92,16 @@ export function MailShowcase() {
             as="h2"
             color={textColor}
             mt="6"
-            className="text-3xl font-semibold wrap-break-word"
+            weight="semibold"
+            className="text-3xl wrap-break-word"
           >
             Welcome, {name || "friend"}.
           </Text>
-          <Text color={textColor} mt="4">
-            A new idea starts here. We&apos;re glad you&apos;re building with us.
-          </Text>
+          {message.trim() && (
+            <Text color={textColor} mt="4" className="wrap-anywhere">
+              {message}
+            </Text>
+          )}
           <Box
             mt="6"
             className="border-t pt-4"
@@ -93,11 +113,6 @@ export function MailShowcase() {
           </Box>
         </Box>
       </Box>
-
-      <Text p="4" className="site-muted text-xs">
-        Interactive template illustration. Run the CLI for the full editor, HTML
-        export, and test sending.
-      </Text>
-    </Box>
+    </Panel>
   );
 }

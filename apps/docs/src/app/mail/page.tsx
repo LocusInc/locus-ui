@@ -1,10 +1,12 @@
 import { LocusMailIcon } from "@/components/icons/locus-mail";
 import { TitleLinks } from "@/components/layout/title-links";
 import { MailShowcase } from "@/components/mail/mail-showcase";
-import { CodeBox } from "@/components/markdown/code-box";
+import { FeatureCards } from "@/components/layout/feature-cards";
+import { InstallPanel } from "@/components/layout/install-panel";
 import { Box, Grid, Text } from "@locus-ui/components";
 import type { Metadata } from "next";
-import Link from "next/link";
+import marketing from "@/components/home/marketing.module.css";
+import layoutStyles from "@/components/layout/site-layout.module.css";
 
 export const metadata: Metadata = {
   title: "Locus Mail — React emails",
@@ -14,21 +16,22 @@ export const metadata: Metadata = {
 
 export default function MailPage() {
   return (
-    <Box className="marketing-background">
-      <main className="site-container site-marketing">
-        <Box className="site-hero">
+    <Box className={marketing.background}>
+      <main className={`${layoutStyles.container} pb-20`}>
+        <Box className={marketing.hero}>
           <Grid
             gap="8"
-            className="grid-cols-1 lg:grid-cols-[192px_minmax(0,1fr)] xl:grid-cols-[224px_minmax(0,1fr)] items-start"
+            align="start"
+            className="grid-cols-1 lg:grid-cols-[192px_minmax(0,1fr)] xl:grid-cols-[224px_minmax(0,1fr)]"
           >
             <LocusMailIcon className="hidden lg:block w-full h-auto" />
             <Box className="min-w-0">
-              <Text as="h1" className="site-heading">
+              <Text as="h1" weight="semibold" className={marketing.heading}>
                 A better workflow
                 <br />
                 for your next email.
               </Text>
-              <Text mt="6" className="site-lead">
+              <Text mt="6" className={marketing.lead}>
                 Write React templates, preview with real props, and send through
                 a typed API. Your templates own their HTML and styling. Your
                 transport handles delivery.
@@ -37,52 +40,43 @@ export default function MailPage() {
             </Box>
           </Grid>
         </Box>
-        <Grid gap="8" className="grid-cols-1 lg:grid-cols-2 items-center">
-          <Box>
-            <Text as="h2" className="text-3xl font-semibold">
+        <Grid gap="8" columns={{ initial: "1", md: "2" }} align="center" className="text-left">
+          <Box className="min-w-0">
+            <Text as="h2" weight="semibold" className="text-3xl">
               From component to conversation.
             </Text>
-            <Text mt="4" className="site-muted">
+            <Text mt="4" className="leading-[1.8] opacity-70">
               Give each template sample props, then explore it locally. Edit
               JSON data, switch preview widths, and inspect or export the HTML
               without setting up a separate app.
             </Text>
-            <Box mt="6">
-              <CodeBox title="Install and preview" language="bash">
-                {"npm install @locus-ui/mail\nnpx locus-mail"}
-              </CodeBox>
-            </Box>
+            <InstallPanel command="npm install @locus-ui/mail" />
+            <InstallPanel title="Preview" command="npx locus-mail" />
           </Box>
           <MailShowcase />
         </Grid>
-        <Grid gap="6" className="grid-cols-1 md:grid-cols-3 mt-16">
-          {[
-            [
-              "Write it in React",
-              "Keep email markup in a component and sample props in previewData.",
-              "/docs/mail",
-            ],
-            [
-              "Preview as you build",
-              "Discover templates, edit props, and test desktop and mobile widths locally.",
-              "/docs/mail/preview",
-            ],
-            [
-              "Send with confidence",
-              "Map typed inputs to content and recipients. Use Resend or supply your own transport.",
-              "/docs/mail/sending",
-            ],
-          ].map(([title, description, href]) => (
-            <Link key={href} href={href} className="site-product-card">
-              <Text as="h2" className="text-lg font-semibold">
-                {title} <span aria-hidden="true">↗</span>
-              </Text>
-              <Text mt="4" className="site-muted">
-                {description}
-              </Text>
-            </Link>
-          ))}
-        </Grid>
+        <FeatureCards
+          features={[
+            {
+              title: "Write it in React",
+              description: "Keep email markup in a component and sample props in previewData.",
+              href: "/docs/mail",
+              color: "primary",
+            },
+            {
+              title: "Preview as you build",
+              description: "Discover templates, edit props, and test desktop and mobile widths locally.",
+              href: "/docs/mail/preview",
+              color: "secondary",
+            },
+            {
+              title: "Send with confidence",
+              description: "Map typed inputs to content and recipients. Use Resend or supply your own transport.",
+              href: "/docs/mail/sending",
+              color: "tertiary",
+            },
+          ]}
+        />
       </main>
     </Box>
   );

@@ -2,6 +2,7 @@ import { GitHubIcon } from "@/components/icons/github";
 import { NpmIcon } from "@/components/icons/npm";
 import { Box, Flex, Text } from "@locus-ui/components";
 import Link from "next/link";
+import styles from "./site-layout.module.css";
 
 const links = [
   { label: "GitHub", href: "https://github.com/LocusInc" },
@@ -11,8 +12,8 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 w-full border-t border-[rgb(var(--surface-1))] text-sm text-[rgb(var(--text))]">
-      <Box pt="6" pb="8" className="site-container">
+    <footer className="mt-16 w-full border-t border-(--gray-3) text-sm text-(--gray-12)">
+      <Box pt="6" pb="8" className={styles.container}>
         <Link href="/" className="hover:underline">
           <Text as="span" className="font-semibold">
             Locus

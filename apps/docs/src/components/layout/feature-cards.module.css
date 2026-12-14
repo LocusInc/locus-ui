@@ -1,0 +1,4 @@
+a.featureLink:is(:hover, :focus-visible) > .featurePanel {
+  --opacity: 55%;
+  --panel-outline: var(--color-9, var(--gray-9));
+}

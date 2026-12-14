@@ -1,0 +1,39 @@
+.hero {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.heading {
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.lead {
+  max-width: 640px;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.8;
+  opacity: 0.72;
+}
+
+.background {
+  background:
+    radial-gradient(
+      ellipse 65% 65% at 90% 10%,
+      rgba(112, 72, 156, 0.18),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 70% 65% at 0% 40%,
+      rgba(45, 89, 153, 0.16),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 80% 85%,
+      rgba(85, 65, 133, 0.1),
+      transparent 80%
+    );
+}
+
+.productPanel[data-variant="outlined"]:is(:hover, :focus-within) {
+  --opacity: 55%;
+  --panel-outline: var(--color-9, var(--gray-9));
+}

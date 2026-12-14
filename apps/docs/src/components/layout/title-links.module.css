@@ -1,0 +1,9 @@
+@media (hover: hover) {
+  a.action[data-variant="solid"]:hover {
+    --button-fill: var(--button-accent-hover);
+  }
+
+  a.action[data-variant="muted"]:hover {
+    --button-fill: var(--button-hover);
+  }
+}
