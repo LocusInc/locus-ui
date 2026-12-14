@@ -1,0 +1,696 @@
+"use client";
+
+import {
+  Accordion,
+  Badge,
+  Box,
+  Button,
+  Checkbox,
+  Dropdown,
+  Flex,
+  Grid,
+  Input,
+  Panel,
+  Portal,
+  ProgressBar,
+  Select,
+  Separator,
+  Skeleton,
+  Switch,
+  Text,
+  Tooltip,
+} from "@locus-ui/components";
+import Link from "next/link";
+import { type ComponentProps, type ReactNode, useState } from "react";
+
+const surfaceVariants = ["solid", "outlined", "muted"] as const;
+const controlVariants = [...surfaceVariants, "clear"] as const;
+const selectVariants = ["solid", "outlined", "clear"] as const;
+const shadowLevels = [undefined, "none", "xs", "sm", "md", "lg", "xl"] as const;
+const backdropVariants = ["clear", "shadow", "blurred"] as const;
+const separatorVariants = ["solid", "dashed", "dotted"] as const;
+const skeletonVariants = ["pulse", "shimmer", "solid"] as const;
+const themeColorColumns = [
+  ["Primary", "primary"],
+  ["Gray", "gray"],
+] as const;
+
+type ThemeColorColumn = (typeof themeColorColumns)[number];
+
+function PreviewSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  const slug = title.toLowerCase().replaceAll(" ", "-");
+
+  return (
+    <section id={slug} className="min-w-0 scroll-mt-20">
+      <Text as="h2" mb="2" className="text-xl font-semibold">
+        <Link
+          href={`/docs/components/${slug}`}
+          className="hover:underline focus-visible:underline"
+        >
+          {title}
+        </Link>
+      </Text>
+
+      {children}
+    </section>
+  );
+}
+
+function Variants<T extends string>({
+  values,
+  children,
+}: {
+  values: readonly T[];
+  children: (variant: T) => ReactNode;
+}) {
+  return (
+    <Grid
+      gap="3"
+      className="grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]"
+    >
+      {values.map((variant) => (
+        <Flex key={variant} direction="column" gap="2" className="min-w-0">
+          <Text size="sm" className="capitalize">
+            {variant}
+          </Text>
+          {children(variant)}
+        </Flex>
+      ))}
+    </Grid>
+  );
+}
+
+function RoleSelect({
+  variant,
+  color,
+  ariaLabel,
+}: {
+  variant: (typeof selectVariants)[number];
+  color?: ThemeColorColumn[1];
+  ariaLabel: string;
+}) {
+  return (
+    <Select.Root
+      variant={variant}
+      color={color}
+      aria-label={ariaLabel}
+      placeholder="Choose a role"
+    >
+      <Select.Trigger />
+      <Select.Content>
+        <Select.Group title="Editing">
+          <Select.Item value="owner">Owner</Select.Item>
+          <Select.Item value="editor">Editor</Select.Item>
+        </Select.Group>
+        <Select.Separator />
+        <Select.Item value="viewer">Viewer</Select.Item>
+      </Select.Content>
+    </Select.Root>
+  );
+}
+
+function PortalExample({
+  variant,
+}: {
+  variant: (typeof backdropVariants)[number];
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Portal.Root open={open} onOpenChange={setOpen}>
+      <Portal.Trigger asChild>
+        <Button variant="outlined">Open {variant} backdrop</Button>
+      </Portal.Trigger>
+      <Portal.Backdrop variant={variant} />
+      <Portal.Content position="center">
+        <Panel
+          variant="outlined"
+          p="4"
+          role="dialog"
+          aria-label="Portal preview"
+        >
+          <Flex direction="column" gap="3" align="start">
+            <Text>The {variant} backdrop is open.</Text>
+            <Button
+              variant="solid"
+              className="self-end"
+              onClick={() => setOpen(false)}
+            >
+              Close
+            </Button>
+          </Flex>
+        </Panel>
+      </Portal.Content>
+    </Portal.Root>
+  );
+}
+
+function AccordionPreview({
+  variant,
+}: Pick<ComponentProps<typeof Accordion.Root>, "variant">) {
+  const [expanded, setExpanded] = useState("details");
+
+  return (
+    <Accordion.Root
+      variant={variant}
+      value={expanded}
+      onValueChange={(value) =>
+        setExpanded(typeof value === "string" ? value : "")
+      }
+    >
+      <Accordion.Item value="details">
+        <Accordion.Header aria-expanded={expanded === "details"}>
+          Details
+        </Accordion.Header>
+        <Accordion.Content aria-hidden={expanded !== "details"}>
+          <Text p="2">Additional details about the project.</Text>
+        </Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="notes">
+        <Accordion.Header aria-expanded={expanded === "notes"}>
+          Notes
+        </Accordion.Header>
+        <Accordion.Content aria-hidden={expanded !== "notes"}>
+          <Text p="2">Notes for collaborators.</Text>
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+
+function VariantColorMatrix<Variant extends string>({
+  caption,
+  variants,
+  colors = themeColorColumns,
+  showDefault = false,
+  renderSample,
+  extraColumns = [],
+  extraRow,
+}: {
+  caption: string;
+  variants: readonly Variant[];
+  colors?: readonly ThemeColorColumn[];
+  showDefault?: boolean;
+  renderSample: (variant: Variant, color?: ThemeColorColumn[1]) => ReactNode;
+  extraColumns?: {
+    label: string;
+    render: (variant: Variant) => ReactNode;
+  }[];
+  extraRow?: { label: string; content: ReactNode };
+}) {
+  const colorColumns = showDefault
+    ? ([["Default", undefined], ...colors] as const)
+    : colors;
+
+  return (
+    <Box className="overflow-x-auto">
+      <table className="w-max border-separate border-spacing-x-2 border-spacing-y-2 text-left">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <Text as="span" size="sm" weight="semibold">
+                Variant
+              </Text>
+            </th>
+            {colorColumns.map(([label]) => (
+              <th key={label} scope="col">
+                <Text as="span" size="sm" weight="semibold">
+                  {label}
+                </Text>
+              </th>
+            ))}
+            {extraColumns.map(({ label }) => (
+              <th key={label} scope="col">
+                <Text as="span" size="sm" weight="semibold">
+                  {label}
+                </Text>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {variants.map((variant) => (
+            <tr key={variant}>
+              <th scope="row">
+                <Text
+                  as="span"
+                  size="sm"
+                  weight="normal"
+                  className="capitalize"
+                >
+                  {variant}
+                </Text>
+              </th>
+              {colorColumns.map(([label, color]) => (
+                <td key={label}>{renderSample(variant, color)}</td>
+              ))}
+              {extraColumns.map(({ label, render }) => (
+                <td key={label}>{render(variant)}</td>
+              ))}
+            </tr>
+          ))}
+          {extraRow && (
+            <tr>
+              <th scope="row">
+                <Text as="span" size="sm" weight="normal">
+                  {extraRow.label}
+                </Text>
+              </th>
+              <td colSpan={colorColumns.length + extraColumns.length}>
+                {extraRow.content}
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </Box>
+  );
+}
+
+function SwitchPair({
+  variant,
+  color,
+}: {
+  variant: (typeof surfaceVariants)[number];
+  color?: ThemeColorColumn[1];
+}) {
+  const label = `${variant} ${color ?? "default"} switch`;
+
+  return (
+    <Flex gap="3" align="center">
+      <Switch.Root variant={variant} color={color}>
+        <Switch.Indicator aria-label={`${label}, initially off`} />
+      </Switch.Root>
+      <Switch.Root variant={variant} color={color} defaultChecked>
+        <Switch.Indicator aria-label={`${label}, initially on`} />
+      </Switch.Root>
+    </Flex>
+  );
+}
+
+export function Sandbox() {
+  return (
+    <Flex direction="column" className="gap-12">
+      <PreviewSection title="Accordion">
+        <Variants values={controlVariants}>
+          {(variant) => <AccordionPreview variant={variant} />}
+        </Variants>
+      </PreviewSection>
+
+      <PreviewSection title="Badge">
+        <VariantColorMatrix
+          caption="Badge variants by theme color"
+          variants={controlVariants}
+          renderSample={(variant, color) => (
+            <Badge variant={variant} color={color} className="w-fit">
+              Label
+            </Badge>
+          )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Button">
+        <VariantColorMatrix
+          caption="Button variants by theme color and special state"
+          variants={controlVariants}
+          renderSample={(variant, color) => (
+            <Button variant={variant} color={color}>
+              Continue
+            </Button>
+          )}
+          extraColumns={[
+            {
+              label: "High contrast",
+              render: (variant) => (
+                <Button variant={variant} highContrast>
+                  Continue
+                </Button>
+              ),
+            },
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <Button variant={variant} disabled>
+                  Disabled
+                </Button>
+              ),
+            },
+          ]}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Checkbox">
+        <VariantColorMatrix
+          caption="Checkbox variants by theme color and checked state"
+          variants={surfaceVariants}
+          renderSample={(variant, color) => (
+            <Flex gap="3" align="center">
+              <Checkbox.Root variant={variant} color={color}>
+                <Checkbox.Indicator
+                  aria-label={`${variant} ${color}, initially unchecked`}
+                />
+              </Checkbox.Root>
+              <Checkbox.Root variant={variant} color={color} defaultChecked>
+                <Checkbox.Indicator
+                  aria-label={`${variant} ${color}, initially checked`}
+                />
+              </Checkbox.Root>
+            </Flex>
+          )}
+          extraColumns={[
+            {
+              label: "Indeterminate",
+              render: (variant) => (
+                <Checkbox.Root variant={variant} indeterminate>
+                  <Checkbox.Indicator
+                    aria-label={`${variant} indeterminate example`}
+                  />
+                </Checkbox.Root>
+              ),
+            },
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <Checkbox.Root variant={variant} disabled>
+                  <Checkbox.Indicator
+                    aria-label={`${variant} disabled example`}
+                  />
+                </Checkbox.Root>
+              ),
+            },
+          ]}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Dropdown">
+        <VariantColorMatrix
+          caption="Dropdown variants by theme color"
+          variants={surfaceVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Dropdown.Root variant={variant}>
+              <Dropdown.Trigger asChild>
+                <Button
+                  variant="outlined"
+                  color={color}
+                  aria-label={`Actions, ${variant} ${color ?? "default"} dropdown`}
+                >
+                  Actions
+                </Button>
+              </Dropdown.Trigger>
+              <Dropdown.Content color={color}>
+                <Dropdown.Item>Edit</Dropdown.Item>
+                <Dropdown.Item>Duplicate</Dropdown.Item>
+                <Dropdown.Item disabled>Archive</Dropdown.Item>
+                <Dropdown.Separator />
+                <Dropdown.Item destructive>Delete</Dropdown.Item>
+              </Dropdown.Content>
+            </Dropdown.Root>
+          )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Input">
+        <VariantColorMatrix
+          caption="Input variants by theme color and state"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Input.Root
+              variant={variant}
+              color={color}
+              aria-label={`${variant} ${color ?? "default"} domain`}
+              placeholder="example.com"
+              className="w-40"
+            />
+          )}
+          extraColumns={[
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <Input.Root
+                  variant={variant}
+                  aria-label={`${variant} disabled domain`}
+                  placeholder="Disabled"
+                  disabled
+                  className="w-40"
+                />
+              ),
+            },
+          ]}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Panel">
+        <VariantColorMatrix
+          caption="Panel variants by theme color"
+          variants={surfaceVariants}
+          renderSample={(variant, color) => (
+            <Panel variant={variant} color={color} p="3">
+              <Text>Panel content</Text>
+            </Panel>
+          )}
+        />
+
+        <Text as="h3" mt="4" mb="2" weight="semibold">
+          <Link href="/docs/properties/blur" className="hover:underline focus-visible:underline">
+            Backdrop blur
+          </Link>
+        </Text>
+        <Grid
+          gap="3"
+          p="4"
+          className="max-w-2xl grid-cols-1 sm:grid-cols-3 rounded-lg"
+          style={{
+            background: "repeating-linear-gradient(125deg, black 0 12px, rgb(var(--primary)) 12px 24px)",
+          }}
+        >
+          {[0, undefined, 10].map((blur) => (
+            <Panel key={blur ?? "theme"} variant="outlined" opacity={60} blur={blur} p="4">
+              <Text weight="semibold">
+                {blur === undefined ? "Theme" : `${blur}px`}
+              </Text>
+              <Text size="sm">60% opacity</Text>
+            </Panel>
+          ))}
+        </Grid>
+
+        <Text as="h3" mt="4" mb="2" weight="semibold">
+          <Link href="/docs/properties/shadow" className="hover:underline focus-visible:underline">
+            Shadow
+          </Link>
+        </Text>
+        <Flex gap="4" wrap="wrap" p="4" className="w-fit rounded-lg bg-[rgb(var(--primary))]">
+          {shadowLevels.map((shadow) => (
+            <Panel
+              key={shadow ?? "theme"}
+              variant="outlined"
+              shadow={shadow}
+              p="4"
+              className="min-w-20 text-center"
+            >
+              <Text size="sm" weight="semibold">
+                {shadow === undefined ? "Theme" : shadow === "none" ? "None" : shadow.toUpperCase()}
+              </Text>
+            </Panel>
+          ))}
+        </Flex>
+      </PreviewSection>
+
+      <PreviewSection title="Portal">
+        <Variants values={backdropVariants}>
+          {(variant) => <PortalExample variant={variant} />}
+        </Variants>
+      </PreviewSection>
+
+      <PreviewSection title="Progress Bar">
+        <VariantColorMatrix
+          caption="Progress bar variants by theme color"
+          variants={surfaceVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <ProgressBar.Root
+              variant={variant}
+              color={color}
+              size="xl"
+              value={0.6}
+              role="progressbar"
+              aria-label={`${variant} ${color ?? "default"} upload progress`}
+              aria-valuenow={60}
+              className="w-48"
+            />
+          )}
+          extraRow={{
+            label: "Stacked",
+            content: (
+              <ProgressBar.Root
+                variant="solid"
+                size="xl"
+                role="progressbar"
+                aria-label="Project completion"
+                aria-valuenow={75}
+                className="w-full"
+              >
+                <ProgressBar.Fill value={0.5} />
+                <ProgressBar.Fill value={0.25} color="secondary" />
+              </ProgressBar.Root>
+            ),
+          }}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Select">
+        <VariantColorMatrix
+          caption="Select variants by theme color"
+          variants={selectVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <RoleSelect
+              variant={variant}
+              color={color}
+              ariaLabel={`${variant} ${color ?? "default"} role`}
+            />
+          )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Separator">
+        <VariantColorMatrix
+          caption="Horizontal and vertical separator variants by theme color"
+          variants={separatorVariants}
+          colors={[themeColorColumns[0]]}
+          showDefault
+          renderSample={(variant, color) => (
+            <Flex gap="4" align="center" className="h-6">
+              <Box className="w-24">
+                <Separator
+                  variant={variant}
+                  color={color}
+                  direction="horizontal"
+                  role="separator"
+                  aria-label={`Horizontal ${variant} ${color ?? "default"} separator`}
+                />
+              </Box>
+              <Separator
+                variant={variant}
+                color={color}
+                direction="vertical"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label={`Vertical ${variant} ${color ?? "default"} separator`}
+              />
+            </Flex>
+          )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Skeleton">
+        <Box className="max-w-3xl">
+          <Variants values={skeletonVariants}>
+            {(variant) => (
+              <Panel
+                variant="outlined"
+                p="3"
+                role="img"
+                aria-label={`${variant} skeleton for a loading project card`}
+              >
+                <Flex direction="column" gap="3">
+                  <Flex gap="2" align="center">
+                    <Skeleton
+                      variant={variant}
+                      className="size-10 shrink-0 rounded-full!"
+                    />
+                    <Flex direction="column" gap="2" className="flex-1">
+                      <Skeleton variant={variant} className="h-3 w-4/5" />
+                      <Skeleton variant={variant} className="h-2 w-1/2" />
+                    </Flex>
+                  </Flex>
+                  <Skeleton variant={variant} className="h-16 w-full" />
+                  <Flex direction="column" gap="2">
+                    <Skeleton variant={variant} className="h-2 w-full" />
+                    <Skeleton variant={variant} className="h-2 w-2/3" />
+                  </Flex>
+                </Flex>
+              </Panel>
+            )}
+          </Variants>
+        </Box>
+      </PreviewSection>
+
+      <PreviewSection title="Switch">
+        <VariantColorMatrix
+          caption="Switch variants by theme color with off and on side by side"
+          variants={surfaceVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <SwitchPair variant={variant} color={color} />
+          )}
+          extraColumns={[
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <Switch.Root variant={variant} disabled>
+                  <Switch.Indicator aria-label={`${variant} disabled switch`} />
+                </Switch.Root>
+              ),
+            },
+          ]}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Text">
+        <Flex direction="column" gap="2">
+          <Text size="xl" weight="bold">
+            Project heading
+          </Text>
+          <Text size="md">Body text for a project description.</Text>
+          <Flex gap="3" wrap="wrap">
+            <Text size="sm" color="primary">
+              Primary
+            </Text>
+            <Text size="sm" color="secondary">
+              Secondary
+            </Text>
+            <Text size="sm" color="tertiary">
+              Tertiary
+            </Text>
+          </Flex>
+          <Text size="sm" disabled>
+            Disabled text
+          </Text>
+        </Flex>
+      </PreviewSection>
+
+      <PreviewSection title="Tooltip">
+        <VariantColorMatrix
+          caption="Hover-only tooltip variants by theme color"
+          variants={surfaceVariants}
+          colors={[themeColorColumns[0]]}
+          showDefault
+          renderSample={(variant, color) => (
+            <Tooltip.Root side="top" openOnHover openOnClick={false}>
+              <Tooltip.Trigger>
+                <Button
+                  variant="outlined"
+                  aria-label={`Hover for tip, ${variant} ${color ?? "default"} tooltip`}
+                >
+                  Hover for tip
+                </Button>
+              </Tooltip.Trigger>
+              <Tooltip.Content variant={variant} color={color}>
+                Project settings are visible to collaborators.
+              </Tooltip.Content>
+            </Tooltip.Root>
+          )}
+        />
+      </PreviewSection>
+    </Flex>
+  );
+}

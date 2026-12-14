@@ -4,50 +4,80 @@ import Locus from "@/components/icons/locus";
 import { Flex, Text } from "@locus-ui/components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import styles from "./site-layout.module.css";
+
+const navLinkClass =
+  "py-1 text-[0.875rem] opacity-70 hover:opacity-100 aria-[current=page]:opacity-100 aria-[current=page]:underline underline-offset-8";
 
 export function Header() {
   const pathname = usePathname();
+  const isSandbox = pathname === "/components/sandbox";
+  const inComponents = pathname === "/components" || pathname.startsWith("/components/");
+
   return (
-    <header className="site-header">
+    <header className="sticky top-0 z-40 border-b border-(--gray-3) bg-(--gray-1)">
       <Flex
-        align="center"
-        justify="between"
-        gap="4"
+        align="baseline"
+        gap={{ initial: "2", sm: "8" }}
         wrap="wrap"
         py="3"
-        className="site-container"
+        className={styles.container}
       >
         <Link
           href="/"
           aria-label="Locus home"
-          className="inline-flex items-center gap-2"
+          className="inline-block shrink-0 whitespace-nowrap"
         >
-          <Locus size={28} />
+          <Locus size={28} className="me-2 inline-block align-middle" />
           <Text as="span" className="font-semibold tracking-tight">
             Locus Inc
           </Text>
         </Link>
 
-        <nav aria-label="Main navigation">
-          <Flex align="center" gap="4" wrap="wrap">
+        <nav
+          aria-label="Main navigation"
+          className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1 max-sm:basis-full"
+        >
+          <Flex align="baseline" gap="4">
             {[
               ["Components", "/components"],
               ["Mail", "/mail"],
-              ["Documentation", "/docs"],
             ].map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={
-                  pathname === href || pathname.startsWith(`${href}/`)
+                  pathname === href || (!isSandbox && pathname.startsWith(`${href}/`))
                     ? "page"
                     : undefined
                 }
-                className="site-nav-link"
+                className={navLinkClass}
               >
                 {label}
               </Link>
             ))}
+          </Flex>
+          <Flex align="baseline" gap="4" className="ms-auto">
+            {inComponents && (
+              <Link
+                href="/components/sandbox"
+                className={navLinkClass}
+                aria-current={isSandbox ? "page" : undefined}
+              >
+                Sandbox
+              </Link>
+            )}
+            <Link
+              href="/docs"
+              aria-current={
+                pathname === "/docs" || pathname.startsWith("/docs/")
+                  ? "page"
+                  : undefined
+              }
+              className={navLinkClass}
+            >
+              Documentation
+            </Link>
           </Flex>
         </nav>
       </Flex>
