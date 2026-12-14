@@ -20,6 +20,7 @@ interface ThemeChangeHandlers {
   onTertiaryChange?: (tertiary: ThemeColor) => void;
   onGrayChange?: (gray: string) => void;
   onMixChange?: (mix: number) => void;
+  onBlurChange?: (blur: number) => void;
   onTransparencyChange?: (transparency: number) => void;
 }
 
@@ -29,6 +30,7 @@ interface ThemeContextValue
       ThemeColors,
       "primary" | "secondary" | "tertiary" | "gray" | "mix" | "transparency"
     > {
+  blur: number;
   appearance: ThemeAppearance;
   radius: ThemeRadius;
   roundness: ThemeRoundness;

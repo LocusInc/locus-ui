@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import * as React from "react";
 import ReactDOM from "react-dom";
-import { OpacityPropDefs } from "../../../props";
+import { BlurPropDefs, OpacityPropDefs, withBlurLength } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { ThemeContext } from "../../theme/theme-context";
 import { usePortalContext } from "../portal-context";
@@ -15,6 +15,7 @@ import {
 interface AllPortalBackdropProps extends PortalBackdropInternalProps {
   /** Overrides backdrop opacity from 0 to 100. Also accepts legacy CSS values such as `"0.5"`. */
   opacity?: number | string;
+  blur?: number | string;
 }
 
 type PortalBackdropProps = AllPortalBackdropProps &
@@ -32,12 +33,14 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
       dataAttrs,
       style,
       opacity: resolvedOpacity,
+      blur,
       ...rest
     } = getComponentProps(
-      {
+      withBlurLength({
         ...backdropProps,
         opacity: typeof opacity === "number" ? opacity : undefined,
-      },
+      }),
+      BlurPropDefs,
       PortalBackdropPropsDefs,
       OpacityPropDefs,
     );
@@ -52,7 +55,7 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
         ref={ref}
         className={clsx("portal-backdrop", className)}
         style={{
-          ...(theme && { "--transparency": `${theme.transparency}%` }),
+          ...theme?.colorStyle,
           ...style,
           ...(typeof opacity === "string" && { "--backdrop-opacity": opacity }),
         }}

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import {
   FC,
   HTMLAttributes,
+  isValidElement,
   ReactNode,
   RefObject,
   useId,
@@ -17,7 +18,9 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   RadiusPropDefs,
   RadiusProps,
@@ -25,6 +28,7 @@ import {
 } from "../../../props";
 import {
   filterChildren,
+  matchesComponent,
   WithStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
@@ -45,6 +49,7 @@ interface AllSelectRootProps
   extends SelectRootInternalProps,
     ColorProp,
     MarginProps,
+    BlurProps,
     OpacityProps,
     RadiusProps {}
 
@@ -61,9 +66,21 @@ type SelectRootProps = AllSelectRootProps &
   >;
 
 const SelectRoot: FC<SelectRootProps> = (props) => {
+  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
+    parentDisplayName: SelectRoot.displayName,
+    allowedTypes: [SelectLabel, SelectTrigger, SelectContent],
+  });
+
+  // With an inside label the root itself paints the trigger surface.
+  const trigger = validChildren.find((child) =>
+    isValidElement(child) && matchesComponent(child.type, SelectTrigger),
+  );
+  const triggerProps = isValidElement<SelectTriggerProps>(trigger)
+    ? trigger.props
+    : undefined;
+
   const {
     ariaProps,
-    children,
     className,
     color,
     dataAttrs,
@@ -78,11 +95,14 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     variant,
     name,
   } = getComponentProps(
-    props,
-
+    {
+      ...props,
+      blur: triggerProps?.blur ?? props.blur,
+    },
     SelectRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    BlurPropDefs,
     OpacityPropDefs,
     RadiusPropDefs,
     RoundnessPropDef
@@ -114,6 +134,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     () => ({
       ariaProps,
       color,
+      blur: props.blur,
       opacity,
       open,
       value,
@@ -141,6 +162,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     [
       ariaProps,
       color,
+      props.blur,
       opacity,
       open,
       value,
@@ -159,11 +181,6 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
   useLayoutEffect(() => {
     setTriggerVariant?.(variant ?? "outlined");
   }, [variant, setTriggerVariant]);
-
-  const validChildren = filterChildren(children, ALLOWED_CHILDREN, {
-    parentDisplayName: SelectRoot.displayName,
-    allowedTypes: [SelectLabel, SelectTrigger, SelectContent],
-  });
 
   const labelInside = labelPosition === "inside";
 

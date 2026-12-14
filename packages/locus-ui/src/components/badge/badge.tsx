@@ -4,7 +4,9 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
@@ -21,6 +23,7 @@ interface AllBadgeRootProps
     BadgeRootInternalProps,
     ColorProp,
     MarginProps,
+    BlurProps,
     OpacityProps,
     PaddingProps,
     RadiusProps,
@@ -29,11 +32,12 @@ interface AllBadgeRootProps
 type BadgeRootProps = AllBadgeRootProps & React.HTMLAttributes<HTMLDivElement>;
 
 const Badge: React.FC<BadgeRootProps> = (props) => {
-  const { color, opacity, variant, className, dataAttrs, ...rest } = getComponentProps(
+  const { color, blur, opacity, variant, className, dataAttrs, ...rest } = getComponentProps(
     props,
     BadgeRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    BlurPropDefs,
     OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,

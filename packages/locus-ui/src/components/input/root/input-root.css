@@ -52,6 +52,10 @@
   font-size: medium;
   line-height: 1.5;
 
+  &:not([data-variant="clear"]) {
+    backdrop-filter: var(--blur, none);
+  }
+
   &[data-color] {
     --input-surface: var(--color-4, var(--gray-4));
     --input-muted: var(--color-5, var(--gray-5));

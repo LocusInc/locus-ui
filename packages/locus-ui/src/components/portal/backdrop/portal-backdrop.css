@@ -20,6 +20,6 @@
   }
 
   &[data-variant="blurred"] {
-    backdrop-filter: blur(var(--backdrop-blur, 2px));
+    backdrop-filter: var(--surface-blur);
   }
 }

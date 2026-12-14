@@ -12,7 +12,9 @@ import {
 import {
   ColorProp,
   ColorPropDef,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
@@ -30,7 +32,7 @@ import {
  * and padding options.
  */
 interface AllDropdownContentProps
-  extends DropdownContentInternalProps, ColorProp, OpacityProps, PaddingProps {}
+  extends DropdownContentInternalProps, ColorProp, BlurProps, OpacityProps, PaddingProps {}
 
 /**
  * Props for the portal-backed dropdown content container.
@@ -50,6 +52,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       mode = "menu",
       variant,
       color,
+      blur,
       opacity,
       side,
       align = "start",
@@ -65,6 +68,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       props,
       DropdownContentPropsDefs,
       ColorPropDef,
+      BlurPropDefs,
       OpacityPropDefs,
       PaddingPropDefs,
     );

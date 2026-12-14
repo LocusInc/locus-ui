@@ -5,7 +5,9 @@ import { FC, HTMLAttributes, ReactElement, useMemo, useRef } from "react";
 import {
   ColorProp,
   ColorPropDef,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   SizeProp,
   SizePropDef,
@@ -24,7 +26,7 @@ import {
 } from "./accordion-root.props";
 
 interface AllAccordionRootProps
-  extends AccordionRootInternalProps, ColorProp, OpacityProps, SizeProp {
+  extends AccordionRootInternalProps, ColorProp, BlurProps, OpacityProps, SizeProp {
   /** @deprecated Use opacity instead. Opacity is 100 minus transparency. */
   transparency?: number;
 }
@@ -50,6 +52,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
   const {
     variant,
     color,
+    blur,
     opacity,
     multiple,
     size,
@@ -62,6 +65,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
   } = getComponentProps(
     { ...rootProps, opacity: fillOpacity },
     AccordionRootPropsDefs,
+    BlurPropDefs,
     OpacityPropDefs,
     ColorPropDef,
     SizePropDef,

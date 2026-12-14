@@ -9,8 +9,12 @@
 
   border: 1px solid transparent;
   border-radius: min(32px, var(--lcs-radius, 0px));
-  backdrop-filter: blur(var(--panel-blur, 0px));
+  backdrop-filter: var(--surface-blur);
   background-color: rgb(from var(--panel-fill) r g b / var(--panel-opacity));
+
+  &[data-variant="solid"] {
+    backdrop-filter: var(--solid-blur);
+  }
 
   &[data-color] {
     --panel-fill: var(--color-3, var(--gray-3));

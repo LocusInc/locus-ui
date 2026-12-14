@@ -36,6 +36,7 @@
 
   /* Container */
   .switch-container {
+    backdrop-filter: var(--blur, none);
     display: flex;
     overflow: hidden;
     border-radius: 32px;

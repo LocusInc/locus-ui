@@ -3,6 +3,8 @@
 import clsx from "clsx";
 import React, { FC, HTMLAttributes, isValidElement, useMemo } from "react";
 import {
+  BlurPropDefs,
+  BlurProps,
   ColorProp,
   MarginPropDefs,
   MarginProps,
@@ -26,7 +28,7 @@ import {
 } from "./progress-bar-root.props";
 
 interface AllProgressBarRootProps
-  extends ProgressBarRootInternalProps, ColorProp, MarginProps, SizeProp {}
+  extends ProgressBarRootInternalProps, BlurProps, ColorProp, MarginProps, SizeProp {}
 
 const ALLOWED_CHILDREN = [ProgressBarFill.displayName!];
 
@@ -37,10 +39,11 @@ type ProgressBarRootProps = AllProgressBarRootProps &
   >;
 
 const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
-  const { value, size, color, variant, className, dataAttrs, ...rest } =
+  const { value, size, color, blur, variant, className, dataAttrs, ...rest } =
     getComponentProps(
       props,
       ProgressBarRootPropsDefs,
+      BlurPropDefs,
       MarginPropDefs,
       SizePropDef,
     );

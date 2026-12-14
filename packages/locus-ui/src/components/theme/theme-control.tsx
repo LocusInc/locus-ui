@@ -47,6 +47,8 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
     onMixChange,
     transparency,
     onTransparencyChange,
+    blur,
+    onBlurChange,
   } = useTheme();
 
   const [visible, setVisible] = useState(false);
@@ -93,6 +95,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
         <Portal.Content position={position}>
           <Panel
             variant="outlined"
+            blur={0}
             m="4"
             p="4"
             style={{
@@ -219,6 +222,26 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                     className="min-w-10 self-end pb-2 tabular-nums"
                   >
                     {transparency}%
+                  </Text>
+                </Flex>
+
+                <Flex gap="2" align="end">
+                  <Input.Root
+                    type="range"
+                    min={0}
+                    max={12}
+                    value={blur}
+                    aria-valuetext={`${blur} pixels`}
+                    variant="outlined"
+                    onChange={(event) =>
+                      onBlurChange?.(event.target.valueAsNumber)
+                    }
+                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
+                  >
+                    <Input.Label position="top">Blur</Input.Label>
+                  </Input.Root>
+                  <Text as="span" size="sm" className="min-w-10 self-end pb-2 tabular-nums">
+                    {blur}px
                   </Text>
                 </Flex>
               </Flex>

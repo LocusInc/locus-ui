@@ -6,7 +6,9 @@ import {
   ColorProp,
   ColorPropDef,
   MarginProps,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   SizeProp,
 } from "../../../props";
@@ -18,7 +20,7 @@ import {
 } from "./tooltip-content.props";
 
 interface AllTooltipContentProps
-  extends TooltipContentInternalProps, ColorProp, MarginProps, OpacityProps, SizeProp {}
+  extends TooltipContentInternalProps, ColorProp, MarginProps, BlurProps, OpacityProps, SizeProp {}
 
 /**
  * A TooltipContent.
@@ -28,8 +30,14 @@ type TooltipContentProps = AllTooltipContentProps &
 
 const TooltipContent: FC<TooltipContentProps> = (props) => {
   const context = useContext(TooltipContext);
-  const { variant, color, opacity, style, className, dataAttrs, ...rest } =
-    getComponentProps(props, TooltipContentPropsDefs, ColorPropDef, OpacityPropDefs);
+  const { variant, color, blur, opacity, style, className, dataAttrs, ...rest } =
+    getComponentProps(
+      props,
+      TooltipContentPropsDefs,
+      ColorPropDef,
+      BlurPropDefs,
+      OpacityPropDefs,
+    );
 
   const arrowSide =
     context?.side === "top"

@@ -12,6 +12,8 @@ import {
 import {
   AlignProp,
   AlignPropDef,
+  BlurPropDefs,
+  BlurProps,
   ColorProp,
   ColorPropDef,
   MarginPropDefs,
@@ -42,6 +44,7 @@ interface AllSwitchRootProps
   extends
     SwitchRootInternalProps,
     AlignProp,
+    BlurProps,
     ColorProp,
     MarginProps,
     SizeProp {}
@@ -84,6 +87,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
     AlignPropDef,
     MarginPropDefs,
     SizePropDef,
+    BlurPropDefs,
     ColorPropDef,
   );
 
@@ -104,9 +108,9 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
     allowedTypes: [SwitchLabel, SwitchIndicator],
   });
 
-  const { restDataAttrs } = useMemo(() => {
-    const { ["data-color"]: _, ...restDataAttrs } = dataAttrs || {};
-    return { restDataAttrs };
+  const { restDataAttrs, blur } = useMemo(() => {
+    const { ["data-color"]: _, ["data-blur"]: blur, ...restDataAttrs } = dataAttrs || {};
+    return { restDataAttrs, blur };
   }, [dataAttrs]);
 
   const { indicator, otherChildren } = useMemo(() => {
@@ -189,6 +193,7 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
           className={clsx("switch-container", className)}
           data-size={size}
           data-color={color}
+          data-blur={blur}
           data-checked={value}
           data-hovered={hovered}
           data-focused={focused}

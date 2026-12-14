@@ -1,4 +1,5 @@
 export { AlignProp, AlignPropDef } from "./align.prop";
+export { BlurPropDefs, BlurProps, withBlurLength } from "./blur.prop";
 export { ColorProp, ColorPropDef } from "./color.prop";
 export { DirectionPropDef } from "./direction.prop";
 export { MarginPropDefs, MarginProps } from "./margin.prop";

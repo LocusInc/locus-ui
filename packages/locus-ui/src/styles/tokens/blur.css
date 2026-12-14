@@ -1,0 +1,21 @@
+/* Reset the local override at each component boundary. */
+[data-blur] {
+  --blur: blur(calc(max(0, var(--custom-blur)) * 1px));
+  --surface-blur: var(--blur, var(--theme-blur, blur(2px)));
+  --solid-blur: var(--surface-blur);
+}
+
+[data-blur="theme"] {
+  --blur: initial;
+}
+
+/* Solid surfaces are opaque unless theme transparency or opacity changes them. */
+[data-blur][data-opacity="theme"] {
+  --solid-blur: var(--opaque-filter, var(--surface-blur));
+}
+
+[data-blur="0"],
+[data-blur][data-opacity="100"] {
+  --blur: none;
+  --surface-blur: none;
+}

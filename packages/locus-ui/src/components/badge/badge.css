@@ -18,6 +18,10 @@
   gap: calc(5px * var(--lcs-spacing, 1));
   font-size: small;
 
+  &:not([data-variant="clear"]) {
+    backdrop-filter: var(--blur, none);
+  }
+
   &[data-color] {
     --badge-surface: var(--color-6, var(--primary-6));
     --badge-outline: var(--color-8, var(--primary-8));

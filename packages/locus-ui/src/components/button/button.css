@@ -26,6 +26,10 @@
   );
   color: var(--button-text);
 
+  &:is([data-variant="solid"], [data-variant="muted"]) {
+    backdrop-filter: var(--blur, none);
+  }
+
   &[data-color] {
     --button-rest: var(--color-4, var(--primary-4));
     --button-hover: var(--color-5, var(--primary-5));
@@ -115,6 +119,10 @@
   }
 
   &[data-high-contrast="true"][data-variant="solid"] {
+    &[data-opacity="theme"] {
+      backdrop-filter: var(--opaque-filter, var(--blur, none));
+    }
+
     --button-fill: var(--gray-12);
     --button-alpha: 1;
 

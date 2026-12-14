@@ -47,6 +47,7 @@ button.select-trigger[data-variant] {
   &[data-variant="solid"],
   &[data-variant="outlined"] {
     --select-fill: var(--select-surface);
+    backdrop-filter: var(--blur, none);
   }
 
   &[data-variant="outlined"] {

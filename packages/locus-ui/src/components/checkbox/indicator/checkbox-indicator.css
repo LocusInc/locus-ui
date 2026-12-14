@@ -12,6 +12,7 @@
   );
 
   position: relative;
+  backdrop-filter: var(--blur, none);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,6 +99,10 @@
     &[data-high-contrast="true"] {
       --checkbox-fill: var(--gray-12);
       --checkbox-alpha: 1;
+
+      &[data-opacity="theme"] {
+        backdrop-filter: var(--opaque-filter, var(--blur, none));
+      }
       --checkbox-mark: var(--gray-1);
     }
 

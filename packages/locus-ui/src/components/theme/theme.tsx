@@ -86,11 +86,19 @@ function useThemeColors(
 function useThemeStyle(
   appearance: "light" | "dark",
   colors: ThemeColors,
+  blur: number,
 ) {
-  return useMemo(
+  const palette = useMemo(
     () => themeColorsToStyle(appearance, colors),
     [appearance, colors],
   );
+
+  return useMemo(() => ({
+    ...palette,
+    "--theme-blur": blur > 0 ? `blur(${blur}px)` : "none",
+    // An invalid custom property lets translucent fills use the CSS fallback.
+    "--opaque-filter": colors.transparency > 0 ? "initial" : "none",
+  }), [palette, colors.transparency, blur]);
 }
 
 const Theme = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
@@ -117,6 +125,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     tertiary: themeTertiary,
     gray: themeGray,
     mix: themeMix,
+    blur: themeBlur = ThemePropsDefs.blur.default,
     transparency: themeTransparency,
     colors,
 
@@ -138,6 +147,8 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const [tertiaryOverride, setTertiary] = useState(themeTertiary);
   const [grayOverride, setGray] = useState(themeGray);
   const [mixOverride, setMix] = useState(themeMix);
+  const [blurOverride, setBlur] = useState<number>();
+  const blur = blurOverride ?? themeBlur;
   const [transparencyOverride, setTransparency] = useState(themeTransparency);
 
   const currentAppearance = appearance === "inherit" ? "light" : appearance;
@@ -153,6 +164,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const colorStyle = useThemeStyle(
     currentAppearance,
     themeColors.resolvedColors[currentAppearance],
+    blur,
   );
 
   const value = useMemo(
@@ -162,6 +174,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
       roundness,
       spacing,
       ...themeColors,
+      blur,
       colors,
       colorStyle,
       onAppearanceChange: setAppearance,
@@ -173,6 +186,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
       onTertiaryChange: setTertiary,
       onGrayChange: setGray,
       onMixChange: setMix,
+      onBlurChange: setBlur,
       onTransparencyChange: setTransparency,
     }),
     [
@@ -181,6 +195,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
       roundness,
       spacing,
       themeColors,
+      blur,
       colors,
       colorStyle,
     ],
@@ -220,6 +235,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     gray,
     mix,
     transparency,
+    blur = context.blur,
 
     children,
     style,
@@ -245,6 +261,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const colorStyle = useThemeStyle(
     currentAppearance,
     themeColors.resolvedColors[currentAppearance],
+    blur,
   );
 
   const contextProps: ThemeContextProps = {
@@ -254,6 +271,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     spacing: spacing ?? context.spacing,
     colors: mergedColors,
     ...themeColors,
+    blur,
     colorStyle,
 
     onAppearanceChange: context.onAppearanceChange,
@@ -265,6 +283,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     onTertiaryChange: context.onTertiaryChange,
     onGrayChange: context.onGrayChange,
     onMixChange: context.onMixChange,
+    onBlurChange: context.onBlurChange,
     onTransparencyChange: context.onTransparencyChange,
   };
 

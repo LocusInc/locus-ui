@@ -5,6 +5,7 @@ import React from "react";
 import { CheckMark, Minus } from "../../../icons";
 import {
   ColorPropDef,
+  BlurPropDefs,
   OpacityPropDefs,
   SizeProp,
   SizePropDef,
@@ -36,6 +37,7 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
     setValue,
     hovered,
     color,
+    blur,
     opacity,
     disabled,
     readonly,
@@ -46,9 +48,10 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
 
   const { ariaProps, variant, className, style, dataAttrs } =
     getComponentProps(
-      { ...props, color, opacity },
+      { ...props, color, blur, opacity },
       CheckboxIndicatorPropDefs,
       ColorPropDef,
+      BlurPropDefs,
       OpacityPropDefs,
       SizePropDef,
     );

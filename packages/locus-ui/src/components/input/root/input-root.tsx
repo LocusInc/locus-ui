@@ -15,7 +15,9 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
@@ -32,6 +34,7 @@ import type { InputLabel, InputLabelProps } from "../label/input-label";
 type InputRootProps = InputRootInternalProps &
   ColorProp &
   MarginProps &
+  BlurProps &
   OpacityProps &
   PaddingProps &
   RadiusProps &
@@ -53,6 +56,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     style,
     dataAttrs,
     color,
+    blur,
     opacity,
     variant = "outlined",
     size,
@@ -70,6 +74,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     InputRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    BlurPropDefs,
     OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,

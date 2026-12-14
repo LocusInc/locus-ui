@@ -4,6 +4,8 @@ import clsx from "clsx";
 import * as React from "react";
 import {
   ColorPropDef,
+  BlurPropDefs,
+  BlurProps,
   OpacityPropDefs,
   RadiusProps,
   SpacingProp,
@@ -16,7 +18,7 @@ import { SelectViewport } from "../viewport/select-viewport";
 import { SelectContentInternalProps } from "./select-content.props";
 
 interface AllSelectContentProps
-  extends SelectContentInternalProps, RadiusProps, SpacingProp {}
+  extends SelectContentInternalProps, BlurProps, RadiusProps, SpacingProp {}
 
 type SelectContentProps = AllSelectContentProps &
   Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
@@ -34,13 +36,20 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
       offset,
       align = "center",
       color,
+      blur,
       opacity,
       dataAttrs,
       style,
       ...rest
     } = getComponentProps(
-      { ...props, color: context.color, opacity: context.opacity },
+      {
+        ...props,
+        color: context.color,
+        blur: props.blur ?? context.blur,
+        opacity: context.opacity,
+      },
       ColorPropDef,
+      BlurPropDefs,
       OpacityPropDefs,
     );
 

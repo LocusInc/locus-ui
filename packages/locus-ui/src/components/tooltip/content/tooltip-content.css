@@ -9,12 +9,17 @@
   );
   --tooltip-fill: rgb(from var(--tooltip-surface) r g b / var(--tooltip-opacity));
 
+  backdrop-filter: var(--surface-blur);
   position: relative;
   border-radius: min(32px, var(--lcs-radius, 0px));
   padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
   background-color: var(--tooltip-fill);
   border: 1px solid transparent;
   color: var(--gray-12);
+
+  &[data-variant="solid"] {
+    backdrop-filter: var(--solid-blur);
+  }
 
   &[data-color] {
     --tooltip-surface: var(--color-3, var(--gray-3));
@@ -38,7 +43,6 @@
     --tooltip-alpha: 0.8;
 
     border-color: var(--tooltip-outline);
-    backdrop-filter: blur(2px);
 
     .tooltip-arrow {
       border: 1px solid var(--tooltip-outline);
@@ -86,7 +90,6 @@
   &[data-variant="muted"] {
     --tooltip-alpha: 0.6;
 
-    backdrop-filter: blur(4px);
   }
 
   .tooltip-arrow {

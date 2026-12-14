@@ -1,4 +1,5 @@
 .progress-bar-root[data-variant] {
+  backdrop-filter: var(--blur, none);
   --progress-bar-base: var(--lcs-color, var(--surface-1));
   --progress-bar-color: var(--color, var(--primary));
 

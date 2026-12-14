@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import * as React from "react";
 import {
+  BlurPropDefs,
+  withBlurLength,
   ColorProp,
   ColorPropDef,
   MarginPropDefs,
@@ -27,7 +29,9 @@ interface PanelExternalProps
     SpacingProp,
     RadiusProps,
     RoundnessProp,
-    ColorProp {}
+    ColorProp {
+  blur?: number | string;
+}
 
 type PanelProps = PanelInternalProps &
   PanelExternalProps &
@@ -37,8 +41,9 @@ type PanelProps = PanelInternalProps &
  * A versatile container used to provide layout and styling capabilities.
  */
 const Panel = React.forwardRef<HTMLDivElement, PanelProps>((props, ref) => {
-  const { className, dataAttrs, children, color, opacity, ...rest } = getComponentProps(
-    props,
+  const { className, dataAttrs, children, color, blur, opacity, ...rest } = getComponentProps(
+    withBlurLength(props),
+    BlurPropDefs,
     PanelPropsDefs,
     MarginPropDefs,
     OpacityPropDefs,

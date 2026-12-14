@@ -13,6 +13,10 @@
   border-radius: min(var(--lcs-radius, 0), 24px);
   overflow: hidden;
 
+  &:not([data-variant="clear"]) {
+    backdrop-filter: var(--surface-blur);
+  }
+
   &[data-color] {
     --accordion-surface: var(--color-3, var(--gray-3));
     --accordion-rest: var(--color-4, var(--gray-4));

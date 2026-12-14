@@ -7,7 +7,9 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  BlurPropDefs,
   OpacityPropDefs,
+  BlurProps,
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
@@ -24,6 +26,7 @@ interface AllButtonRootProps
     ButtonRootInternalProps,
     ColorProp,
     MarginProps,
+    BlurProps,
     OpacityProps,
     PaddingProps,
     RadiusProps,
@@ -35,6 +38,7 @@ type ButtonRootProps = AllButtonRootProps &
 const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   const {
     color,
+    blur,
     opacity,
     variant,
     className,
@@ -49,6 +53,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     ButtonRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
+    BlurPropDefs,
     OpacityPropDefs,
     PaddingPropDefs,
     RadiusPropDefs,

@@ -38,6 +38,11 @@ const ThemePropsDefs = {
     type: "number",
   } satisfies PropDef,
 
+  blur: {
+    type: "number",
+    default: 2,
+  } satisfies PropDef,
+
   transparency: {
     type: "number",
   } satisfies PropDef,
