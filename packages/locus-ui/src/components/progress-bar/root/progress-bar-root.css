@@ -9,7 +9,6 @@
   display: flex;
   overflow: hidden;
   min-height: 1px;
-  border-radius: var(--lcs-radius, 1);
   height: calc(4px * var(--lcs-spacing, 1));
 
   &[data-color] {

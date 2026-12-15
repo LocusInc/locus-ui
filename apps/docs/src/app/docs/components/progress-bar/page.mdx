@@ -19,7 +19,6 @@ A progress bar component to display single or stacked progress indicators.
   display: flex;
   overflow: hidden;
   min-height: 1px;
-  border-radius: var(--lcs-radius, 1);
   height: calc(4px * var(--lcs-spacing, 1));
   background-color: rgb(
     from var(--progress-muted) r g b / calc(0.4 * var(--progress-opacity))
@@ -35,7 +34,7 @@ A progress bar component to display single or stacked progress indicators.
   --progress-alpha: 0.6;
 
   height: 100%;
-  border-radius: var(--lcs-radius, 1);
+  border-radius: inherit;
   background-color: rgb(
     from var(--progress-fill) r g b / calc(var(--progress-alpha) * var(--progress-opacity))
   );

@@ -11,6 +11,8 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  RadiusPropDefs,
+  RadiusProps,
   SizeProp,
   SizePropDef,
 } from "../../../props";
@@ -31,7 +33,14 @@ import {
 } from "./progress-bar-root.props";
 
 interface AllProgressBarRootProps
-  extends ProgressBarRootInternalProps, BlurProps, ShadowProps, ColorProp, MarginProps, SizeProp {}
+  extends
+    ProgressBarRootInternalProps,
+    BlurProps,
+    ShadowProps,
+    ColorProp,
+    MarginProps,
+    RadiusProps,
+    SizeProp {}
 
 const ALLOWED_CHILDREN = [ProgressBarFill.displayName!];
 
@@ -42,7 +51,7 @@ type ProgressBarRootProps = AllProgressBarRootProps &
   >;
 
 const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
-  const { value, size, color, blur, shadow, variant, className, dataAttrs, ...rest } =
+  const { value, size, color, variant, className, dataAttrs, style, nativeProps } =
     getComponentProps(
       props,
       ProgressBarRootPropsDefs,
@@ -50,6 +59,7 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
       ShadowPropDefs,
       ColorPropDef,
       MarginPropDefs,
+      RadiusPropDefs,
       SizePropDef,
     );
 
@@ -93,7 +103,8 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
         data-variant={variant}
         className={clsx("progress-bar-root", className)}
         {...dataAttrs}
-        {...rest}
+        style={style}
+        {...nativeProps}
       >
         {fills.map((fill, index) => (
           <React.Fragment key={index}>{fill}</React.Fragment>

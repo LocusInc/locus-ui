@@ -17,6 +17,8 @@ import {
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  RadiusPropDefs,
+  RadiusProps,
   ShadowPropDefs,
   ShadowProps,
   SizeProp,
@@ -46,6 +48,7 @@ interface AllSliderRootProps
     BlurProps,
     ColorProp,
     MarginProps,
+    RadiusProps,
     ShadowProps,
     SizeProp {}
 
@@ -100,6 +103,7 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
       { ...rootProps, size },
       SliderRootPropsDefs,
       MarginPropDefs,
+      RadiusPropDefs,
       SizePropDef,
       BlurPropDefs,
       ShadowPropDefs,
