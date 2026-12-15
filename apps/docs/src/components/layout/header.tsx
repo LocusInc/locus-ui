@@ -15,7 +15,7 @@ export function Header() {
   const inComponents = pathname === "/components" || pathname.startsWith("/components/");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--gray-3) bg-(--gray-1)">
+    <header className="sticky top-0 z-40 border-b border-(--gray-3) bg-(--gray-1) text-(--gray-12)">
       <Flex
         align="baseline"
         gap={{ initial: "2", sm: "8" }}
@@ -28,8 +28,8 @@ export function Header() {
           aria-label="Locus home"
           className="inline-block shrink-0 whitespace-nowrap"
         >
-          <Locus size={28} className="me-2 inline-block align-middle" />
           <Text as="span" className="font-semibold tracking-tight">
+            <Locus size={28} className="me-2 inline-block align-middle" />
             Locus Inc
           </Text>
         </Link>
@@ -53,7 +53,7 @@ export function Header() {
                 }
                 className={navLinkClass}
               >
-                {label}
+                <Text as="span">{label}</Text>
               </Link>
             ))}
           </Flex>
@@ -64,7 +64,7 @@ export function Header() {
                 className={navLinkClass}
                 aria-current={isSandbox ? "page" : undefined}
               >
-                Sandbox
+                <Text as="span">Sandbox</Text>
               </Link>
             )}
             <Link
@@ -76,7 +76,7 @@ export function Header() {
               }
               className={navLinkClass}
             >
-              Documentation
+              <Text as="span">Documentation</Text>
             </Link>
           </Flex>
         </nav>
