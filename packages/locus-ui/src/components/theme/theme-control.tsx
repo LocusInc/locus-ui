@@ -6,13 +6,22 @@ import { parseColor } from "../../utils/parse-color";
 import { Box } from "../box";
 import { Button } from "../button";
 import { Flex } from "../flex";
-import { Input } from "../input";
 import { Panel } from "../panel";
 import { Portal } from "../portal";
 import { Separator } from "../separator";
+import { Slider } from "../slider";
 import { Text } from "../text";
 import { themeColorPresets } from "./theme-colors";
 import { useTheme } from "./theme-context";
+
+const grayPresets = {
+  "Light gray": "#b0b0b0",
+  "Neutral gray": themeColorPresets.gray,
+  "Dark gray": "#585858",
+  "Warm gray": "#94877c",
+  "Blue gray": "#788698",
+  "Sage gray": "#7e9085",
+} as const;
 
 const ThemeControlPosition = [
   "tl",
@@ -55,7 +64,8 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
   } = useTheme();
 
   const [visible, setVisible] = useState(false);
-  const primaryRgb = parseColor(primary).replace(/\s/g, "");
+  const nextAppearance = appearance === "dark" ? "light" : "dark";
+  const toggleLabel = `Switch to ${nextAppearance} mode`;
 
   const radii = ["none", "xs", "sm", "md", "lg", "xl", "full"] as const;
 
@@ -98,11 +108,10 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
         <Portal.Content position={position}>
           <Panel
             variant="outlined"
-            blur={0}
             m="4"
             p="4"
             style={{
-              backgroundColor: "var(--gray-1)",
+              width: "40rem",
               maxWidth: "calc(100dvw - 2rem)",
               maxHeight: "calc(100dvh - 2rem)",
               overflowY: "auto",
@@ -112,141 +121,89 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
               <Flex justify="between" align="center">
                 <Text className="text-lg font-bold">Theme Control</Text>
 
-                <Flex gap="2">
-                  <Button
-                    size="sm"
-                    variant={appearance === "light" ? "solid" : "outlined"}
-                    onClick={() => onAppearanceChange?.("light")}
+                <Button
+                  type="button"
+                  variant="clear"
+                  aria-label={toggleLabel}
+                  title={toggleLabel}
+                  onClick={() => onAppearanceChange?.(nextAppearance)}
+                  style={{
+                    display: "grid",
+                    placeItems: "center",
+                    width: 36,
+                    height: 36,
+                    padding: 0,
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
-                    Light
-                  </Button>
-
-                  <Button
-                    size="sm"
-                    variant={appearance === "dark" ? "solid" : "outlined"}
-                    onClick={() => onAppearanceChange?.("dark")}
-                  >
-                    Dark
-                  </Button>
-                </Flex>
+                    {nextAppearance === "light" ? (
+                      <>
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                      </>
+                    ) : (
+                      <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                    )}
+                  </svg>
+                </Button>
               </Flex>
 
               <Separator />
 
-              <Flex direction="column" gap="2">
-                <Text>Primary Color</Text>
-
-                <Flex gap="1" wrap="wrap" className="max-w-[25rem]">
-                  {Object.entries(themeColorPresets).map(([name, hex]) => {
-                    const selected = primaryRgb === parseColor(hex).replace(/\s/g, "");
-                    const label = name[0].toUpperCase() + name.slice(1);
-
-                    return (
-                      <Box
-                        key={name}
-                        p="1"
-                        className={selected ? "border" : "border border-transparent"}
-                      >
-                        <Button
-                          className="w-10 min-h-10"
-                          variant="solid"
-                          color={hex}
-                          aria-label={label}
-                          aria-pressed={selected}
-                          title={label}
-                          onClick={() => onPrimaryChange?.(hex)}
-                        />
-                      </Box>
-                    );
-                  })}
-                </Flex>
+              <Flex gap="4" wrap="wrap" align="start">
+                <ThemeSwatches
+                  label="Primary Color"
+                  columns={7}
+                  presets={themeColorPresets}
+                  value={primary}
+                  onChange={onPrimaryChange}
+                />
+                <ThemeSwatches
+                  label="Gray"
+                  columns={3}
+                  presets={grayPresets}
+                  value={gray}
+                  onChange={onGrayChange}
+                />
               </Flex>
 
-              <Flex gap="4" wrap="wrap" align="end" mt="2">
-                <Flex gap="2" align="end">
-                  <Input.Root
-                    type="color"
-                    value={gray}
-                    variant="outlined"
-                    onInput={(event) =>
-                      onGrayChange?.(event.currentTarget.value)
-                    }
-                    className="w-16 [&_.input-field]:h-8 [&_.input-field]:p-1"
-                  >
-                    <Input.Label position="top">gray</Input.Label>
-                  </Input.Root>
-                  <Text as="span" size="sm" className="self-end pb-2 font-mono">
-                    {gray}
-                  </Text>
-                </Flex>
+              <Separator />
 
-                <Flex gap="2" align="end">
-                  <Input.Root
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={mix}
-                    aria-valuetext={`${mix}% primary`}
-                    variant="outlined"
-                    onChange={(event) =>
-                      onMixChange?.(event.target.valueAsNumber)
-                    }
-                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
-                  >
-                    <Input.Label position="top">Mix percentage</Input.Label>
-                  </Input.Root>
-                  <Text
-                    as="span"
-                    size="sm"
-                    className="min-w-10 self-end pb-2 tabular-nums"
-                  >
-                    {mix}%
-                  </Text>
-                </Flex>
-
-                <Flex gap="2" align="end">
-                  <Input.Root
-                    type="range"
-                    min={0}
-                    max={100}
-                    value={transparency}
-                    aria-valuetext={`${transparency}% transparent`}
-                    variant="outlined"
-                    onChange={(event) =>
-                      onTransparencyChange?.(event.target.valueAsNumber)
-                    }
-                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
-                  >
-                    <Input.Label position="top">Transparency</Input.Label>
-                  </Input.Root>
-                  <Text
-                    as="span"
-                    size="sm"
-                    className="min-w-10 self-end pb-2 tabular-nums"
-                  >
-                    {transparency}%
-                  </Text>
-                </Flex>
-
-                <Flex gap="2" align="end">
-                  <Input.Root
-                    type="range"
-                    min={0}
-                    max={12}
-                    value={blur}
-                    aria-valuetext={`${blur} pixels`}
-                    variant="outlined"
-                    onChange={(event) =>
-                      onBlurChange?.(event.target.valueAsNumber)
-                    }
-                    className="w-36 [&_.input-field]:h-8 [&_.input-field]:accent-[rgb(var(--primary))]"
-                  >
-                    <Input.Label position="top">Blur</Input.Label>
-                  </Input.Root>
-                  <Text as="span" size="sm" className="min-w-10 self-end pb-2 tabular-nums">
-                    {blur}px
-                  </Text>
-                </Flex>
+              <Flex gap="4" wrap="wrap" role="group" aria-label="Theme adjustments">
+                <ThemeSlider
+                  label="Mix percentage"
+                  value={mix}
+                  unit="%"
+                  max={100}
+                  valueText={`${mix}% primary`}
+                  onValueChange={onMixChange}
+                />
+                <ThemeSlider
+                  label="Transparency"
+                  value={transparency}
+                  unit="%"
+                  max={100}
+                  valueText={`${transparency}% transparent`}
+                  onValueChange={onTransparencyChange}
+                />
+                <ThemeSlider
+                  label="Blur"
+                  value={blur}
+                  unit="px"
+                  max={12}
+                  valueText={`${blur} pixels`}
+                  onValueChange={onBlurChange}
+                />
               </Flex>
 
               <Separator />
@@ -308,21 +265,15 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
               <Flex direction="column" gap="2">
                 <Text>Spacing</Text>
 
-                <Flex gap="2" wrap="wrap">
+                <Flex gap="2" wrap="wrap" role="group" aria-label="Spacing">
                   {spacings.map((space) => (
                     <Button
                       key={space}
+                      variant={spacing === space ? "solid" : "outlined"}
+                      aria-pressed={spacing === space}
                       onClick={() => onSpacingChange?.(space)}
                     >
-                      <Panel
-                        px="4"
-                        color={space === spacing ? "primary" : undefined}
-                        shadow="none"
-                        spacing={space}
-                        variant="outlined"
-                      >
-                        <Text>{space.toUpperCase()}</Text>
-                      </Panel>
+                      {space.toUpperCase()}
                     </Button>
                   ))}
                 </Flex>
@@ -332,5 +283,84 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
         </Portal.Content>
       </Portal.Root>
     </>
+  );
+}
+
+interface ThemeSwatchesProps {
+  label: string;
+  columns: number;
+  presets: Record<string, string>;
+  value: string;
+  onChange?: (color: string) => void;
+}
+
+function ThemeSwatches({ label, columns, presets, value, onChange }: ThemeSwatchesProps) {
+  const swatchSize = 40;
+  const padding = 4;
+  const gap = 4;
+  const rowWidth = columns * (swatchSize + 2 * (padding + 1)) + (columns - 1) * gap;
+  const selectedRgb = parseColor(value).replace(/\s/g, "");
+
+  return (
+    <Flex direction="column" gap="2" role="group" aria-label={label}>
+      <Text>{label}</Text>
+      <Flex wrap="wrap" style={{ gap, maxWidth: rowWidth }}>
+        {Object.entries(presets).map(([name, hex]) => {
+          const selected = selectedRgb === parseColor(hex).replace(/\s/g, "");
+          const title = name[0].toUpperCase() + name.slice(1);
+
+          return (
+            <Box
+              key={name}
+              style={{
+                padding,
+                border: "1px solid",
+                borderColor: selected ? "var(--gray-12)" : "transparent",
+              }}
+            >
+              <Button
+                style={{ display: "block", width: swatchSize, height: swatchSize, padding: 0 }}
+                variant="solid"
+                color={hex}
+                aria-label={title}
+                aria-pressed={selected}
+                title={title}
+                onClick={() => onChange?.(hex)}
+              />
+            </Box>
+          );
+        })}
+      </Flex>
+    </Flex>
+  );
+}
+
+interface ThemeSliderProps {
+  label: string;
+  value: number;
+  unit: "%" | "px";
+  max: number;
+  valueText: string;
+  onValueChange?: (value: number) => void;
+}
+
+function ThemeSlider({ label, value, unit, max, valueText, onValueChange }: ThemeSliderProps) {
+  return (
+    <Flex gap="2" align="end" style={{ flex: "1 1 10rem" }}>
+      <Slider.Root
+        variant="outlined"
+        min={0}
+        max={max}
+        value={value}
+        aria-valuetext={valueText}
+        onValueChange={onValueChange}
+        style={{ flex: 1 }}
+      >
+        <Slider.Label position="top">{label}</Slider.Label>
+      </Slider.Root>
+      <Text as="span" size="sm" className="min-w-10 tabular-nums" style={{ lineHeight: "24px" }}>
+        {value}{unit}
+      </Text>
+    </Flex>
   );
 }
