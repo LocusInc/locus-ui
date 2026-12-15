@@ -1,16 +1,16 @@
 "use client";
 
 import clsx from "clsx";
-import { FC, HTMLAttributes, ReactElement, useMemo, useRef } from "react";
+import { FC, HTMLAttributes, ReactElement, useMemo } from "react";
 import {
+  BlurPropDefs,
+  BlurProps,
   ColorProp,
   ColorPropDef,
-  BlurPropDefs,
-  ShadowPropDefs,
   OpacityPropDefs,
-  BlurProps,
-  ShadowProps,
   OpacityProps,
+  ShadowPropDefs,
+  ShadowProps,
   SizeProp,
   SizePropDef,
 } from "../../../props";
@@ -28,7 +28,13 @@ import {
 } from "./accordion-root.props";
 
 interface AllAccordionRootProps
-  extends AccordionRootInternalProps, ColorProp, BlurProps, ShadowProps, OpacityProps, SizeProp {
+  extends
+    AccordionRootInternalProps,
+    ColorProp,
+    BlurProps,
+    ShadowProps,
+    OpacityProps,
+    SizeProp {
   /** @deprecated Use opacity instead. Opacity is 100 minus transparency. */
   transparency?: number;
 }
@@ -57,6 +63,7 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     blur,
     shadow,
     opacity,
+    headingLevel = 3,
     multiple,
     size,
     value: propValue,
@@ -75,30 +82,27 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
     SizePropDef,
   );
 
+  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
+    parentDisplayName: AccordionRoot.displayName,
+  }) as ReactElement<AccordionItemProps>[];
+
+  const items = validChildren.map((child, index) => ({
+    child,
+    id: child.props.value ?? String(index),
+  }));
+  const initial = items
+    .filter(({ child }) => child.props.open)
+    .map(({ id }) => id);
+
   const [value, setValue] = useControllableState({
     value: propValue,
-    defaultValue: propValue ?? null,
+    defaultValue: multiple && initial.length ? initial : (initial[0] ?? null),
     onChange: onValueChange,
   });
 
-  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
-    parentDisplayName: AccordionRoot.displayName,
-  }) as ReactElement<{ value?: string; children?: React.ReactNode }>[];
-
-  const itemsRef = useRef<Map<string, HTMLDivElement>>(new Map());
-  const itemValues = useRef<string[]>([]);
-
   const contextValue = useMemo(
-    () => ({
-      variant,
-      multiple,
-      value,
-      setValue,
-      onValueChange,
-      itemsRef,
-      itemValues,
-    }),
-    [variant, multiple, value, setValue, onValueChange],
+    () => ({ variant, multiple, value, setValue, headingLevel }),
+    [variant, multiple, value, setValue, headingLevel],
   );
 
   return (
@@ -109,14 +113,8 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
         {...dataAttrs}
         {...rest}
       >
-        {validChildren.map((child, index) => (
-          <AccordionItem
-            key={index}
-            value={child.props.value ?? String(index)}
-            {...child.props}
-          >
-            {child.props.children}
-          </AccordionItem>
+        {items.map(({ child, id }) => (
+          <AccordionItem key={child.key} {...child.props} value={id} />
         ))}
       </div>
     </AccordionContext.Provider>

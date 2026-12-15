@@ -3,14 +3,14 @@ import { Accordion, Container, Text, Flex } from "@locus-ui/components";
 
 # Accordion
 
-A versatile Accordion component, managing state, context, and styling.
+Show and hide sections of related content using keyboard-accessible headings.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Accordion.Root variant="muted">
     <Accordion.Item value="item-1">
       <Accordion.Header>
-        <Text>Item 1</Text>
+        <Text as="span">Item 1</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 1.</Text>
@@ -19,7 +19,7 @@ A versatile Accordion component, managing state, context, and styling.
 
     <Accordion.Item value="item-2">
       <Accordion.Header>
-        <Text>Item 2</Text>
+        <Text as="span">Item 2</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 2.</Text>
@@ -28,7 +28,7 @@ A versatile Accordion component, managing state, context, and styling.
 
     <Accordion.Item value="item-3">
       <Accordion.Header>
-        <Text>Item 3</Text>
+        <Text as="span">Item 3</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 3.</Text>
@@ -94,8 +94,9 @@ A versatile Accordion component, managing state, context, and styling.
     --accordion-header-alpha: 0.2;
   }
 
-  &:focus {
-    outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--accordion-focus, currentColor);
+    outline-offset: -2px;
     --accordion-header-fill: var(--accordion-hover);
     --accordion-header-alpha: 0.15;
   }
@@ -153,6 +154,40 @@ A versatile Accordion component, managing state, context, and styling.
 </Accordion.Root>
 ```
 
+## Accessibility
+
+Each header renders a button inside a heading. Set `headingLevel` on
+`Accordion.Root` to match your page hierarchy (1–6, default 3). You can
+override it on an individual `Accordion.Header`. Use text or inline elements
+inside the button. Place links and other controls in the panel.
+
+The button automatically exposes its expanded state and references the panel.
+Set `region` on `Accordion.Content` to make a substantial panel a landmark
+named by its header. Leave it off for short sections to keep landmark lists concise.
+
+```jsx code
+<Accordion.Root headingLevel={2} variant="outlined">
+  <Accordion.Item value="account" open>
+    <Accordion.Header>Account settings</Accordion.Header>
+    <Accordion.Content region>
+      <a href="/account">Manage account</a>
+    </Accordion.Content>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+- **Enter or Space** toggles the focused section.
+- **Up and Down** move between enabled headers and wrap at either end.
+- **Home and End** move to the first and last enabled headers.
+- **Tab and Shift+Tab** follow normal focus order, skipping collapsed content.
+
+Collapsed panels stay mounted and become inert. If a panel closes while focus
+is inside it, focus returns to its header. The default styles respect reduced motion.
+
+Use `Accordion.Item open` for initial expansion. For controlled behavior, pass
+`value` and `onValueChange` to the root. Use an array in `multiple` mode and
+`null` to close all sections. A controlled value takes precedence over `open`.
+
 ## Examples
 
 ### Variants
@@ -172,7 +207,7 @@ Accordion supports `solid`, `outlined`, `muted`, and `clear`.
     <Accordion.Root key={variant} variant={variant}>
       <Accordion.Item value="item-1">
         <Accordion.Header>
-          <Text>Item 1</Text>
+          <Text as="span">Item 1</Text>
         </Accordion.Header>
         <Accordion.Content>
           <Text>This is the content of Item 1.</Text>
@@ -181,7 +216,7 @@ Accordion supports `solid`, `outlined`, `muted`, and `clear`.
 
       <Accordion.Item value="item-2">
         <Accordion.Header>
-          <Text>Item 2</Text>
+          <Text as="span">Item 2</Text>
         </Accordion.Header>
         <Accordion.Content>
           <Text>This is the content of Item 2.</Text>
@@ -190,7 +225,7 @@ Accordion supports `solid`, `outlined`, `muted`, and `clear`.
 
       <Accordion.Item value="item-3">
         <Accordion.Header>
-          <Text>Item 3</Text>
+          <Text as="span">Item 3</Text>
         </Accordion.Header>
         <Accordion.Content>
           <Text>This is the content of Item 3.</Text>
@@ -210,7 +245,7 @@ The `multiple` prop allows multiple accordion items to be expanded simultaneousl
   <Accordion.Root multiple variant="muted">
     <Accordion.Item value="item-1">
       <Accordion.Header>
-        <Text>Item 1</Text>
+        <Text as="span">Item 1</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 1.</Text>
@@ -219,7 +254,7 @@ The `multiple` prop allows multiple accordion items to be expanded simultaneousl
 
     <Accordion.Item value="item-2">
       <Accordion.Header>
-        <Text>Item 2</Text>
+        <Text as="span">Item 2</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 2.</Text>
@@ -228,7 +263,7 @@ The `multiple` prop allows multiple accordion items to be expanded simultaneousl
 
     <Accordion.Item value="item-3">
       <Accordion.Header>
-        <Text>Item 3</Text>
+        <Text as="span">Item 3</Text>
       </Accordion.Header>
       <Accordion.Content>
         <Text>This is the content of Item 3.</Text>

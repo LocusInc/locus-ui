@@ -166,18 +166,18 @@ function AccordionPreview({
       }
     >
       <Accordion.Item value="details">
-        <Accordion.Header aria-expanded={expanded === "details"}>
+        <Accordion.Header>
           Details
         </Accordion.Header>
-        <Accordion.Content aria-hidden={expanded !== "details"}>
+        <Accordion.Content>
           <Text p="2">Additional details about the project.</Text>
         </Accordion.Content>
       </Accordion.Item>
       <Accordion.Item value="notes">
-        <Accordion.Header aria-expanded={expanded === "notes"}>
+        <Accordion.Header>
           Notes
         </Accordion.Header>
-        <Accordion.Content aria-hidden={expanded !== "notes"}>
+        <Accordion.Content>
           <Text p="2">Notes for collaborators.</Text>
         </Accordion.Content>
       </Accordion.Item>

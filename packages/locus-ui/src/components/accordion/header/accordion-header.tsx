@@ -1,11 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { FC } from "react";
+import { ButtonHTMLAttributes, FC, KeyboardEvent } from "react";
 import { ChevronDown } from "../../../icons/chevron-down.icon";
 import { PaddingProps } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useAccordionContext } from "../accordion-context";
+import {
+  useAccordionContext,
+  useAccordionItemContext,
+} from "../accordion-context";
 import {
   AccordionHeaderInternalProps,
   AccordionHeaderPropDefs,
@@ -15,60 +18,93 @@ interface AllAccordionHeaderProps
   extends AccordionHeaderInternalProps, PaddingProps {}
 
 type AccordionHeaderProps = AllAccordionHeaderProps &
-  Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
-    children?: React.ReactNode;
-  };
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "value">;
 
-/** Header for an accordion item */
-const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
-  const context = useAccordionContext();
-  const { className, children, value, dataAttrs, ...rest } = getComponentProps(
-    props,
-    AccordionHeaderPropDefs,
+function navigate(event: KeyboardEvent<HTMLButtonElement>) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+    return;
+  }
+
+  const root = event.currentTarget.closest(".accordion-root");
+  if (!root) {
+    return;
+  }
+
+  const buttons = Array.from(
+    root.querySelectorAll<HTMLButtonElement>(
+      ":scope > .accordion-item > * > button.accordion-header:enabled",
+    ),
   );
+  const index = buttons.indexOf(event.currentTarget);
+  let next: number;
 
-  const itemOpen = context.multiple
-    ? context.value?.includes(value ?? "")
-    : context.value === value;
-
-  const handleClick = () => {
-    if (!value) {
+  switch (event.key) {
+    case "ArrowDown":
+      next = (index + 1) % buttons.length;
+      break;
+    case "ArrowUp":
+      next = (index + buttons.length - 1) % buttons.length;
+      break;
+    case "Home":
+      next = 0;
+      break;
+    case "End":
+      next = buttons.length - 1;
+      break;
+    default:
       return;
-    }
+  }
 
-    if (context.multiple) {
-      const current = (context.value as string[]) ?? [];
-      const next = current.includes(value)
-        ? current.filter((v) => v !== value)
-        : [...current, value];
-      context.setValue(next.length ? next : null);
-    } else {
-      context.setValue(context.value === value ? null : value);
-    }
-  };
+  event.preventDefault();
+  buttons[next]?.focus();
+}
+
+const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
+  const root = useAccordionContext();
+  const item = useAccordionItemContext();
+  const {
+    headingLevel = root.headingLevel,
+    className,
+    children,
+    dataAttrs,
+    onClick,
+    onKeyDown,
+    ...rest
+  } = getComponentProps(props, AccordionHeaderPropDefs);
+  const Heading = `h${headingLevel}` as const;
 
   return (
-    <div
-      data-open={itemOpen}
-      data-variant={context.variant}
-      className={clsx("accordion-header", className)}
-      role="button"
-      tabIndex={0}
-      onClick={handleClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          handleClick();
-        }
-      }}
-      {...rest}
-    >
-      <span>{children}</span>
-
-      <span className="accordion-header-indicator" aria-hidden="true">
-        <ChevronDown />
-      </span>
-    </div>
+    <Heading>
+      <button
+        {...rest}
+        {...dataAttrs}
+        ref={item.triggerRef}
+        id={item.triggerId}
+        type="button"
+        aria-expanded={item.open}
+        aria-controls={item.contentId}
+        data-open={item.open}
+        data-variant={root.variant}
+        className={clsx("accordion-header", className)}
+        onClick={(event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) {
+            item.toggle();
+          }
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (!event.defaultPrevented) {
+            navigate(event);
+          }
+        }}
+      >
+        <span>{children}</span>
+        <span className="accordion-header-indicator" aria-hidden="true">
+          <ChevronDown />
+        </span>
+      </button>
+    </Heading>
   );
 };
 AccordionHeader.displayName = "Accordion.Header";

@@ -44,6 +44,11 @@ export function getComponentProps<
     // Remove the processed prop from restProps
     delete restProps[key];
 
+    if (prop.nullable && value === null) {
+      extractedProps[key] = null;
+      continue;
+    }
+
     // Store the value for non-enum props (boolean, string, function)
     if (
       prop.type === "boolean" ||

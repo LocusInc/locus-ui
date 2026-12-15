@@ -1,13 +1,13 @@
 "use client";
 
 import clsx from "clsx";
-import React, { FC, useEffect, useMemo } from "react";
+import React, { FC, useId, useRef } from "react";
 import {
   filterChildren,
   matchesComponent,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useAccordionContext } from "../accordion-context";
+import { AccordionItemContext, useAccordionContext } from "../accordion-context";
 import { AccordionContent } from "../content/accordion-content";
 import { AccordionHeader } from "../header/accordion-header";
 import {
@@ -32,63 +32,62 @@ type AccordionItemProps = AllAccordionItemProps &
 
 const AccordionItem: FC<AccordionItemProps> = (props) => {
   const context = useAccordionContext();
-  const { open, value, className, dataAttrs, ...rest } = getComponentProps(
+  const id = useId();
+  const { value = id, className, style, nativeProps } = getComponentProps(
     props,
     AccordionItemPropDefs,
   );
 
-  const itemOpen =
-    open ??
-    (context.multiple
-      ? context.value?.includes(value ?? "")
-      : context.value === value);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const selected = Array.isArray(context.value) ? context.value : [];
+  const open = context.multiple
+    ? selected.includes(value)
+    : context.value === value;
 
-  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
-    parentDisplayName: AccordionItem.displayName,
-  }) as React.ReactElement[];
-
-  const { header, content } = useMemo(() => {
-    const header = validChildren.find((child) =>
-      matchesComponent(child.type, AccordionHeader),
-    );
-
-    const content = validChildren.find((child) =>
-      matchesComponent(child.type, AccordionContent),
-    );
-
-    return { header, content };
-  }, [validChildren]);
-
-  useEffect(() => {
-    if (!value) {
+  function toggle() {
+    if (!context.multiple) {
+      context.setValue(open ? null : value);
       return;
     }
 
-    return () => {
-      const values = context.itemValues.current;
-      const index = values.indexOf(value);
-      if (index > -1) {
-        values.splice(index, 1);
-      }
-    };
-  }, [value]);
+    const next = open
+      ? selected.filter((entry) => entry !== value)
+      : [...selected, value];
+    context.setValue(next.length ? next : null);
+  }
 
-  const headerWithValue = header
-    ? React.cloneElement(header as React.ReactElement<{ value?: string }>, {
-        value,
-      })
-    : null;
+  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
+    parentDisplayName: AccordionItem.displayName,
+  }) as React.ReactElement<{ id?: string }>[];
+
+  const header = validChildren.find((child) =>
+    matchesComponent(child.type, AccordionHeader),
+  );
+  const content = validChildren.find((child) =>
+    matchesComponent(child.type, AccordionContent),
+  );
 
   return (
-    <div
-      data-variant={context.variant}
-      className={clsx("accordion-item", className)}
-      {...rest}
-      data-open={itemOpen}
+    <AccordionItemContext.Provider
+      value={{
+        open,
+        toggle,
+        triggerRef,
+        triggerId: header?.props.id ?? `${id}-trigger`,
+        contentId: content?.props.id ?? `${id}-content`,
+      }}
     >
-      {headerWithValue}
-      {content}
-    </div>
+      <div
+        className={clsx("accordion-item", className)}
+        {...nativeProps}
+        style={style}
+        data-variant={context.variant}
+        data-open={open}
+      >
+        {header}
+        {content}
+      </div>
+    </AccordionItemContext.Provider>
   );
 };
 AccordionItem.displayName = "Accordion.Item";

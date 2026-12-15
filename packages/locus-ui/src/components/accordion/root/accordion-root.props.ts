@@ -7,7 +7,17 @@ import {
 
 const AccordionVariants = ["solid", "outlined", "muted", "clear"] as const;
 
+export const AccordionHeadingLevels = [1, 2, 3, 4, 5, 6] as const;
+export type HeadingLevel = (typeof AccordionHeadingLevels)[number];
+
 const AccordionRootPropsDefs = {
+  /** Default heading level for all headers in this accordion. */
+  headingLevel: {
+    type: "enum",
+    values: AccordionHeadingLevels,
+    default: 3,
+  } as const satisfies PropDef<HeadingLevel>,
+
   /**
    * Sets the variant style of the accordion ("solid", "outlined", "muted", or "clear").
    */
@@ -25,11 +35,12 @@ const AccordionRootPropsDefs = {
   } satisfies PropDef<boolean>,
 
   /**
-   * The value of the accordion.
+   * The expanded item or items. Pass null to collapse all items.
    */
   value: {
     type: "value | array",
-  } satisfies PropDef<string> as ValueOrArrayPropDef<string>,
+    nullable: true,
+  } satisfies PropDef<string> as ValueOrArrayPropDef<string> & { nullable: true },
 
   /**
    * Callback fired when the value of the accordion changes.

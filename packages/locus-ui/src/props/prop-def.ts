@@ -79,7 +79,9 @@ type BasePropDef<T = any> =
 
 type ResponsivePropDef<T = any> = BasePropDef<T> & { responsive: true };
 
-type PropDef<T = any> = BasePropDef<T> | ResponsivePropDef<T>;
+type PropDef<T = any> = (BasePropDef<T> | ResponsivePropDef<T>) & {
+  nullable?: boolean;
+};
 
 type GetPropDefType<Def> = Def extends BooleanPropDef
   ? Def extends ResponsivePropDef
@@ -112,7 +114,9 @@ type GetPropDefType<Def> = Def extends BooleanPropDef
                 : never;
 
 type GetPropDefTypes<P> = {
-  [K in keyof P]?: GetPropDefType<P[K]>;
+  [K in keyof P]?: P[K] extends { nullable: true }
+    ? GetPropDefType<P[K]> | null
+    : GetPropDefType<P[K]>;
 };
 
 export { Breakpoint, GetPropDefTypes, PropDef, Responsive };

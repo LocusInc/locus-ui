@@ -62,7 +62,8 @@ export const TableOfContents = () => {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const content = document.querySelector("[data-docs-content]");
-      const elements = content?.querySelectorAll("h1, h2, h3") ?? [];
+      const elements =
+        content?.querySelectorAll(":is(h1, h2, h3):not(.docs-preview *)") ?? [];
       const items: TocItem[] = Array.from(elements).map((el) => {
         if (!el.id) {
           el.id = slugify(el.textContent ?? "");

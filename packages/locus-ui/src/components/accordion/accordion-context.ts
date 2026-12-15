@@ -1,15 +1,14 @@
 "use client";
 
 import React from "react";
+import type { HeadingLevel } from "./root/accordion-root.props";
 
 export interface AccordionContextValue {
   value: string | string[] | null;
   setValue: (value: string | string[] | null) => void;
-  onValueChange?: (value: string | string[] | null) => void;
   variant?: string;
   multiple?: boolean;
-  itemsRef: React.RefObject<Map<string, HTMLDivElement>>;
-  itemValues: React.RefObject<string[]>;
+  headingLevel: HeadingLevel;
 }
 
 export const AccordionContext =
@@ -21,6 +20,25 @@ export function useAccordionContext() {
     throw new Error(
       "Accordion components must be used within an Accordion.Root",
     );
+  }
+  return context;
+}
+
+interface AccordionItemContextValue {
+  open: boolean;
+  triggerId: string;
+  contentId: string;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  toggle: () => void;
+}
+
+export const AccordionItemContext =
+  React.createContext<AccordionItemContextValue | null>(null);
+
+export function useAccordionItemContext() {
+  const context = React.useContext(AccordionItemContext);
+  if (!context) {
+    throw new Error("Accordion.Header and Accordion.Content require Accordion.Item");
   }
   return context;
 }

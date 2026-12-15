@@ -1,4 +1,19 @@
+.accordion-item[data-variant] > :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+}
+
 .accordion-header[data-variant] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
   --accordion-header: var(--accordion-rest);
   --accordion-header-fill: var(--accordion-header);
   --accordion-header-alpha: 0.6;
@@ -10,13 +25,14 @@
         calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
       )
   );
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: calc(8px * var(--lcs-spacing, 1)) calc(12px * var(--lcs-spacing, 1));
-  cursor: pointer;
   user-select: none;
   transition: background-color 150ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--accordion-focus, currentColor);
+    outline-offset: -2px;
+  }
 
   &[data-variant="solid"]:hover,
   &[data-variant="outlined"]:hover,
@@ -41,7 +57,6 @@
 
   &[data-variant="solid"]:focus,
   &[data-variant="muted"]:focus {
-    outline: none;
     --accordion-header-fill: var(--accordion-hover);
     --accordion-header-alpha: 0.15;
   }
@@ -49,12 +64,6 @@
   &[data-variant="outlined"]:focus {
     --accordion-header-fill: var(--accordion-hover);
     --accordion-header-alpha: 0.1;
-  }
-
-  &[data-variant="outlined"]:focus,
-  &[data-variant="clear"]:focus-visible {
-    outline: 2px solid rgb(from var(--accordion-focus) r g b / 50%);
-    outline-offset: -2px;
   }
 
   .accordion-header-indicator {
@@ -83,5 +92,18 @@
     .accordion-header-indicator {
       transform: rotate(180deg);
     }
+  }
+}
+
+@media (forced-colors: active) {
+  .accordion-header[data-variant]:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-header[data-variant],
+  .accordion-header[data-variant] .accordion-header-indicator {
+    transition: none;
   }
 }
