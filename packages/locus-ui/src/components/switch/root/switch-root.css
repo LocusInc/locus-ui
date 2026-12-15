@@ -32,12 +32,31 @@
     flex-direction: row-reverse;
   }
 
+  &:not([data-disabled="true"], [data-readonly="true"]) {
+    .switch-container[data-hovered="true"] {
+      border-color: var(--switch-accent);
+
+      .switch-indicator {
+        background-color: color-mix(
+          in srgb,
+          var(--switch-accent) 35%,
+          light-dark(var(--gray-1), var(--gray-11))
+        );
+      }
+
+      .switch-indicator[data-variant="muted"] {
+        background-color: var(--switch-hover);
+      }
+    }
+  }
+
   /* Container */
   .switch-container[data-variant] {
     --switch-track: light-dark(var(--gray-6), var(--gray-5));
     --switch-border: var(--gray-7);
     --switch-active: light-dark(var(--primary-7), var(--primary-5));
     --switch-accent: var(--primary-9);
+    --switch-hover: var(--primary-10);
     --switch-solid-on: light-dark(var(--primary-10), var(--primary-9));
     --switch-alpha: 0.8;
     --switch-opacity: calc(var(--switch-alpha) * (100% - var(--transparency, 0%)));
@@ -61,6 +80,7 @@
         var(--color-5, var(--primary-5))
       );
       --switch-accent: var(--color-9, var(--primary-9));
+      --switch-hover: var(--color-10, var(--primary-10));
       --switch-solid-on: light-dark(
         var(--color-10, var(--primary-10)),
         var(--color-9, var(--primary-9))

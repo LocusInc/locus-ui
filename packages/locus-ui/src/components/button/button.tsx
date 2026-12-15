@@ -50,6 +50,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     disabled,
     highContrast,
     readonly,
+    onMouseEnter,
+    onMouseLeave,
     children,
     ...rest
   } = getComponentProps(
@@ -77,8 +79,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
       data-readonly={readonly ? true : undefined}
       data-hovered={hovered ? true : undefined}
       disabled={disabled || readonly}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={(event) => {
+        setHovered(true);
+        onMouseEnter?.(event);
+      }}
+      onMouseLeave={(event) => {
+        setHovered(false);
+        onMouseLeave?.(event);
+      }}
       {...dataAttrs}
       {...rest}
     >

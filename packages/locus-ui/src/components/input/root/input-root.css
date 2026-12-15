@@ -25,6 +25,7 @@
   --input-muted: var(--gray-5);
   --input-outline: var(--gray-8);
   --input-focus: var(--primary-9);
+  --input-hover: var(--primary-5);
   --input-placeholder: var(--gray-11);
   --input-slot-muted: var(--primary-5);
   --input-slot-text: var(--primary-11);
@@ -62,6 +63,7 @@
     --input-muted: var(--color-5, var(--gray-5));
     --input-outline: var(--color-8, var(--gray-8));
     --input-focus: var(--color-9, var(--primary-9));
+    --input-hover: var(--color-5, var(--primary-5));
     --input-slot-muted: var(--color-5, var(--primary-5));
     --input-slot-text: var(--color-11, var(--primary-11));
   }
@@ -107,6 +109,13 @@
   }
 
   /* Shared states */
+  &:hover:where(:not([data-disabled], [data-readonly], [data-invalid], :focus-within)) {
+    --input-fill: var(--input-hover);
+    --input-alpha: 0.6;
+
+    border-color: var(--input-focus);
+  }
+
   &:focus-within {
     --input-outline: var(--input-focus);
 

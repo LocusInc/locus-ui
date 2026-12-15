@@ -13,13 +13,13 @@ import {
   AlignProp,
   AlignPropDef,
   BlurPropDefs,
-  ShadowPropDefs,
   BlurProps,
-  ShadowProps,
   ColorProp,
   ColorPropDef,
   MarginPropDefs,
   MarginProps,
+  ShadowPropDefs,
+  ShadowProps,
   SizeProp,
   SizePropDef,
 } from "../../../props";
@@ -85,7 +85,6 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
     defaultChecked = false,
   } = getComponentProps(
     props,
-
     SwitchRootPropsDefs,
     AlignPropDef,
     MarginPropDefs,
@@ -113,7 +112,11 @@ const SwitchRoot: FC<SwitchRootProps> = (props) => {
   });
 
   const { restDataAttrs, blur } = useMemo(() => {
-    const { ["data-color"]: _, ["data-blur"]: blur, ...restDataAttrs } = dataAttrs || {};
+    const {
+      ["data-color"]: _,
+      ["data-blur"]: blur,
+      ...restDataAttrs
+    } = dataAttrs || {};
     return { restDataAttrs, blur };
   }, [dataAttrs]);
 
