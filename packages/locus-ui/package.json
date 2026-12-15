@@ -1,6 +1,6 @@
 {
   "name": "@locus-ui/components",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "An (optionally) unstyled React component library",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
