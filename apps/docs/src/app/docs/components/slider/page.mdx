@@ -1,0 +1,246 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Flex, Slider, Text } from "@locus-ui/components";
+
+# Slider
+
+Choose a number by dragging the thumb, clicking the track, or using the arrow keys.
+
+```jsx featured
+<Flex align="center" justify="center" className="w-full">
+  <Slider.Root aria-label="Volume" variant="solid" defaultValue={60} className="w-64" />
+</Flex>
+```
+
+```css preview
+.slider-root[data-variant="solid"] {
+  --slider-diameter: calc(20px * var(--lcs-spacing, 1));
+  --slider-height: calc(8px * var(--lcs-spacing, 1));
+  --slider-track: var(--gray-6);
+  --slider-opacity: calc(100% - var(--transparency, 0%));
+  --slider-track-alpha: 0.8;
+  --slider-fill-alpha: 1;
+  --slider-accent: var(--primary-9);
+
+  display: grid;
+  grid-template: "control" / minmax(var(--slider-diameter), 1fr);
+  align-items: center;
+  min-width: var(--slider-diameter);
+
+  .slider-track {
+    grid-area: control;
+    display: flex;
+    overflow: hidden;
+    height: var(--slider-height);
+    min-height: 1px;
+    margin-inline: calc(var(--slider-diameter) / 2);
+    border-radius: var(--lcs-radius, 1);
+    box-shadow: var(--lcs-shadow, none);
+    backdrop-filter: var(--blur, none);
+    background-color: rgb(
+      from var(--slider-track) r g b / calc(var(--slider-track-alpha) * var(--slider-opacity))
+    );
+    pointer-events: none;
+  }
+
+  .slider-fill {
+    width: calc(100% * var(--slider-position));
+    height: 100%;
+    border-radius: inherit;
+    background-color: rgb(
+      from var(--slider-accent) r g b / calc(var(--slider-fill-alpha) * var(--slider-opacity))
+    );
+  }
+
+  .slider-input {
+    grid-area: control;
+    appearance: none;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: max(24px, var(--slider-diameter));
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      width: var(--slider-diameter);
+      height: var(--slider-diameter);
+      opacity: 0;
+    }
+  }
+}
+
+.slider-indicator[data-variant] {
+  grid-area: control;
+  justify-self: start;
+  position: relative;
+  inset-inline-start: calc(
+    (100% - var(--slider-diameter)) * var(--slider-position)
+  );
+  box-sizing: border-box;
+  width: var(--slider-diameter);
+  height: var(--slider-diameter);
+  border-radius: 50%;
+  border: 1px solid light-dark(var(--gray-11), var(--gray-1));
+  background: light-dark(var(--gray-1), var(--gray-11));
+  pointer-events: none;
+
+  &[data-variant="muted"] {
+    border: 1px solid var(--slider-accent);
+    background: var(--slider-accent);
+  }
+}
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/slider" />
+
+## Anatomy
+
+```jsx code no-header
+<Slider.Root>
+  <Slider.Label>Volume</Slider.Label>
+  <Slider.Indicator />
+</Slider.Root>
+```
+
+`Slider.Root` renders a default indicator when you omit `Slider.Indicator`.
+`Slider.Label` automatically labels the range input. If you omit it, use `aria-label`
+or `aria-labelledby` on the root to give the slider an accessible name.
+
+## Examples
+
+### Variants
+
+Set `variant` to `solid` (the default), `outlined`, or `muted`.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {["solid", "outlined", "muted"].map((variant) => (
+    <Flex key={variant} direction="column" gap="2" className="w-48">
+      <Text>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Text>
+      <Slider.Root
+        aria-label={variant}
+        variant={variant}
+        defaultValue={60}
+      />
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Label Positions
+
+The label appears on the left by default. Set `position` to `top`, `left`, `right`, or `bottom`
+to place it around the track.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {["top", "left", "right", "bottom"].map((position) => (
+    <Slider.Root key={position} defaultValue={60} className="w-48">
+      <Slider.Label position={position}>
+        {position.charAt(0).toUpperCase() + position.slice(1)}
+      </Slider.Label>
+    </Slider.Root>
+  ))}
+</Flex>
+```
+
+### Indicator
+
+The indicator follows the current value and inherits the root’s size and variant.
+Override either prop on `Slider.Indicator` to customize the thumb independently of the track.
+
+```jsx
+<Flex align="center" justify="center" className="w-full">
+  <Slider.Root
+    variant="outlined"
+    size="sm"
+    defaultValue={60}
+    className="w-64"
+  >
+    <Slider.Label position="top">Volume</Slider.Label>
+    <Slider.Indicator variant="muted" size="lg" />
+  </Slider.Root>
+</Flex>
+```
+
+### Sizes
+
+Use `size` to adjust the thumb and track together. The default size is `md`.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Flex key={size} direction="column" gap="2" className="w-48">
+      <Text>{size.toUpperCase()}</Text>
+      <Slider.Root
+        aria-label={size}
+        size={size}
+        defaultValue={60}
+      />
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Colors
+
+Use `color` to set the track and thumb accent to a theme color or a custom color.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {["primary", "secondary", "tertiary", "success", "danger", "warning", "info"].map((color) => (
+    <Flex key={color} direction="column" gap="2" className="w-48">
+      <Text>{color.charAt(0).toUpperCase() + color.slice(1)}</Text>
+      <Slider.Root
+        aria-label={color}
+        color={color}
+        defaultValue={60}
+      />
+    </Flex>
+  ))}
+</Flex>
+```
+
+### States
+
+A read-only slider stays focusable and submits its value with the form. A disabled slider does neither.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  <Flex direction="column" gap="2" className="w-48">
+    <Text>Disabled</Text>
+    <Slider.Root aria-label="Volume" defaultValue={40} disabled />
+  </Flex>
+  <Flex direction="column" gap="2" className="w-48">
+    <Text>Read-only</Text>
+    <Slider.Root aria-label="Volume limit" defaultValue={80} readonly />
+  </Flex>
+</Flex>
+```
+
+### Range and Step
+
+The slider defaults to a range of 0 to 100 in steps of 1. Use `min`, `max`, and `step`
+to change the range and increment. This exposure control moves in quarter stops.
+
+```jsx
+<Flex align="center" justify="center" className="w-full">
+  <Slider.Root
+    aria-label="Exposure"
+    name="exposure"
+    min={-2}
+    max={2}
+    step={0.25}
+    defaultValue={0}
+    className="w-64"
+  />
+</Flex>
+```
+
+The slider starts at `min` unless you set `defaultValue`. To control the value from
+React state, pair `value` with `onValueChange`.

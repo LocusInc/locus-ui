@@ -232,6 +232,7 @@ const components = [
   { name: "Select", path: "/docs/components/select" },
   { name: "Skeleton", path: "/docs/components/skeleton" },
   { name: "Separator", path: "/docs/components/separator" },
+  { name: "Slider", path: "/docs/components/slider" },
   { name: "Switch", path: "/docs/components/switch" },
   { name: "Text", path: "/docs/components/text" },
   { name: "Theme", path: "/docs/components/theme" },

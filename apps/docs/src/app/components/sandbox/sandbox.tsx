@@ -16,6 +16,7 @@ import {
   Select,
   Separator,
   Skeleton,
+  Slider,
   Switch,
   Text,
   Tooltip,
@@ -622,6 +623,23 @@ export function Sandbox() {
             )}
           </Variants>
         </Box>
+      </PreviewSection>
+
+      <PreviewSection title="Slider">
+        <VariantColorMatrix
+          caption="Slider variants by theme color"
+          variants={surfaceVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Slider.Root
+              aria-label={`${variant} ${color ?? "default"} slider`}
+              variant={variant}
+              color={color}
+              defaultValue={60}
+              className="w-32"
+            />
+          )}
+        />
       </PreviewSection>
 
       <PreviewSection title="Switch">
