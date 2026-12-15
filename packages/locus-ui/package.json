@@ -22,6 +22,7 @@
   ],
   "sideEffects": false,
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "dev": "tsup --watch src",
     "dev:ui": "tsup --watch src",
     "build": "tsup && tsc --emitDeclarationOnly --declaration --declarationDir dist --noEmit false",
@@ -51,6 +52,8 @@
     "@tailwindcss/postcss": "^4.1.18",
     "autoprefixer": "^10.4.21",
     "copyfiles": "^2.4.1",
+    "esbuild": "^0.27.4",
+    "playwright-core": "^1.66.0",
     "postcss": "^8.5.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
