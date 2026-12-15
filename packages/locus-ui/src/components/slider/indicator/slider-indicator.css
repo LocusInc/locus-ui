@@ -1,0 +1,36 @@
+.slider-indicator[data-variant] {
+  grid-area: control;
+  justify-self: start;
+  position: relative;
+  inset-inline-start: calc(
+    (100% - var(--slider-diameter)) * var(--slider-position)
+  );
+  box-sizing: border-box;
+  width: var(--slider-diameter);
+  height: var(--slider-diameter);
+  border-radius: 50%;
+  border: 1px solid light-dark(var(--gray-11), var(--gray-1));
+  background: light-dark(var(--gray-1), var(--gray-11));
+  pointer-events: none;
+
+  &[data-variant="muted"] {
+    border: 1px solid var(--slider-accent);
+    background: var(--slider-accent);
+  }
+
+  &[data-size="xs"] {
+    --slider-diameter: calc(12px * var(--lcs-spacing, 1));
+  }
+
+  &[data-size="sm"] {
+    --slider-diameter: calc(16px * var(--lcs-spacing, 1));
+  }
+
+  &[data-size="lg"] {
+    --slider-diameter: calc(24px * var(--lcs-spacing, 1));
+  }
+
+  &[data-size="xl"] {
+    --slider-diameter: calc(32px * var(--lcs-spacing, 1));
+  }
+}

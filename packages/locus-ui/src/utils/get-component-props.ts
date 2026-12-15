@@ -1,10 +1,12 @@
 import clsx from "clsx";
 import { PropDef } from "../props";
 
+type PropDefKeys<T> = T extends unknown ? keyof T : never;
+
 /**
- * Resolves component props and provides an `ariaProps` view for child controls.
+ * Exposes nativeProps for child controls and ariaProps for ARIA attributes alone.
  * ARIA attributes also remain in the native props for ordinary rest forwarding.
- * The grouped view is non-enumerable, so rest/spread forwards only native props.
+ * The grouped views are non-enumerable, so rest/spread forwards only native props.
  */
 export function getComponentProps<
   P extends {
@@ -173,12 +175,15 @@ export function getComponentProps<
     style,
     dataAttrs,
     ariaProps,
+    nativeProps: restProps as Omit<P, PropDefKeys<T[number]> | "className" | "style">,
     className: clsx(classNames),
   };
 
-  // Allow direct access/destructuring without leaking the grouped object to DOM
+  // Allow direct access/destructuring without leaking the grouped objects to DOM
   // elements when consumers spread the result or collect the remaining props.
   Object.defineProperty(componentProps, "ariaProps", { enumerable: false });
+
+  Object.defineProperty(componentProps, "nativeProps", { enumerable: false });
 
   return componentProps;
 }

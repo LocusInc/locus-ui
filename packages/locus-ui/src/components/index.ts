@@ -14,6 +14,7 @@ export { ProgressBar } from "./progress-bar";
 export { Select } from "./select";
 export { Separator } from "./separator";
 export { Skeleton } from "./skeleton";
+export { Slider } from "./slider";
 export { Switch } from "./switch";
 export { Text } from "./text";
 export { Theme, ThemeColors, ThemeControl, useTheme } from "./theme";

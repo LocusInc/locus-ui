@@ -15,6 +15,7 @@ export {
   Select,
   Separator,
   Skeleton,
+  Slider,
   Switch,
   Text,
   Theme,
