@@ -210,7 +210,7 @@ function VariantColorMatrix<Variant extends string>({
     : colors;
 
   return (
-    <Box className="overflow-x-auto">
+    <Box radius="none" className="overflow-x-auto lg:overflow-visible">
       <table className="w-max border-separate border-spacing-x-2 border-spacing-y-2 text-left">
         <caption className="sr-only">{caption}</caption>
         <thead>
