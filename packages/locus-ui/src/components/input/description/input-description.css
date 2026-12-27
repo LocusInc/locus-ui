@@ -1,0 +1,9 @@
+.input-layout[data-variant] > .input-description {
+  grid-column: field;
+  color: var(--gray-11);
+  overflow-wrap: anywhere;
+
+  &:not(:empty) {
+    margin-block-start: calc(4px * var(--lcs-spacing, 1));
+  }
+}

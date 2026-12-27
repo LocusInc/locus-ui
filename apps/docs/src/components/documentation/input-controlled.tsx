@@ -9,6 +9,7 @@ export default function SearchField() {
 
   return (
     <Input.Root
+      variant="outlined"
       ref={ref}
       aria-label="Search"
       value={value}

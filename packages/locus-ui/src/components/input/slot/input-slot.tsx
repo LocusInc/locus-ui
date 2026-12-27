@@ -38,7 +38,7 @@ const InputSlot = forwardRef<HTMLDivElement, InputSlotProps>((props, ref) => {
       className={clsx("input-slot-content", className)}
       style={style}
       data-color={color ?? undefined}
-      data-variant={variant ?? context?.variant ?? "clear"}
+      data-variant={variant ?? context?.variant}
     />
   );
 });

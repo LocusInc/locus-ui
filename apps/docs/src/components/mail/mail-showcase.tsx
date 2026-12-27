@@ -59,6 +59,7 @@ export function MailShowcase() {
         className="grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))]"
       >
         <Input.Root
+          variant="outlined"
           className="w-full"
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -67,6 +68,7 @@ export function MailShowcase() {
           <Input.Label>Name</Input.Label>
         </Input.Root>
         <Input.Root
+          variant="outlined"
           className="w-full"
           value={message}
           onChange={(event) => setMessage(event.target.value)}

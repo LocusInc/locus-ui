@@ -1,0 +1,9 @@
+.input-layout[data-variant] > .input-error {
+  grid-column: field;
+  color: var(--danger-11);
+  overflow-wrap: anywhere;
+
+  &:not(:empty) {
+    margin-block-start: calc(4px * var(--lcs-spacing, 1));
+  }
+}

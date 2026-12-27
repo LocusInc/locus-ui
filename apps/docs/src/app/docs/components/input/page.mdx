@@ -8,7 +8,7 @@ import SearchField from "@/components/documentation/input-controlled";
 A native text field with optional content at the start and end. Supports standard input attributes, events, form submission, controlled values, and refs.
 
 ```jsx featured
-<Input.Root type="email" placeholder="you@example.com">
+<Input.Root variant="outlined" type="email" placeholder="you@example.com">
   <Input.Label position="left">Email</Input.Label>
 </Input.Root>
 ```
@@ -20,10 +20,120 @@ A native text field with optional content at the start and end. Supports standar
 ```jsx code no-header
 <Input.Root startSlot={<Input.Slot />} endSlot={<Input.Slot />}>
   <Input.Label />
+  <Input.Description />
+  <Input.Error />
+</Input.Root>
+```
+
+## Accessibility
+
+`Input.Label` automatically connects to the native input. If there is no visible
+label, use `aria-label` or `aria-labelledby` on `Input.Root`. A placeholder
+disappears as you type, so always give the field a separate name.
+
+Use `Input.Description` for instructions that should stay visible. The input
+keeps any existing `aria-describedby` references. Use `required` to enable
+native validation and add an asterisk to the label.
+
+```jsx code no-header
+<Input.Root name="username" required>
+  <Input.Label>Username</Input.Label>
+  <Input.Description>Use letters and numbers only.</Input.Description>
+</Input.Root>
+```
+
+- **Tab and Shift+Tab** move between the input and any focusable slot controls.
+- **Clicking the label** focuses the input.
+- **Read-only** inputs remain focusable and selectable. **Disabled** inputs are skipped when tabbing.
+
+## Validation
+
+Your application decides when to show an error. A populated `Input.Error`
+sets `aria-invalid` and adds the message to the input's accessible description.
+Keep the component mounted and update its text to announce changes without
+moving focus. Clear the message when the value is valid.
+
+```jsx code no-header
+<Input.Root variant="outlined" type="email" required>
+  <Input.Label>Email</Input.Label>
+  <Input.Description>Use your work email address.</Input.Description>
+  <Input.Error>{emailError}</Input.Error>
+</Input.Root>
+```
+
+`Input.Error` reports the error to the user. To block submission, use native
+constraints such as `required` and `pattern`, or handle validation in your form.
+
+## Forms
+
+Set `name` to include the value in a form submission. A `readOnly` input
+submits its value. A `disabled` input is excluded. Use `defaultValue` for
+the initial value of an uncontrolled field or pair `value` with `onChange`
+to control the field.
+
+```jsx
+<Input.Root
+  variant="outlined"
+  name="email"
+  type="email"
+  autoComplete="email"
+  required
+>
+  <Input.Label>Email</Input.Label>
+  <Input.Description>We'll send your receipt here.</Input.Description>
 </Input.Root>
 ```
 
 ## Examples
+
+### Variants
+
+Omit `variant` for an unstyled field with native browser controls. Color, size, radius, margin, and padding use the same props as other components.
+
+```jsx
+<Flex
+  gap="4"
+  wrap="wrap"
+  align="center"
+  justify="center"
+  className="w-full"
+  direction="column"
+>
+  {["outlined", "solid", "muted", "clear"].map((variant) => (
+    <Input.Root
+      key={variant}
+      aria-label={variant}
+      variant={variant}
+      placeholder={variant.charAt(0).toUpperCase() + variant.slice(1)}
+    />
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Use `size="xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"` for the visual size. Use `htmlSize` to set the native input width in characters.
+
+```jsx
+<Flex
+  gap="4"
+  wrap="wrap"
+  align="center"
+  justify="center"
+  className="w-full"
+  direction="column"
+>
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Input.Root
+      key={size}
+      variant="outlined"
+      aria-label={size}
+      size={size}
+      placeholder={size.toUpperCase()}
+    />
+  ))}
+</Flex>
+```
 
 ### Labels
 
@@ -38,19 +148,24 @@ Use an `Input.Label` child with `position="top"`, `"left"`, `"right"`, `"bottom"
   className="w-full"
   direction="column"
 >
-  <Input.Root name="email" type="email" placeholder="you@example.com">
+  <Input.Root
+    variant="outlined"
+    name="email"
+    type="email"
+    placeholder="you@example.com"
+  >
     <Input.Label position="top">Email</Input.Label>
   </Input.Root>
-  <Input.Root placeholder="Enter a name">
+  <Input.Root variant="outlined" placeholder="Enter a name">
     <Input.Label position="left">Name</Input.Label>
   </Input.Root>
-  <Input.Root placeholder="Enter a username">
+  <Input.Root variant="outlined" placeholder="Enter a username">
     <Input.Label position="right">Username</Input.Label>
   </Input.Root>
-  <Input.Root placeholder="Enter a city">
+  <Input.Root variant="outlined" placeholder="Enter a city">
     <Input.Label position="bottom">City</Input.Label>
   </Input.Root>
-  <Input.Root placeholder="Search…">
+  <Input.Root variant="outlined" placeholder="Search…">
     <Input.Label position="inside">Search</Input.Label>
   </Input.Root>
 </Flex>
@@ -70,6 +185,7 @@ Use `startSlot` and `endSlot` for icons, text, or other components. Components i
   direction="column"
 >
   <Input.Root
+    variant="outlined"
     aria-label="Website"
     placeholder="example.com"
     startSlot={
@@ -84,6 +200,7 @@ Use `startSlot` and `endSlot` for icons, text, or other components. Components i
     }
   />
   <Input.Root
+    variant="outlined"
     aria-label="Search"
     placeholder="Search…"
     endSlot={
@@ -113,6 +230,7 @@ Wrap either slot's content in `Input.Slot` to give it an independent `outlined`,
   {["outlined", "solid", "muted", "clear"].map((variant) => (
     <Input.Root
       key={variant}
+      variant="outlined"
       aria-label={`${variant} slots`}
       placeholder="example.com"
       startSlot={
@@ -167,6 +285,7 @@ The start slot below inherits the field’s variant. The end slot explicitly use
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Input.Root
+    variant="outlined"
     aria-label="Price"
     placeholder="0.00"
     startSlot={
@@ -191,57 +310,9 @@ The start slot below inherits the field’s variant. The end slot explicitly use
 </Flex>
 ```
 
-### Variants
-
-The default variant is `outlined`. Color, size, radius, margin, and padding use the same props as other components.
-
-```jsx
-<Flex
-  gap="4"
-  wrap="wrap"
-  align="center"
-  justify="center"
-  className="w-full"
-  direction="column"
->
-  {["outlined", "solid", "muted", "clear"].map((variant) => (
-    <Input.Root
-      key={variant}
-      aria-label={variant}
-      variant={variant}
-      placeholder={variant.charAt(0).toUpperCase() + variant.slice(1)}
-    />
-  ))}
-</Flex>
-```
-
-### Sizes
-
-Use `size="xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"` for the visual size. Use `htmlSize` to set the native input width in characters.
-
-```jsx
-<Flex
-  gap="4"
-  wrap="wrap"
-  align="center"
-  justify="center"
-  className="w-full"
-  direction="column"
->
-  {["xs", "sm", "md", "lg", "xl"].map((size) => (
-    <Input.Root
-      key={size}
-      aria-label={size}
-      size={size}
-      placeholder={size.toUpperCase()}
-    />
-  ))}
-</Flex>
-```
-
 ### States
 
-Use native `disabled` and `readOnly` props. Set `aria-invalid` and associate error text with `aria-describedby` for invalid values. Set `disabled` on any slot buttons separately when they should be disabled too.
+Use native `disabled` and `readOnly` props. Use `Input.Error` for validation feedback. Set `disabled` on any slot buttons separately when they should be disabled too.
 
 ```jsx
 <Flex
@@ -252,15 +323,25 @@ Use native `disabled` and `readOnly` props. Set `aria-invalid` and associate err
   className="w-full"
   direction="column"
 >
-  <Input.Root aria-label="Disabled" disabled defaultValue="Disabled" />
-  <Input.Root aria-label="Read only" readOnly defaultValue="Read only" />
   <Input.Root
-    aria-label="Email"
-    aria-invalid="true"
-    aria-describedby="email-error"
-    defaultValue="invalid email"
+    variant="outlined"
+    aria-label="Disabled"
+    disabled
+    defaultValue="Disabled"
   />
-  <span id="email-error">Enter a valid email address.</span>
+  <Input.Root
+    variant="outlined"
+    aria-label="Read only"
+    readOnly
+    defaultValue="Read only"
+  />
+  <Input.Root
+    variant="outlined"
+    aria-label="Email"
+    defaultValue="invalid email"
+  >
+    <Input.Error>Enter a valid email address.</Input.Error>
+  </Input.Root>
 </Flex>
 ```
 

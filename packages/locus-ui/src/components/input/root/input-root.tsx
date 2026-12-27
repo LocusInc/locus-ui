@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import {
   Children,
+  cloneElement,
   forwardRef,
   InputHTMLAttributes,
   isValidElement,
@@ -28,10 +29,24 @@ import {
   SizeProp,
   SizePropDef,
 } from "../../../props";
+import { matchesComponent } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { InputRootInternalProps, InputRootPropsDefs } from "./input-root.props";
 import { InputContext } from "../input-context";
-import type { InputLabel, InputLabelProps } from "../label/input-label";
+import {
+  InputDescription,
+  InputDescriptionProps,
+} from "../description/input-description";
+import { InputError, InputErrorProps } from "../error/input-error";
+import { InputLabel, InputLabelProps } from "../label/input-label";
+
+type InputChild =
+  | ReactElement<InputLabelProps, typeof InputLabel>
+  | ReactElement<InputDescriptionProps, typeof InputDescription>
+  | ReactElement<InputErrorProps, typeof InputError>
+  | null
+  | undefined
+  | false;
 
 type InputRootProps = InputRootInternalProps &
   ColorProp &
@@ -49,9 +64,15 @@ type InputRootProps = InputRootInternalProps &
     endSlot?: ReactNode;
     /** Native input size in characters; use size for the visual size. */
     htmlSize?: number;
-    /** An Input.Label child, positioned relative to the field. */
-    children?: ReactElement<InputLabelProps, typeof InputLabel>;
+    /** Label, helper text, and validation feedback for this field. */
+    children?: InputChild | InputChild[];
   };
+
+function hasContent(children: ReactNode) {
+  return Children.toArray(children).some(
+    (child) => typeof child !== "string" || child.trim().length > 0,
+  );
+}
 
 const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
   const {
@@ -62,7 +83,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
     blur,
     shadow,
     opacity,
-    variant = "outlined",
+    variant,
     size,
     startSlot,
     endSlot,
@@ -88,12 +109,36 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
 
   const generatedId = useId();
   const inputId = id ?? generatedId;
-  const label = Children.toArray(children).find(
+  const parts = Children.toArray(children);
+  const label = parts.find(
     (child): child is ReactElement<InputLabelProps> =>
-      isValidElement<InputLabelProps>(child),
+      isValidElement<InputLabelProps>(child) &&
+      matchesComponent(child.type, InputLabel),
+  );
+  const description = parts.find(
+    (child): child is ReactElement<InputDescriptionProps> =>
+      isValidElement<InputDescriptionProps>(child) &&
+      matchesComponent(child.type, InputDescription),
+  );
+  const error = parts.find(
+    (child): child is ReactElement<InputErrorProps> =>
+      isValidElement<InputErrorProps>(child) &&
+      matchesComponent(child.type, InputError),
   );
   const labelPosition = label?.props.position ?? "top";
   const insideLabel = labelPosition === "inside";
+
+  const descriptionId = description?.props.id ?? `${inputId}-description`;
+  const errorId = error?.props.id ?? `${inputId}-error`;
+  const hasError = hasContent(error?.props.children);
+  const invalid = hasError || rest["aria-invalid"];
+  const describedBy = new Set(rest["aria-describedby"]?.match(/\S+/g));
+  if (hasContent(description?.props.children)) {
+    describedBy.add(descriptionId);
+  }
+  if (hasError) {
+    describedBy.add(errorId);
+  }
 
   const field = (
     <div
@@ -104,11 +149,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
       data-variant={variant}
       data-disabled={disabled ? true : undefined}
       data-readonly={readOnly ? true : undefined}
-      data-invalid={
-        rest["aria-invalid"] === true || rest["aria-invalid"] === "true"
-          ? true
-          : undefined
-      }
+      data-invalid={invalid && invalid !== "false" ? true : undefined}
     >
       {startSlot != null && (
         <div className="input-slot" data-side="start">
@@ -120,6 +161,8 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
         {...rest}
         ref={ref}
         id={inputId}
+        aria-invalid={invalid}
+        aria-describedby={Array.from(describedBy).join(" ") || undefined}
         className="input-field"
         type={type}
         size={htmlSize}
@@ -135,15 +178,19 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
   );
 
   return (
-    <InputContext.Provider value={{ inputId, disabled, variant }}>
-      {label && !insideLabel ? (
-        <div className="input-layout" data-label-position={labelPosition}>
-          {label}
-          {field}
-        </div>
-      ) : (
-        field
-      )}
+    <InputContext.Provider
+      value={{ inputId, disabled, required: rest.required, variant }}
+    >
+      <div
+        className="input-layout"
+        data-variant={variant}
+        data-label-position={label ? labelPosition : undefined}
+      >
+        {!insideLabel && label}
+        {field}
+        {description && cloneElement(description, { id: descriptionId })}
+        {error && cloneElement(error, { id: errorId })}
+      </div>
     </InputContext.Provider>
   );
 });

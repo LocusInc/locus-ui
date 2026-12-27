@@ -7,7 +7,6 @@ const InputRootPropsDefs = {
   variant: {
     type: "enum",
     values: InputVariants,
-    default: "outlined",
     dataAttr: "variant",
   } satisfies PropDef<(typeof InputVariants)[number]>,
 } as const;

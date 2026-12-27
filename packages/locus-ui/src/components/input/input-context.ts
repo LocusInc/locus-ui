@@ -6,7 +6,8 @@ import type { InputRootInternalProps } from "./root/input-root.props";
 const InputContext = createContext<{
   inputId: string;
   disabled?: boolean;
-  variant: NonNullable<InputRootInternalProps["variant"]>;
+  required?: boolean;
+  variant?: InputRootInternalProps["variant"];
 } | null>(null);
 
 function useInputContext() {

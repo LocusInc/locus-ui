@@ -31,11 +31,17 @@ export function SignInPreview() {
             Sign In
           </Text>
 
-          <Input.Root required className="w-full">
+          <Input.Root variant="outlined" required className="w-full">
             <Input.Label>Username</Input.Label>
           </Input.Root>
 
-          <Input.Root ref={password} type="password" required className="w-full">
+          <Input.Root
+            variant="outlined"
+            ref={password}
+            type="password"
+            required
+            className="w-full"
+          >
             <Input.Label>Password</Input.Label>
           </Input.Root>
 
