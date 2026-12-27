@@ -10,9 +10,11 @@
   min-height: calc(12px * var(--lcs-spacing, 1));
   border: 1px solid transparent;
   border-radius: 100%;
-  outline: none;
   background-color: light-dark(var(--gray-1), var(--gray-11));
-  transition: margin 100ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: margin-inline-start 100ms;
+  }
 
   /* Sizes */
   &[data-size="xs"] {
@@ -37,7 +39,7 @@
   }
 
   &[data-checked="true"] {
-    margin-left: 50%;
+    margin-inline-start: 50%;
   }
 
   &[data-variant="muted"] {
@@ -69,6 +71,20 @@
     border-radius: inherit;
     background-color: inherit;
     pointer-events: none;
-    transition: background-color 100ms;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 100ms;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .switch-indicator[data-variant]::after {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .switch-indicator[data-variant][data-disabled="true"]::after {
+    background-color: GrayText;
   }
 }

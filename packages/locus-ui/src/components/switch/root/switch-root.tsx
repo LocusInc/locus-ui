@@ -2,12 +2,10 @@
 
 import clsx from "clsx";
 import {
-  FC,
-  HTMLAttributes,
+  ComponentPropsWithoutRef,
+  forwardRef,
   isValidElement,
-  useId,
-  useMemo,
-  useState,
+  ReactElement,
 } from "react";
 import {
   AlignProp,
@@ -26,17 +24,16 @@ import {
 import {
   filterChildren,
   matchesComponent,
-  WithStrictChildren,
+  WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useControllableState } from "../../../utils/use-controllable-state";
 import {
   SwitchIndicator,
   SwitchIndicatorProps,
 } from "../indicator/switch-indicator";
 import { SwitchLabel, SwitchLabelProps } from "../label/switch-label";
-import { LabelPosition } from "../label/switch-label.props";
 import { SwitchContext } from "../switch-context";
+import { useSwitchInput } from "./use-switch-input";
 import {
   SwitchRootInternalProps,
   SwitchRootPropsDefs,
@@ -57,164 +54,109 @@ const ALLOWED_CHILDREN = [
   SwitchIndicator.displayName!,
 ];
 
-/**
- * A versatile Switch, managing state, context, and styling.
- */
 type SwitchRootProps = AllSwitchRootProps &
-  WithStrictChildren<
-    HTMLAttributes<HTMLDivElement>,
+  WithOptionalStrictChildren<
+    Omit<
+      ComponentPropsWithoutRef<"input">,
+      keyof AllSwitchRootProps | "type" | "role" | "readOnly" | "defaultValue"
+    >,
     SwitchLabelProps | SwitchIndicatorProps
   >;
 
-const SwitchRoot: FC<SwitchRootProps> = (props) => {
-  const {
-    ariaProps,
-    name,
-    size,
-    color,
-    variant,
-    checked,
-    dataAttrs,
-    style,
-    className,
-    onCheckedChange,
-    value: valueProp,
-    disabled = false,
-    required = false,
-    readonly = false,
-    defaultChecked = false,
-  } = getComponentProps(
-    props,
-    SwitchRootPropsDefs,
-    AlignPropDef,
-    MarginPropDefs,
-    SizePropDef,
-    BlurPropDefs,
-    ShadowPropDefs,
-    ColorPropDef,
-  );
-
-  const [value, setValue] = useControllableState<boolean>({
-    value: valueProp || checked,
-    defaultValue: defaultChecked,
-    onChange: onCheckedChange,
-  });
-
-  const labelId = useId();
-  const [labelPosition, setLabelPosition] = useState<LabelPosition>("right");
-
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-
-  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
-    parentDisplayName: SwitchRoot.displayName,
-    allowedTypes: [SwitchLabel, SwitchIndicator],
-  });
-
-  const { restDataAttrs, blur } = useMemo(() => {
-    const {
-      ["data-color"]: _,
-      ["data-blur"]: blur,
-      ...restDataAttrs
-    } = dataAttrs || {};
-    return { restDataAttrs, blur };
-  }, [dataAttrs]);
-
-  const { indicator, otherChildren } = useMemo(() => {
-    const indicatorIndex = validChildren.findIndex(
-      (child) =>
+const SwitchRoot = forwardRef<HTMLInputElement, SwitchRootProps>(
+  (props, ref) => {
+    const { children, className: rootClassName, ...rootProps } = props;
+    const validChildren = filterChildren(children, ALLOWED_CHILDREN, {
+      parentDisplayName: SwitchRoot.displayName,
+      allowedTypes: [SwitchLabel, SwitchIndicator],
+    });
+    const indicator = validChildren.find(
+      (child): child is ReactElement<SwitchIndicatorProps> =>
         isValidElement(child) && matchesComponent(child.type, SwitchIndicator),
     );
-
-    if (indicatorIndex > -1) {
-      return {
-        indicator: validChildren[indicatorIndex],
-        otherChildren: validChildren.filter((_, i) => i !== indicatorIndex),
-      };
-    }
-
-    return {
-      indicator: <SwitchIndicator size={size} />,
-      otherChildren: validChildren,
-    };
-  }, [validChildren, size]);
-
-  const contextValue = useMemo(
-    () => ({
-      ariaProps,
+    const labels = validChildren.filter(
+      (child) => isValidElement(child) && matchesComponent(child.type, SwitchLabel),
+    );
+    const variant = props.variant ?? indicator?.props.variant;
+    const size = props.size ?? indicator?.props.size;
+    const {
       name,
       value,
       color,
-      setValue,
-      onCheckedChange,
-      labelId,
-      labelPosition,
-      setLabelPosition,
-      variant,
-      hovered,
-      setHovered,
-      focused,
-      setFocused,
       disabled,
-      readonly,
       required,
-    }),
-    [
-      ariaProps,
-      name,
-      value,
-      color,
-      onCheckedChange,
-      setValue,
-      labelId,
-      labelPosition,
-      hovered,
-      focused,
-      disabled,
       readonly,
-      required,
-    ],
-  );
+      style,
+      className,
+      dataAttrs,
+      nativeProps,
+    } = getComponentProps(
+      { ...rootProps, size, variant },
+      SwitchRootPropsDefs,
+      AlignPropDef,
+      MarginPropDefs,
+      SizePropDef,
+      BlurPropDefs,
+      ShadowPropDefs,
+      ColorPropDef,
+    );
 
-  const handleClick = () => {
-    if (disabled || readonly) {
-      return;
-    }
-    setValue(!value);
-  };
+    const input = useSwitchInput(props, ref);
+    const { "data-color": trackColor, "data-blur": blur, ...rootAttrs } = dataAttrs;
+    const indicatorAria = indicator && getComponentProps(indicator.props).ariaProps;
 
-  return (
-    <SwitchContext.Provider value={contextValue}>
-      <div
-        className={clsx("switch-root", className)}
-        onClick={() => handleClick()}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        {...restDataAttrs}
+    return (
+      <SwitchContext.Provider
+        value={{
+          inputId: input.id,
+          checked: input.checked,
+          color,
+          size,
+          variant,
+          disabled,
+          readonly,
+        }}
       >
-        {otherChildren}
-
         <div
-          className={clsx("switch-container", className)}
-          data-size={size}
-          data-color={color}
-          data-blur={blur}
-          data-checked={value}
-          data-hovered={hovered}
-          data-focused={focused}
-          data-variant={variant}
-          style={style}
+          className={clsx("switch-root", rootClassName)}
+          {...rootAttrs}
+          data-checked={input.checked}
         >
-          {indicator}
+          {labels}
+          <span className="switch-control" data-variant={variant}>
+            <input
+              {...indicatorAria}
+              {...nativeProps}
+              {...input}
+              type="checkbox"
+              role="switch"
+              name={name}
+              value={value}
+              disabled={disabled}
+              required={required}
+              className="switch-input"
+              data-variant={variant}
+            />
+            {variant && (
+              <span
+                aria-hidden="true"
+                className={clsx("switch-container", className)}
+                data-size={size}
+                data-color={trackColor}
+                data-blur={blur}
+                data-checked={input.checked}
+                data-variant={variant}
+                style={style}
+              >
+                {indicator ?? <SwitchIndicator />}
+              </span>
+            )}
+          </span>
         </div>
-
-        {name && <input type="hidden" name={name} value={String(value)} />}
-      </div>
-    </SwitchContext.Provider>
-  );
-};
-SwitchRoot.displayName = "Switch";
+      </SwitchContext.Provider>
+    );
+  },
+);
+SwitchRoot.displayName = "Switch.Root";
 
 export { AllSwitchRootProps, SwitchRoot, SwitchRootProps };

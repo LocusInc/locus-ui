@@ -1,9 +1,9 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Container, Flex, Panel, Switch, Text } from "@locus-ui/components";
+import { Flex, Switch } from "@locus-ui/components";
 
 # Switch
 
-A versatile Switch, managing state, context, and styling.
+Use a switch to turn a setting on or off.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -14,6 +14,25 @@ A versatile Switch, managing state, context, and styling.
 ```
 
 ```css preview
+.switch-control[data-variant="outlined"] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.switch-input[data-variant="outlined"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .switch-root[data-variant="outlined"] .switch-container {
   --switch-track: light-dark(var(--gray-6), transparent);
   --switch-border: var(--gray-8);
@@ -27,7 +46,9 @@ A versatile Switch, managing state, context, and styling.
   width: calc(44px * var(--lcs-spacing, 1));
   border: 2px solid var(--switch-border);
   background-color: rgb(from var(--switch-track) r g b / calc(alpha * var(--switch-opacity)));
-  transition: background-color 100ms;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 100ms;
+  }
 
   &[data-color] {
     --switch-active: light-dark(
@@ -42,9 +63,9 @@ A versatile Switch, managing state, context, and styling.
     --switch-border: var(--switch-accent);
   }
 
-  &[data-focused="true"] {
-    outline: 2px solid var(--switch-accent);
-    outline-offset: 0;
+  .switch-input:focus-visible + & {
+    outline: 2px solid var(--switch-accent, currentColor);
+    outline-offset: 2px;
   }
 }
 
@@ -53,10 +74,12 @@ A versatile Switch, managing state, context, and styling.
   height: calc(20px * var(--lcs-spacing, 1));
   border-radius: 100%;
   background-color: light-dark(var(--gray-1), var(--gray-11));
-  transition: margin 100ms;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: margin-inline-start 100ms;
+  }
 
   &[data-checked="true"] {
-    margin-left: 50%;
+    margin-inline-start: 50%;
   }
 }
 ```
@@ -68,8 +91,49 @@ A versatile Switch, managing state, context, and styling.
 ```jsx code no-header
 <Switch.Root>
   <Switch.Label />
+  <Switch.Indicator />
 </Switch.Root>
 ```
+
+## Accessibility
+
+`Switch.Root` renders a native checkbox with `role="switch"`. The browser
+exposes its on or off state to assistive technology. `Switch.Label` connects
+to the input automatically. Keep the label the same in both states.
+
+If there is no visible label, supply `aria-label` or `aria-labelledby` on
+`Switch.Root`. ARIA attributes on `Switch.Indicator` also reach the input.
+The root ref and `id` refer to the native input.
+
+```jsx code no-header
+<Switch.Root variant="outlined">
+  <Switch.Label>Email notifications</Switch.Label>
+</Switch.Root>
+```
+
+- **Space** toggles the focused switch.
+- **Tab and Shift+Tab** move focus forward and backward, skipping disabled switches.
+
+A `readonly` switch stays focusable and keeps its state. A `disabled` switch
+cannot receive focus and is excluded from form submission.
+
+`Switch.Indicator` is optional. Omit `variant` on both components for the
+browser's native checkbox appearance. Styled switches respect reduced motion.
+
+## Forms
+
+Use `checked` and `onCheckedChange` to control the switch, or `defaultChecked`
+to set its initial state. A form reset restores the uncontrolled default.
+A `required` switch must be on for the form to pass validation.
+
+```jsx
+<Switch.Root variant="muted" name="notifications" value="email" defaultChecked>
+  <Switch.Label>Email notifications</Switch.Label>
+</Switch.Root>
+```
+
+Only enabled switches that are on and have a `name` submit a value. This
+example submits `"email"` under `"notifications"`. The default `value` is `"on"`.
 
 ## Examples
 

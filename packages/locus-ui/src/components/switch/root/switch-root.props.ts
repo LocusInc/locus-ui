@@ -8,7 +8,7 @@ const SwitchVariants = ["solid", "outlined", "muted"] as const;
 
 const SwitchRootPropsDefs = {
   /**
-   * Sets the variant style of the switch ("solid" or "outlined").
+   * Sets the variant style of the switch ("solid", "outlined", or "muted").
    */
   variant: {
     type: "enum",
@@ -28,11 +28,12 @@ const SwitchRootPropsDefs = {
   } satisfies PropDef<boolean>,
 
   /**
-   * The value of the switch (checked state).
+   * Form value submitted when the switch is on.
    */
   value: {
-    type: "boolean",
-  } satisfies PropDef<boolean>,
+    type: "string",
+    default: "on",
+  } satisfies PropDef<string>,
 
   /**
    * Sets the default checked state of the switch.
@@ -80,12 +81,12 @@ const SwitchRootPropsDefs = {
   /**
    * Callback fired when the checked state changes.
    *
-   * @param value - The new checked state.
+   * @param checked - The new checked state.
    */
   onCheckedChange: {
     type: "function",
-  } satisfies FunctionPropDef<(value: boolean) => void> as FunctionPropDef<
-    (value: boolean) => void
+  } satisfies FunctionPropDef<(checked: boolean) => void> as FunctionPropDef<
+    (checked: boolean) => void
   >,
 } as const;
 

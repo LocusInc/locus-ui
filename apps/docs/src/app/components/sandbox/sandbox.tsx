@@ -286,12 +286,17 @@ function SwitchPair({
 
   return (
     <Flex gap="3" align="center">
-      <Switch.Root variant={variant} color={color}>
-        <Switch.Indicator aria-label={`${label}, initially off`} />
-      </Switch.Root>
-      <Switch.Root variant={variant} color={color} defaultChecked>
-        <Switch.Indicator aria-label={`${label}, initially on`} />
-      </Switch.Root>
+      <Switch.Root
+        variant={variant}
+        color={color}
+        aria-label={`${label}, initially off`}
+      />
+      <Switch.Root
+        variant={variant}
+        color={color}
+        defaultChecked
+        aria-label={`${label}, initially on`}
+      />
     </Flex>
   );
 }
@@ -663,6 +668,17 @@ export function Sandbox() {
             <SwitchPair variant={variant} color={color} />
           )}
           extraColumns={[
+            {
+              label: "Read-only",
+              render: (variant) => (
+                <Switch.Root
+                  variant={variant}
+                  readonly
+                  defaultChecked
+                  aria-label={`${variant} read-only switch`}
+                />
+              ),
+            },
             {
               label: "Disabled",
               render: (variant) => (

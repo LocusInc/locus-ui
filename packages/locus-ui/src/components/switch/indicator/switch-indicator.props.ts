@@ -3,7 +3,7 @@ import { SwitchVariants } from "../root/switch-root.props";
 
 const SwitchIndicatorPropDefs = {
   /**
-   * Sets the variant style of the switch ("solid" or "outlined").
+   * Sets the variant style of the switch ("solid", "outlined", or "muted").
    */
   variant: {
     type: "enum",

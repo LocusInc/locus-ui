@@ -1,26 +1,14 @@
 "use client";
 
 import React from "react";
-import { LabelPosition } from "./label/switch-label.props";
+import type { ColorProp, SizeProp } from "../../props";
 
-export interface SwitchContextValue {
-  ariaProps: React.AriaAttributes;
-  value: boolean;
-  setValue: (value: boolean) => void;
-  onCheckedChange?: (value: boolean) => void;
-  color?: string;
-  labelId: string;
-  labelPosition?: LabelPosition;
-  setLabelPosition?: (position: LabelPosition) => void;
+export interface SwitchContextValue extends ColorProp, SizeProp {
+  inputId: string;
+  checked: boolean;
   disabled?: boolean;
   readonly?: boolean;
-  required?: boolean;
   variant?: string;
-  name?: string;
-  hovered?: boolean;
-  setHovered?: (hovered: boolean) => void;
-  focused?: boolean;
-  setFocused?: (focused: boolean) => void;
 }
 
 export const SwitchContext = React.createContext<SwitchContextValue | null>(

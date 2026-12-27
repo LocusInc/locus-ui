@@ -2,11 +2,14 @@
   display: flex;
   flex-direction: row;
   gap: calc(12px * var(--lcs-spacing, 1));
-  cursor: pointer;
 
-  &[data-disabled="true"],
-  &[data-readonly="true"] {
-    cursor: not-allowed !important;
+  .switch-label {
+    cursor: pointer;
+  }
+
+  &[data-disabled="true"] .switch-label,
+  &[data-readonly="true"] .switch-label {
+    cursor: not-allowed;
   }
 
   &:not([data-align]) {
@@ -19,12 +22,12 @@
 
   /* Label positions */
   &:has(.switch-label[data-position="top"]) {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: start;
   }
 
   &:has(.switch-label[data-position="bottom"]) {
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: start;
   }
 
@@ -32,8 +35,8 @@
     flex-direction: row-reverse;
   }
 
-  &:not([data-disabled="true"], [data-readonly="true"]) {
-    .switch-container[data-hovered="true"] {
+  &:not([data-disabled="true"], [data-readonly="true"]):hover {
+    .switch-container[data-variant] {
       border-color: var(--switch-accent);
 
       .switch-indicator {
@@ -47,6 +50,31 @@
       .switch-indicator[data-variant="muted"] {
         background-color: var(--switch-hover);
       }
+    }
+  }
+
+  .switch-control[data-variant] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    flex-shrink: 0;
+  }
+
+  .switch-input[data-variant] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled,
+    &[aria-readonly="true"] {
+      cursor: not-allowed;
     }
   }
 
@@ -64,6 +92,7 @@
     box-shadow: var(--lcs-shadow, none);
     backdrop-filter: var(--blur, none);
     display: flex;
+    box-sizing: border-box;
     overflow: hidden;
     border-radius: 32px;
     height: fit-content;
@@ -72,7 +101,9 @@
 
     background-color: rgb(from var(--switch-track) r g b / calc(alpha * var(--switch-opacity)));
     border: 2px solid var(--switch-border);
-    transition: background-color 100ms;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 100ms;
+    }
 
     &[data-color] {
       --switch-active: light-dark(
@@ -87,9 +118,9 @@
       );
     }
 
-    &[data-focused="true"] {
-      outline: 2px solid var(--switch-accent);
-      outline-offset: 0;
+    .switch-input:focus-visible + & {
+      outline: 2px solid var(--switch-accent, currentColor);
+      outline-offset: 2px;
     }
 
     /* Sizes */
@@ -146,6 +177,17 @@
         --switch-border: color-mix(in srgb, var(--switch-accent) 30%, transparent);
         --switch-alpha: 1;
       }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .switch-root[data-variant] .switch-container[data-variant] {
+    border-color: ButtonText;
+    background-color: Canvas;
+
+    .switch-input:focus-visible + & {
+      outline-color: Highlight;
     }
   }
 }

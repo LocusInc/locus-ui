@@ -20,25 +20,22 @@ type SwitchLabelProps = AllSwitchLabelProps &
 /** Label for a switch component. */
 const SwitchLabel = React.forwardRef<HTMLLabelElement, SwitchLabelProps>(
   (props, ref) => {
-    const context = useSwitchContext();
-    const { className, children, position, dataAttrs, ...rest } = getComponentProps(
+    const { inputId } = useSwitchContext();
+    const { className, style, dataAttrs, nativeProps } = getComponentProps(
       props,
       SwitchLabelPropDefs,
     );
 
-    React.useLayoutEffect(() => {
-      context.setLabelPosition?.(position ?? "right");
-    }, [position, context.setLabelPosition]);
-
     return (
       <label
-        {...rest}
+        {...nativeProps}
+        style={style}
         ref={ref}
-        htmlFor={context.labelId}
+        htmlFor={inputId}
         className={clsx("switch-label", className)}
-        {...(position && { [`data-position`]: position })}
+        {...dataAttrs}
       >
-        <Text>{children}</Text>
+        <Text as="span">{nativeProps.children}</Text>
       </label>
     );
   },
