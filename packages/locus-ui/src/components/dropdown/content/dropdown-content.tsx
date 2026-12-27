@@ -4,9 +4,9 @@ import clsx from "clsx";
 import {
   forwardRef,
   HTMLAttributes,
-  KeyboardEvent,
   ReactNode,
   useCallback,
+  useRef,
   useEffect,
 } from "react";
 import {
@@ -22,6 +22,8 @@ import {
   PaddingProps,
 } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
+import { focusContent } from "../utils/dropdown-focus";
+import { useDropdownKeyboard } from "../utils/use-dropdown-keyboard";
 import { Portal } from "../../portal/portal";
 import { DropdownVariant, useDropdownContext } from "../dropdown-context";
 import {
@@ -34,7 +36,13 @@ import {
  * and padding options.
  */
 interface AllDropdownContentProps
-  extends DropdownContentInternalProps, ColorProp, BlurProps, ShadowProps, OpacityProps, PaddingProps {}
+  extends
+    DropdownContentInternalProps,
+    ColorProp,
+    BlurProps,
+    ShadowProps,
+    OpacityProps,
+    PaddingProps {}
 
 /**
  * Props for the portal-backed dropdown content container.
@@ -78,11 +86,35 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     );
     const context = useDropdownContext();
     const resolvedVariant = variant ?? context.variant;
-    const contentSide = side ?? (context.parentDropdown ? "right" : "bottom");
+    const direction =
+      rest.dir ??
+      context.triggerRef.current?.closest("[dir]")?.getAttribute("dir") ??
+      undefined;
+    const contentSide =
+      side ??
+      (context.parentDropdown
+        ? direction === "rtl"
+          ? "left"
+          : "right"
+        : "bottom");
+
+    const { contentRef, initialFocus } = context;
+    const lastContent = useRef<HTMLDivElement | null>(null);
+    const handleKeyDown = useDropdownKeyboard(onKeyDown);
+
+    useEffect(() => {
+      if (!context.open) {
+        lastContent.current = null;
+      }
+    }, [context.open]);
 
     const setRefs = useCallback(
       (node: HTMLDivElement | null) => {
-        context.contentRef.current = node;
+        contentRef.current = node;
+        if (node && lastContent.current !== node) {
+          lastContent.current = node;
+          focusContent(node, mode, initialFocus.current);
+        }
 
         if (typeof forwardedRef === "function") {
           forwardedRef(node);
@@ -90,137 +122,15 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           forwardedRef.current = node;
         }
       },
-      [context.contentRef, forwardedRef],
-    );
-
-    useEffect(() => {
-      if (!context.open) {
-        return;
-      }
-
-      const handleClickOutside = (event: MouseEvent) => {
-        const target = event.target as Node;
-
-        if (
-          context.contentRef.current?.contains(target) ||
-          context.triggerRef.current?.contains(target) ||
-          (target instanceof Element &&
-            target.closest(`[data-dropdown-tree="${context.treeId}"]`))
-        ) {
-          return;
-        }
-
-        context.close();
-      };
-
-      const timeoutId = setTimeout(() => {
-        document.addEventListener("mousedown", handleClickOutside);
-      }, 0);
-
-      return () => {
-        clearTimeout(timeoutId);
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }, [context]);
-
-    const moveHighlight = useCallback(
-      (direction: 1 | -1) => {
-        const items = context.itemsRef.current.filter((item) => !item.disabled);
-        if (!items.length) {
-          return;
-        }
-
-        const currentEnabledIndex = context.highlightedId
-          ? items.findIndex((item) => item.id === context.highlightedId)
-          : -1;
-        const nextEnabledIndex =
-          currentEnabledIndex < 0
-            ? direction === 1
-              ? 0
-              : items.length - 1
-            : (currentEnabledIndex + direction + items.length) % items.length;
-        const nextItem = items[nextEnabledIndex];
-
-        context.setHighlightedId(nextItem.id);
-        nextItem.ref.current?.focus();
-      },
-      [context],
-    );
-
-    const handleKeyDown = useCallback(
-      (event: KeyboardEvent<HTMLDivElement>) => {
-        if (mode === "menu") {
-          switch (event.key) {
-            case "ArrowDown":
-              event.preventDefault();
-              moveHighlight(1);
-              break;
-            case "ArrowUp":
-              event.preventDefault();
-              moveHighlight(-1);
-              break;
-            case "Tab":
-              event.preventDefault();
-              moveHighlight(event.shiftKey ? -1 : 1);
-              break;
-            case "Home":
-              event.preventDefault();
-              {
-                const firstItem = context.itemsRef.current.find(
-                  (item) => !item.disabled,
-                );
-                context.setHighlightedId(firstItem?.id ?? null);
-                firstItem?.ref.current?.focus();
-              }
-              break;
-            case "End": {
-              event.preventDefault();
-              const enabledItems = context.itemsRef.current.filter(
-                (item) => !item.disabled,
-              );
-              const lastItem = enabledItems[enabledItems.length - 1];
-              context.setHighlightedId(lastItem?.id ?? null);
-              lastItem?.ref.current?.focus();
-              break;
-            }
-            case "Escape":
-              event.preventDefault();
-              context.close();
-              context.triggerRef.current?.focus();
-              break;
-            case "ArrowLeft":
-              if (context.parentDropdown) {
-                event.preventDefault();
-                context.close();
-                context.parentDropdown.triggerRef.current?.focus();
-              }
-              break;
-          }
-        } else if (event.key === "Escape") {
-          event.preventDefault();
-          context.close();
-          context.triggerRef.current?.focus();
-        }
-
-        onKeyDown?.(event);
-      },
-      [context, mode, moveHighlight, onKeyDown],
+      [contentRef, forwardedRef, initialFocus, mode],
     );
 
     if (!context.open) {
-      return (
-        <div style={{ display: "none" }} aria-hidden="true">
-          {children}
-        </div>
-      );
+      return null;
     }
 
     return (
-      <Portal.Root
-        open={context.open}
-        onOpenChange={context.onOpenChange}
-        anchorRef={context.triggerRef}
-      >
+      <Portal.Root open anchorRef={context.triggerRef}>
         <Portal.Content
           anchored
           side={contentSide}
@@ -229,19 +139,28 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           alignOffset={alignOffset}
         >
           <div
+            {...dataAttrs}
+            {...rest}
             ref={setRefs}
-            role={mode === "menu" ? "menu" : undefined}
+            dir={direction}
+            id={context.contentId}
+            tabIndex={rest.tabIndex ?? -1}
+            aria-labelledby={
+              rest["aria-labelledby"] ??
+              (mode === "menu" && !rest["aria-label"]
+                ? context.triggerId
+                : undefined)
+            }
+            role={mode === "menu" ? "menu" : rest.role}
             data-dropdown-tree={context.treeId}
             data-mode={mode}
             data-variant={resolvedVariant}
-            data-state={context.open ? "open" : "closed"}
+            data-state="open"
             data-side={contentSide}
             data-align={align}
             className={clsx("dropdown-content", className)}
             style={style}
             onKeyDown={handleKeyDown}
-            {...dataAttrs}
-            {...rest}
           >
             {children}
           </div>

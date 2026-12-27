@@ -24,8 +24,8 @@
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item:focus-visible:not([data-disabled]) {
-  outline: 1px solid var(--dropdown-focus);
-  outline-offset: -1px;
+  outline: 2px solid var(--dropdown-focus, currentColor);
+  outline-offset: -2px;
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item[data-disabled] {
@@ -50,5 +50,5 @@
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item-trailing-icon {
-  margin-left: auto;
+  margin-inline-start: auto;
 }

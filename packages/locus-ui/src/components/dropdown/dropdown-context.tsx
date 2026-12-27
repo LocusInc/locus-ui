@@ -14,16 +14,6 @@ export type DropdownContentMode = "menu" | "custom";
 export type DropdownVariant = "solid" | "outlined" | "muted";
 
 /**
- * Registration data used by menu content to manage item focus and keyboard
- * navigation.
- */
-export interface DropdownItemRegistration {
-  id: string;
-  ref: React.RefObject<HTMLElement | null>;
-  disabled?: boolean;
-}
-
-/**
  * Internal dropdown state shared between Root, Trigger, Content, Item, and
  * Separator.
  */
@@ -33,14 +23,16 @@ export interface DropdownContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   close: () => void;
-  closeTree: () => void;
+  closeTree: (restoreFocus?: boolean) => void;
   parentDropdown?: DropdownContextValue | null;
   triggerRef: React.RefObject<HTMLElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
-  highlightedId: string | null;
-  setHighlightedId: React.Dispatch<React.SetStateAction<string | null>>;
-  itemsRef: React.RefObject<DropdownItemRegistration[]>;
-  registerItem: (item: DropdownItemRegistration) => () => void;
+  mode: DropdownContentMode;
+  triggerId: string;
+  contentId: string;
+  initialFocus: React.RefObject<"first" | "last">;
+  activeId: string | null;
+  setActiveId: (id: string) => void;
 }
 
 export const DropdownContext =

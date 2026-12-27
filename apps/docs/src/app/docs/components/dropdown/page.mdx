@@ -43,6 +43,44 @@ A portal-backed dropdown for action menus, separators, nested dropdowns, and cus
 </Dropdown.Root>
 ```
 
+## Accessibility
+
+`Dropdown.Trigger` renders a button and names the menu. Give an icon-only
+trigger an `aria-label`. With `asChild`, use a focusable control that forwards
+its ref and props to the underlying element.
+
+Opening a menu moves focus to the first enabled item. Disabled items and
+separators are skipped. If no items are enabled, the menu itself receives focus.
+
+```jsx code no-header
+<Dropdown.Root>
+  <Dropdown.Trigger>File actions</Dropdown.Trigger>
+  <Dropdown.Content>
+    <Dropdown.Item>Rename</Dropdown.Item>
+    <Dropdown.Item disabled>Move</Dropdown.Item>
+    <Dropdown.Separator />
+    <Dropdown.Item destructive>Delete</Dropdown.Item>
+  </Dropdown.Content>
+</Dropdown.Root>
+```
+
+- **Enter or Space** opens the menu or activates the focused item.
+- **Down and Up** open the menu at the first or last enabled item, then move between items and wrap at either end.
+- **Home and End** move to the first or last enabled item.
+- **Tab and Shift+Tab** move between enabled items without activating them. Continuing past either end closes the menu tree and moves focus beyond the trigger.
+- **Typing** focuses a matching item. Repeat a letter to cycle through matches. Use `textValue` for complex labels.
+- **Right** opens a submenu and **Left** returns to its trigger. These directions reverse in right-to-left layouts.
+- **Escape** closes the current menu and returns focus to its trigger.
+
+Selecting an action closes the menu tree and returns focus to the main trigger
+unless the action moves focus elsewhere. Use `closeOnSelect={false}` to keep
+the menu open. Omit `variant` for an unstyled menu and use `:focus-visible`
+to show keyboard focus in your own styles.
+
+Use `mode="custom"` for forms and other interactive content. The controls
+keep their own keyboard behavior. **Escape** closes the panel unless a control
+handles it with `preventDefault()`.
+
 ## Examples
 
 ### Variants

@@ -15,6 +15,11 @@ const DropdownItemPropsDefs = {
     default: false,
   } satisfies PropDef<boolean>,
 
+  /** Search text for items with complex labels. */
+  textValue: {
+    type: "string",
+  } satisfies PropDef<string>,
+
   /**
    * Applies destructive item styling.
    */

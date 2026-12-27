@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import {
   ButtonHTMLAttributes,
   Children,
@@ -10,9 +11,11 @@ import {
   MouseEvent,
   ReactElement,
   useCallback,
+  version,
 } from "react";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useDropdownContext } from "../dropdown-context";
+import { DropdownContext, useDropdownContext } from "../dropdown-context";
+import { focusContent, submenuKey } from "../utils/dropdown-focus";
 import {
   DropdownTriggerInternalProps,
   DropdownTriggerPropsDefs,
@@ -49,127 +52,144 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     } = getComponentProps(props, DropdownTriggerPropsDefs);
 
     const context = useDropdownContext();
-    const isNested = Boolean(context.parentDropdown);
-    const child = Children.toArray(children).find(isValidElement) as
-      | ReactElement<any>
-      | undefined;
+    const { triggerRef, parentDropdown, open, mode } = context;
+    const child = asChild
+      ? (Children.toArray(children).find(isValidElement) as
+          | ReactElement<any>
+          | undefined)
+      : undefined;
+    const childRef = version.startsWith("18.")
+      ? (child as { ref?: React.Ref<HTMLElement> } | undefined)?.ref
+      : child?.props.ref;
+    const disabled =
+      rest.disabled ||
+      child?.props.disabled ||
+      String(rest["aria-disabled"] ?? child?.props["aria-disabled"]) === "true";
 
     const setRefs = useCallback(
-      (node: HTMLElement | null) => {
-        context.triggerRef.current = node;
-
-        if (typeof forwardedRef === "function") {
-          forwardedRef(node as HTMLButtonElement | null);
-        } else if (forwardedRef) {
-          forwardedRef.current = node as HTMLButtonElement | null;
-        }
-      },
-      [context.triggerRef, forwardedRef],
-    );
-
-    const handleClick = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
-        context.triggerRef.current = event.currentTarget;
-        context.onOpenChange(!context.open);
-        onClick?.(event as MouseEvent<HTMLButtonElement>);
-      },
-      [context, onClick],
-    );
-
-    const handleKeyDown = useCallback(
-      (event: KeyboardEvent<HTMLElement>) => {
-        context.triggerRef.current = event.currentTarget;
-
-        switch (event.key) {
-          case "Tab": {
-            if (!context.open || event.shiftKey) {
-              break;
-            }
-
-            const firstItem = context.itemsRef.current.find(
-              (item) => !item.disabled,
-            );
-
-            if (firstItem) {
-              event.preventDefault();
-              context.setHighlightedId(firstItem.id);
-              firstItem.ref.current?.focus();
-            }
-
-            break;
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node;
+        for (const ref of [forwardedRef, childRef]) {
+          if (typeof ref === "function") {
+            ref(node);
+          } else if (ref) {
+            ref.current = node;
           }
-          case "Enter":
-          case " ":
-          case "ArrowDown":
-          case "ArrowUp":
-          case "ArrowRight":
-            event.preventDefault();
-            context.onOpenChange(true);
-            break;
-          case "Escape":
-            event.preventDefault();
-            context.close();
-            context.parentDropdown?.triggerRef.current?.focus();
-            break;
         }
-
-        onKeyDown?.(event as KeyboardEvent<HTMLButtonElement>);
       },
-      [context, onKeyDown],
+      [triggerRef, forwardedRef, childRef],
     );
 
-    const handleMouseEnter = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
-        context.triggerRef.current = event.currentTarget;
-        if (isNested) {
-          context.onOpenChange(true);
-        }
-        onMouseEnter?.(event as MouseEvent<HTMLButtonElement>);
-      },
-      [context, isNested, onMouseEnter],
-    );
+    function show(edge: "first" | "last") {
+      if (open && context.contentRef.current) {
+        focusContent(context.contentRef.current, mode, edge);
+      } else {
+        context.initialFocus.current = edge;
+        context.onOpenChange(true);
+      }
+    }
 
-    if (asChild && child) {
-      return cloneElement(child, {
-        ref: setRefs,
-        "aria-expanded": context.open,
-        "aria-haspopup": "menu",
-        "data-dropdown-trigger": true,
-        "data-dropdown-tree": context.treeId,
-        "data-state": context.open ? "open" : "closed",
-        style,
-        ...dataAttrs,
-        ...rest,
-        onClick: (event: MouseEvent<HTMLElement>) => {
-          handleClick(event);
-          child.props.onClick?.(event);
-        },
-        onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-          handleKeyDown(event);
-          child.props.onKeyDown?.(event);
-        },
-        onMouseEnter: (event: MouseEvent<HTMLElement>) => {
-          handleMouseEnter(event);
-          child.props.onMouseEnter?.(event);
-        },
-      });
+    function handleClick(event: MouseEvent<HTMLButtonElement>) {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
+
+      child?.props.onClick?.(event);
+      onClick?.(event);
+      if (event.defaultPrevented) {
+        return;
+      }
+
+      if (open && !parentDropdown) {
+        context.close();
+      } else {
+        show("first");
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+      if (disabled) {
+        return;
+      }
+
+      child?.props.onKeyDown?.(event);
+      onKeyDown?.(event);
+      if (event.defaultPrevented) {
+        return;
+      }
+
+      const { key } = event;
+      const arrow = parentDropdown
+        ? key === submenuKey(event.currentTarget)
+        : key === "ArrowDown" || key === "ArrowUp";
+
+      if (key === "Escape" && open) {
+        event.preventDefault();
+        event.stopPropagation();
+        context.close();
+      } else if (
+        key === "Enter" ||
+        key === " " ||
+        (mode === "menu" && arrow) ||
+        (open && key === "Tab" && !event.shiftKey)
+      ) {
+        event.preventDefault();
+        show(key === "ArrowUp" ? "last" : "first");
+      }
+    }
+
+    function handleMouseEnter(event: MouseEvent<HTMLButtonElement>) {
+      if (disabled) {
+        return;
+      }
+
+      child?.props.onMouseEnter?.(event);
+      onMouseEnter?.(event);
+      if (parentDropdown && !open && !event.defaultPrevented) {
+        show("first");
+      }
+    }
+
+    const triggerProps = {
+      ...(child?.type === "button"
+        ? { type: child.props.type ?? "button" }
+        : {}),
+      ...dataAttrs,
+      ...rest,
+      ref: setRefs,
+      id: context.triggerId,
+      "aria-expanded": open,
+      "aria-controls": open ? context.contentId : undefined,
+      "aria-haspopup":
+        mode === "menu"
+          ? ("menu" as const)
+          : (rest["aria-haspopup"] ?? child?.props["aria-haspopup"]),
+      "data-dropdown-trigger": true,
+      "data-dropdown-variant": context.variant,
+      "data-dropdown-tree": context.treeId,
+      "data-state": open ? "open" : "closed",
+      className: clsx(child?.props.className, rest.className) || undefined,
+      style: { ...child?.props.style, ...style },
+      onClick: handleClick,
+      onKeyDown: handleKeyDown,
+      onMouseEnter: handleMouseEnter,
+    };
+
+    if (child) {
+      const trigger = cloneElement(child, triggerProps);
+      // A submenu trigger is an item in the outer menu.
+      return parentDropdown ? (
+        <DropdownContext.Provider value={parentDropdown}>
+          {trigger}
+        </DropdownContext.Provider>
+      ) : (
+        trigger
+      );
     }
 
     return (
-      <button
-        ref={setRefs}
-        type="button"
-        aria-expanded={context.open}
-        aria-haspopup="menu"
-        data-dropdown-tree={context.treeId}
-        data-state={context.open ? "open" : "closed"}
-        style={style}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        onMouseEnter={handleMouseEnter}
-        {...dataAttrs}
-        {...rest}
-      >
+      <button type="button" {...triggerProps}>
         {children}
       </button>
     );

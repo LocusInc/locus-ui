@@ -3,23 +3,15 @@
 import clsx from "clsx";
 import {
   FocusEvent,
-  FocusEventHandler,
   forwardRef,
   HTMLAttributes,
   KeyboardEvent,
-  KeyboardEventHandler,
   MouseEvent,
-  MouseEventHandler,
   ReactNode,
-  Ref,
-  useCallback,
-  useEffect,
   useId,
-  useRef,
   useState,
 } from "react";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { Box } from "../../box";
 import { Text } from "../../text";
 import { useDropdownContext } from "../dropdown-context";
 import {
@@ -52,9 +44,11 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
     const {
       disabled = false,
       destructive = false,
+      textValue,
+      id,
       closeOnSelect = true,
-      leadingIcon,
-      trailingIcon,
+      leadingIcon: leading,
+      trailingIcon: trailing,
       onSelect,
       className,
       dataAttrs,
@@ -64,6 +58,7 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
       onClick,
       onFocus,
       onKeyDown,
+      onMouseDown,
       onMouseEnter,
       onMouseLeave,
       "data-dropdown-trigger": dropdownTrigger,
@@ -71,143 +66,125 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
     } = getComponentProps(props, DropdownItemPropsDefs);
 
     const context = useDropdownContext();
-    const id = useId();
-    const itemRef = useRef<HTMLElement | null>(null);
+    const leadingIcon = leading as ReactNode;
+    const trailingIcon = trailing as ReactNode;
+    const generatedId = useId();
+    const itemId = id ?? generatedId;
     const [focused, setFocused] = useState(false);
-    const isDropdownTrigger = Boolean(dropdownTrigger);
-    const itemLeadingIcon = leadingIcon as ReactNode;
-    const itemTrailingIcon = trailingIcon as ReactNode;
-    const itemChildren = children as ReactNode;
+    const [hovered, setHovered] = useState(false);
 
-    const setRefs = useCallback(
-      (node: HTMLElement | null) => {
-        itemRef.current = node;
+    function handleClick(event: MouseEvent<HTMLElement>) {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
 
-        if (typeof forwardedRef === "function") {
-          forwardedRef(node);
-        } else if (forwardedRef) {
-          forwardedRef.current = node;
+      const previousFocus = document.activeElement;
+      onClick?.(event);
+      if (event.defaultPrevented || dropdownTrigger) {
+        return;
+      }
+
+      onSelect?.(event);
+      if (closeOnSelect && !event.defaultPrevented) {
+        context.closeTree(document.activeElement === previousFocus);
+      }
+    }
+
+    function handleMouseDown(event: MouseEvent<HTMLElement>) {
+      if (disabled) {
+        event.preventDefault();
+        return;
+      }
+      onMouseDown?.(event);
+    }
+
+    function handleMouseEnter(event: MouseEvent<HTMLElement>) {
+      if (!disabled) {
+        // Return from a portaled submenu when the pointer reaches a sibling.
+        if (!context.contentRef.current?.contains(document.activeElement)) {
+          event.currentTarget.focus({ preventScroll: true });
         }
-      },
-      [forwardedRef],
-    );
-
-    useEffect(() => {
-      return context.registerItem({ id, ref: itemRef, disabled });
-    }, [context, disabled, id]);
-
-    const highlighted = context.highlightedId === id;
-
-    const handleClick = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
-        if (disabled) {
-          event.preventDefault();
-          return;
-        }
-
-        if (!isDropdownTrigger) {
-          onSelect?.(event);
-          if (!event.defaultPrevented && closeOnSelect) {
-            context.closeTree();
-          }
-        }
-
-        onClick?.(event);
-      },
-      [closeOnSelect, context, disabled, isDropdownTrigger, onClick, onSelect],
-    );
-
-    const handleMouseEnter = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
-        if (!disabled) {
-          context.setHighlightedId(id);
-        }
+        setHovered(true);
         onMouseEnter?.(event);
-      },
-      [context, disabled, id, onMouseEnter],
-    );
+      }
+    }
 
-    const handleMouseLeave = useCallback(
-      (event: MouseEvent<HTMLElement>) => {
-        if (context.highlightedId === id) {
-          context.setHighlightedId(null);
-        }
-        onMouseLeave?.(event);
-      },
-      [context, id, onMouseLeave],
-    );
+    function handleMouseLeave(event: MouseEvent<HTMLElement>) {
+      setHovered(false);
+      onMouseLeave?.(event);
+    }
 
-    const handleFocus = useCallback(
-      (event: FocusEvent<HTMLElement>) => {
-        if (!disabled) {
-          setFocused(true);
-          context.setHighlightedId(id);
-        }
-        onFocus?.(event);
-      },
-      [context, disabled, id, onFocus],
-    );
+    function handleFocus(event: FocusEvent<HTMLElement>) {
+      context.setActiveId(itemId);
+      setFocused(true);
+      onFocus?.(event);
+    }
 
-    const handleBlur = useCallback(
-      (event: FocusEvent<HTMLElement>) => {
-        setFocused(false);
-        onBlur?.(event);
-      },
-      [onBlur],
-    );
+    function handleBlur(event: FocusEvent<HTMLElement>) {
+      setFocused(false);
+      onBlur?.(event);
+    }
 
-    const handleKeyDown = useCallback(
-      (event: KeyboardEvent<HTMLElement>) => {
-        if (disabled) {
-          return;
-        }
+    function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+      if (disabled) {
+        return;
+      }
 
-        if (
-          !isDropdownTrigger &&
-          (event.key === "Enter" || event.key === " ")
-        ) {
-          event.preventDefault();
-          itemRef.current?.click();
-        }
-
-        onKeyDown?.(event);
-      },
-      [disabled, isDropdownTrigger, onKeyDown],
-    );
+      onKeyDown?.(event);
+      if (
+        !event.defaultPrevented &&
+        !dropdownTrigger &&
+        (event.key === "Enter" || event.key === " ")
+      ) {
+        event.preventDefault();
+        event.currentTarget.click();
+      }
+    }
 
     return (
-      <Box
-        ref={setRefs as Ref<HTMLDivElement>}
+      <div
+        {...dataAttrs}
+        {...rest}
+        id={itemId}
+        ref={forwardedRef as React.Ref<HTMLDivElement>}
         role="menuitem"
-        tabIndex={disabled ? undefined : 0}
+        tabIndex={disabled ? undefined : context.activeId === itemId ? 0 : -1}
         aria-disabled={disabled}
-        data-highlighted={highlighted ? "" : undefined}
+        data-text-value={textValue}
+        data-highlighted={focused || hovered ? "" : undefined}
         data-focused={focused ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         data-destructive={destructive ? "" : undefined}
-        data-dropdown-trigger={dropdownTrigger ? true : undefined}
+        data-dropdown-trigger={dropdownTrigger}
         data-dropdown-tree={context.treeId}
         className={clsx("dropdown-item", className)}
         style={style}
-        onBlur={handleBlur as FocusEventHandler<HTMLDivElement>}
-        onClick={handleClick as MouseEventHandler<HTMLDivElement>}
-        onFocus={handleFocus as FocusEventHandler<HTMLDivElement>}
-        onKeyDown={handleKeyDown as KeyboardEventHandler<HTMLDivElement>}
-        onMouseEnter={handleMouseEnter as MouseEventHandler<HTMLDivElement>}
-        onMouseLeave={handleMouseLeave as MouseEventHandler<HTMLDivElement>}
-        {...dataAttrs}
-        {...rest}
+        onBlur={handleBlur}
+        onClick={handleClick}
+        onFocus={handleFocus}
+        onKeyDown={handleKeyDown}
+        onMouseDown={handleMouseDown}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
-        {itemLeadingIcon && (
-          <span className="dropdown-item-icon">{itemLeadingIcon}</span>
-        )}
-        <Text disabled={disabled}>{itemChildren}</Text>
-        {itemTrailingIcon && (
-          <span className="dropdown-item-icon dropdown-item-trailing-icon">
-            {itemTrailingIcon}
+        {leadingIcon && (
+          <span aria-hidden="true" className="dropdown-item-icon">
+            {leadingIcon}
           </span>
         )}
-      </Box>
+        <Text as="span" disabled={disabled} data-dropdown-label="">
+          {children}
+        </Text>
+        {trailingIcon && (
+          <span
+            aria-hidden="true"
+            className="dropdown-item-icon dropdown-item-trailing-icon"
+          >
+            {trailingIcon}
+          </span>
+        )}
+      </div>
     );
   },
 );

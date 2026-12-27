@@ -1,19 +1,21 @@
 "use client";
 
 import {
+  Children,
   FC,
+  isValidElement,
   HTMLAttributes,
   ReactElement,
   useCallback,
   useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
 } from "react";
 import { MarginPropDefs, MarginProps } from "../../../props";
 import {
   filterChildren,
+  matchesComponent,
   WithStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
@@ -24,7 +26,6 @@ import {
 } from "../content/dropdown-content";
 import {
   DropdownContext,
-  DropdownItemRegistration,
   useOptionalDropdownContext,
 } from "../dropdown-context";
 import {
@@ -58,7 +59,7 @@ type DropdownRootProps = AllDropdownRootProps &
   >;
 
 /**
- * Provides state, styling inheritance, item registration, and close bubbling for
+ * Provides state, styling inheritance, focus, and close bubbling for
  * a dropdown tree.
  */
 const DropdownRoot: FC<DropdownRootProps> = (props) => {
@@ -82,75 +83,95 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
 
   const triggerRef = useRef<HTMLElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const itemsRef = useRef<DropdownItemRegistration[]>([]);
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const initialFocus = useRef<"first" | "last">("first");
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   const close = useCallback(() => {
     setOpen(false);
   }, [setOpen]);
 
-  const closeTree = useCallback(() => {
-    setOpen(false);
-    parentDropdown?.closeTree();
-  }, [parentDropdown, setOpen]);
-
-  const registerItem = useCallback((item: DropdownItemRegistration) => {
-    const existingIndex = itemsRef.current.findIndex(
-      (registeredItem) => registeredItem.id === item.id,
-    );
-
-    if (existingIndex >= 0) {
-      itemsRef.current[existingIndex] = item;
-    } else {
-      itemsRef.current.push(item);
+  function closeTree(restoreFocus = true) {
+    close();
+    if (parentDropdown) {
+      parentDropdown.closeTree(restoreFocus);
+    } else if (restoreFocus) {
+      triggerRef.current?.focus();
     }
-
-    return () => {
-      itemsRef.current = itemsRef.current.filter(
-        (registeredItem) => registeredItem.id !== item.id,
-      );
-    };
-  }, []);
+  }
 
   useEffect(() => {
     if (!open) {
-      setHighlightedId(null);
+      initialFocus.current = "first";
+      setActiveId(null);
+      return;
     }
-  }, [open]);
+
+    function handleOutside(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        !target.closest(`[data-dropdown-tree="${treeId}"]`)
+      ) {
+        close();
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutside, true);
+    return () =>
+      document.removeEventListener("pointerdown", handleOutside, true);
+  }, [open, close, treeId]);
+
+  const parentContent = parentDropdown?.contentRef;
+  useEffect(() => {
+    const menu = parentContent?.current;
+    if (!open || !menu) {
+      return;
+    }
+
+    function handleParentFocus(event: FocusEvent) {
+      if (!triggerRef.current?.contains(event.target as Node)) {
+        close();
+      }
+    }
+
+    menu.addEventListener("focusin", handleParentFocus);
+    return () => menu.removeEventListener("focusin", handleParentFocus);
+  }, [open, parentContent, close]);
 
   const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
     parentDisplayName: DropdownRoot.displayName,
     allowedTypes: [DropdownTrigger, DropdownContent],
   }) as ReactElement[];
 
-  const contextValue = useMemo(
-    () => ({
-      treeId,
-      variant: inheritedVariant,
-      open,
-      onOpenChange: setOpen,
-      close,
-      closeTree,
-      parentDropdown,
-      triggerRef,
-      contentRef,
-      highlightedId,
-      setHighlightedId,
-      itemsRef,
-      registerItem,
-    }),
-    [
-      close,
-      closeTree,
-      highlightedId,
-      open,
-      parentDropdown,
-      registerItem,
-      setOpen,
-      treeId,
-      inheritedVariant,
-    ],
-  );
+  const trigger = validChildren.find((child) =>
+    matchesComponent(child.type, DropdownTrigger),
+  )?.props as DropdownTriggerProps | undefined;
+  const content = validChildren.find((child) =>
+    matchesComponent(child.type, DropdownContent),
+  )?.props as DropdownContentProps | undefined;
+  const child = trigger?.asChild
+    ? Children.toArray(trigger.children).find(
+        isValidElement<HTMLAttributes<HTMLElement>>,
+      )
+    : undefined;
+
+  const contextValue = {
+    treeId,
+    variant: inheritedVariant,
+    open,
+    onOpenChange: setOpen,
+    close,
+    closeTree,
+    parentDropdown,
+    triggerRef,
+    contentRef,
+    mode: content?.mode ?? "menu",
+    triggerId: trigger?.id ?? child?.props.id ?? `${generatedTreeId}-trigger`,
+    contentId: content?.id ?? `${generatedTreeId}-content`,
+    initialFocus,
+    activeId,
+    setActiveId,
+  };
 
   return (
     <DropdownContext.Provider value={contextValue}>

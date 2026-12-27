@@ -28,11 +28,12 @@ const DropdownSeparator = forwardRef<HTMLDivElement, DropdownSeparatorProps>(
     return (
       <div
         ref={ref}
-        role="separator"
         className={clsx("dropdown-separator", className)}
         style={style}
         {...dataAttrs}
         {...rest}
+        role="separator"
+        tabIndex={undefined}
       />
     );
   },

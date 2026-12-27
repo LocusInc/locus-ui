@@ -45,3 +45,32 @@
 .dropdown-content[data-variant][data-mode="custom"] {
   padding: 0;
 }
+
+.dropdown-content[data-variant]:focus-visible {
+  outline: 2px solid var(--dropdown-focus, currentColor);
+}
+
+@media (forced-colors: active) {
+  .dropdown-content[data-variant] {
+    border-color: CanvasText;
+  }
+
+  .dropdown-content[data-variant]:focus-visible,
+  .dropdown-content[data-variant][data-mode="menu"] .dropdown-item:focus-visible:not([data-disabled]) {
+    outline-color: Highlight;
+  }
+
+  .dropdown-content[data-variant][data-mode="menu"] .dropdown-item[data-disabled] {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-content[data-variant],
+  .dropdown-content[data-variant] .dropdown-item {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
