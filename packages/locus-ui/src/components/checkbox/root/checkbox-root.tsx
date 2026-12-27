@@ -2,11 +2,13 @@
 
 import clsx from "clsx";
 import {
-  FC,
-  HTMLAttributes,
+  ComponentPropsWithoutRef,
+  forwardRef,
   isValidElement,
   useId,
-  useMemo,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
   useState,
 } from "react";
 import {
@@ -27,17 +29,15 @@ import {
 import {
   filterChildren,
   matchesComponent,
-  WithStrictChildren,
+  WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useControllableState } from "../../../utils/use-controllable-state";
 import { CheckboxContext } from "../checkbox-context";
 import {
   CheckboxIndicator,
   CheckboxIndicatorProps,
 } from "../indicator/checkbox-indicator";
 import { CheckboxLabel, CheckboxLabelProps } from "../label/checkbox-label";
-import { LabelPosition } from "../label/checkbox-label.props";
 import {
   CheckboxRootInternalProps,
   CheckboxRootPropsDefs,
@@ -59,147 +59,153 @@ const ALLOWED_CHILDREN = [
   CheckboxIndicator.displayName!,
 ];
 
-/**
- * A versatile Checkbox, managing state, context, and styling.
- */
 type CheckboxRootProps = AllCheckboxRootProps &
-  WithStrictChildren<
-    HTMLAttributes<HTMLDivElement>,
+  WithOptionalStrictChildren<
+    Omit<
+      ComponentPropsWithoutRef<"input">,
+      keyof AllCheckboxRootProps | "type" | "readOnly" | "defaultValue"
+    >,
     CheckboxLabelProps | CheckboxIndicatorProps
   >;
 
-const CheckboxRoot: FC<CheckboxRootProps> = (props) => {
-  const {
-    ariaProps,
-    name,
-    size,
-    color,
-    blur,
-    opacity,
-    variant,
-    checked,
-    dataAttrs,
-    onCheckedChange,
-    value: valueProp,
-    disabled = false,
-    required = false,
-    readonly = false,
-    highContrast = false,
-    indeterminate = false,
-    defaultChecked = false,
-  } = getComponentProps(
-    props,
-
-    CheckboxRootPropsDefs,
-    AlignPropDef,
-    MarginPropDefs,
-    BlurPropDefs,
-    ShadowPropDefs,
-    OpacityPropDefs,
-    SizePropDef,
-  );
-
-  const [value, setValue] = useControllableState<boolean>({
-    value: valueProp || checked,
-    defaultValue: defaultChecked,
-    onChange: onCheckedChange,
-  });
-
-  const labelId = useId();
-  const [labelPosition, setLabelPosition] = useState<LabelPosition>("right");
-
-  const [hovered, setHovered] = useState(false);
-
-  const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
-    parentDisplayName: CheckboxRoot.displayName,
-    allowedTypes: [CheckboxLabel, CheckboxIndicator],
-  });
-
-  const { indicator, otherChildren } = useMemo(() => {
-    const indicatorIndex = validChildren.findIndex(
-      (child) =>
-        isValidElement(child) &&
-        matchesComponent(child.type, CheckboxIndicator),
+const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
+  (props, ref) => {
+    const { children, color, ...rootProps } = props;
+    const {
+      name,
+      size,
+      blur,
+      opacity,
+      variant,
+      checked: controlled,
+      defaultChecked = false,
+      onCheckedChange,
+      value,
+      disabled,
+      required,
+      readonly,
+      highContrast,
+      indeterminate = false,
+      className,
+      style,
+      dataAttrs,
+      nativeProps: { id, onChange, onClick, ...nativeProps },
+    } = getComponentProps(
+      rootProps,
+      CheckboxRootPropsDefs,
+      AlignPropDef,
+      MarginPropDefs,
+      BlurPropDefs,
+      ShadowPropDefs,
+      OpacityPropDefs,
+      SizePropDef,
     );
 
-    if (indicatorIndex > -1) {
-      return {
-        indicator: validChildren[indicatorIndex],
-        otherChildren: validChildren.filter((_, i) => i !== indicatorIndex),
-      };
-    }
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const inputRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => inputRef.current!, [variant]);
 
-    return {
-      indicator: <CheckboxIndicator size={size} />,
-      otherChildren: validChildren,
-    };
-  }, [validChildren, size]);
+    const [uncontrolled, setUncontrolled] = useState(defaultChecked);
+    const checked = controlled ?? uncontrolled;
 
-  const contextValue = useMemo(
-    () => ({
-      ariaProps,
-      name,
-      value,
-      color,
-      blur,
-      opacity,
-      setValue,
-      onCheckedChange,
-      labelId,
-      labelPosition,
-      setLabelPosition,
-      variant,
-      hovered,
-      setHovered,
-      disabled,
-      readonly,
-      required,
-      indeterminate,
-      highContrast,
-    }),
-    [
-      ariaProps,
-      name,
-      value,
-      color,
-      blur,
-      opacity,
-      onCheckedChange,
-      setValue,
-      labelId,
-      labelPosition,
-      hovered,
-      disabled,
-      readonly,
-      required,
-      indeterminate,
-      highContrast,
-    ],
-  );
+    useLayoutEffect(() => {
+      const input = inputRef.current;
+      if (!input) {
+        return;
+      }
 
-  const handleClick = () => {
-    if (disabled || readonly) {
-      return;
-    }
-    setValue(!value);
-  };
+      input.indeterminate = indeterminate;
+      input.defaultChecked = controlled ?? defaultChecked;
+      const form = input.form;
+      if (!form || controlled !== undefined) {
+        return;
+      }
 
-  return (
-    <CheckboxContext.Provider value={contextValue}>
-      <div
-        className={clsx("checkbox-root", props.className)}
-        onClick={() => handleClick()}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        {...dataAttrs}
+      // Form reset does not fire a change event. Read the restored state afterward.
+      function handleReset(event: Event) {
+        queueMicrotask(() => {
+          if (!event.defaultPrevented && inputRef.current) {
+            setUncontrolled(inputRef.current.checked);
+          }
+        });
+      }
+
+      form.addEventListener("reset", handleReset);
+      return () => form.removeEventListener("reset", handleReset);
+    }, [controlled, defaultChecked, indeterminate, nativeProps.form, variant]);
+
+    const validChildren = filterChildren(children, ALLOWED_CHILDREN, {
+      parentDisplayName: CheckboxRoot.displayName,
+      allowedTypes: [CheckboxLabel, CheckboxIndicator],
+    });
+    const indicator = validChildren.find(
+      (child) => isValidElement(child) && matchesComponent(child.type, CheckboxIndicator),
+    );
+    const labels = validChildren.filter(
+      (child) => isValidElement(child) && matchesComponent(child.type, CheckboxLabel),
+    );
+
+    return (
+      <CheckboxContext.Provider
+        value={{
+          inputId,
+          inputRef,
+          checked,
+          size,
+          color,
+          blur,
+          opacity,
+          variant,
+          disabled,
+          readonly,
+          highContrast,
+          indeterminate,
+          inputProps: {
+            ...nativeProps,
+            name,
+            value,
+            checked,
+            required,
+            disabled,
+            "aria-readonly": readonly,
+            onClick(event) {
+              if (readonly) {
+                event.preventDefault();
+                return;
+              }
+              onClick?.(event);
+            },
+            onChange(event) {
+              if (readonly || disabled || event.nativeEvent.defaultPrevented) {
+                return;
+              }
+
+              const next = event.currentTarget.checked;
+              // Browsers clear the mixed state on activation, even when controlled.
+              event.currentTarget.indeterminate = indeterminate;
+              if (controlled === undefined) {
+                setUncontrolled(next);
+              }
+              onCheckedChange?.(next);
+              onChange?.(event);
+            },
+          },
+        }}
       >
-        {indicator}
-        {otherChildren}
-        {name && <input type="hidden" name={name} value={String(value)} />}
-      </div>
-    </CheckboxContext.Provider>
-  );
-};
-CheckboxRoot.displayName = "Checkbox";
+        <div
+          className={clsx("checkbox-root", className)}
+          style={style}
+          {...dataAttrs}
+          data-checked={checked || undefined}
+        >
+          {indicator ?? <CheckboxIndicator />}
+          {labels}
+        </div>
+      </CheckboxContext.Provider>
+    );
+  },
+);
+CheckboxRoot.displayName = "Checkbox.Root";
 
 export { AllCheckboxRootProps, CheckboxRoot, CheckboxRootProps };

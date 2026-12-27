@@ -3,7 +3,7 @@ import { Checkbox, Flex } from "@locus-ui/components";
 
 # Checkbox
 
-A versatile Checkbox, managing state, context, and styling.
+Use a native checkbox to turn an option on or off. Add a variant to style the indicator.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -31,6 +31,32 @@ A versatile Checkbox, managing state, context, and styling.
 
   &[data-disabled="true"] {
     opacity: 0.6;
+  }
+}
+
+.checkbox-control[data-variant] {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkbox-input[data-variant] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+
+  &:disabled,
+  &[aria-readonly="true"] {
+    cursor: not-allowed;
   }
 }
 
@@ -71,19 +97,19 @@ A versatile Checkbox, managing state, context, and styling.
     fill: var(--checkbox-mark, var(--checkbox-text));
   }
 
-  &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+  &:not([data-disabled="true"], [data-readonly="true"]):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
     --checkbox-fill: var(--checkbox-hover);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--checkbox-accent);
+  .checkbox-input:focus-visible + & {
+    outline: 2px solid var(--checkbox-accent, currentColor);
     outline-offset: 2px;
   }
 
   border-color: var(--gray-8);
 
   &:is([data-checked="true"], [data-indeterminate="true"]),
-  &:not([data-disabled="true"], [data-readonly="true"]):is([data-hovered="true"], :focus-visible) {
+  &:not([data-disabled="true"], [data-readonly="true"]):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
     border-color: var(--checkbox-accent);
   }
 }
@@ -94,11 +120,56 @@ A versatile Checkbox, managing state, context, and styling.
 ## Anatomy
 
 ```jsx code no-header
-<Checkbox>
+<Checkbox.Root>
   <Checkbox.Indicator />
   <Checkbox.Label />
-</Checkbox>
+</Checkbox.Root>
 ```
+
+## Accessibility
+
+`Checkbox.Root` renders one native checkbox. `Checkbox.Label` connects to the
+input automatically. Supply an `id` to reference the input from outside the
+component. The root ref also points to the input.
+
+If there is no visible label, supply `aria-label` or `aria-labelledby` on
+`Checkbox.Root`. ARIA attributes on `Checkbox.Indicator` also reach the input.
+
+```jsx code no-header
+<Checkbox.Root>
+  <Checkbox.Label>Send me updates</Checkbox.Label>
+</Checkbox.Root>
+```
+
+- **Space** toggles the focused checkbox.
+- **Tab and Shift+Tab** move focus forward and backward, skipping disabled checkboxes.
+
+A `readonly` checkbox stays focusable and keeps its state. A `disabled`
+checkbox cannot receive focus and is excluded from form submission.
+
+`Checkbox.Indicator` is optional. Omit `variant` on both `Checkbox.Root` and
+`Checkbox.Indicator` to keep the browser’s native appearance.
+
+## Forms
+
+Use `checked` and `onCheckedChange` for controlled state, or `defaultChecked`
+for the initial state of an uncontrolled checkbox. A form reset restores the
+uncontrolled default. Use `required` to require a check before submission.
+
+```jsx
+<Flex direction="column" gap="3">
+  <Checkbox.Root variant="outlined" name="permissions" value="read" defaultChecked>
+    <Checkbox.Label>Read documents</Checkbox.Label>
+  </Checkbox.Root>
+  <Checkbox.Root variant="outlined" name="permissions" value="edit">
+    <Checkbox.Label>Edit documents</Checkbox.Label>
+  </Checkbox.Root>
+</Flex>
+```
+
+Only checked, enabled checkboxes with a `name` submit a value. The `value`
+prop defaults to `"on"`. In this example, selecting both permissions makes
+`formData.getAll("permissions")` return `["read", "edit"]`.
 
 ## Examples
 
@@ -214,7 +285,9 @@ Checkboxes can be given the `disabled`, `readonly`, and `defaultChecked` states.
 
 ### Indeterminate
 
-Checkboxes support the `indeterminate` state for representing a partially selected state.
+Use `indeterminate` to show a partial selection. It takes precedence over the
+check mark and is announced as mixed. Update it when the selection changes.
+The underlying `checked` state still determines form submission.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">

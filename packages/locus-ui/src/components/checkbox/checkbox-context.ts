@@ -1,28 +1,20 @@
 "use client";
 
 import React from "react";
-import { LabelPosition } from "./label/checkbox-label.props";
+import type { ColorProp, SizeProp } from "../../props";
 
-export interface CheckboxContextValue {
-  ariaProps: React.AriaAttributes;
-  value: boolean;
-  setValue: (value: boolean) => void;
-  onCheckedChange?: (value: boolean) => void;
-  color?: string;
+export interface CheckboxContextValue extends ColorProp, SizeProp {
+  inputId: string;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  inputProps: React.InputHTMLAttributes<HTMLInputElement>;
+  checked: boolean;
   blur?: number;
   opacity?: number;
-  labelId: string;
-  labelPosition?: LabelPosition;
-  setLabelPosition?: (position: LabelPosition) => void;
   disabled?: boolean;
   readonly?: boolean;
-  required?: boolean;
-  indeterminate?: boolean;
+  indeterminate: boolean;
   variant?: string;
   highContrast?: boolean;
-  name?: string;
-  hovered?: boolean;
-  setHovered?: (hovered: boolean) => void;
 }
 
 export const CheckboxContext = React.createContext<CheckboxContextValue | null>(

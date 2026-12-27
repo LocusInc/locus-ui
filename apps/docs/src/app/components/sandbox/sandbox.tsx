@@ -353,16 +353,17 @@ export function Sandbox() {
           variants={surfaceVariants}
           renderSample={(variant, color) => (
             <Flex gap="3" align="center">
-              <Checkbox.Root variant={variant} color={color}>
-                <Checkbox.Indicator
-                  aria-label={`${variant} ${color}, initially unchecked`}
-                />
-              </Checkbox.Root>
-              <Checkbox.Root variant={variant} color={color} defaultChecked>
-                <Checkbox.Indicator
-                  aria-label={`${variant} ${color}, initially checked`}
-                />
-              </Checkbox.Root>
+              <Checkbox.Root
+                variant={variant}
+                color={color}
+                aria-label={`${variant} ${color}, initially unchecked`}
+              />
+              <Checkbox.Root
+                variant={variant}
+                color={color}
+                defaultChecked
+                aria-label={`${variant} ${color}, initially checked`}
+              />
             </Flex>
           )}
           extraColumns={[
@@ -374,6 +375,17 @@ export function Sandbox() {
                     aria-label={`${variant} indeterminate example`}
                   />
                 </Checkbox.Root>
+              ),
+            },
+            {
+              label: "Read-only",
+              render: (variant) => (
+                <Checkbox.Root
+                  variant={variant}
+                  readonly
+                  defaultChecked
+                  aria-label={`${variant} read-only example`}
+                />
               ),
             },
             {

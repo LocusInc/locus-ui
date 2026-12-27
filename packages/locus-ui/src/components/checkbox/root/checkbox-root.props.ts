@@ -8,7 +8,7 @@ const CheckboxVariants = ["solid", "outlined", "muted"] as const;
 
 const CheckboxRootPropsDefs = {
   /**
-   * Sets the variant style of the checkbox ("solid" or "outlined").
+   * Sets the variant style of the checkbox ("solid", "outlined", or "muted").
    */
   variant: {
     type: "enum",
@@ -46,11 +46,12 @@ const CheckboxRootPropsDefs = {
   } satisfies PropDef<boolean>,
 
   /**
-   * The value of the checkbox (checked state).
+   * Form value submitted when checked. Defaults to the native value "on".
    */
   value: {
-    type: "boolean",
-  } satisfies PropDef<boolean>,
+    type: "string",
+    default: "on",
+  } satisfies PropDef<string>,
 
   /**
    * Sets the default checked state of the checkbox.
@@ -98,12 +99,12 @@ const CheckboxRootPropsDefs = {
   /**
    * Callback fired when the checked state changes.
    *
-   * @param value - The new checked state.
+   * @param checked - The new checked state.
    */
   onCheckedChange: {
     type: "function",
-  } satisfies FunctionPropDef<(value: boolean) => void> as FunctionPropDef<
-    (value: boolean) => void
+  } satisfies FunctionPropDef<(checked: boolean) => void> as FunctionPropDef<
+    (checked: boolean) => void
   >,
 } as const;
 

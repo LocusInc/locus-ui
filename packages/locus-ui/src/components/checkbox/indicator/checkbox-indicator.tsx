@@ -32,10 +32,11 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
   CheckboxIndicatorProps
 >((props, ref) => {
   const {
-    ariaProps: rootAriaProps,
-    value,
-    setValue,
-    hovered,
+    inputId,
+    inputRef,
+    inputProps,
+    checked,
+    size,
     color,
     blur,
     opacity,
@@ -48,7 +49,7 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
 
   const { ariaProps, variant, className, style, dataAttrs } =
     getComponentProps(
-      { ...props, color, blur, opacity },
+      { size, ...props, color, blur, opacity },
       CheckboxIndicatorPropDefs,
       ColorPropDef,
       BlurPropDefs,
@@ -56,47 +57,43 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
       SizePropDef,
     );
 
-  const indicatorVariant = variant || contextVariant;
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>) => {
-    if (disabled || readonly) {
-      return;
-    }
-
-    if (event.key === " " || event.key === "Enter") {
-      event.preventDefault();
-      setValue(!value);
-    }
-  };
-
-  const indicatorProps = {
-    ...(value && { "data-checked": true }),
-    ...(disabled && { "data-disabled": true }),
-    ...(readonly && { "data-readonly": true }),
-    ...(highContrast && { "data-high-contrast": true }),
-    ...(indeterminate && { "data-indeterminate": true }),
-    ...((variant || contextVariant) && { "data-variant": indicatorVariant }),
-  };
+  const indicatorVariant = variant ?? contextVariant;
+  const input = (
+    <input
+      {...ariaProps}
+      {...inputProps}
+      ref={inputRef}
+      type="checkbox"
+      id={inputId}
+      className="checkbox-input"
+      data-variant={indicatorVariant}
+    />
+  );
 
   return (
-    <span
-      ref={ref}
-      style={style}
-      role="checkbox"
-      data-hovered={hovered}
-      {...rootAriaProps}
-      {...ariaProps}
-      aria-disabled={disabled}
-      aria-readonly={readonly}
-      aria-checked={indeterminate ? "mixed" : value}
-      onKeyDown={handleKeyDown}
-      tabIndex={disabled || readonly ? -1 : 0}
-      className={clsx("checkbox-indicator", className)}
-      {...indicatorProps}
-      {...dataAttrs}
-    >
-      {indeterminate && !value && <Minus color="white" />}
-      {value && <CheckMark color="white" />}
+    <span className="checkbox-control" data-variant={indicatorVariant}>
+      {input}
+      {indicatorVariant && (
+        <span
+          ref={ref}
+          style={style}
+          className={clsx("checkbox-indicator", className)}
+          aria-hidden="true"
+          {...dataAttrs}
+          data-variant={indicatorVariant}
+          data-checked={checked || undefined}
+          data-disabled={disabled || undefined}
+          data-readonly={readonly || undefined}
+          data-high-contrast={highContrast || undefined}
+          data-indeterminate={indeterminate || undefined}
+        >
+          {indeterminate ? (
+            <Minus color="white" />
+          ) : checked ? (
+            <CheckMark color="white" />
+          ) : null}
+        </span>
+      )}
     </span>
   );
 });

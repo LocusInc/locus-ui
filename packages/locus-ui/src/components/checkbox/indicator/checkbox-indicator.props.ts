@@ -3,7 +3,7 @@ import { CheckboxVariants } from "../root/checkbox-root.props";
 
 const CheckboxIndicatorPropDefs = {
   /**
-   * Sets the variant style of the checkbox ("solid" or "outlined").
+   * Sets the variant style of the checkbox ("solid", "outlined", or "muted").
    */
   variant: {
     type: "enum",
