@@ -111,11 +111,51 @@ Choose a number by dragging the thumb, clicking the track, or using the arrow ke
 `Slider.Label` automatically labels the range input. If you omit it, use `aria-label`
 or `aria-labelledby` on the root to give the slider an accessible name.
 
+## Accessibility
+
+`Slider.Root` uses a native range input. Its `id` and ref point to the input.
+Use `aria-describedby` to associate instructions with the slider.
+
+Use `getValueText` when a number needs units or a descriptive name. An explicit
+`aria-valuetext` takes precedence.
+
+```jsx code no-header
+<Slider.Root
+  variant="outlined"
+  defaultValue={60}
+  getValueText={(value) => `${value} percent`}
+>
+  <Slider.Label>Volume</Slider.Label>
+</Slider.Root>
+```
+
+- **Tab and Shift+Tab** move focus to and from the slider.
+- **Right and Up** increase the value by one step. **Left and Down** decrease it. The horizontal directions reverse in right-to-left layouts.
+- **Hold an arrow key** to keep stepping until you release it or reach the end of the range. The repeat rate follows your keyboard settings.
+- **Home and End** move to the lowest and highest available values.
+- **Page Up and Page Down** adjust by larger increments in browsers that support them.
+
+A `readonly` slider stays focusable and keeps its value. A `disabled` slider
+is skipped when tabbing and excluded from form submission.
+
+## Forms
+
+Set `name` to include the numeric value in form submissions. A form reset
+restores `defaultValue` for an uncontrolled slider, or `min` if no default
+was supplied. For a controlled slider, use `value` and `onValueChange` and
+reset the value in your form's reset handler.
+
+```jsx code no-header
+<Slider.Root name="volume" defaultValue={60}>
+  <Slider.Label>Volume</Slider.Label>
+</Slider.Root>
+```
+
 ## Examples
 
 ### Variants
 
-Set `variant` to `solid` (the default), `outlined`, or `muted`.
+Set `variant` to `solid`, `outlined`, or `muted`. Omit it for the native browser appearance.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -140,7 +180,7 @@ to place it around the track.
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["top", "left", "right", "bottom"].map((position) => (
-    <Slider.Root key={position} defaultValue={60} className="w-48">
+    <Slider.Root variant="solid" key={position} defaultValue={60} className="w-48">
       <Slider.Label position={position}>
         {position.charAt(0).toUpperCase() + position.slice(1)}
       </Slider.Label>
@@ -178,6 +218,7 @@ Use `size` to adjust the thumb and track together. The default size is `md`.
     <Flex key={size} direction="column" gap="2" className="w-48">
       <Text>{size.toUpperCase()}</Text>
       <Slider.Root
+        variant="solid"
         aria-label={size}
         size={size}
         defaultValue={60}
@@ -197,6 +238,7 @@ Use `color` to set the track and thumb accent to a theme color or a custom color
     <Flex key={color} direction="column" gap="2" className="w-48">
       <Text>{color.charAt(0).toUpperCase() + color.slice(1)}</Text>
       <Slider.Root
+        variant="solid"
         aria-label={color}
         color={color}
         defaultValue={60}
@@ -214,11 +256,11 @@ A read-only slider stays focusable and submits its value with the form. A disabl
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Flex direction="column" gap="2" className="w-48">
     <Text>Disabled</Text>
-    <Slider.Root aria-label="Volume" defaultValue={40} disabled />
+    <Slider.Root variant="solid" aria-label="Volume" defaultValue={40} disabled />
   </Flex>
   <Flex direction="column" gap="2" className="w-48">
     <Text>Read-only</Text>
-    <Slider.Root aria-label="Volume limit" defaultValue={80} readonly />
+    <Slider.Root variant="solid" aria-label="Volume limit" defaultValue={80} readonly />
   </Flex>
 </Flex>
 ```
@@ -231,6 +273,7 @@ to change the range and increment. This exposure control moves in quarter stops.
 ```jsx
 <Flex align="center" justify="center" className="w-full">
   <Slider.Root
+    variant="solid"
     aria-label="Exposure"
     name="exposure"
     min={-2}

@@ -30,7 +30,6 @@ import {
   WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useControllableState } from "../../../utils/use-controllable-state";
 import {
   SliderIndicator,
   SliderIndicatorProps,
@@ -41,6 +40,7 @@ import {
   SliderRootInternalProps,
   SliderRootPropsDefs,
 } from "./slider-root.props";
+import { useSliderInput } from "./use-slider-input";
 
 interface AllSliderRootProps
   extends
@@ -57,11 +57,17 @@ interface AllSliderRootProps
  */
 type SliderRootProps = AllSliderRootProps &
   WithOptionalStrictChildren<
-    Omit<ComponentPropsWithoutRef<"input">, keyof AllSliderRootProps | "type" | "readOnly">,
+    Omit<
+      ComponentPropsWithoutRef<"input">,
+      keyof AllSliderRootProps | "type" | "readOnly"
+    >,
     SliderIndicatorProps | SliderLabelProps
   >;
 
-const ALLOWED_CHILDREN = [SliderIndicator.displayName!, SliderLabel.displayName!];
+const ALLOWED_CHILDREN = [
+  SliderIndicator.displayName!,
+  SliderLabel.displayName!,
+];
 
 const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
   (props, ref) => {
@@ -87,18 +93,10 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
 
     const {
       variant,
-      value,
-      defaultValue,
-      onValueChange,
-      min = 0,
-      max = 100,
-      step = 1,
-      disabled,
-      readonly,
       style,
       className,
       dataAttrs,
-      nativeProps: { dir, onChange, ...inputProps },
+      nativeProps: { dir, ...inputProps },
     } = getComponentProps(
       { ...rootProps, size },
       SliderRootPropsDefs,
@@ -110,27 +108,17 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
       ColorPropDef,
     );
 
-    const [current, setCurrent] = useControllableState({
-      value,
-      defaultValue: defaultValue ?? min,
-      onChange: onValueChange,
-    });
-
-    // Keep the fill aligned with the native thumb even for off-step values.
-    const interval = step > 0 ? step : 1;
-    const span = Math.max(0, max - min);
-    const steps = Math.min(
-      Math.round((current - min) / interval),
-      Math.floor(span / interval + 1e-10),
-    );
-    const position = span ? Math.min(1, Math.max(0, steps * interval / span)) : 0;
+    const { position, input } = useSliderInput(props, ref);
 
     return (
       <div
         className={clsx("slider-root", className)}
         style={{ ...style, "--slider-position": position } as CSSProperties}
         dir={dir}
-        data-label-position={label && (label.props.position ?? SliderLabelPropDefs.position.default)}
+        data-label-position={
+          label &&
+          (label.props.position ?? SliderLabelPropDefs.position.default)
+        }
         {...dataAttrs}
       >
         {label && cloneElement(label, { htmlFor: inputId })}
@@ -141,27 +129,15 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
 
         {cloneElement(indicator, {
           size,
-          variant: indicator.props.variant ?? variant,
+          variant: variant && (indicator.props.variant ?? variant),
         })}
 
         <input
           {...inputProps}
-          ref={ref}
+          {...input}
           id={inputId}
           type="range"
           className="slider-input"
-          min={min}
-          max={Math.max(min, max)}
-          step={interval}
-          value={current}
-          disabled={disabled}
-          aria-readonly={readonly}
-          onChange={(event) => {
-            if (!readonly) {
-              setCurrent(event.currentTarget.valueAsNumber);
-              onChange?.(event);
-            }
-          }}
         />
       </div>
     );

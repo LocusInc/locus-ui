@@ -9,12 +9,10 @@ const SliderVariants = ["solid", "outlined", "muted"] as const;
 const SliderRootPropsDefs = {
   /**
    * Sets the slider variant ("solid", "outlined", or "muted").
-   * @default "solid"
    */
   variant: {
     type: "enum",
     values: SliderVariants,
-    default: "solid",
     dataAttr: "variant",
   } satisfies PropDef<(typeof SliderVariants)[number]>,
 
@@ -76,6 +74,13 @@ const SliderRootPropsDefs = {
     type: "boolean",
     dataAttr: "readonly",
   } satisfies PropDef<boolean>,
+
+  /** Formats the current value for assistive technology. */
+  getValueText: {
+    type: "function",
+  } satisfies FunctionPropDef<(value: number) => string> as FunctionPropDef<
+    (value: number) => string
+  >,
 
   /**
    * Called when the user changes the slider value.
