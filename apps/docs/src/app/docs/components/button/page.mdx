@@ -3,7 +3,7 @@ import { Button, Flex } from "@locus-ui/components";
 
 # Button
 
-A versatile Button component for triggering actions and events.
+Trigger an action with a native button. Omit `variant` to keep the browser’s appearance.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -24,6 +24,8 @@ A versatile Button component for triggering actions and events.
 
   font-weight: bold;
   height: fit-content;
+  min-width: 24px;
+  min-height: 24px;
   font-size: medium;
   border-radius: var(--lcs-radius, 1);
   padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
@@ -43,15 +45,15 @@ A versatile Button component for triggering actions and events.
   }
 
   &:focus-visible {
-    outline: 2px solid var(--button-accent);
+    outline: 2px solid var(--button-accent, currentColor);
     outline-offset: 2px;
   }
 
-  &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+  &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
     --button-fill: var(--button-accent-hover);
   }
 
-  &:where(:not(:disabled)):active {
+  &:where(:not(:disabled, [data-readonly="true"])):active {
     --button-alpha: 0.7;
   }
 }
@@ -62,7 +64,43 @@ A versatile Button component for triggering actions and events.
 ## Anatomy
 
 ```jsx code no-header
-<Button />
+<Button>Save</Button>
+```
+
+## Accessibility
+
+Use text that describes the action. Give an icon-only button an `aria-label`
+or use `aria-labelledby` to reference visible text. Hide decorative icons
+from assistive technology so the action is announced once.
+
+```jsx code no-header
+<Button variant="outlined" aria-label="Next page">
+  <span aria-hidden="true">
+    <ChevronRight />
+  </span>
+</Button>
+```
+
+- **Tab and Shift+Tab** move focus between controls.
+- **Enter** activates the focused button.
+- **Space** activates the button when released.
+
+A `readonly` button stays in the tab order and announces that it is unavailable
+through `aria-disabled`. Use `disabled` to skip it when tabbing. Neither state
+allows activation.
+
+For buttons that toggle between two states, use `aria-pressed` to communicate the current state.
+
+## Forms
+
+Buttons default to `type="button"`. Set `type="submit"` to submit the form
+or `type="reset"` to restore its initial values.
+
+```jsx code no-header
+<form onSubmit={handleSubmit}>
+  <Button type="submit" variant="solid">Save</Button>
+  <Button type="reset" variant="outlined">Reset</Button>
+</form>
 ```
 
 ## Examples
@@ -119,7 +157,7 @@ To manage the size of the button component you can provide a default or custom s
 
 ### States
 
-Buttons can be given the `disabled` and `readonly` states.
+Use **Tab** to compare the focus behavior of these buttons.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">

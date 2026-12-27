@@ -31,7 +31,7 @@ const ButtonRootPropsDefs = {
   } satisfies PropDef<boolean>,
 
   /**
-   * Makes the button read-only.
+   * Prevents activation while keeping the button focusable.
    * @default undefined
    */
   readonly: {

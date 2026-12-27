@@ -1,7 +1,13 @@
 "use client";
 
 import clsx from "clsx";
-import { ButtonHTMLAttributes, forwardRef, useState } from "react";
+import {
+  ButtonHTMLAttributes,
+  forwardRef,
+  KeyboardEvent,
+  MouseEvent,
+  useState,
+} from "react";
 import {
   ColorProp,
   ColorPropDef,
@@ -40,20 +46,21 @@ type ButtonRootProps = AllButtonRootProps &
 
 const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   const {
-    color,
-    blur,
-    shadow,
-    opacity,
-    variant,
     className,
+    style,
     dataAttrs,
     disabled,
-    highContrast,
     readonly,
-    onMouseEnter,
-    onMouseLeave,
-    children,
-    ...rest
+    nativeProps: {
+      type = "button",
+      children,
+      onMouseEnter,
+      onMouseLeave,
+      onClickCapture,
+      onKeyDownCapture,
+      onKeyUpCapture,
+      ...rest
+    },
   } = getComponentProps(
     props,
     ButtonRootPropsDefs,
@@ -69,26 +76,57 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
 
   const [hovered, setHovered] = useState(false);
 
+  function handleMouseEnter(event: MouseEvent<HTMLButtonElement>) {
+    setHovered(true);
+    onMouseEnter?.(event);
+  }
+
+  function handleMouseLeave(event: MouseEvent<HTMLButtonElement>) {
+    setHovered(false);
+    onMouseLeave?.(event);
+  }
+
+  // Block activation before nested handlers or native form actions can run.
+  function handleClickCapture(event: MouseEvent<HTMLButtonElement>) {
+    if (readonly) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    onClickCapture?.(event);
+  }
+
+  function handleKeyCapture(event: KeyboardEvent<HTMLButtonElement>) {
+    if (readonly && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    if (event.type === "keydown") {
+      onKeyDownCapture?.(event);
+    } else {
+      onKeyUpCapture?.(event);
+    }
+  }
+
   return (
     <button
-      ref={ref}
-      className={clsx("button", className)}
-      data-variant={variant}
-      data-disabled={disabled ? true : undefined}
-      data-high-contrast={highContrast ? true : undefined}
-      data-readonly={readonly ? true : undefined}
-      data-hovered={hovered ? true : undefined}
-      disabled={disabled || readonly}
-      onMouseEnter={(event) => {
-        setHovered(true);
-        onMouseEnter?.(event);
-      }}
-      onMouseLeave={(event) => {
-        setHovered(false);
-        onMouseLeave?.(event);
-      }}
       {...dataAttrs}
       {...rest}
+      ref={ref}
+      type={type}
+      className={clsx("button", className)}
+      style={style}
+      data-hovered={hovered && !disabled && !readonly ? true : undefined}
+      disabled={disabled}
+      aria-disabled={readonly && !disabled ? true : rest["aria-disabled"]}
+      onClickCapture={handleClickCapture}
+      onKeyDownCapture={handleKeyCapture}
+      onKeyUpCapture={handleKeyCapture}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       <span>{children}</span>
     </button>

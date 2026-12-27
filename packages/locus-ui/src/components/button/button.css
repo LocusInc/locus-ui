@@ -16,6 +16,8 @@
 
   font-weight: bold;
   height: fit-content;
+  min-width: 24px;
+  min-height: 24px;
   font-size: medium;
   border-radius: var(--lcs-radius, 1);
   padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
@@ -40,7 +42,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--button-accent);
+    outline: 2px solid var(--button-accent, currentColor);
     outline-offset: 2px;
   }
 
@@ -85,11 +87,11 @@
       );
     }
 
-    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+    &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
       --button-fill: var(--button-accent-hover);
     }
 
-    &:where(:not(:disabled)):active {
+    &:where(:not(:disabled, [data-readonly="true"])):active {
       --button-alpha: 0.7;
     }
   }
@@ -104,12 +106,12 @@
   }
 
   &:is([data-variant="outlined"], [data-variant="muted"], [data-variant="clear"]) {
-    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+    &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
       --button-fill: var(--button-hover);
       --button-alpha: 0.6;
     }
 
-    &:where(:not(:disabled)):active {
+    &:where(:not(:disabled, [data-readonly="true"])):active {
       --button-fill: var(--button-active);
       --button-alpha: 0.75;
     }
@@ -135,7 +137,7 @@
       );
     }
 
-    &:where(:not(:disabled)):is([data-hovered="true"], :focus-visible) {
+    &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
       --button-fill: var(--gray-11);
     }
   }
@@ -164,5 +166,28 @@
       border-color: color-mix(in srgb, var(--gray-3) 20%, transparent);
       background-color: color-mix(in srgb, var(--gray-3) 30%, transparent);
     }
+  }
+}
+
+@media (forced-colors: active) {
+  .button[data-variant] {
+    border-color: ButtonText;
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+
+    &:is(:disabled, [data-readonly="true"]) {
+      color: GrayText;
+      border-color: GrayText;
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button[data-variant] {
+    transition: none;
+    animation: none;
   }
 }
