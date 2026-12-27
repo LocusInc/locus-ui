@@ -21,8 +21,8 @@ export const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
         data-placeholder={!context.value ? "" : undefined}
         {...rest}
       >
-        <Text disabled={context.disabled}>
-          {context.displayValue || placeholder}
+        <Text as="span" disabled={context.disabled}>
+          {context.displayValue ?? placeholder}
         </Text>
       </span>
     );

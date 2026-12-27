@@ -1,4 +1,6 @@
-.select-viewport {
+.select-content[data-trigger-variant] .select-viewport {
+  max-height: min(18rem, 50vh);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: calc(4px * var(--lcs-spacing, 1));

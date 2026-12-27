@@ -2,16 +2,15 @@
 
 import clsx from "clsx";
 import {
+  ChangeEventHandler,
   FC,
   HTMLAttributes,
+  InvalidEvent,
   isValidElement,
-  ReactNode,
-  RefObject,
+  ReactElement,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
 import {
   ColorProp,
@@ -34,17 +33,15 @@ import {
   WithStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { useControllableState } from "../../../utils/use-controllable-state";
-import { Box } from "../../box";
+import { collectOptions } from "../utils/select-options";
+import { useSelect } from "./use-select";
 import { SelectContent, SelectContentProps } from "../content/select-content";
 import { SelectLabel, SelectLabelProps } from "../label/select-label";
-import { LabelPosition } from "../label/select-label.props";
 import { SelectContext } from "../select-context";
 import { SelectTrigger, SelectTriggerProps } from "../trigger/select-trigger";
 import {
   SelectRootInternalProps,
   SelectRootPropsDefs,
-  SelectVariant,
 } from "./select-root.props";
 
 interface AllSelectRootProps
@@ -74,14 +71,21 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     allowedTypes: [SelectLabel, SelectTrigger, SelectContent],
   });
 
-  // With an inside label the root itself paints the trigger surface.
-  const trigger = validChildren.find((child) =>
-    isValidElement(child) && matchesComponent(child.type, SelectTrigger),
+  const trigger = validChildren.find(
+    (child): child is ReactElement<SelectTriggerProps> =>
+      isValidElement(child) && matchesComponent(child.type, SelectTrigger),
   );
-  const triggerProps = isValidElement<SelectTriggerProps>(trigger)
-    ? trigger.props
-    : undefined;
-
+  const label = validChildren.find(
+    (child): child is ReactElement<SelectLabelProps> =>
+      isValidElement(child) && matchesComponent(child.type, SelectLabel),
+  );
+  const content = validChildren.find(
+    (child): child is ReactElement<SelectContentProps> =>
+      isValidElement(child) && matchesComponent(child.type, SelectContent),
+  );
+  const triggerProps = trigger?.props;
+  const inside = label?.props.position === "inside";
+  const disabled = !!(props.disabled || triggerProps?.disabled);
   const {
     ariaProps,
     className,
@@ -89,10 +93,6 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     dataAttrs,
     opacity,
     style,
-    value: valueProp,
-    defaultValue = "",
-    onValueChange,
-    disabled = false,
     required = false,
     placeholder,
     variant,
@@ -113,144 +113,95 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     RoundnessPropDef
   );
 
-  const [value, setValue] = useControllableState({
-    value: valueProp,
-    defaultValue,
-    onChange: onValueChange,
-  });
-
-  const [open, setOpen] = useState(false);
-
-  const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [labelPosition, setLabelPosition] = useState<LabelPosition>("top");
-  const [triggerVariant, setTriggerVariant] =
-    useState<SelectVariant>("outlined");
-  const [displayValue, setDisplayValue] = useState<ReactNode>(null);
-
-  const labelId = useId();
-
-  const rootRef = useRef<HTMLDivElement | HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<Map<string, HTMLDivElement>>(new Map());
-  const itemValues = useRef<string[]>([]);
-
-  const contextValue = useMemo(
-    () => ({
-      ariaProps,
-      color,
-      blur: props.blur,
-      shadow: props.shadow,
-      opacity,
-      open,
-      value,
-      displayValue,
-      onOpenChange: setOpen,
-      onValueChange: setValue,
-      setDisplayValue,
-      rootRef,
-      triggerRef,
-      contentRef,
-      labelPosition,
-      setLabelPosition,
-      triggerVariant,
-      setTriggerVariant,
-      disabled,
-      required,
-      placeholder,
-      name,
-      labelId,
-      highlightedIndex,
-      setHighlightedIndex,
-      itemsRef,
-      itemValues,
-    }),
-    [
-      ariaProps,
-      color,
-      props.blur,
-      props.shadow,
-      opacity,
-      open,
-      value,
-      displayValue,
-      disabled,
-      required,
-      name,
-      placeholder,
-      labelId,
-      highlightedIndex,
-      labelPosition,
-      triggerVariant,
-    ]
-  );
-
-  useLayoutEffect(() => {
-    setTriggerVariant?.(variant ?? "outlined");
-  }, [variant, setTriggerVariant]);
-
-  const labelInside = labelPosition === "inside";
-
-  const handleClick = () => {
-    if (!disabled) {
-      setOpen(!open);
-    }
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) {
-      return;
-    }
-
-    switch (event.key) {
-      case "Enter":
-      case " ":
-      case "ArrowDown":
-      case "ArrowUp":
-        event.preventDefault();
-        setOpen(true);
-        break;
-    }
-  };
-
-  if (labelInside) {
-    return (
-      <SelectContext.Provider value={contextValue}>
-        <button
-          type="button"
-          role="combobox"
-          {...ariaProps}
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          aria-disabled={disabled}
-          disabled={disabled}
-          ref={rootRef as RefObject<HTMLButtonElement>}
-          data-state={open ? "open" : "closed"}
-          data-disabled={disabled ? "" : undefined}
-          className={clsx("select-root", className)}
-          style={style}
-          onClick={handleClick}
-          onKeyDown={handleKeyDown}
-          {...dataAttrs}
-        >
-          {validChildren}
-          {name && <input type="hidden" name={name} value={value} />}
-        </button>
-      </SelectContext.Provider>
-    );
+  const id = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerId = triggerProps?.id ?? props.id ?? `${id}-trigger`;
+  const labelId = label ? label.props.id ?? `${id}-label` : undefined;
+  const listId = content?.props.id ?? `${id}-listbox`;
+  const errorId = `${id}-error`;
+  const children = content?.props.children;
+  const options = useMemo(() => collectOptions(children, listId), [children, listId]);
+  const { value, selected, keyboard, triggerRef, nativeRef, error, setError } =
+    useSelect(props, options, disabled);
+  const accessible = { ...ariaProps, ...getComponentProps(triggerProps ?? {}).ariaProps };
+  if (!accessible["aria-label"] && !accessible["aria-labelledby"]) {
+    accessible["aria-labelledby"] = labelId;
+  }
+  if (error) {
+    accessible["aria-invalid"] = true;
+    accessible["aria-describedby"] = [accessible["aria-describedby"], errorId]
+      .filter(Boolean).join(" ");
   }
 
+  const handleChange: ChangeEventHandler<HTMLSelectElement> = (event) => {
+    keyboard.choose(event.currentTarget.value);
+  };
+
+  const handleInvalid = (event: InvalidEvent<HTMLSelectElement>) => {
+    event.preventDefault();
+    const select = event.currentTarget;
+    setError(select.validationMessage);
+
+    if (!select.form || select.form.querySelector(":invalid") === select) {
+      triggerRef.current?.focus();
+    }
+  };
+
   return (
-    <SelectContext.Provider value={contextValue}>
-      <Box
-        ref={rootRef as RefObject<HTMLDivElement>}
+    <SelectContext.Provider
+      value={{
+        ariaProps: accessible,
+        color,
+        blur: props.blur,
+        shadow: props.shadow,
+        opacity,
+        value,
+        displayValue: selected?.children,
+        rootRef,
+        triggerRef,
+        inside,
+        variant,
+        disabled,
+        required,
+        placeholder,
+        labelId,
+        triggerId,
+        listId,
+        options,
+        keyboard,
+      }}
+    >
+      <div
+        ref={rootRef}
         className={clsx("select-root", className)}
         style={style}
+        data-state={inside ? (keyboard.open ? "open" : "closed") : undefined}
+        data-disabled={disabled ? "" : undefined}
         {...dataAttrs}
       >
-        {validChildren}
-        {name && <input type="hidden" name={name} value={value} />}
-      </Box>
+        {label}
+        {trigger}
+        {content}
+        <select
+          ref={nativeRef}
+          hidden
+          tabIndex={-1}
+          name={name}
+          disabled={disabled}
+          required={required}
+          value={value}
+          onChange={handleChange}
+          onInvalid={handleInvalid}
+        >
+          <option value="">{placeholder}</option>
+          {Array.from(options.values(), (option) => (
+            <option key={option.value} value={option.value} disabled={option.disabled}>
+              {option.text}
+            </option>
+          ))}
+        </select>
+      </div>
+      {error && <span id={errorId} role="alert">{error}</span>}
     </SelectContext.Provider>
   );
 };

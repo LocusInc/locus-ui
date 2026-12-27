@@ -12,6 +12,7 @@ const SelectSeparator = React.forwardRef<HTMLDivElement, SelectSeparatorProps>(
         ref={ref}
         className={clsx("select-separator", className)}
         {...rest}
+        aria-hidden="true"
       />
     );
   }

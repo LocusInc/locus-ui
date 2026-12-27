@@ -5,6 +5,11 @@ const SelectItemPropDefs = {
     type: "string",
   } satisfies PropDef<string>,
 
+  /** Accessible option text and typeahead label for rich content. */
+  textValue: {
+    type: "string",
+  } satisfies PropDef<string>,
+
   disabled: {
     type: "boolean",
     default: false,

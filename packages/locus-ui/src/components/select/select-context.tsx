@@ -1,42 +1,32 @@
 "use client";
 
 import * as React from "react";
-import type { ShadowProps } from "../../props";
-import { LabelPosition } from "./label/select-label.props";
-import { SelectTriggerVariant } from "./trigger/select-trigger.props";
+import type { ColorProp, ShadowProps } from "../../props";
+import type { SelectVariant } from "./root/select-root.props";
+import type { SelectOption } from "./utils/select-options";
+import type { useSelectKeyboard } from "./utils/use-select-keyboard";
 
-export interface SelectContextValue extends ShadowProps {
+export interface SelectContextValue extends ShadowProps, ColorProp {
   ariaProps: React.AriaAttributes;
-  color?: string;
   blur?: number;
   opacity?: number;
-  open: boolean;
   value: string;
   displayValue: React.ReactNode;
-  onOpenChange: (open: boolean) => void;
-  onValueChange: (value: string) => void;
-  setDisplayValue: (displayValue: React.ReactNode) => void;
-  rootRef: React.RefObject<HTMLDivElement | HTMLButtonElement | null>;
+  rootRef: React.RefObject<HTMLDivElement | null>;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
-  contentRef: React.RefObject<HTMLDivElement | null>;
-  labelPosition?: LabelPosition;
-  setLabelPosition?: (position: LabelPosition) => void;
-  triggerVariant?: SelectTriggerVariant;
-  setTriggerVariant?: (variant: SelectTriggerVariant) => void;
-  disabled?: boolean;
-  required?: boolean;
-  name?: string;
+  inside: boolean;
+  variant?: SelectVariant;
+  disabled: boolean;
+  required: boolean;
   placeholder?: string;
-  labelId: string;
-  highlightedIndex: number;
-  setHighlightedIndex: React.Dispatch<React.SetStateAction<number>>;
-  itemsRef: React.RefObject<Map<string, HTMLDivElement>>;
-  itemValues: React.RefObject<string[]>;
+  labelId?: string;
+  triggerId: string;
+  listId: string;
+  options: Map<string, SelectOption>;
+  keyboard: ReturnType<typeof useSelectKeyboard>;
 }
 
-export const SelectContext = React.createContext<SelectContextValue | null>(
-  null,
-);
+export const SelectContext = React.createContext<SelectContextValue | null>(null);
 
 export function useSelectContext() {
   const context = React.useContext(SelectContext);

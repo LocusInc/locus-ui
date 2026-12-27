@@ -1,15 +1,36 @@
-.select-item {
+.select-item[data-variant] {
   display: flex;
   align-items: center;
   gap: calc(8px * var(--lcs-spacing, 1));
   min-height: 32px;
+  flex-shrink: 0;
+
+  .select-item-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.6;
+  }
 
   &:not([data-variant="clear"]) {
     border: 2px solid transparent;
   }
 }
 
-.select-item:is([data-highlighted], :hover):not([data-disabled]) {
-  background-color: var(--select-hover);
+.select-item[data-variant]:not([data-disabled]) {
   cursor: pointer;
+
+  &[data-highlighted] {
+    background-color: var(--select-hover);
+    outline: 2px solid var(--select-focus, currentColor);
+    outline-offset: -2px;
+
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
 }

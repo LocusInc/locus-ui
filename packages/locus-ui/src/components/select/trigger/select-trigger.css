@@ -27,7 +27,7 @@
     transition: transform 150ms ease-in-out;
   }
 
-  .select-trigger[data-state="open"] {
+  &[data-state="open"] {
     .select-trigger-icon {
       transform: rotate(-180deg);
     }
@@ -35,7 +35,7 @@
 }
 
 .select-root[data-variant][data-state],
-button.select-trigger[data-variant] {
+.select-root:not([data-state]) > button.select-trigger[data-variant] {
   box-shadow: var(--lcs-shadow, none);
   --select-fill: transparent;
   --select-alpha: 0.95;
@@ -61,12 +61,19 @@ button.select-trigger[data-variant] {
     border: 1px solid transparent;
   }
 
-  &:not(:disabled):hover {
+  &:not(:disabled, [data-disabled]):hover {
     --select-fill: var(--select-hover);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--select-focus);
+  &:focus-visible,
+  &:has(> .select-trigger:focus-visible) {
+    outline: 2px solid var(--select-focus, currentColor);
     outline-offset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select-trigger[data-variant] .select-trigger-icon {
+    transition: none;
   }
 }

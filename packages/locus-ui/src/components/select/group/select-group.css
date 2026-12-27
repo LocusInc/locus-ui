@@ -1,4 +1,4 @@
-.select-group {
+.select-content[data-trigger-variant] .select-group {
   display: flex;
   flex-direction: column;
 

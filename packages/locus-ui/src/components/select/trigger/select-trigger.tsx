@@ -24,85 +24,63 @@ type SelectTriggerProps = AllSelectTriggerProps &
 
 const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   (props, forwardedRef) => {
-    const {
-      ariaProps,
-      className,
-      disabled: disabledProp,
-      dataAttrs,
-    } = getComponentProps(
-      props,
-
-      SelectTriggerPropsDefs,
-    );
+    const { className, style, dataAttrs } = getComponentProps(props, SelectTriggerPropsDefs);
     const context = useSelectContext();
-
-    const disabled = disabledProp ?? context.disabled;
-    const isInsideLabel = context.labelPosition === "inside";
-
+    const { keyboard, disabled, variant } = context;
     const composedRef = useComposedRefs(forwardedRef, context.triggerRef);
 
-    const handleClick = () => {
-      if (!disabled) {
-        context.onOpenChange(!context.open);
-      }
-    };
-
-    const handleKeyDown = (event: React.KeyboardEvent) => {
-      if (disabled) {
+    const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
+      props.onClick?.(event);
+      if (event.defaultPrevented) {
         return;
       }
 
-      switch (event.key) {
-        case "Enter":
-        case " ":
-        case "ArrowDown":
-        case "ArrowUp":
-          event.preventDefault();
-          context.onOpenChange(true);
-          break;
+      event.currentTarget.focus();
+      if (keyboard.open) {
+        keyboard.close();
+      } else {
+        keyboard.show();
       }
     };
 
-    // When label is inside, render as a div since root is the button
-    if (isInsideLabel) {
-      return (
-        <div
-          ref={composedRef as React.Ref<HTMLDivElement>}
-          data-state={context.open ? "open" : "closed"}
-          data-disabled={disabled ? "" : undefined}
-          data-variant={context.triggerVariant}
-          className={clsx("select-trigger", className)}
-          {...dataAttrs}
-          {...ariaProps}
-        >
-          <SelectValue />
-          <SelectTriggerIcon />
-        </div>
-      );
-    }
+    const handleKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (event) => {
+      props.onKeyDown?.(event);
+      if (!event.defaultPrevented) {
+        keyboard.onKeyDown(event);
+      }
+    };
+
+    const handleBlur: React.FocusEventHandler<HTMLButtonElement> = (event) => {
+      props.onBlur?.(event);
+      keyboard.close();
+    };
 
     return (
       <button
+        {...context.ariaProps}
+        {...dataAttrs}
         ref={composedRef}
         type="button"
         role="combobox"
-        {...context.ariaProps}
-        {...ariaProps}
-        aria-expanded={context.open}
+        id={context.triggerId}
+        aria-expanded={keyboard.open}
         aria-haspopup="listbox"
-        aria-disabled={disabled}
+        aria-controls={keyboard.open ? context.listId : undefined}
+        aria-activedescendant={keyboard.active?.id}
+        aria-required={context.required || undefined}
         disabled={disabled}
-        data-state={context.open ? "open" : "closed"}
+        data-state={keyboard.open ? "open" : "closed"}
         data-disabled={disabled ? "" : undefined}
+        data-variant={variant}
         className={clsx("select-trigger", className)}
+        style={style}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
-        data-variant={context.triggerVariant}
-        {...dataAttrs}
+        onFocus={props.onFocus}
+        onBlur={handleBlur}
       >
         <SelectValue />
-
-        <SelectTriggerIcon />
+        {variant && <SelectTriggerIcon aria-hidden="true" />}
       </button>
     );
   },

@@ -21,24 +21,22 @@ type SelectLabelProps = AllSelectLabelProps &
 const SelectLabel = React.forwardRef<HTMLLabelElement, SelectLabelProps>(
   (props, ref) => {
     const context = useSelectContext();
-    const { className, children, position, dataAttrs, ...rest } = getComponentProps(
+    const { className, style, dataAttrs, nativeProps } = getComponentProps(
       props,
       SelectLabelPropDefs,
     );
 
-    React.useLayoutEffect(() => {
-      context.setLabelPosition?.(position ?? "top");
-    }, [position, context.setLabelPosition]);
-
     return (
       <label
-        {...rest}
+        {...nativeProps}
+        style={style}
+        id={context.labelId}
         ref={ref}
-        htmlFor={context.labelId}
+        htmlFor={context.triggerId}
         className={clsx("select-label", className)}
         {...dataAttrs}
       >
-        <Text disabled={context.disabled}>{children}</Text>
+        <Text as="span" disabled={context.disabled}>{nativeProps.children}</Text>
       </label>
     );
   },

@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import * as React from "react";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { Text } from "../../text/text";
 import {
   SelectGroupInternalProps,
   SelectGroupsPropDefs,
@@ -16,7 +15,8 @@ type SelectGroupProps = AllSelectGroupProps &
 
 const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
   (props, ref) => {
-    const { className, children, dataAttrs, ...rest } = getComponentProps(
+    const titleId = React.useId();
+    const { className, title, style, nativeProps } = getComponentProps(
       props,
       SelectGroupsPropDefs,
     );
@@ -25,14 +25,13 @@ const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
       <div
         ref={ref}
         role="group"
+        style={style}
+        aria-labelledby={title ? titleId : undefined}
         className={clsx("select-group", className)}
-        {...rest}
+        {...nativeProps}
       >
-        <Text className="select-group-label" disabled>
-          {props.title}
-        </Text>
-
-        {children}
+        {title && <span id={titleId} className="select-group-label">{title}</span>}
+        {nativeProps.children}
       </div>
     );
   },

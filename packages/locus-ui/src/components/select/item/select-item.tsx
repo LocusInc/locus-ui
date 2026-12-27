@@ -3,8 +3,7 @@
 import clsx from "clsx";
 import * as React from "react";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { Box } from "../../box";
-import { Text } from "../../text";
+import { useComposedRefs } from "../utils/user-composed-refs";
 import { useSelectContext } from "../select-context";
 import { SelectItemIndicator } from "./select-item-indicator";
 import {
@@ -22,88 +21,71 @@ type SelectItemProps = AllSelectItemProps &
 const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
   (props, ref) => {
     const context = useSelectContext();
-    const { value, disabled, children, className, ...rest } = getComponentProps(
+    const { value, className, style, nativeProps } = getComponentProps(
       props,
       SelectItemPropDefs,
     );
-
+    const { keyboard, variant } = context;
+    const option = value ? context.options.get(value) : undefined;
     const selected = context.value === value;
+    const highlighted = !!option && keyboard.active === option;
+    const itemRef = React.useRef<HTMLDivElement>(null);
+    const composedRef = useComposedRefs(ref, itemRef);
 
-    // Set display value if this item is already selected on mount
-    React.useEffect(() => {
-      if (selected && children) {
-        context.setDisplayValue(children);
+    React.useLayoutEffect(() => {
+      if (highlighted) {
+        itemRef.current?.scrollIntoView({ block: "nearest" });
       }
-    }, [selected]);
+    }, [highlighted]);
 
-    // Register item value
-    React.useEffect(() => {
-      if (!value) {
+    if (!option) {
+      return null;
+    }
+
+    const handleClick: React.MouseEventHandler<HTMLDivElement> = (event) => {
+      if (option.disabled) {
         return;
       }
 
-      if (!disabled) {
-        const values = context.itemValues.current;
-        if (!values.includes(value)) {
-          values.push(value);
-        }
-      }
-
-      return () => {
-        const values = context.itemValues.current;
-        const index = values.indexOf(value);
-        if (index > -1) {
-          values.splice(index, 1);
-        }
-      };
-    }, [value, disabled]);
-
-    const itemIndex = value ? context.itemValues.current.indexOf(value) : -1;
-    const isHighlighted =
-      context.highlightedIndex >= 0 && context.highlightedIndex === itemIndex;
-
-    const handleClick = () => {
-      if (!disabled) {
-        if (value) {
-          context.onValueChange(value);
-          context.setDisplayValue(children);
-        }
-        context.onOpenChange(false);
+      nativeProps.onClick?.(event);
+      if (!event.defaultPrevented) {
+        keyboard.choose(option.value);
         context.triggerRef.current?.focus();
       }
     };
 
-    const handleMouseEnter = () => {
-      if (!disabled) {
-        context.setHighlightedIndex(itemIndex);
+    const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = (event) => {
+      nativeProps.onMouseMove?.(event);
+      if (!option.disabled && !highlighted && !event.defaultPrevented) {
+        keyboard.setHighlight(option.value);
       }
     };
 
     return (
-      <Box
-        ref={ref}
+      <div
+        {...nativeProps}
+        ref={composedRef}
+        id={option.id}
         role="option"
-        radius="none"
+        aria-label={nativeProps["aria-label"] ?? props.textValue}
         aria-selected={selected}
-        aria-disabled={disabled}
-        data-variant={context.triggerVariant}
+        aria-disabled={option.disabled || undefined}
+        data-variant={variant}
         data-state={selected ? "checked" : "unchecked"}
-        data-highlighted={isHighlighted ? "" : undefined}
-        data-disabled={disabled ? "" : undefined}
+        data-highlighted={highlighted ? "" : undefined}
+        data-disabled={option.disabled ? "" : undefined}
         className={clsx("select-item", className)}
+        style={style}
         onClick={handleClick}
-        onMouseEnter={handleMouseEnter}
-        {...rest}
+        onMouseMove={handleMouseMove}
       >
-        <Box
-          style={{ width: 24, height: 24, justifyContent: "center" }}
-          className="flex items-center"
-        >
-          {selected && <SelectItemIndicator />}
-        </Box>
-
-        <Text disabled={disabled}>{children}</Text>
-      </Box>
+        {variant && (
+          <span className="select-item-mark" aria-hidden="true">
+            {selected && <SelectItemIndicator />}
+          </span>
+        )}
+        {nativeProps.children}
+      </div>
     );
   },
 );

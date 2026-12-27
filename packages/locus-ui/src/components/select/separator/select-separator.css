@@ -1,4 +1,4 @@
-.select-separator {
+.select-content[data-trigger-variant] .select-separator {
   height: 1px;
   border-radius: 2px;
   background-color: var(--select-divider);

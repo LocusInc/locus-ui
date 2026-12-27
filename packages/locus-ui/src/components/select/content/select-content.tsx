@@ -15,7 +15,6 @@ import {
 import { getComponentProps } from "../../../utils/get-component-props";
 import { Portal } from "../../portal/portal";
 import { useSelectContext } from "../select-context";
-import { useComposedRefs } from "../utils/user-composed-refs";
 import { SelectViewport } from "../viewport/select-viewport";
 import { SelectContentInternalProps } from "./select-content.props";
 
@@ -58,136 +57,46 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
       OpacityPropDefs,
     );
 
-    const composedRef = useComposedRefs(forwardedRef, context.contentRef);
+    const { keyboard, triggerRef, rootRef, inside, variant, ariaProps } = context;
+    const anchorRef = inside ? rootRef : triggerRef;
 
-    // Reset item values on mount
-    React.useEffect(() => {
-      context.itemValues.current = [];
-    }, [context.open]);
-
-    // Handle click outside
-    React.useEffect(() => {
-      if (!context.open) {
-        return;
-      }
-
-      const handleClickOutside = (event: MouseEvent) => {
-        const target = event.target as Node;
-        if (
-          context.contentRef.current &&
-          !context.contentRef.current.contains(target) &&
-          context.triggerRef.current &&
-          !context.triggerRef.current.contains(target)
-        ) {
-          context.onOpenChange(false);
-        }
-      };
-
-      document.addEventListener("mousedown", handleClickOutside);
-      return () =>
-        document.removeEventListener("mousedown", handleClickOutside);
-    }, [context.open]);
-
-    // Handle keyboard navigation
-    React.useEffect(() => {
-      if (!context.open) {
-        return;
-      }
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        const items = context.itemValues.current;
-        const itemCount = items.length;
-
-        switch (event.key) {
-          case "ArrowDown":
-            event.preventDefault();
-            context.setHighlightedIndex((prev) =>
-              prev < itemCount - 1 ? prev + 1 : 0,
-            );
-            break;
-          case "ArrowUp":
-            event.preventDefault();
-            context.setHighlightedIndex((prev) =>
-              prev > 0 ? prev - 1 : itemCount - 1,
-            );
-            break;
-          case "Tab":
-            event.preventDefault();
-            if (event.shiftKey) {
-              context.setHighlightedIndex((prev) =>
-                prev > 0 ? prev - 1 : itemCount - 1,
-              );
-            } else {
-              context.setHighlightedIndex((prev) =>
-                prev < itemCount - 1 ? prev + 1 : 0,
-              );
-            }
-            break;
-          case "Enter":
-          case " ":
-            event.preventDefault();
-            if (context.highlightedIndex >= 0) {
-              const selectedValue = items[context.highlightedIndex];
-              if (selectedValue) {
-                context.onValueChange(selectedValue);
-                const displayText = children;
-                if (displayText) {
-                  context.setDisplayValue(displayText);
-                }
-                context.onOpenChange(false);
-              }
-            }
-            break;
-          case "Escape":
-            event.preventDefault();
-            context.onOpenChange(false);
-            context.triggerRef.current?.focus();
-            break;
-        }
-      };
-
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [context.open, context.highlightedIndex]);
-
-    const [contentWidth, setContentWidth] = React.useState<
-      number | undefined
-    >();
-    const labelInside = context.labelPosition === "inside";
-    const anchorRef = labelInside ? context.rootRef : context.triggerRef;
-
-    React.useLayoutEffect(() => {
-      if (context.open && anchorRef.current) {
-        setContentWidth(anchorRef.current.getBoundingClientRect().width);
-      }
-    }, [context.open, context.labelPosition, anchorRef]);
-
-    if (!context.open) {
-      return (
-        <div style={{ display: "none" }} aria-hidden="true">
-          {children}
-        </div>
-      );
+    if (!keyboard.open) {
+      return null;
     }
 
+    const handleOpenChange = (open: boolean) => {
+      if (!open) {
+        keyboard.close();
+      }
+    };
+
+    const handleMouseDown: React.MouseEventHandler<HTMLDivElement> = (event) => {
+      rest.onMouseDown?.(event);
+      // Keep focus on the trigger while clicking options.
+      event.preventDefault();
+    };
+
     return (
-      <Portal.Root
-        open={context.open}
-        onOpenChange={context.onOpenChange}
-        anchorRef={anchorRef}
-      >
+      <Portal.Root open onOpenChange={handleOpenChange} anchorRef={anchorRef}>
         <Portal.Content anchored side={side} align={align} sideOffset={offset}>
           <div
-            ref={composedRef}
+            aria-label={ariaProps["aria-label"]}
+            aria-labelledby={ariaProps["aria-labelledby"]}
+            {...rest}
+            {...dataAttrs}
+            ref={forwardedRef}
+            id={context.listId}
             role="listbox"
-            data-state={context.open ? "open" : "closed"}
+            data-state="open"
             data-side={side}
             data-align={align}
-            data-trigger-variant={context.triggerVariant}
+            data-trigger-variant={variant}
             className={clsx("select-content", className)}
-            style={{ width: contentWidth, ...style }}
-            {...dataAttrs}
-            {...rest}
+            style={{
+              width: variant ? anchorRef.current?.getBoundingClientRect().width : undefined,
+              ...style,
+            }}
+            onMouseDown={handleMouseDown}
           >
             <SelectViewport>{children}</SelectViewport>
           </div>

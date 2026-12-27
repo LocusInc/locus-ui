@@ -1,5 +1,5 @@
-.select-root,
-.select-content {
+.select-root[data-variant],
+.select-content[data-trigger-variant] {
   --select-surface: var(--gray-5);
   --select-menu: var(--gray-3);
   --select-hover: var(--primary-5);
@@ -34,7 +34,6 @@
     padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
   }
 
-
   &:has(.select-trigger[data-state="open"]) {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
@@ -43,6 +42,16 @@
   &:has(.select-label[data-position="top"]) {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  &:has(.select-label[data-position="bottom"]) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  &:has(.select-label[data-position="right"]) {
+    flex-direction: row-reverse;
+    align-items: center;
   }
 
   &:has(.select-label[data-position="left"]) {
