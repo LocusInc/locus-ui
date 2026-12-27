@@ -3,6 +3,7 @@ import createMDX from "@next/mdx";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
 };

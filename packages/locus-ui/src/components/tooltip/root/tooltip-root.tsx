@@ -1,95 +1,49 @@
 "use client";
 
-import {
-  Children,
-  FC,
-  HTMLAttributes,
-  isValidElement,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { MarginPropDefs, SizeProp, SizePropDef } from "../../../props";
+import { Children, FC, HTMLAttributes, isValidElement, useId } from "react";
+import { SizeProp } from "../../../props";
 import {
   matchesComponent,
   WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
-import { getComponentProps } from "../../../utils/get-component-props";
 import { Portal } from "../../portal";
 import {
   TooltipContent,
   TooltipContentProps,
 } from "../content/tooltip-content";
 import { TooltipContext } from "../tooltip-context";
-import {
-  TooltipRootInternalProps,
-  TooltipRootPropsDefs,
-} from "./tooltip-root.props";
+import type { TooltipTriggerProps } from "../trigger/tooltip-trigger";
+import { TooltipRootInternalProps } from "./tooltip-root.props";
+import { useTooltip } from "./use-tooltip";
 
 interface AllTooltipRootProps extends TooltipRootInternalProps, SizeProp {}
 
 type TooltipRootProps = AllTooltipRootProps &
   WithOptionalStrictChildren<
     HTMLAttributes<HTMLDivElement>,
-    TooltipContentProps
+    TooltipContentProps | TooltipTriggerProps
   >;
 
 const TooltipRoot: FC<TooltipRootProps> = (props) => {
-  const {
-    side,
-    delay,
-    openOnHover,
-    openOnClick,
-    size,
-    children,
-    className,
-    dataAttrs,
-    ...rest
-  } = getComponentProps(
-    props,
-    TooltipRootPropsDefs,
-    MarginPropDefs,
-    SizePropDef,
+  const { side = "bottom", children } = props;
+  const tooltip = useTooltip(props);
+  const generatedId = useId();
+  const parts = Children.toArray(children);
+  const content = parts.find(
+    (child) =>
+      isValidElement<TooltipContentProps>(child) &&
+      matchesComponent(child.type, TooltipContent),
   );
-
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLElement>(null);
-
-  const { content, otherChildren } = useMemo(() => {
-    const childArray = Children.toArray(children);
-    const contentIndex = childArray.findIndex(
-      (child) =>
-        isValidElement(child) && matchesComponent(child.type, TooltipContent),
-    );
-
-    if (contentIndex > -1) {
-      return {
-        content: childArray[contentIndex],
-        otherChildren: childArray.filter((_, i) => i !== contentIndex),
-      };
-    }
-
-    return {
-      content: null,
-      otherChildren: childArray,
-    };
-  }, [children, size]);
+  const contentId = isValidElement<TooltipContentProps>(content)
+    ? (content.props.id ?? generatedId)
+    : undefined;
 
   return (
-    <TooltipContext.Provider
-      value={{
-        open,
-        onOpenChange: setOpen,
-        side: side ?? "bottom",
-        delay: delay ?? 300,
-        openOnHover: openOnHover ?? true,
-        openOnClick: openOnClick ?? false,
-        triggerRef,
-      }}
-    >
-      {otherChildren}
-
-      <Portal.Root anchorRef={triggerRef} open={open} onOpenChange={setOpen}>
+    <TooltipContext.Provider value={{ ...tooltip, side, contentId }}>
+      {parts.filter((child) => child !== content)}
+      {/* Keep the description available before keyboard focus opens the portal. */}
+      {!tooltip.open && content}
+      <Portal.Root anchorRef={tooltip.triggerRef} open={tooltip.open}>
         <Portal.Content anchored side={side}>
           {content}
         </Portal.Content>
@@ -97,5 +51,6 @@ const TooltipRoot: FC<TooltipRootProps> = (props) => {
     </TooltipContext.Provider>
   );
 };
+TooltipRoot.displayName = "Tooltip.Root";
 
 export { AllTooltipRootProps, TooltipRoot, TooltipRootProps };

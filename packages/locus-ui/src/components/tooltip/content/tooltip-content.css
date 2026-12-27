@@ -12,6 +12,9 @@
 
   backdrop-filter: var(--surface-blur);
   position: relative;
+  box-sizing: border-box;
+  max-inline-size: min(32rem, calc(100vw - 16px));
+  overflow-wrap: anywhere;
   border-radius: min(32px, var(--lcs-radius, 0px));
   padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
   background-color: var(--tooltip-fill);
@@ -25,6 +28,33 @@
   &[data-color] {
     --tooltip-surface: var(--color-3, var(--gray-3));
     --tooltip-outline: var(--color-8, var(--gray-8));
+  }
+
+  /* Keep the gap around the arrow hoverable, even during slow pointer movement. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &[data-side="top"]::before {
+    top: 100%;
+    bottom: -9px;
+  }
+
+  &[data-side="bottom"]::before {
+    top: -9px;
+    bottom: 100%;
+  }
+
+  &[data-side="left"]::before {
+    left: 100%;
+    right: -9px;
+  }
+
+  &[data-side="right"]::before {
+    left: -9px;
+    right: 100%;
   }
 
   &[data-side="top"] {
@@ -90,7 +120,6 @@
 
   &[data-variant="muted"] {
     --tooltip-alpha: 0.6;
-
   }
 
   .tooltip-arrow {
@@ -129,5 +158,22 @@
       margin-top: calc(-1 * var(--tooltip-arrow-size) / 2);
       clip-path: polygon(0% 0%, 100% 0%, 100% 100%);
     }
+  }
+}
+
+@media (forced-colors: active) {
+  .tooltip-content[data-variant] {
+    --tooltip-fill: Canvas;
+    --tooltip-outline: CanvasText;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip-content[data-variant],
+  .tooltip-content[data-variant] .tooltip-arrow {
+    transition: none;
+    animation: none;
   }
 }

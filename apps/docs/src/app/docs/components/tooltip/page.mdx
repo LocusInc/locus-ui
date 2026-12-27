@@ -3,16 +3,16 @@ import { Button, Tooltip, Flex } from "@locus-ui/components";
 
 # Tooltip
 
-A versatile Tooltip, managing state, context, and styling.
+Show a short description when someone hovers over a control or focuses it with the keyboard.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Tooltip.Root>
-    <Tooltip.Trigger>
-      <Button variant="muted">Help</Button>
+    <Tooltip.Trigger asChild>
+      <Button variant="muted">Save</Button>
     </Tooltip.Trigger>
 
-    <Tooltip.Content variant="outlined">This is the help</Tooltip.Content>
+    <Tooltip.Content variant="outlined">Save changes to this project</Tooltip.Content>
   </Tooltip.Root>
 </Flex>
 ```
@@ -52,17 +52,47 @@ A versatile Tooltip, managing state, context, and styling.
 </Tooltip.Root>
 ```
 
+## Accessibility
+
+`Tooltip.Trigger` renders a button. Use `asChild` with an existing control that
+forwards its props and ref. Give the control an accessible name of its own,
+especially when it only displays an icon.
+
+`Tooltip.Content` describes the trigger through `aria-describedby`. The trigger
+keeps any existing descriptions. You can supply an `id` on the content or let
+Tooltip generate one.
+
+```jsx code no-header
+<Tooltip.Root>
+  <Tooltip.Trigger>Archive</Tooltip.Trigger>
+  <Tooltip.Content variant="outlined">
+    You can restore archived projects from Settings.
+  </Tooltip.Content>
+</Tooltip.Root>
+```
+
+- **Tab and Shift+Tab** show the tooltip immediately on keyboard focus and dismiss it when focus leaves, unless the pointer is still over the trigger or tooltip.
+- **Escape** dismisses the tooltip without moving focus.
+- **Enter and Space** keep the trigger's normal button behavior.
+
+Keep essential instructions visible. Use a tooltip for supplementary text and
+`Dropdown.Content` with `mode="custom"` for links, buttons, or other controls.
+
+Hover and keyboard focus are enabled by default. Set `openOnHover` or
+`openOnFocus` to `false` to disable either interaction. For controlled visibility,
+use `open` and `onOpenChange`. Use `defaultOpen` for initial visibility.
+
 ## Examples
 
 ### Variants
 
-Tooltip content comes with three built in variants, `solid`, `outlined`, and `muted`.
+Choose `solid`, `outlined`, or `muted` on `Tooltip.Content`. Omit `variant` for unstyled content.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["solid", "outlined", "muted"].map((variant) => (
     <Tooltip.Root key={variant}>
-      <Tooltip.Trigger>
+      <Tooltip.Trigger asChild>
         <Button variant="muted">
           {variant.charAt(0).toUpperCase() + variant.slice(1)}
         </Button>
@@ -83,7 +113,7 @@ The `side` prop controls which side of the trigger the tooltip appears on: `top`
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["top", "right", "bottom", "left"].map((side) => (
     <Tooltip.Root key={side} side={side}>
-      <Tooltip.Trigger>
+      <Tooltip.Trigger asChild>
         <Button variant="muted">
           {side.charAt(0).toUpperCase() + side.slice(1)}
         </Button>
@@ -98,12 +128,12 @@ The `side` prop controls which side of the trigger the tooltip appears on: `top`
 
 ### Open on Click
 
-The `openOnClick` prop enables opening the tooltip by clicking the trigger instead of hovering.
+Use `openOnClick` to toggle the tooltip with a click or tap. Tap outside to dismiss it. This example disables hover and keeps keyboard focus enabled.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Tooltip.Root openOnHover={false} openOnClick>
-    <Tooltip.Trigger>
+    <Tooltip.Trigger asChild>
       <Button variant="muted">Click Me</Button>
     </Tooltip.Trigger>
     <Tooltip.Content variant="outlined">Opened by click</Tooltip.Content>
@@ -113,13 +143,13 @@ The `openOnClick` prop enables opening the tooltip by clicking the trigger inste
 
 ### Delay
 
-The `delay` prop controls the hover delay in milliseconds before the tooltip opens.
+Hover opens the tooltip after `delay` (300 ms by default). Move the pointer onto the tooltip to keep it visible. After leaving both elements, `closeDelay` gives you 100 ms by default to return.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {[0, 300, 1000].map((delay) => (
     <Tooltip.Root key={delay} delay={delay}>
-      <Tooltip.Trigger>
+      <Tooltip.Trigger asChild>
         <Button variant="muted">{delay}ms</Button>
       </Tooltip.Trigger>
       <Tooltip.Content variant="outlined">{delay}ms delay</Tooltip.Content>

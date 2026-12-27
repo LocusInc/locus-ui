@@ -1,16 +1,11 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { useTooltip } from "./root/use-tooltip";
 
-export interface TooltipContextValue {
-  variant?: string;
+export interface TooltipContextValue extends ReturnType<typeof useTooltip> {
   side: "top" | "right" | "bottom" | "left";
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  delay: number;
-  openOnHover: boolean;
-  openOnClick: boolean;
-  triggerRef: React.RefObject<HTMLElement | null>;
+  contentId?: string;
 }
 
 export const TooltipContext = createContext<TooltipContextValue | null>(null);

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { FC, HTMLAttributes, useContext } from "react";
+import { FC, HTMLAttributes, PointerEvent } from "react";
 import {
   ColorProp,
   ColorPropDef,
@@ -15,53 +15,92 @@ import {
   SizeProp,
 } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
-import { TooltipContext } from "../tooltip-context";
+import { useTooltipContext } from "../tooltip-context";
 import {
   TooltipContentInternalProps,
   TooltipContentPropsDefs,
 } from "./tooltip-content.props";
 
 interface AllTooltipContentProps
-  extends TooltipContentInternalProps, ColorProp, MarginProps, BlurProps, ShadowProps, OpacityProps, SizeProp {}
+  extends
+    TooltipContentInternalProps,
+    ColorProp,
+    MarginProps,
+    BlurProps,
+    ShadowProps,
+    OpacityProps,
+    SizeProp {}
 
 /**
- * A TooltipContent.
+ * Descriptive, non-interactive content associated with the trigger.
  */
 type TooltipContentProps = AllTooltipContentProps &
   HTMLAttributes<HTMLDivElement>;
 
 const TooltipContent: FC<TooltipContentProps> = (props) => {
-  const context = useContext(TooltipContext);
-  const { variant, color, blur, shadow, opacity, style, className, dataAttrs, ...rest } =
-    getComponentProps(
-      props,
-      TooltipContentPropsDefs,
-      ColorPropDef,
-      BlurPropDefs,
-      ShadowPropDefs,
-      OpacityPropDefs,
-    );
+  const context = useTooltipContext();
+  const {
+    variant,
+    color,
+    blur,
+    shadow,
+    opacity,
+    style,
+    className,
+    dataAttrs,
+    onPointerEnter,
+    onPointerLeave,
+    ...rest
+  } = getComponentProps(
+    props,
+    TooltipContentPropsDefs,
+    ColorPropDef,
+    BlurPropDefs,
+    ShadowPropDefs,
+    OpacityPropDefs,
+  );
 
   const arrowSide =
-    context?.side === "top"
+    context.side === "top"
       ? "bottom"
-      : context?.side === "bottom"
+      : context.side === "bottom"
         ? "top"
-        : context?.side === "left"
+        : context.side === "left"
           ? "right"
           : "left";
+
+  function handlePointerEnter(event: PointerEvent<HTMLDivElement>) {
+    onPointerEnter?.(event);
+    if (!event.defaultPrevented && event.pointerType !== "touch") {
+      context.enter();
+    }
+  }
+
+  function handlePointerLeave(event: PointerEvent<HTMLDivElement>) {
+    onPointerLeave?.(event);
+    if (!event.defaultPrevented && event.pointerType !== "touch") {
+      context.leave();
+    }
+  }
 
   return (
     <div
       data-variant={variant}
-      data-side={context?.side}
+      data-side={context.side}
       className={clsx("tooltip-content", className)}
       style={style}
       {...dataAttrs}
       {...rest}
+      ref={context.contentRef}
+      id={context.contentId}
+      role="tooltip"
+      hidden={!context.open}
+      tabIndex={undefined}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       {rest.children}
-      <div className="tooltip-arrow" data-side={arrowSide} />
+      <div aria-hidden="true" className="tooltip-arrow" data-side={arrowSide} />
     </div>
   );
 };

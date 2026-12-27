@@ -4,8 +4,7 @@ const TooltipVariants = ["solid", "outlined", "muted"] as const;
 
 const TooltipContentPropsDefs = {
   /**
-   * The value of the progress bar (filled state).
-   * Should be a number between 0 and 1 representing the percentage of completion.
+   * Sets the variant style of the tooltip ("solid", "outlined", or "muted").
    */
   variant: {
     type: "enum",

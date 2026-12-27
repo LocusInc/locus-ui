@@ -1,73 +1,145 @@
 "use client";
 
+import clsx from "clsx";
 import {
-  HTMLAttributes,
-  MouseEvent,
-  RefObject,
+  ButtonHTMLAttributes,
+  Children,
+  cloneElement,
+  FocusEvent,
   forwardRef,
+  isValidElement,
+  MouseEvent,
+  PointerEvent,
+  ReactElement,
+  Ref,
   useCallback,
-  useRef,
+  version,
 } from "react";
 import { useTooltipContext } from "../tooltip-context";
+import { TooltipTriggerInternalProps } from "./tooltip-trigger.props";
 
-export interface TooltipTriggerProps extends HTMLAttributes<HTMLDivElement> {}
+export interface TooltipTriggerProps
+  extends
+    TooltipTriggerInternalProps,
+    ButtonHTMLAttributes<HTMLButtonElement> {}
 
-const TooltipTrigger = forwardRef<HTMLDivElement, TooltipTriggerProps>(
-  ({ children, onClick, onMouseEnter, onMouseLeave, ...props }, ref) => {
+const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
+  (props, ref) => {
+    const {
+      asChild,
+      children,
+      onPointerEnter,
+      onPointerLeave,
+      onFocus,
+      onBlur,
+      onClick,
+      className,
+      style,
+      ...rest
+    } = props;
     const context = useTooltipContext();
-    const internalRef = useRef<HTMLDivElement>(null);
-    const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+    const { triggerRef } = context;
+    const child = asChild
+      ? (Children.toArray(children).find(isValidElement) as
+          ReactElement<any> | undefined)
+      : undefined;
+    const childProps = child?.props;
+    // React 19 exposes refs on props and warns on element.ref access.
+    const childRef = version.startsWith("18.")
+      ? (child as { ref?: Ref<HTMLElement> } | undefined)?.ref
+      : childProps?.ref;
 
     const setRefs = useCallback(
-      (node: HTMLDivElement | null) => {
-        internalRef.current = node;
-        if (typeof ref === "function") {
-          ref(node);
-        } else if (ref) {
-          ref.current = node;
+      (node: HTMLButtonElement | null) => {
+        triggerRef.current = node;
+        for (const target of [ref, childRef]) {
+          if (typeof target === "function") {
+            target(node);
+          } else if (target) {
+            target.current = node;
+          }
         }
-        (context.triggerRef as RefObject<HTMLElement | null>).current = node;
       },
-      [ref, context.triggerRef],
+      [ref, childRef, triggerRef],
     );
 
-    const handleMouseEnter = (event: MouseEvent<HTMLDivElement>) => {
-      if (context.openOnHover) {
-        timeoutRef.current = setTimeout(() => {
-          context.onOpenChange(true);
-        }, context.delay);
+    function handlePointerEnter(event: PointerEvent<HTMLButtonElement>) {
+      childProps?.onPointerEnter?.(event);
+      onPointerEnter?.(event);
+      if (!event.defaultPrevented && event.pointerType !== "touch") {
+        context.enter();
       }
-      onMouseEnter?.(event);
-    };
+    }
 
-    const handleMouseLeave = (event: MouseEvent<HTMLDivElement>) => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
+    function handlePointerLeave(event: PointerEvent<HTMLButtonElement>) {
+      childProps?.onPointerLeave?.(event);
+      onPointerLeave?.(event);
+      if (!event.defaultPrevented && event.pointerType !== "touch") {
+        context.leave();
       }
-      if (context.openOnHover) {
-        context.onOpenChange(false);
-      }
-      onMouseLeave?.(event);
-    };
+    }
 
-    const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-      if (context.openOnClick) {
-        context.onOpenChange(!context.open);
+    function handleFocus(event: FocusEvent<HTMLButtonElement>) {
+      childProps?.onFocus?.(event);
+      onFocus?.(event);
+      if (
+        !event.defaultPrevented &&
+        event.currentTarget.matches(":focus-visible")
+      ) {
+        context.focus();
       }
+    }
+
+    function handleBlur(event: FocusEvent<HTMLButtonElement>) {
+      childProps?.onBlur?.(event);
+      onBlur?.(event);
+      if (!event.defaultPrevented) {
+        context.blur();
+      }
+    }
+
+    function handleClick(event: MouseEvent<HTMLButtonElement>) {
+      childProps?.onClick?.(event);
       onClick?.(event);
+      if (!event.defaultPrevented) {
+        context.click();
+      }
+    }
+
+    const descriptions = [
+      childProps?.["aria-describedby"],
+      rest["aria-describedby"],
+      context.contentId,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .split(/\s+/);
+    const triggerProps = {
+      ...rest,
+      ref: setRefs,
+      "aria-describedby": [...new Set(descriptions)].join(" ") || undefined,
+      className: clsx(childProps?.className, className) || undefined,
+      style: { ...childProps?.style, ...style },
+      onPointerEnter: handlePointerEnter,
+      onPointerLeave: handlePointerLeave,
+      onFocus: handleFocus,
+      onBlur: handleBlur,
+      onClick: handleClick,
     };
+
+    if (child) {
+      return cloneElement(child, {
+        ...(child.type === "button"
+          ? { type: childProps.type ?? "button" }
+          : {}),
+        ...triggerProps,
+      });
+    }
 
     return (
-      <div
-        ref={setRefs}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleClick}
-        {...props}
-      >
+      <button type="button" {...triggerProps}>
         {children}
-      </div>
+      </button>
     );
   },
 );

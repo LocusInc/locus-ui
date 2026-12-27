@@ -716,18 +716,18 @@ export function Sandbox() {
 
       <PreviewSection title="Tooltip">
         <VariantColorMatrix
-          caption="Hover-only tooltip variants by theme color"
+          caption="Tooltip variants by theme color"
           variants={surfaceVariants}
           colors={[themeColorColumns[0]]}
           showDefault
           renderSample={(variant, color) => (
             <Tooltip.Root side="top" openOnHover openOnClick={false}>
-              <Tooltip.Trigger>
+              <Tooltip.Trigger asChild>
                 <Button
                   variant="outlined"
-                  aria-label={`Hover for tip, ${variant} ${color ?? "default"} tooltip`}
+                  aria-label={`Project settings, ${variant} ${color ?? "default"} tooltip`}
                 >
-                  Hover for tip
+                  Project settings
                 </Button>
               </Tooltip.Trigger>
               <Tooltip.Content variant={variant} color={color}>
