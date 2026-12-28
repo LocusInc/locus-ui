@@ -1,13 +1,14 @@
 import { Badge, Flex } from "@locus-ui/components";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 
-export const CheckMark = () => (
+export const CheckMark = (props) => (
   <svg
     width="16"
     height="16"
     viewBox="0 0 15 15"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    {...props}
   >
     <path
       d="M11.4669 3.72684C11.7558 3.91574 11.8369 4.30308 11.648 4.59198L7.39799 11.092C7.29783 11.2452 7.13556 11.3467 6.95402 11.3699C6.77247 11.3931 6.58989 11.3355 6.45446 11.2124L3.70446 8.71241C3.44905 8.48022 3.43023 8.08494 3.66242 7.82953C3.89461 7.57412 4.28989 7.55529 4.5453 7.78749L6.75292 9.79441L10.6018 3.90792C10.7907 3.61902 11.178 3.53795 11.4669 3.72684Z"
@@ -20,7 +21,7 @@ export const CheckMark = () => (
 
 # Badge
 
-A versatile Badge component for labeling and categorizing content.
+An inline label for a category, count, or status.
 
 ```jsx featured
 <Badge variant="solid">Top Subscriber</Badge>
@@ -29,13 +30,13 @@ A versatile Badge component for labeling and categorizing content.
 ```css preview
 .badge[data-variant="solid"] {
   --badge-accent: var(--primary-9);
-  --badge-alpha: 0.7;
+  --badge-alpha: 0.5;
   --badge-opacity: var(
     --opacity,
     calc(var(--badge-alpha) * (100% - var(--transparency, 0%)))
   );
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
   height: fit-content;
   border-radius: var(--lcs-radius, 1);
@@ -45,9 +46,10 @@ A versatile Badge component for labeling and categorizing content.
 
   border: 1px solid rgb(from var(--badge-accent) r g b / 80%);
   background-color: rgb(from var(--badge-accent) r g b / var(--badge-opacity));
-  color: var(--gray-12);
+  color: light-dark(black, white);
 
   @supports (color: contrast-color(white)) {
+    --badge-alpha: 0.7;
     color: contrast-color(
       color-mix(in srgb, var(--badge-accent) var(--badge-opacity), var(--gray-1))
     );
@@ -62,6 +64,22 @@ A versatile Badge component for labeling and categorizing content.
 ```jsx code no-header
 <Badge />
 ```
+
+## Accessibility
+
+**Labels** — Use text that conveys the meaning of the badge even without color. For example, use “Verified” alongside a green check mark. Set `aria-hidden="true"` on the icon when the text already conveys its meaning.
+
+**Status updates** — A static badge needs no role. For an update such as “Saving” changing to “Saved”, keep the badge mounted with `role="status"` and update its text so screen readers can announce the change politely.
+
+```jsx code no-header
+<Badge variant="muted" role="status">
+  {saveStatus}
+</Badge>
+```
+
+**Interaction** — Badge renders a `span`. Use a `Button` for actions. A badge can sit inside the button to show a count.
+
+**Contrast** — Check text against the actual background when customizing colors, opacity, or transparency. Aim for at least 4.5:1 for badge text.
 
 ## Examples
 
@@ -139,16 +157,16 @@ Works with any svg with `fill="currentColor"`.
 ```jsx
 <Flex gap="4" wrap="wrap">
   <Badge variant="solid" color="success">
-    Verified <CheckMark />
+    Verified <CheckMark aria-hidden="true" />
   </Badge>
   <Badge variant="outlined" color="success">
-    Verified <CheckMark />
+    Verified <CheckMark aria-hidden="true" />
   </Badge>
   <Badge variant="muted" color="success">
-    Verified <CheckMark />
+    Verified <CheckMark aria-hidden="true" />
   </Badge>
   <Badge variant="clear" color="success">
-    Verified <CheckMark />
+    Verified <CheckMark aria-hidden="true" />
   </Badge>
 </Flex>
 ```

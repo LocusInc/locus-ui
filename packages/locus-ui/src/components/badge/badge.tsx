@@ -32,10 +32,10 @@ interface AllBadgeRootProps
     RadiusProps,
     SizeProp {}
 
-type BadgeRootProps = AllBadgeRootProps & React.HTMLAttributes<HTMLDivElement>;
+type BadgeRootProps = AllBadgeRootProps & React.HTMLAttributes<HTMLSpanElement>;
 
 const Badge: React.FC<BadgeRootProps> = (props) => {
-  const { color, blur, shadow, opacity, variant, className, dataAttrs, ...rest } = getComponentProps(
+  const { className, dataAttrs, nativeProps, style } = getComponentProps(
     props,
     BadgeRootPropsDefs,
     ColorPropDef,
@@ -49,15 +49,13 @@ const Badge: React.FC<BadgeRootProps> = (props) => {
   );
 
   return (
-    <div
+    <span
       data-skeleton="block"
       className={clsx("badge", className)}
-      data-variant={variant}
+      style={style}
       {...dataAttrs}
-      {...rest}
-    >
-      {props.children}
-    </div>
+      {...nativeProps}
+    />
   );
 };
 

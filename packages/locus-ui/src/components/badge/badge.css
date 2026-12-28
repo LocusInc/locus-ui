@@ -3,13 +3,17 @@
   --badge-surface: var(--primary-6);
   --badge-outline: var(--primary-8);
   --badge-accent: var(--primary-9);
-  --badge-text: var(--color-value, rgb(var(--primary)));
+  --badge-text: color-mix(
+    in srgb,
+    var(--color-value, rgb(var(--primary))) 50%,
+    var(--gray-12)
+  );
   --badge-opacity: var(
     --opacity,
     calc(var(--badge-alpha) * (100% - var(--transparency, 0%)))
   );
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
   height: fit-content;
   border: 1px solid transparent;
@@ -51,13 +55,14 @@
   }
 
   &[data-variant="solid"] {
-    --badge-alpha: 0.7;
+    --badge-alpha: 0.5;
 
     border-color: rgb(from var(--badge-accent) r g b / 80%);
     background-color: rgb(from var(--badge-accent) r g b / var(--badge-opacity));
-    color: var(--gray-12);
+    color: light-dark(black, white);
 
     @supports (color: contrast-color(white)) {
+      --badge-alpha: 0.7;
       color: contrast-color(
         color-mix(in srgb, var(--badge-accent) var(--badge-opacity), var(--gray-1))
       );
@@ -89,5 +94,18 @@
 
   &:is([data-variant="outlined"], [data-variant="muted"], [data-variant="clear"]) {
     color: var(--badge-text);
+  }
+}
+
+@media (forced-colors: active) {
+  .badge[data-variant]:is(
+    [data-variant="solid"],
+    [data-variant="outlined"],
+    [data-variant="muted"],
+    [data-variant="clear"]
+  ) {
+    color: CanvasText;
+    background-color: Canvas;
+    border-color: CanvasText;
   }
 }
