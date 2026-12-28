@@ -1,22 +1,32 @@
-import { GetPropDefTypes } from "../../props/prop-def";
+import { GetPropDefTypes, PropDef } from "../../props/prop-def";
 
-const boxAs = ["div", "span"] as const;
+const BoxElements = [
+  "div",
+  "span",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "nav",
+  "main",
+  "ul",
+  "ol",
+  "li",
+] as const;
+
+type BoxElement = (typeof BoxElements)[number];
 
 const BoxPropsDefs = {
-  /**
-   * Defines wether the Box is rendered as a **div** or **span**.
-   *
-   * @example
-   * as="div"
-   * as="span"
-   */
-  // as: {
-  //   type: "enum",
-  //   values: boxAs,
-  //   default: "div",
-  // } satisfies PropDef<(typeof boxAs)[number]>,
-};
+  /** Select the HTML element that describes the box's content. */
+  as: {
+    type: "enum",
+    values: BoxElements,
+    default: "div",
+  } satisfies PropDef<BoxElement>,
+} as const;
 
 type BoxInternalProps = GetPropDefTypes<typeof BoxPropsDefs>;
 
-export { BoxInternalProps, BoxPropsDefs };
+export { BoxPropsDefs };
+export type { BoxElement, BoxInternalProps };

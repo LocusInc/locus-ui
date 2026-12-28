@@ -13,7 +13,7 @@ import {
   SpacingPropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
-import { BoxInternalProps, BoxPropsDefs } from "./box.props";
+import { BoxElement, BoxInternalProps, BoxPropsDefs } from "./box.props";
 
 interface BoxExternalProps
   extends MarginProps,
@@ -22,35 +22,38 @@ interface BoxExternalProps
     RadiusProps,
     RoundnessProp {}
 
-type BoxProps = BoxInternalProps &
-  BoxExternalProps &
-  React.HTMLAttributes<HTMLDivElement>;
+type BoxProps<T extends BoxElement = "div"> = Omit<BoxInternalProps, "as"> &
+  BoxExternalProps & { as?: T } & Omit<
+    React.ComponentPropsWithoutRef<T>,
+    keyof BoxInternalProps | keyof BoxExternalProps
+  >;
 
-/**
- * A versatile container used to provide layout and styling capabilities.
- */
-const Box = React.forwardRef<HTMLDivElement, BoxProps>((props, ref) => {
-  const { className, dataAttrs, children, ...rest } = getComponentProps(
-    props,
-    BoxPropsDefs,
-    MarginPropDefs,
-    PaddingPropDefs,
-    SpacingPropDef,
-    RadiusPropDefs,
-    RoundnessPropDef
-  );
+type BoxComponent = <T extends BoxElement = "div">(
+  props: BoxProps<T> & { ref?: React.ComponentPropsWithRef<T>["ref"] },
+) => React.ReactElement | null;
 
-  return (
-    <div
-      ref={ref}
-      {...dataAttrs}
-      className={clsx("lcs-box", className)}
-      {...rest}
-    >
-      {children}
-    </div>
-  );
-});
-Box.displayName = "Box";
+/** A layout container with native HTML semantics. */
+const BoxComponent = React.forwardRef<HTMLElement, BoxProps<BoxElement>>(
+  (props, ref) => {
+    const { as, className, dataAttrs, nativeProps, style } = getComponentProps(
+      props,
+      BoxPropsDefs,
+      MarginPropDefs,
+      PaddingPropDefs,
+      SpacingPropDef,
+      RadiusPropDefs,
+      RoundnessPropDef,
+    );
 
-export { Box };
+    return React.createElement(as ?? "div", {
+      ...nativeProps,
+      ...dataAttrs,
+      ref,
+      className: clsx("lcs-box", className),
+      style,
+    });
+  },
+);
+BoxComponent.displayName = "Box";
+
+export const Box = BoxComponent as BoxComponent;

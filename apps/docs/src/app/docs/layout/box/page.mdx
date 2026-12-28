@@ -3,7 +3,7 @@ import { Box, Flex, Text } from "@locus-ui/components";
 
 # Box
 
-A versatile container used to provide layout and styling capabilities with configurable padding, margin, radius, and roundness.
+Group content with a native HTML element and adjust its spacing and corners.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -27,9 +27,33 @@ A versatile container used to provide layout and styling capabilities with confi
 <Box />
 ```
 
+## Accessibility
+
+**Grouping** — Box renders a `div` by default. Use `as="span"` for inline content, `section` for a distinct topic, `article` for self-contained content, or `aside` for related information.
+
+**Landmarks and headings** — Use `header`, `nav`, `main`, and `footer` for the corresponding areas of a page. Give multiple navigation areas distinct names. To make a section a navigable region, use `aria-labelledby` to reference its visible heading. Choose the heading level that fits the surrounding page.
+
+**Lists** — Use `ul` when order is unimportant and `ol` for a sequence. Place each item directly inside the list with `as="li"`. Box preserves native list markers unless your application styles override them.
+
+**Interaction** — Box adds no keyboard handlers or tab stops. Put a button inside the box for an action or a link for navigation.
+
 ## Examples
 
-Box components are used to provide a styled wrapper for other components. Boxes use the theme settings by default, and can be specified as needed.
+### Semantic elements
+
+The `as` prop determines which native attributes and ref type Box accepts. This example uses a named section and an ordered list that continues from step three.
+
+```jsx
+<Box as="section" aria-labelledby="setup-title" p="4">
+  <Text as="h4" id="setup-title" weight="semibold">
+    Finish account setup
+  </Text>
+  <Box as="ol" start={3} mt="2" pl="6" className="list-decimal">
+    <Box as="li">Verify your email address.</Box>
+    <Box as="li">Choose a display name.</Box>
+  </Box>
+</Box>
+```
 
 ### Radii
 
