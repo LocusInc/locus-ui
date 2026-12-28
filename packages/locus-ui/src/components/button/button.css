@@ -6,7 +6,7 @@
   --button-border: var(--button-text);
   --button-accent: var(--primary-9);
   --button-accent-hover: var(--primary-10);
-  --button-text: var(--color-value, rgb(var(--primary)));
+  --button-text: var(--primary-12);
   --button-fill: transparent;
   --button-alpha: 0;
   --button-opacity: var(
@@ -34,6 +34,7 @@
   }
 
   &[data-color] {
+    --button-text: var(--color-12, var(--primary-12));
     --button-rest: var(--color-4, var(--primary-4));
     --button-hover: var(--color-5, var(--primary-5));
     --button-active: var(--color-6, var(--primary-6));
@@ -103,17 +104,32 @@
   &[data-variant="muted"] {
     --button-fill: var(--button-rest);
     --button-alpha: 0.6;
+    --button-light-max: 0.42;
+    --button-dark-min: 0.8;
   }
 
   &:is([data-variant="outlined"], [data-variant="muted"], [data-variant="clear"]) {
+    /* Keep the accent hue and chroma while adjusting lightness for the fill. */
+    @supports (color: light-dark(oklch(from red min(l, 0.5) c h), white)) {
+      --button-base: var(--color-value, rgb(var(--primary)));
+      --button-text: light-dark(
+        oklch(from var(--button-base) min(l, var(--button-light-max, 0.5)) c h),
+        oklch(from var(--button-base) max(l, var(--button-dark-min, 0.74)) c h)
+      );
+    }
+
     &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
       --button-fill: var(--button-hover);
       --button-alpha: 0.6;
+      --button-light-max: 0.42;
+      --button-dark-min: 0.8;
     }
 
     &:where(:not(:disabled, [data-readonly="true"])):active {
       --button-fill: var(--button-active);
       --button-alpha: 0.75;
+      --button-light-max: 0.35;
+      --button-dark-min: 0.9;
     }
   }
 
