@@ -13,6 +13,13 @@ const SkeletonPropsDefs = {
     responsive: true,
   } satisfies PropDef<(typeof SkeletonVariants)[number]>,
 
+  /** Preserve the child layout and draw a placeholder for each visual part. */
+  composite: {
+    type: "boolean",
+    default: false,
+    dataAttr: "composite",
+  } satisfies PropDef<boolean>,
+
   /**
    * Sets what the skeleton displays based on the loading state.
    * If `false`, the skeleton's children will be displayed instead of the skeleton.

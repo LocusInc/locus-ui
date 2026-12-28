@@ -609,8 +609,7 @@ export function Sandbox() {
               <Panel
                 variant="outlined"
                 p="3"
-                role="img"
-                aria-label={`${variant} skeleton for a loading project card`}
+                aria-busy="true"
               >
                 <Flex direction="column" gap="3">
                   <Flex gap="2" align="center">

@@ -142,6 +142,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
 
   const field = (
     <div
+      data-skeleton="block"
       className={clsx("input", className)}
       style={style}
       {...dataAttrs}

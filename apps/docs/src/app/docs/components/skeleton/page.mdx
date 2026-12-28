@@ -1,9 +1,10 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import CompositeSkeletonExample from "@/components/documentation/skeleton-composite";
 import { Skeleton, Flex, Grid, Text } from "@locus-ui/components";
 
 # Skeleton
 
-A placeholder component used to indicate loading state before content is available.
+Reserve space for content while it loads. Use one placeholder or match the individual elements in a layout.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -28,7 +29,12 @@ A placeholder component used to indicate loading state before content is availab
   min-height: fit-content;
   border-radius: min(32px, var(--lcs-radius, 0px));
   background-color: var(--gray-4);
-  animation: skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton[data-variant="pulse"] {
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  }
 }
 ```
 
@@ -39,6 +45,71 @@ A placeholder component used to indicate loading state before content is availab
 ```jsx code no-header
 <Skeleton />
 ```
+
+## Accessibility
+
+While loading, Skeleton hides the placeholder and its contents from assistive
+technology. The loading container is `inert`, so links, buttons, and fields
+inside it cannot receive focus or pointer input. When `loading={false}`, the
+children render directly.
+
+Set `aria-busy` on the region being updated. If people need an announcement,
+place one `role="status"` message outside the busy region. Keep loading controls
+outside the skeleton so they remain available.
+
+```jsx code no-header
+<Box aria-busy={loading}>
+  <Skeleton loading={loading} variant="pulse">
+    <Text>Account information</Text>
+  </Skeleton>
+</Box>
+```
+
+Pulse and shimmer become static when reduced motion is enabled. Omit
+`variant` to supply your own appearance while retaining the loading behavior.
+
+## Composite Skeletons
+
+Use `composite` to keep the layout and draw separate placeholders for text,
+labels, controls, and images. Toggle the loading state to compare the two layouts.
+
+export const compositeSkeletonCode = `<Skeleton loading={loading} variant="shimmer" composite>
+  <Flex direction="column" gap="4">
+    <Text weight="semibold">Account settings</Text>
+    <Input.Root variant="outlined">
+      <Input.Label>Email</Input.Label>
+    </Input.Root>
+    <Button variant="solid">Save preferences</Button>
+  </Flex>
+</Skeleton>`;
+
+<PreviewBox code={compositeSkeletonCode}>
+  <CompositeSkeletonExample />
+</PreviewBox>
+
+Skeleton uses the rendered layout. Supply representative text and image
+dimensions while data is missing. An empty list needs placeholder rows to
+reserve space. Use `Text` for paragraphs so each wrapped line gets its own shape.
+
+### Custom Components
+
+Use `data-skeleton` on the elements your component renders. The same convention
+works through nested React components.
+
+- **block** draws one shape around the element, including its contents.
+- **text** follows the line breaks of an inline element.
+- **layout** keeps the element's structure and lets its children supply the shapes.
+- **ignore** leaves the subtree visible. It stays inert and hidden from assistive technology while loading.
+
+```jsx code no-header
+<Flex data-skeleton="layout" align="center" gap="3">
+  <Box data-skeleton="block" className="size-10 rounded-full!">AJ</Box>
+  <span data-skeleton="text">Alex Jones</span>
+</Flex>
+```
+
+A nested Skeleton can set its own variant. Place it outside a block placeholder
+to keep its shape independent.
 
 ## Examples
 

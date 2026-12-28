@@ -1,9 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import { FC, useLayoutEffect, useRef, version } from "react";
+import { Children, FC, useLayoutEffect, useRef, version } from "react";
 import { PaddingProps } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
+import { useSkeleton } from "../../skeleton/skeleton-context";
 import { useAccordionContext, useAccordionItemContext } from "../accordion-context";
 import {
   AccordionContentInternalProps,
@@ -21,6 +22,7 @@ type AccordionContentProps = AllAccordionContentProps &
 /** Content for an accordion item */
 const AccordionContent: FC<AccordionContentProps> = (props) => {
   const context = useAccordionContext();
+  const composite = useSkeleton() === "composite";
   const { open, triggerId, contentId, triggerRef } = useAccordionItemContext();
   const panelRef = useRef<HTMLDivElement>(null);
   const { region, className, children, dataAttrs, ...rest } = getComponentProps(
@@ -52,7 +54,17 @@ const AccordionContent: FC<AccordionContentProps> = (props) => {
       {...dataAttrs}
     >
       <div className="accordion-content-inner">
-        <div>{children}</div>
+        <div>
+          {composite
+            ? Children.map(children, (child) => {
+                if (typeof child === "string" || typeof child === "number") {
+                  return <span data-skeleton="text">{child}</span>;
+                }
+
+                return child;
+              })
+            : children}
+        </div>
       </div>
     </div>
   );

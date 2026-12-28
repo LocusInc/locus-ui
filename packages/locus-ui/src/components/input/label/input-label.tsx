@@ -33,7 +33,7 @@ const InputLabel = forwardRef<HTMLLabelElement, InputLabelProps>(
             {children}
           </Text>
         ) : (
-          <span>{children}</span>
+          <span data-skeleton="text">{children}</span>
         )}
         {required && <span aria-hidden="true"> *</span>}
       </label>

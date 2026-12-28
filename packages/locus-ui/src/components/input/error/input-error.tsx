@@ -9,6 +9,7 @@ type InputErrorProps = HTMLAttributes<HTMLDivElement>;
 const InputError = forwardRef<HTMLDivElement, InputErrorProps>(
   ({ className, ...props }, ref) => (
     <div
+      data-skeleton="text"
       role="alert"
       {...props}
       ref={ref}

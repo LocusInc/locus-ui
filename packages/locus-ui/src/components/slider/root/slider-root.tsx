@@ -123,7 +123,12 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
       >
         {label && cloneElement(label, { htmlFor: inputId })}
 
-        <div className="slider-track" data-size={trackSize} aria-hidden="true">
+        <div
+          className="slider-track"
+          data-skeleton={variant ? "block" : undefined}
+          data-size={trackSize}
+          aria-hidden="true"
+        >
           <div className="slider-fill" />
         </div>
 
@@ -137,6 +142,7 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
           {...input}
           id={inputId}
           type="range"
+          data-skeleton={variant ? "layout" : undefined}
           className="slider-input"
         />
       </div>

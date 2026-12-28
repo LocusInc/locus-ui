@@ -1,3 +1,5 @@
+"use client";
+
 import clsx from "clsx";
 import React from "react";
 import {
@@ -11,6 +13,7 @@ import {
   SizePropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
+import { useSkeleton } from "../skeleton/skeleton-context";
 import { TextElement, TextInternalProps, TextPropsDefs } from "./text.props";
 
 interface TextExternalProps
@@ -54,11 +57,12 @@ const TextComponent = React.forwardRef<HTMLElement, TextProps<TextElement>>(
     );
 
     const Component = as || "p";
+    const composite = useSkeleton() === "composite";
 
     return React.createElement(
       Component,
       { ref, className: clsx("text", className), ...dataAttrs, ...rest },
-      children,
+      composite ? <span data-skeleton="text">{children}</span> : children,
     );
   },
 );

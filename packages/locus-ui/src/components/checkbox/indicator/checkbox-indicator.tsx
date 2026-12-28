@@ -71,12 +71,17 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
   );
 
   return (
-    <span className="checkbox-control" data-variant={indicatorVariant}>
+    <span
+      className="checkbox-control"
+      data-skeleton={indicatorVariant ? undefined : "block"}
+      data-variant={indicatorVariant}
+    >
       {input}
       {indicatorVariant && (
         <span
           ref={ref}
           style={style}
+          data-skeleton="block"
           className={clsx("checkbox-indicator", className)}
           aria-hidden="true"
           {...dataAttrs}

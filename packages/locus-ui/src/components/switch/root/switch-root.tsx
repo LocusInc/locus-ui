@@ -123,7 +123,11 @@ const SwitchRoot = forwardRef<HTMLInputElement, SwitchRootProps>(
           data-checked={input.checked}
         >
           {labels}
-          <span className="switch-control" data-variant={variant}>
+          <span
+            className="switch-control"
+            data-skeleton={variant ? undefined : "block"}
+            data-variant={variant}
+          >
             <input
               {...indicatorAria}
               {...nativeProps}
@@ -140,6 +144,7 @@ const SwitchRoot = forwardRef<HTMLInputElement, SwitchRootProps>(
             {variant && (
               <span
                 aria-hidden="true"
+                data-skeleton="block"
                 className={clsx("switch-container", className)}
                 data-size={size}
                 data-color={trackColor}

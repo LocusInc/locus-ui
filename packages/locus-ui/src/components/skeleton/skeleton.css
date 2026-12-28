@@ -3,47 +3,134 @@
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.4;
   }
 }
 
 @keyframes skeleton-shimmer {
-  0% {
+  from {
+    background-position: 200% center;
+  }
+
+  to {
     background-position: -200% center;
   }
-  100% {
-    background-position: 200% center;
+}
+
+/* Keep the measured content in flow, even without a visual variant. */
+.skeleton:not([data-composite="true"]),
+.skeleton:not([data-variant]) {
+  color: transparent !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: transparent;
+
+  & > * {
+    visibility: hidden;
+    opacity: 0 !important;
   }
 }
 
 .skeleton[data-variant] {
-  --skeleton-fill: var(--gray-4);
+  --skeleton-fill: var(--gray-4, #dedede);
+  --skeleton-background: var(--skeleton-fill);
+  --skeleton-animation: none;
 
-  min-width: fit-content;
-  min-height: fit-content;
-  border-radius: min(32px, var(--lcs-radius, 0px));
+  &:not([data-composite="true"]) {
+    min-width: fit-content;
+    min-height: fit-content;
+    border-radius: min(32px, var(--lcs-radius, 0px));
+    background: var(--skeleton-background);
+    animation: var(--skeleton-animation);
+  }
 
-  & > * {
+  &[data-composite="true"] {
+    /* Keep direct children in the surrounding grid or flex layout. */
+    display: contents;
     visibility: hidden;
   }
+}
 
-  &:is([data-variant="solid"], [data-variant="pulse"]) {
-    background-color: var(--skeleton-fill);
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton[data-variant="pulse"] {
+    --skeleton-animation: skeleton-pulse 1.8s ease-in-out infinite;
   }
 
-  &[data-variant="pulse"] {
-    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  .skeleton[data-variant="shimmer"] {
+    --skeleton-background: linear-gradient(
+        90deg,
+        var(--skeleton-fill) 25%,
+        var(--gray-6, #eeeeee) 50%,
+        var(--skeleton-fill) 75%
+      )
+      0 0 / 200% 100%;
+    --skeleton-animation: skeleton-shimmer 1.8s linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton[data-variant] {
+    forced-color-adjust: none;
+    --skeleton-background: GrayText;
+    --skeleton-animation: none;
+  }
+}
+
+/* Nested skeletons own their variant. Ignored subtrees keep their appearance. */
+.skeleton[data-composite="true"][data-variant]
+  :is(.skeleton:not([data-composite="true"]), [data-skeleton="ignore"]) {
+  visibility: visible;
+}
+
+@scope (.skeleton[data-composite="true"][data-variant]) to (.skeleton, [data-skeleton="ignore"]) {
+  :is(
+    [data-skeleton="block"],
+    [data-skeleton="text"],
+    :where(
+      button,
+      textarea,
+      select,
+      img,
+      progress,
+      [role="progressbar"],
+      input:not([data-variant])
+    ):not([data-skeleton])
+  ) {
+    visibility: visible;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none !important;
+    background: var(--skeleton-background) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    animation: var(--skeleton-animation) !important;
+    transition: none !important;
+
+    /* A button or field is one shape, including icons and nested controls. */
+    & > * {
+      opacity: 0 !important;
+    }
+
+    &::placeholder {
+      color: transparent !important;
+    }
   }
 
-  &[data-variant="shimmer"] {
-    background: linear-gradient(
-      90deg,
-      var(--skeleton-fill) 25%,
-      var(--gray-6) 50%,
-      var(--skeleton-fill) 75%
-    );
-    background-size: 200% 100%;
-    animation: skeleton-shimmer 1.8s linear infinite;
+  [data-skeleton="text"] {
+    border-radius: 0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  :is(input, textarea, select, progress):not([data-skeleton="layout"], [type="checkbox"], [type="radio"]) {
+    appearance: none;
+    resize: none;
+  }
+
+  img:not([data-skeleton="layout"]) {
+    object-fit: none;
+    /* Move the bitmap outside its box without changing its intrinsic size. */
+    object-position: 100vw 100vh;
   }
 }

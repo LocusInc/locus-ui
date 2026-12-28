@@ -13,6 +13,7 @@ import {
 } from "../backdrop/portal-backdrop";
 import { PortalContent, PortalContentProps } from "../content/portal-content";
 import { PortalContext } from "../portal-context";
+import { useSkeleton } from "../../skeleton/skeleton-context";
 import { PortalTrigger, PortalTriggerProps } from "../trigger/portal-trigger";
 import {
   PortalRootInternalProps,
@@ -49,16 +50,18 @@ const PortalRoot: FC<PortalRootProps> = (props) => {
     onChange: onOpenChange,
   });
 
+  // Portaled content would otherwise escape the loading boundary's inert subtree.
+  const loading = useSkeleton() !== null;
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const value = useMemo(
     () => ({
-      open,
+      open: open && !loading,
       onOpenChange: setOpen,
       triggerRef,
       anchorRef,
     }),
-    [open, setOpen, anchorRef],
+    [open, loading, setOpen, anchorRef],
   );
 
   const validChildren = filterChildren(children, ALLOWED_CHILDREN, {

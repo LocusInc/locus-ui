@@ -50,6 +50,7 @@ const Badge: React.FC<BadgeRootProps> = (props) => {
 
   return (
     <div
+      data-skeleton="block"
       className={clsx("badge", className)}
       data-variant={variant}
       {...dataAttrs}

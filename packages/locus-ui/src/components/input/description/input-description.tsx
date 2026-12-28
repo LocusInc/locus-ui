@@ -8,7 +8,12 @@ type InputDescriptionProps = HTMLAttributes<HTMLDivElement>;
 /** Helper text associated with the native input by Input.Root. */
 const InputDescription = forwardRef<HTMLDivElement, InputDescriptionProps>(
   ({ className, ...props }, ref) => (
-    <div {...props} ref={ref} className={clsx("input-description", className)} />
+    <div
+      data-skeleton="text"
+      {...props}
+      ref={ref}
+      className={clsx("input-description", className)}
+    />
   ),
 );
 InputDescription.displayName = "Input.Description";

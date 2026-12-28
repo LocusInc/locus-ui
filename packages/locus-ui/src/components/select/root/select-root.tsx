@@ -201,7 +201,11 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
           ))}
         </select>
       </div>
-      {error && <span id={errorId} role="alert">{error}</span>}
+      {error && (
+        <span id={errorId} role="alert" data-skeleton="text">
+          {error}
+        </span>
+      )}
     </SelectContext.Provider>
   );
 };
