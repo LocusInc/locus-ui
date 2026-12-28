@@ -1,5 +1,22 @@
 import { GetPropDefTypes, PropDef } from "../../props/prop-def";
 
+const GridElements = [
+  "div",
+  "span",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "nav",
+  "main",
+  "ul",
+  "ol",
+  "li",
+] as const;
+
+type GridElement = (typeof GridElements)[number];
+
 const GridGapValues = ["0", "1", "2", "3", "4", "5", "6", "8"] as const;
 
 const GridColumnsValues = [
@@ -45,6 +62,13 @@ const GridAlignValues = [
 ] as const;
 
 const GridPropsDefs = {
+  /** Select the HTML element without changing the grid layout. */
+  as: {
+    type: "enum",
+    values: GridElements,
+    default: "div",
+  } satisfies PropDef<GridElement>,
+
   /**
    * Sets the gap between grid items.
    */
@@ -108,4 +132,5 @@ const GridPropsDefs = {
 
 type GridInternalProps = GetPropDefTypes<typeof GridPropsDefs>;
 
-export { GridInternalProps, GridPropsDefs };
+export { GridPropsDefs };
+export type { GridElement, GridInternalProps };

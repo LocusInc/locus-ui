@@ -176,7 +176,41 @@ A layout component that uses CSS Grid for two-dimensional layouts with configura
 <Grid />
 ```
 
+## Accessibility
+
+**Structure** — Grid renders a `div` by default. Use `as` to choose `span`, `section`, `article`, `aside`, `header`, `footer`, `nav`, `main`, `ul`, `ol`, or `li`. Each element keeps `display: grid`. For a list, place `li` elements directly inside the `ul` or `ol`.
+
+**Keyboard navigation** — Grid adds no role, tab stop, or keyboard handler. Reserve `role="grid"` for an interactive widget that manages focus and supports arrow-key navigation. For a layout of links or buttons, use their native keyboard behavior.
+
+**Reading order** — Arrange children in the order people should read and navigate them. Column flow can place items down each column before moving across. The `dense`, `row-dense`, and `column-dense` options can move later items into earlier gaps while keyboard focus follows the DOM order. Avoid dense placement when sequence matters.
+
+**Reflow** — Reduce the column count when space is limited. Check that enlarged text wraps and that **Tab** and **Shift+Tab** follow a logical path at each breakpoint.
+
 ## Examples
+
+### Responsive lists
+
+The links below stay in the same order as the list changes from one column to two at `sm` and three at `md`.
+
+```jsx
+<Grid
+  as="ul"
+  aria-label="Grid examples"
+  columns={{ initial: "1", sm: "2", md: "3" }}
+  gap="4"
+  className="w-full"
+>
+  <Box as="li">
+    <a href="#columns" className="underline">Columns</a>
+  </Box>
+  <Box as="li">
+    <a href="#rows" className="underline">Rows</a>
+  </Box>
+  <Box as="li">
+    <a href="#flow" className="underline">Flow</a>
+  </Box>
+</Grid>
+```
 
 ### Gaps
 
