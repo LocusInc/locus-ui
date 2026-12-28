@@ -22,6 +22,18 @@
   :where([data-appearance]) {
     color: var(--gray-12);
   }
+
+  :where([data-appearance], [data-color]) {
+    --focus-ring: var(--color-12, var(--primary-12));
+
+    @supports (color: light-dark(oklch(from red min(l, 0.49) c h), white)) {
+      --focus-accent: var(--color-value, rgb(var(--primary)));
+      --focus-ring: light-dark(
+        oklch(from var(--focus-accent) min(l, 0.49) c h),
+        oklch(from var(--focus-accent) max(l, 0.8) c h)
+      );
+    }
+  }
 }
 
 [data-appearance="light"],

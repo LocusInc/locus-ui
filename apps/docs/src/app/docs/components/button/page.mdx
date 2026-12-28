@@ -45,8 +45,8 @@ Trigger an action with a native button. Omit `variant` to keep the browser’s a
   }
 
   &:focus-visible {
-    outline: 2px solid var(--button-accent, currentColor);
-    outline-offset: 2px;
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 1px;
   }
 
   &:where(:not(:disabled, [data-readonly="true"])):is([data-hovered="true"], :focus-visible) {
@@ -82,6 +82,10 @@ decorative by default, so the action is announced once.
 - **Tab and Shift+Tab** move focus between controls.
 - **Enter** activates the focused button.
 - **Space** activates the button when released.
+
+Styled buttons show a 2px keyboard focus ring with a 1px offset. On custom
+backgrounds, check that the ring has at least 3:1 contrast against the
+surrounding surface. Override `--focus-ring` on the button if needed.
 
 A `readonly` button stays in the tab order and announces that it is unavailable
 through `aria-disabled`. Use `disabled` to skip it when tabbing. Neither state
