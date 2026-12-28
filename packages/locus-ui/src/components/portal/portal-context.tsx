@@ -4,9 +4,11 @@ import * as React from "react";
 
 interface PortalContextValue {
   open: boolean;
+  modal: boolean;
+  contentId: string;
   onOpenChange?: (open: boolean) => void;
   /** Ref to the trigger element, used as default anchor */
-  triggerRef: React.RefObject<HTMLElement | null>;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
   /** Custom anchor element ref (overrides trigger as anchor) */
   anchorRef?: React.RefObject<HTMLElement | null>;
 }

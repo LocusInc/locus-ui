@@ -45,7 +45,10 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
       OpacityPropDefs,
     );
 
-    const container = context.open && globalThis?.document?.body;
+    const [mounted, setMounted] = React.useState(false);
+    React.useEffect(() => setMounted(true), []);
+
+    const container = context.open && mounted && globalThis?.document?.body;
     if (!container) {
       return null;
     }
@@ -59,9 +62,11 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
           ...style,
           ...(typeof opacity === "string" && { "--backdrop-opacity": opacity }),
         }}
-        onClick={() => context.onOpenChange?.(false)}
         {...dataAttrs}
         {...rest}
+        data-portal-backdrop={context.contentId}
+        aria-hidden="true"
+        tabIndex={undefined}
       />,
       container,
     );

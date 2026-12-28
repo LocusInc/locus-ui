@@ -1,8 +1,16 @@
 "use client";
 
-import { FC, HTMLAttributes, useMemo, useRef } from "react";
+import {
+  FC,
+  HTMLAttributes,
+  isValidElement,
+  useId,
+  useMemo,
+  useRef,
+} from "react";
 import {
   filterChildren,
+  matchesComponent,
   WithStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
@@ -37,6 +45,7 @@ type PortalRootProps = AllPortalRootProps &
 /** The root component of a portal used to provide context and styling to its children. */
 const PortalRoot: FC<PortalRootProps> = (props) => {
   const {
+    modal = false,
     defaultOpen = false,
     open: portalOpen,
     onOpenChange,
@@ -54,24 +63,37 @@ const PortalRoot: FC<PortalRootProps> = (props) => {
   const loading = useSkeleton() !== null;
   const triggerRef = useRef<HTMLElement | null>(null);
 
-  const value = useMemo(
-    () => ({
-      open: open && !loading,
-      onOpenChange: setOpen,
-      triggerRef,
-      anchorRef,
-    }),
-    [open, loading, setOpen, anchorRef],
-  );
-
   const validChildren = filterChildren(children, ALLOWED_CHILDREN, {
     parentDisplayName: PortalRoot.displayName,
     allowedTypes: [PortalTrigger, PortalBackdrop, PortalContent],
   });
 
+  const generatedId = useId();
+  const content = validChildren.find(
+    (child) =>
+      isValidElement(child) && matchesComponent(child.type, PortalContent),
+  );
+  const contentId = isValidElement<PortalContentProps>(content)
+    ? (content.props.id ?? generatedId)
+    : generatedId;
+
+  const value = useMemo(
+    () => ({
+      modal,
+      contentId,
+      open: open && !loading,
+      onOpenChange: setOpen,
+      triggerRef,
+      anchorRef,
+    }),
+    [modal, contentId, open, loading, setOpen, anchorRef],
+  );
+
   return (
     <PortalContext.Provider value={value}>
-      {validChildren}
+      {/* Mount the backdrop before its content, even when declared last. */}
+      {validChildren.filter((child) => child !== content)}
+      {content}
     </PortalContext.Provider>
   );
 };

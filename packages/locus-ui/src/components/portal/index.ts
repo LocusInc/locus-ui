@@ -6,6 +6,7 @@ export {
   PortalContent,
   type PortalContentProps,
 } from "./content/portal-content";
+export { PortalClose, type PortalCloseProps } from "./close/portal-close";
 export { Portal } from "./portal";
 export { usePortalContext } from "./portal-context";
 export { PortalRoot, type PortalRootProps } from "./root/portal-root";

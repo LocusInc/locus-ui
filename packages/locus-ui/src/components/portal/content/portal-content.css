@@ -56,3 +56,14 @@
     align-items: end;
   }
 }
+
+.portal[aria-modal="true"]:not([data-anchored="true"]) {
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  > .portal-content {
+    max-height: 100%;
+    max-width: 100%;
+    overflow: auto;
+  }
+}

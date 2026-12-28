@@ -5,6 +5,12 @@ import {
 } from "../../../props/prop-def";
 
 const PortalRootPropsDefs = {
+  /** Keep focus inside the dialog and make the rest of the page inert. */
+  modal: {
+    type: "boolean",
+    default: false,
+  } satisfies PropDef<boolean>,
+
   /** Whether the portal is open. */
   open: {
     type: "boolean",

@@ -8,6 +8,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -15,6 +16,7 @@ import ReactDOM from "react-dom";
 import { AlignProp, AlignPropDef } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { ThemeContext } from "../../theme/theme-context";
+import { registerPortal } from "../utils/portal-layers";
 import { usePortalContext } from "../portal-context";
 import {
   AnchorAlign,
@@ -42,6 +44,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     useEffect(() => setMounted(true), []);
 
     const {
+      initialFocusRef,
       side = "bottom",
       align = "center",
       sideOffset = "0",
@@ -81,60 +84,28 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       [ref],
     );
 
-    useEffect(() => {
-      if (!portalContext.open) {
+    const { open, modal, triggerRef, contentId, onOpenChange } = portalContext;
+    // Keep the layer in place when a controlled parent supplies a new callback.
+    const dismissRef = useRef(onOpenChange);
+
+    useLayoutEffect(() => {
+      dismissRef.current = onOpenChange;
+    }, [onOpenChange]);
+
+    useLayoutEffect(() => {
+      if (!open || !mounted || !contentRef.current) {
         return;
       }
 
-      function onKeyDown(e: KeyboardEvent) {
-        if (e.key === "Escape") {
-          portalContext.onOpenChange?.(false);
-        }
-      }
-
-      document.addEventListener("keydown", onKeyDown);
-
-      return () => {
-        document.removeEventListener("keydown", onKeyDown);
-      };
-    }, [portalContext.open, portalContext.onOpenChange]);
-
-    // Click outside listener for anchored portals
-    useEffect(() => {
-      if (!portalContext.open || !anchored) {
-        return;
-      }
-
-      function onClickOutside(e: MouseEvent) {
-        const target = e.target as Node;
-        const content = contentRef.current;
-        const trigger = (portalContext.anchorRef ?? portalContext.triggerRef)
-          ?.current;
-
-        // Don't close if clicking inside the content or the trigger
-        if (content?.contains(target) || trigger?.contains(target)) {
-          return;
-        }
-
-        portalContext.onOpenChange?.(false);
-      }
-
-      // Use setTimeout to avoid the click that opened the portal from immediately closing it
-      const timeoutId = setTimeout(() => {
-        document.addEventListener("click", onClickOutside);
-      }, 0);
-
-      return () => {
-        clearTimeout(timeoutId);
-        document.removeEventListener("click", onClickOutside);
-      };
-    }, [
-      portalContext.open,
-      portalContext.onOpenChange,
-      portalContext.anchorRef,
-      portalContext.triggerRef,
-      anchored,
-    ]);
+      return registerPortal({
+        content: contentRef.current,
+        modal,
+        initialFocus: initialFocusRef?.current,
+        trigger: triggerRef.current,
+        anchor: anchorRef.current,
+        dismiss: () => dismissRef.current?.(false),
+      });
+    }, [open, mounted, modal, initialFocusRef, triggerRef, anchorRef]);
 
     const container =
       portalContext.open && mounted && globalThis?.document?.body;
@@ -145,7 +116,10 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     // Build style for anchored positioning
     const combinedStyle: CSSProperties = {
-      colorScheme: themeContext?.appearance === "inherit" ? "light" : themeContext?.appearance,
+      colorScheme:
+        themeContext?.appearance === "inherit"
+          ? "light"
+          : themeContext?.appearance,
       ...themeContext?.colorStyle,
       ...style,
       ...(anchored && anchorPosition
@@ -168,17 +142,15 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
         data-theme-radius={themeContext?.radius}
         data-theme-roundness={themeContext?.roundness}
         data-theme-spacing={themeContext?.spacing}
-        onClick={
-          anchored ? undefined : () => portalContext.onOpenChange?.(false)
-        }
         style={combinedStyle}
-
         {...rest}
+        id={contentId}
+        role={modal ? "dialog" : rest.role}
+        aria-modal={modal ? true : rest["aria-modal"]}
+        tabIndex={modal ? -1 : rest.tabIndex}
         {...dataAttrs}
       >
-        <div className="portal-content" onClick={(e) => e.stopPropagation()}>
-          {children}
-        </div>
+        <div className="portal-content">{children}</div>
       </div>
     );
 

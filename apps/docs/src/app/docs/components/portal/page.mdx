@@ -1,5 +1,5 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Box, Panel, Portal, Text, Flex } from "@locus-ui/components";
+import { Box, Button, Panel, Portal, Text, Flex } from "@locus-ui/components";
 
 # Portal
 
@@ -7,21 +7,44 @@ A portal component for rendering content in an overlay, supporting fixed positio
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Portal.Root>
-    <Portal.Trigger>
-      <Box className="border" px="2" py="1">
-        <Text>Open Portal</Text>
-      </Box>
+  <Portal.Root modal>
+    <Portal.Trigger asChild>
+      <Button variant="solid">Keyboard shortcuts</Button>
     </Portal.Trigger>
-    <Portal.Backdrop variant="shadow" />
-    <Portal.Content>
-      <Box
-        p="4"
-        m="4"
-        className="bg-(--gray-2) border border-(--gray-7)"
+    <Portal.Backdrop variant="shadow" opacity={55} />
+    <Portal.Content aria-labelledby="shortcuts-title">
+      <Panel
+        variant="solid"
+        radius="lg"
+        shadow="lg"
+        p={{ initial: "4", sm: "6" }}
+        className="w-[min(24rem,calc(100dvw-2rem))]"
       >
-        <Text>Portal Content</Text>
-      </Box>
+        <Flex direction="column" gap="5">
+          <Text as="h2" id="shortcuts-title" size="lg" weight="semibold">
+            Keyboard shortcuts
+          </Text>
+          <Flex direction="column" gap="3">
+            {[
+              ["Next control", "Tab"],
+              ["Previous control", "Shift + Tab"],
+              ["Close dialog", "Esc"],
+            ].map(([label, keys]) => (
+              <Flex key={keys} align="center" justify="between" gap="2">
+                <Text>{label}</Text>
+                <kbd className="rounded border border-(--gray-7) bg-(--gray-2) px-2 py-1 text-sm whitespace-nowrap text-(--gray-12)">
+                  {keys}
+                </kbd>
+              </Flex>
+            ))}
+          </Flex>
+          <Flex justify="end" className="border-t border-(--gray-6) pt-4">
+            <Portal.Close asChild>
+              <Button variant="solid" px="4">Close</Button>
+            </Portal.Close>
+          </Flex>
+        </Flex>
+      </Panel>
     </Portal.Content>
   </Portal.Root>
 </Flex>
@@ -39,7 +62,7 @@ A portal component for rendering content in an overlay, supporting fixed positio
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 999;
+  z-index: 9999;
   background-color: rgb(0 0 0 / var(--backdrop-alpha));
 }
 
@@ -66,9 +89,23 @@ A portal component for rendering content in an overlay, supporting fixed positio
 <Portal.Root>
   <Portal.Trigger />
   <Portal.Backdrop />
-  <Portal.Content />
+  <Portal.Content>
+    <Portal.Close />
+  </Portal.Content>
 </Portal.Root>
 ```
+
+## Accessibility
+
+**Modal dialogs** — Set `modal` on `Portal.Root` when users need to finish or dismiss a task before returning to the page. Give `Portal.Content` an accessible name with `aria-labelledby` pointing to a visible title or with `aria-label`. Include a visible `Portal.Close` button.
+
+**Focus** — A modal focuses its first available control. To choose a different target, pass `initialFocusRef` to `Portal.Content`. The target must be focusable and inside the dialog. If there are no controls, the dialog itself receives focus.
+
+**Keyboard** — Use **Enter** or **Space** on the trigger to open the portal. **Tab** and **Shift+Tab** cycle through controls in a modal while the rest of the page is inert and scrolling is locked. **Escape** dismisses the topmost portal. Closing a modal returns focus to its trigger or the previously focused element.
+
+**Non-modal content** — By default, opening a portal leaves focus in place and allows interaction with the page. Use this for supplementary content such as the anchored examples below. Positioning and backdrop styles do not enable modal behavior.
+
+**Custom controls** — `Portal.Trigger` and `Portal.Close` render buttons. With `asChild`, use a keyboard-accessible control that forwards its props and ref. Call `event.preventDefault()` in its click handler to cancel the action.
 
 ## Examples
 
@@ -80,21 +117,44 @@ The `position` prop on `Portal.Content` controls where the content appears on sc
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["tl", "top", "tr", "left", "center", "right", "bl", "bottom", "br"].map(
     (position) => (
-      <Portal.Root key={position}>
-        <Portal.Trigger>
-          <Box className="border" px="2" py="1">
-            <Text>{position.toUpperCase()}</Text>
-          </Box>
+      <Portal.Root key={position} modal>
+        <Portal.Trigger asChild>
+          <Button variant="outlined">{position.toUpperCase()}</Button>
         </Portal.Trigger>
-        <Portal.Backdrop variant="shadow" />
-        <Portal.Content position={position}>
-          <Box
-            p="4"
+        <Portal.Backdrop variant="shadow" opacity={55} />
+        <Portal.Content position={position} aria-labelledby={`position-${position}`}>
+          <Panel
+            variant="solid"
+            radius="lg"
+            shadow="lg"
             m="4"
-            className="bg-(--gray-2) border border-(--gray-7)"
+            p={{ initial: "4", sm: "6" }}
+            className="w-[min(24rem,calc(100dvw-2rem))]"
           >
-            <Text>{position.toUpperCase()}</Text>
-          </Box>
+            <Flex direction="column" gap="5">
+              <Text as="h2" id={`position-${position}`} size="lg" weight="semibold">
+                Portal preview
+              </Text>
+              <Flex direction="column" gap="3">
+                {[
+                  ["Position", position],
+                  ["Backdrop", "shadow"],
+                ].map(([label, value]) => (
+                  <Flex key={label} align="center" justify="between">
+                    <Text>{label}</Text>
+                    <code className="rounded border border-(--gray-7) bg-(--gray-2) px-2 py-1 text-sm text-(--gray-12)">
+                      {value}
+                    </code>
+                  </Flex>
+                ))}
+              </Flex>
+              <Flex justify="end" className="border-t border-(--gray-6) pt-4">
+                <Portal.Close asChild>
+                  <Button variant="solid" px="4">Close</Button>
+                </Portal.Close>
+              </Flex>
+            </Flex>
+          </Panel>
         </Portal.Content>
       </Portal.Root>
     ),
@@ -109,16 +169,42 @@ The `Portal.Backdrop` component supports three variants: `clear`, `shadow`, and 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["clear", "shadow", "blurred"].map((variant) => (
-    <Portal.Root key={variant}>
-      <Portal.Trigger>
-        <Box className="border" px="2" py="1">
-          <Text>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Text>
-        </Box>
+    <Portal.Root key={variant} modal>
+      <Portal.Trigger asChild>
+        <Button variant="outlined">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
       </Portal.Trigger>
-      <Portal.Backdrop variant={variant} />
-      <Portal.Content>
-        <Panel variant="outlined" p="4">
-          <Text>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Text>
+      <Portal.Backdrop variant={variant} opacity={55} />
+      <Portal.Content aria-labelledby={`backdrop-${variant}`}>
+        <Panel
+          variant="solid"
+          radius="lg"
+          shadow="lg"
+          p={{ initial: "4", sm: "6" }}
+          className="w-[min(24rem,calc(100dvw-2rem))]"
+        >
+          <Flex direction="column" gap="5">
+            <Text as="h2" id={`backdrop-${variant}`} size="lg" weight="semibold">
+              Portal preview
+            </Text>
+            <Flex direction="column" gap="3">
+              {[
+                ["Position", "center"],
+                ["Backdrop", variant],
+              ].map(([label, value]) => (
+                <Flex key={label} align="center" justify="between">
+                  <Text>{label}</Text>
+                  <code className="rounded border border-(--gray-7) bg-(--gray-2) px-2 py-1 text-sm text-(--gray-12)">
+                    {value}
+                  </code>
+                </Flex>
+              ))}
+            </Flex>
+            <Flex justify="end" className="border-t border-(--gray-6) pt-4">
+              <Portal.Close asChild>
+                <Button variant="solid" px="4">Close</Button>
+              </Portal.Close>
+            </Flex>
+          </Flex>
         </Panel>
       </Portal.Content>
     </Portal.Root>
@@ -133,12 +219,9 @@ When the `anchored` prop is set on `Portal.Content`, the content is positioned r
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Portal.Root>
-    <Portal.Trigger>
-      <Box className="border" px="2" py="1">
-        <Text>Anchor</Text>
-      </Box>
+    <Portal.Trigger asChild>
+      <Button variant="outlined">Anchor</Button>
     </Portal.Trigger>
-    <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="end">
       <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Anchor</Text>
@@ -156,12 +239,9 @@ The `side` prop controls which side of the trigger the anchored content appears 
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["top", "right", "bottom", "left"].map((side) => (
     <Portal.Root key={side}>
-      <Portal.Trigger>
-        <Box className="border" px="2" py="1">
-          <Text>{side.charAt(0).toUpperCase() + side.slice(1)}</Text>
-        </Box>
+      <Portal.Trigger asChild>
+        <Button variant="outlined">{side.charAt(0).toUpperCase() + side.slice(1)}</Button>
       </Portal.Trigger>
-      <Portal.Backdrop />
       <Portal.Content anchored side={side}>
         <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
           <Text>{side.charAt(0).toUpperCase() + side.slice(1)}</Text>
@@ -180,12 +260,9 @@ The `align` prop controls the alignment of the anchored content relative to the 
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   {["start", "center", "end"].map((align) => (
     <Portal.Root key={align}>
-      <Portal.Trigger>
-        <Box className="border" px="2" py="1">
-          <Text>{align.charAt(0).toUpperCase() + align.slice(1)}</Text>
-        </Box>
+      <Portal.Trigger asChild>
+        <Button variant="outlined">{align.charAt(0).toUpperCase() + align.slice(1)}</Button>
       </Portal.Trigger>
-      <Portal.Backdrop />
       <Portal.Content anchored side="bottom" align={align}>
         <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
           <Text>{align.charAt(0).toUpperCase() + align.slice(1)}</Text>
@@ -203,12 +280,9 @@ Use `sideOffset` and `alignOffset` to fine-tune the position of anchored content
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Portal.Root>
-    <Portal.Trigger>
-      <Box className="border" px="2" py="1">
-        <Text>Side Offset</Text>
-      </Box>
+    <Portal.Trigger asChild>
+      <Button variant="outlined">Side Offset</Button>
     </Portal.Trigger>
-    <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="start" sideOffset="32">
       <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Side Offset of 32px</Text>
@@ -216,12 +290,9 @@ Use `sideOffset` and `alignOffset` to fine-tune the position of anchored content
     </Portal.Content>
   </Portal.Root>
   <Portal.Root>
-    <Portal.Trigger>
-      <Box className="border" px="2" py="1">
-        <Text>Align Offset</Text>
-      </Box>
+    <Portal.Trigger asChild>
+      <Button variant="outlined">Align Offset</Button>
     </Portal.Trigger>
-    <Portal.Backdrop />
     <Portal.Content anchored side="bottom" align="start" alignOffset="32">
       <Box className="p-4 bg-(--gray-2) border border-(--gray-7) rounded">
         <Text>Align Offset of 32px</Text>

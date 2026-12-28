@@ -1,5 +1,5 @@
 import { PropDef } from "../../../props";
-import { GetPropDefTypes } from "../../../props/prop-def";
+import { GetPropDefTypes, ReactNodePropDef } from "../../../props/prop-def";
 
 const positions = [
   "tl",
@@ -16,6 +16,11 @@ const positions = [
 const anchorSides = ["top", "right", "bottom", "left"] as const;
 
 const PortalContentPropsDefs = {
+  /** Element inside the dialog to focus when a modal opens. */
+  initialFocusRef: {
+    type: "reactNode",
+  } as ReactNodePropDef<React.RefObject<HTMLElement | null>>,
+
   /**
    * The position of the portal content relative to the screen if no anchor is used.
    *

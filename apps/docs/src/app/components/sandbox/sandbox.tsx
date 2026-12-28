@@ -124,27 +124,41 @@ function PortalExample({
   const [open, setOpen] = useState(false);
 
   return (
-    <Portal.Root open={open} onOpenChange={setOpen}>
+    <Portal.Root modal open={open} onOpenChange={setOpen}>
       <Portal.Trigger asChild>
         <Button variant="outlined">Open {variant} backdrop</Button>
       </Portal.Trigger>
-      <Portal.Backdrop variant={variant} />
-      <Portal.Content position="center">
+      <Portal.Backdrop variant={variant} opacity={55} />
+      <Portal.Content aria-labelledby={`backdrop-${variant}`}>
         <Panel
-          variant="outlined"
-          p="4"
-          role="dialog"
-          aria-label="Portal preview"
+          variant="solid"
+          radius="lg"
+          shadow="lg"
+          p={{ initial: "4", sm: "6" }}
+          className="w-[min(24rem,calc(100dvw-2rem))]"
         >
-          <Flex direction="column" gap="3" align="start">
-            <Text>The {variant} backdrop is open.</Text>
-            <Button
-              variant="solid"
-              className="self-end"
-              onClick={() => setOpen(false)}
-            >
-              Close
-            </Button>
+          <Flex direction="column" gap="5">
+            <Text as="h2" id={`backdrop-${variant}`} size="lg" weight="semibold">
+              Portal preview
+            </Text>
+            <Flex direction="column" gap="3">
+              {[
+                ["Position", "center"],
+                ["Backdrop", variant],
+              ].map(([label, value]) => (
+                <Flex key={label} align="center" justify="between">
+                  <Text>{label}</Text>
+                  <code className="rounded border border-(--gray-7) bg-(--gray-2) px-2 py-1 text-sm text-(--gray-12)">
+                    {value}
+                  </code>
+                </Flex>
+              ))}
+            </Flex>
+            <Flex justify="end" className="border-t border-(--gray-6) pt-4">
+              <Portal.Close asChild>
+                <Button variant="solid" px="4">Close</Button>
+              </Portal.Close>
+            </Flex>
           </Flex>
         </Panel>
       </Portal.Content>
