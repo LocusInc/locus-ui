@@ -69,7 +69,7 @@ export default function ComponentsPage() {
           features={[
             {
               title: "Compose your layouts",
-              description: "Build responsive structures with Box, Flex, and Grid.",
+              description: "Build responsive structures with Box, Container, Flex, and Grid.",
               href: "/docs/layout/flex",
               color: "primary",
             },

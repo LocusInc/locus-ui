@@ -1,26 +1,40 @@
 import clsx from "clsx";
 import * as React from "react";
-import { GetProps } from "../../utils/get-props";
-import { ContainerPropsDefs } from "./container.props";
+import { getComponentProps } from "../../utils/get-component-props";
+import {
+  ContainerElement,
+  ContainerInternalProps,
+  ContainerPropsDefs,
+} from "./container.props";
 
-export type BoxProps = GetProps<typeof ContainerPropsDefs> &
-  React.HTMLAttributes<HTMLDivElement>;
+export type ContainerProps<T extends ContainerElement = "div"> = Omit<
+  ContainerInternalProps,
+  "as"
+> & { as?: T } & Omit<
+  React.ComponentPropsWithoutRef<T>,
+  keyof ContainerInternalProps
+>;
 
-const Container = React.forwardRef<HTMLDivElement, BoxProps>((props, ref) => {
-  const { className, children, direction, ...rest } = props;
+type ContainerComponent = <T extends ContainerElement = "div">(
+  props: ContainerProps<T> & { ref?: React.ComponentPropsWithRef<T>["ref"] },
+) => React.ReactElement | null;
 
-  return (
-    <div
-      ref={ref}
-      data-direction={direction}
-      className={clsx(className, "lcs-container")}
-      {...rest}
-    >
-      {children}
-    </div>
-  );
+/** A content boundary with optional width, centering, and responsive gutters. */
+const ContainerComponent = React.forwardRef<
+  HTMLElement,
+  ContainerProps<ContainerElement>
+>((props, ref) => {
+  const { as, maxWidth, className, dataAttrs, nativeProps, style } =
+    getComponentProps(props, ContainerPropsDefs);
+
+  return React.createElement(as ?? "div", {
+    ...nativeProps,
+    ...dataAttrs,
+    ref,
+    className: clsx("lcs-container", className),
+    style: { maxWidth, ...style },
+  });
 });
+ContainerComponent.displayName = "Container";
 
-Container.displayName = "Container";
-
-export { Container };
+export const Container = ContainerComponent as ContainerComponent;

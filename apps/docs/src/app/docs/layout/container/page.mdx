@@ -1,0 +1,144 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Box, Container, Flex, Panel, Text } from "@locus-ui/components";
+
+# Container
+
+Limit the width of a page or section, center it, and add space along its edges.
+
+```jsx featured
+<Box className="w-full">
+  <Container
+    maxWidth="26rem"
+    centered
+    gutter={{ initial: "3", sm: "6" }}
+    className="rounded-lg bg-(--gray-2) py-5 text-left"
+  >
+    <Text weight="semibold" size="lg">Field notes</Text>
+    <Text mt="2">
+      At sunrise, the tide had cleared the path to the lighthouse.
+      We followed the coast back to the harbor.
+    </Text>
+  </Container>
+</Box>
+```
+
+```css preview
+.lcs-container {
+  box-sizing: border-box;
+  min-width: 0;
+
+  &[data-centered="true"] {
+    margin-inline: auto;
+  }
+
+  &[data-direction] {
+    display: flex;
+  }
+}
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/container" />
+
+## Anatomy
+
+```jsx code no-header
+<Container />
+```
+
+Container renders a `div` in normal flow. Width limits, centering, gutters, and flex layout are optional.
+
+## Accessibility
+
+**Structure** — Choose `as` for the content’s purpose. Use `div` or `span` for generic grouping, `section`, `article`, or `aside` for related content, and `header`, `nav`, `main`, or `footer` for page structure. Use `ul` or `ol` with direct `li` children for lists.
+
+**Landmarks** — Give similar navigation areas distinct names. Use `aria-labelledby` to name a section from its visible heading when it should be a navigation destination.
+
+**Keyboard** — Container adds no role, tab stop, or keyboard handlers. Use links and buttons for actions. Keep children in reading order when arranging them in a row or column.
+
+**Reflow** — Choose a maximum width that keeps lines readable. Check that the content fits on small screens and with enlarged text. Gutters count toward the maximum width.
+
+## Examples
+
+### Width and centering
+
+`maxWidth` accepts a CSS width such as `64rem`, `65ch`, or `90%`. The `centered` prop uses automatic inline margins. Text alignment stays unchanged. An inline `span` needs a block or flex layout for width and centering to take effect.
+
+```jsx
+<Box className="w-full">
+  <Container maxWidth="22rem" centered>
+    <Panel variant="outlined" p="4">
+      <Text>Centered within the available space</Text>
+    </Panel>
+  </Container>
+</Box>
+```
+
+### Responsive gutters
+
+`gutter` adds horizontal padding using the theme spacing scale. Choose `0`, `1`, `2`, `3`, `4`, `5`, `6`, `8`, or `inherit`. Pass a single value or a breakpoint map. At the default spacing, this example increases the padding from 8px to 16px and then 32px.
+
+```jsx
+<Container
+  gutter={{ initial: "2", sm: "4", md: "8" }}
+  className="w-full bg-(--gray-4)"
+>
+  <Box className="bg-(--gray-2)" py="3">
+    <Text>Resize the window to see the gutters change.</Text>
+  </Box>
+</Container>
+```
+
+### Direction
+
+Set `direction` to `row` or `column` to lay out direct children with flexbox. For responsive direction, wrapping, or gap controls, use [Flex](/docs/layout/flex) inside Container.
+
+```jsx
+<Flex gap="6" wrap="wrap" align="start">
+  {["row", "column"].map((direction) => (
+    <Container key={direction} direction={direction}>
+      <Box p="2" className="border">First</Box>
+      <Box p="2" className="border">Second</Box>
+    </Container>
+  ))}
+</Flex>
+```
+
+### Semantic elements
+
+Native attributes, events, and refs follow the selected element. This ordered list continues from step three.
+
+```jsx
+<Container as="ol" start={3} className="list-decimal text-left" gutter="6">
+  <Box as="li">Review the draft.</Box>
+  <Box as="li">Publish the article.</Box>
+</Container>
+```
+
+### Landmarks
+
+Place a skip link before repeated navigation. Set `tabIndex={-1}` on the main destination so it can receive focus without entering the regular Tab sequence.
+
+```jsx code no-header
+<a href="#main-content">Skip to content</a>
+<Container as="nav" aria-label="Primary">
+  <a href="/">Home</a>
+</Container>
+<Container as="main" id="main-content" tabIndex={-1} maxWidth="64rem" centered>
+  <Text as="h1">Dashboard</Text>
+</Container>
+```
+
+### Nested containers
+
+Use a wide outer container for the page and a narrower inner one for reading. Each container controls its own width and gutters.
+
+```jsx
+<Container maxWidth="48rem" centered gutter="4" className="w-full">
+  <Panel variant="outlined" p="4">
+    <Container as="article" maxWidth="36ch" centered className="text-left">
+      <Text as="h4" weight="semibold">Trip report</Text>
+      <Text mt="2">The coastal trail follows the cliffs for three miles.</Text>
+    </Container>
+  </Panel>
+</Container>
+```

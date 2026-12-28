@@ -1,14 +1,12 @@
 .lcs-container {
   box-sizing: border-box;
-  align-items: center;
-  flex-shrink: 0;
-  flex-grow: 1;
-}
+  min-width: 0;
 
-.lcs-container-row {
-  flex-direction: row;
-}
+  &[data-centered="true"] {
+    margin-inline: auto;
+  }
 
-.lcs-container-column {
-  flex-direction: column;
+  &[data-direction] {
+    display: flex;
+  }
 }

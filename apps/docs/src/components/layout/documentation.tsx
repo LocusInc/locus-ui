@@ -221,6 +221,7 @@ const overview = [
 
 const layout = [
   { name: "Box", path: "/docs/layout/box" },
+  { name: "Container", path: "/docs/layout/container" },
   { name: "Flex", path: "/docs/layout/flex" },
   { name: "Grid", path: "/docs/layout/grid" },
 ];
