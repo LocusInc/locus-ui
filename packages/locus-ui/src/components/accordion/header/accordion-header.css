@@ -27,7 +27,6 @@
   );
   padding: calc(8px * var(--lcs-spacing, 1)) calc(12px * var(--lcs-spacing, 1));
   user-select: none;
-  transition: background-color 150ms ease;
 
   &:focus-visible {
     outline: 2px solid var(--accordion-focus, currentColor);
@@ -102,7 +101,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accordion-header[data-variant],
   .accordion-header[data-variant] .accordion-header-indicator {
     transition: none;
   }
