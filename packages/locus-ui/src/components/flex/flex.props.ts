@@ -1,5 +1,22 @@
 import { GetPropDefTypes, PropDef } from "../../props/prop-def";
 
+const FlexElements = [
+  "div",
+  "span",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "nav",
+  "main",
+  "ul",
+  "ol",
+  "li",
+] as const;
+
+type FlexElement = (typeof FlexElements)[number];
+
 const FlexGapValues = ["0", "1", "2", "3", "4", "5", "6", "8"] as const;
 
 const FlexDirectionValues = [
@@ -29,6 +46,14 @@ const FlexAlignValues = [
 const FlexWrapValues = ["nowrap", "wrap", "wrap-reverse"] as const;
 
 const FlexPropsDefs = {
+  /** Select the HTML element without changing the flex layout. */
+  as: {
+    type: "enum",
+    values: FlexElements,
+    default: "div",
+  } satisfies PropDef<FlexElement>,
+
+
   /**
    * Sets the gap between flex items.
    */
@@ -82,4 +107,5 @@ const FlexPropsDefs = {
 
 type FlexInternalProps = GetPropDefTypes<typeof FlexPropsDefs>;
 
-export { FlexInternalProps, FlexPropsDefs };
+export { FlexPropsDefs };
+export type { FlexElement, FlexInternalProps };

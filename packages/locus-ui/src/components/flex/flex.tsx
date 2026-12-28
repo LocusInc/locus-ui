@@ -9,32 +9,40 @@ import {
   SpacingPropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
-import { FlexInternalProps, FlexPropsDefs } from "./flex.props";
+import { FlexElement, FlexInternalProps, FlexPropsDefs } from "./flex.props";
 
 interface FlexExternalProps extends MarginProps, PaddingProps, SpacingProp {}
 
-type FlexProps = FlexInternalProps &
-  FlexExternalProps &
-  React.HTMLAttributes<HTMLDivElement>;
+type FlexProps<T extends FlexElement = "div"> = Omit<FlexInternalProps, "as"> &
+  FlexExternalProps & { as?: T } & Omit<
+    React.ComponentPropsWithoutRef<T>,
+    keyof FlexInternalProps | keyof FlexExternalProps
+  >;
 
-/**
- * A versatile container used to provide layout and styling capabilities.
- */
-const Flex = React.forwardRef<HTMLDivElement, FlexProps>((props, ref) => {
-  const { className, dataAttrs, children, ...rest } = getComponentProps(
-    props,
-    FlexPropsDefs,
-    MarginPropDefs,
-    PaddingPropDefs,
-    SpacingPropDef,
-  );
+type FlexComponent = <T extends FlexElement = "div">(
+  props: FlexProps<T> & { ref?: React.ComponentPropsWithRef<T>["ref"] },
+) => React.ReactElement | null;
 
-  return (
-    <div ref={ref} className={clsx("flex", className)} {...dataAttrs} {...rest}>
-      {children}
-    </div>
-  );
-});
-Flex.displayName = "Flex";
+/** A flex layout container with native HTML semantics. */
+const FlexComponent = React.forwardRef<HTMLElement, FlexProps<FlexElement>>(
+  (props, ref) => {
+    const { as, className, dataAttrs, nativeProps, style } = getComponentProps(
+      props,
+      FlexPropsDefs,
+      MarginPropDefs,
+      PaddingPropDefs,
+      SpacingPropDef,
+    );
 
-export { Flex };
+    return React.createElement(as ?? "div", {
+      ...nativeProps,
+      ...dataAttrs,
+      ref,
+      className: clsx("flex", className),
+      style,
+    });
+  },
+);
+FlexComponent.displayName = "Flex";
+
+export const Flex = FlexComponent as FlexComponent;

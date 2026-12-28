@@ -126,7 +126,37 @@ A flexible layout component for arranging children with configurable gap, direct
 <Flex />
 ```
 
+## Accessibility
+
+**Structure** — Flex renders a `div` by default. Use `as` to choose `span`, `section`, `article`, `aside`, `header`, `footer`, `nav`, `main`, `ul`, `ol`, or `li`. Each element keeps `display: flex`. Flex adds no role, tab stop, or keyboard handler.
+
+**Reading order** — Put children in the order people should read and navigate them. `row-reverse`, `column-reverse`, and `wrap-reverse` change the visual layout while screen readers and keyboard focus generally follow the DOM order. Avoid reversing controls when their sequence matters. Fix the source order instead of adding positive `tabIndex` values.
+
+**Reflow** — Allow items to wrap or switch to a column when space is tight. Check the layout with enlarged text and use **Tab** and **Shift+Tab** to verify the focus order at each breakpoint.
+
 ## Examples
+
+### Navigation and lists
+
+Give each navigation area a distinct name. For a list of links, use `ul` or `ol` with direct `li` children. Use `Box as="li"` to keep native list-item layout, or `Flex as="li"` to arrange the contents of an item with flexbox.
+
+```jsx
+<Flex as="nav" aria-label="Flex examples">
+  <Flex
+    as="ul"
+    direction={{ initial: "column", md: "row" }}
+    gap="4"
+    wrap="wrap"
+  >
+    <Box as="li">
+      <a href="#gaps" className="underline">Gaps</a>
+    </Box>
+    <Box as="li">
+      <a href="#directions" className="underline">Directions</a>
+    </Box>
+  </Flex>
+</Flex>
+```
 
 ### Gaps
 
