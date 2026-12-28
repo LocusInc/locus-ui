@@ -27,7 +27,8 @@ interface ThemeChangeHandlers {
 }
 
 interface ThemeContextValue
-  extends ThemeChangeHandlers,
+  extends
+    ThemeChangeHandlers,
     Pick<
       ThemeColors,
       "primary" | "secondary" | "tertiary" | "gray" | "mix" | "transparency"
@@ -35,6 +36,7 @@ interface ThemeContextValue
   shadow: ThemeShadow;
   blur: number;
   appearance: ThemeAppearance;
+  resolvedAppearance: "light" | "dark";
   radius: ThemeRadius;
   roundness: ThemeRoundness;
   spacing: ThemeSpacing;

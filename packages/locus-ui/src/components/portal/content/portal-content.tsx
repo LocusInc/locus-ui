@@ -116,10 +116,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 
     // Build style for anchored positioning
     const combinedStyle: CSSProperties = {
-      colorScheme:
-        themeContext?.appearance === "inherit"
-          ? "light"
-          : themeContext?.appearance,
+      colorScheme: themeContext?.resolvedAppearance,
       ...themeContext?.colorStyle,
       ...style,
       ...(anchored && anchorPosition
@@ -135,8 +132,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       <div
         ref={setRefs}
         className={clsx("portal", className)}
-        data-appearance={themeContext?.appearance}
-        data-radius={themeContext?.radius}
+        data-appearance={themeContext?.resolvedAppearance}
         data-roundness={themeContext?.roundness ?? "theme"}
         data-spacing={themeContext?.spacing ?? "theme"}
         data-theme-radius={themeContext?.radius}

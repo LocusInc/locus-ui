@@ -4,9 +4,10 @@ import { roundness } from "../../props/roundness.prop";
 import { shadows } from "../../props/shadow.prop";
 import { spacingValues } from "../../props/spacing.prop";
 
-const appearances = ["inherit", "light", "dark"] as const;
+const appearances = ["inherit", "light", "dark", "system"] as const;
 
 const ThemePropsDefs = {
+  /** Follow the system, inherit a parent theme, or use a fixed color scheme. */
   appearance: {
     type: "enum",
     values: appearances,

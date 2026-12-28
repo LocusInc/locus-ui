@@ -4,8 +4,10 @@ import {
   forwardRef,
   HTMLAttributes,
   useContext,
+  useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { GetProps } from "../../utils/get-props";
 import {
@@ -28,6 +30,43 @@ export type ThemeProps = GetProps<typeof ThemePropsDefs> &
   HTMLAttributes<HTMLDivElement> & {
     colors?: ThemeColorProp;
   };
+
+const darkScheme = "(prefers-color-scheme: dark)";
+
+function subscribeToAppearance(notify: () => void) {
+  const query = window.matchMedia?.(darkScheme);
+  query?.addEventListener("change", notify);
+  return () => query?.removeEventListener("change", notify);
+}
+
+function prefersDark() {
+  return window.matchMedia?.(darkScheme).matches ?? false;
+}
+
+function lightFallback() {
+  return false;
+}
+
+function skipSubscription() {
+  return () => {};
+}
+
+function useResolvedAppearance(
+  appearance: ThemeAppearance,
+  inherited: "light" | "dark" = "light",
+) {
+  const system = appearance === "system";
+  const dark = useSyncExternalStore(
+    system ? subscribeToAppearance : skipSubscription,
+    system ? prefersDark : lightFallback,
+    lightFallback,
+  );
+
+  if (appearance === "system") {
+    return dark ? "dark" : "light";
+  }
+  return appearance === "inherit" ? inherited : appearance;
+}
 
 function mergeColorProps(
   colors: ThemeColorProp | undefined,
@@ -157,7 +196,11 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const blur = blurOverride ?? themeBlur;
   const [transparencyOverride, setTransparency] = useState(themeTransparency);
 
-  const currentAppearance = appearance === "inherit" ? "light" : appearance;
+  useEffect(() => {
+    setAppearance(themeAppearance ?? "light");
+  }, [themeAppearance]);
+
+  const currentAppearance = useResolvedAppearance(appearance);
 
   const themeColors = useThemeColors(currentAppearance, colors, {
     primary: primaryOverride,
@@ -177,6 +220,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
   const value = useMemo(
     () => ({
       appearance,
+      resolvedAppearance: currentAppearance,
       radius,
       roundness,
       spacing,
@@ -200,6 +244,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     }),
     [
       appearance,
+      currentAppearance,
       radius,
       roundness,
       spacing,
@@ -215,7 +260,7 @@ const ThemeRoot = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     <ThemeContext.Provider value={value}>
       <div
         ref={ref}
-        data-appearance={appearance}
+        data-appearance={currentAppearance}
         data-theme-radius={radius}
         data-theme-roundness={roundness}
         data-theme-spacing={spacing}
@@ -253,10 +298,10 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     ...rest
   } = props;
 
-  const currentAppearance =
-    (appearance ?? context.appearance) === "inherit"
-      ? "light"
-      : ((appearance ?? context.appearance) as "light" | "dark");
+  const currentAppearance = useResolvedAppearance(
+    appearance ?? "inherit",
+    context.resolvedAppearance,
+  );
 
   const mergedColors = useMemo(
     () => ({ ...context.colors, ...colors }),
@@ -278,6 +323,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
 
   const contextProps: ThemeContextProps = {
     appearance: appearance ?? context.appearance,
+    resolvedAppearance: currentAppearance,
     radius: radius ?? context.radius,
     roundness: roundness ?? context.roundness,
     spacing: spacing ?? context.spacing,
@@ -305,7 +351,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
     <ThemeContext.Provider value={contextProps}>
       <div
         ref={ref}
-        data-appearance={appearance}
+        data-appearance={currentAppearance}
         data-theme-radius={radius}
         data-theme-roundness={roundness}
         data-theme-spacing={spacing}

@@ -31,15 +31,25 @@ The Theme component provides global and scoped theming for your application. It 
 - **`useTheme`** — Hook to access and modify the current theme values.
 - **`ThemeControl`** — A floating panel (toggled with `Alt+T`) for adjusting theme settings at runtime.
 
+## Accessibility
+
+**System preferences** — Use `appearance="system"` to follow the device’s light or dark preference, including changes while the page is open. Users can select Light or Dark in Theme settings and return to System at any time.
+
+**Inheritance** — Omit `appearance` on a nested theme or set it to `"inherit"` to follow its parent. Portals use the active theme where they are declared, even when their content renders outside that container.
+
+**Keyboard** — Activate the **Theme** button or press **Alt+T** outside an editable field. Focus moves to **Close**. Use **Tab** and **Shift+Tab** to move within the dialog, **Space** or **Enter** to select a button, and arrow keys to adjust sliders. **Escape** closes the dialog and returns focus to **Theme**.
+
+**Contrast** — Check custom palettes in both appearances, especially when changing transparency or placing text over images. Aim for at least 4.5:1 for normal text. In forced-colors mode, swatches show color names and selected buttons have a double border.
+
 ## Examples
 
 ### Appearance
 
-The `appearance` prop controls the color scheme. Set it to `"light"`, `"dark"`, or `"inherit"` to follow the parent theme.
+The `appearance` prop controls the color scheme. Use `"light"` or `"dark"` for a fixed scheme, `"system"` for the device preference, or `"inherit"` for the parent scheme. The root defaults to light. System themes render light on the server and resolve the device preference in the browser.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Box className="flex gap-4">
+  <Flex gap="4" wrap="wrap">
     <Theme appearance="light">
       <Box className="p-4 rounded bg-(--gray-1)">
         <Text>Light</Text>
@@ -50,7 +60,12 @@ The `appearance` prop controls the color scheme. Set it to `"light"`, `"dark"`, 
         <Text>Dark</Text>
       </Box>
     </Theme>
-  </Box>
+    <Theme appearance="system">
+      <Box className="p-4 rounded bg-(--gray-1)">
+        <Text>System</Text>
+      </Box>
+    </Theme>
+  </Flex>
 </Flex>
 ```
 
@@ -163,19 +178,19 @@ Theme components can be nested to create scoped overrides. Child themes inherit 
 
 ### useTheme Hook
 
-The `useTheme` hook provides access to the current theme values and change handlers from within any child component.
+The `useTheme` hook provides access to the current theme values and change handlers from within any child component. Read `appearance` for the selected preference and `resolvedAppearance` for the active `"light"` or `"dark"` scheme.
 
 export const themeToggleCode = `"use client";
 
 import { Button, Flex, Text, useTheme } from "@locus-ui/components";
 
 export default function ThemeToggle() {
-  const { appearance, onAppearanceChange } = useTheme();
-  const next = appearance === "light" ? "dark" : "light";
+  const { resolvedAppearance, onAppearanceChange } = useTheme();
+  const next = resolvedAppearance === "light" ? "dark" : "light";
 
   return (
     <Flex direction="column" align="center" gap="3">
-      <Text>Current appearance: {appearance}</Text>
+      <Text>Current appearance: {resolvedAppearance}</Text>
       <Button variant="muted" onClick={() => onAppearanceChange?.(next)}>
         Switch to {next} mode
       </Button>
@@ -189,7 +204,7 @@ export default function ThemeToggle() {
 
 ### ThemeControl
 
-Place `ThemeControl` inside your root `Theme`. The `position` prop sets where the floating panel opens.
+Place `ThemeControl` inside your root `Theme`. The `position` prop sets where the settings dialog opens.
 
 export const themeControlCode = `import { Text, Theme, ThemeControl } from "@locus-ui/components";
 
@@ -197,11 +212,11 @@ export default function ThemeControlExample() {
   return (
     <Theme appearance="light">
       <ThemeControl position="bottom" />
-      <Text>Press Alt+T to toggle the theme controls.</Text>
+      <Text>Select Theme or press Alt+T to open Theme settings.</Text>
     </Theme>
   );
 }`;
 
 <PreviewBox code={themeControlCode}>
-  <Text>Press Alt+T to toggle the theme controls.</Text>
+  <Text>Select Theme or press Alt+T to open Theme settings.</Text>
 </PreviewBox>

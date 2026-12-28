@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { shadows } from "../../props/shadow.prop";
 import { parseColor } from "../../utils/parse-color";
-import { Box } from "../box";
 import { Button } from "../button";
 import { Flex } from "../flex";
 import { Panel } from "../panel";
@@ -42,11 +41,10 @@ interface ThemeControlProps {
 export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
   const {
     appearance,
+    resolvedAppearance,
     onAppearanceChange,
     radius,
     onRadiusChange,
-    roundness,
-    onRoundnessChange,
     spacing,
     onSpacingChange,
     primary,
@@ -64,225 +62,248 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
   } = useTheme();
 
   const [visible, setVisible] = useState(false);
-  const nextAppearance = appearance === "dark" ? "light" : "dark";
-  const toggleLabel = `Switch to ${nextAppearance} mode`;
-
-  const radii = ["none", "xs", "sm", "md", "lg", "xl", "full"] as const;
+  const selectedMode =
+    appearance === "inherit" ? resolvedAppearance : appearance;
+  const titleId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const radii = [
+    ["none", "No radius"],
+    ["xs", "Extra small radius"],
+    ["sm", "Small radius"],
+    ["md", "Medium radius"],
+    ["lg", "Large radius"],
+    ["xl", "Extra large radius"],
+    ["full", "Full radius"],
+  ] as const;
 
   const spacings = ["xs", "sm", "md", "lg", "xl"] as const;
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.altKey && event.code === "KeyT") {
-        event.preventDefault();
-        setVisible(!visible);
+      const target = event.target;
+      const control = visible ? dialogRef.current : triggerRef.current;
+      if (
+        !event.altKey ||
+        event.code !== "KeyT" ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        !control ||
+        control.closest("[inert]") ||
+        (target instanceof HTMLElement &&
+          (target.isContentEditable ||
+            target.closest('input, textarea, select, [role="textbox"]')))
+      ) {
+        return;
       }
+
+      event.preventDefault();
+      setVisible((open) => !open);
     }
+
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [visible]);
 
   return (
-    <>
-      <Panel
-        variant="muted"
-        style={{
-          position: "fixed",
-          bottom: 16,
-          right: 16,
-          zIndex: 9999,
-        }}
-      >
+    <Portal.Root modal open={visible} onOpenChange={setVisible}>
+      <Portal.Trigger asChild>
         <Button
+          ref={triggerRef}
           size="sm"
           variant="outlined"
-          className="sm:hidden flex"
-          aria-label="Toggle theme control"
-          onClick={() => setVisible((v) => !v)}
+          highContrast
+          aria-keyshortcuts="Alt+T"
+          title="Theme settings (Alt+T)"
+          style={{
+            position: "fixed",
+            bottom: 16,
+            right: 16,
+            zIndex: 9999,
+            backgroundColor: "var(--gray-2)",
+          }}
         >
           Theme
         </Button>
-      </Panel>
-
-      <Portal.Root open={visible} onOpenChange={setVisible}>
-        <Portal.Content position={position}>
-          <Panel
-            variant="outlined"
-            m="4"
-            p="4"
-            style={{
-              width: "40rem",
-              maxWidth: "calc(100dvw - 2rem)",
-              maxHeight: "calc(100dvh - 2rem)",
-              overflowY: "auto",
-            }}
-          >
-            <Flex direction="column" gap="2">
-              <Flex justify="between" align="center">
-                <Text className="text-lg font-bold">Theme Control</Text>
-
-                <Button
-                  type="button"
-                  variant="clear"
-                  aria-label={toggleLabel}
-                  title={toggleLabel}
-                  onClick={() => onAppearanceChange?.(nextAppearance)}
-                  style={{
-                    display: "grid",
-                    placeItems: "center",
-                    width: 36,
-                    height: 36,
-                    padding: 0,
-                  }}
-                >
-                  <svg
-                    aria-hidden="true"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {nextAppearance === "light" ? (
-                      <>
-                        <circle cx="12" cy="12" r="4" />
-                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                      </>
-                    ) : (
-                      <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
-                    )}
-                  </svg>
+      </Portal.Trigger>
+      <Portal.Backdrop variant="shadow" />
+      <Portal.Content
+        ref={dialogRef}
+        position={position}
+        aria-labelledby={titleId}
+      >
+        <Panel
+          className="theme-control"
+          variant="solid"
+          opacity={100}
+          p="4"
+          style={{
+            margin: "1rem",
+            width: "40rem",
+            maxWidth: "calc(100dvw - 2rem)",
+            maxHeight: "calc(100dvh - 2rem)",
+            overflowY: "auto",
+          }}
+        >
+          <Flex direction="column" gap="2">
+            <Flex justify="between" align="center" wrap="wrap">
+              <Text as="h2" id={titleId} size="lg" weight="semibold">
+                Theme settings
+              </Text>
+              <Portal.Close asChild>
+                <Button variant="clear" highContrast>
+                  Close
                 </Button>
-              </Flex>
+              </Portal.Close>
+            </Flex>
 
-              <Separator variant="solid" />
-
-              <Flex gap="4" wrap="wrap" align="start">
-                <ThemeSwatches
-                  label="Primary Color"
-                  columns={7}
-                  presets={themeColorPresets}
-                  value={primary}
-                  onChange={onPrimaryChange}
-                />
-                <ThemeSwatches
-                  label="Gray"
-                  columns={3}
-                  presets={grayPresets}
-                  value={gray}
-                  onChange={onGrayChange}
-                />
-              </Flex>
-
-              <Separator variant="solid" />
-
-              <Flex gap="4" wrap="wrap" role="group" aria-label="Theme adjustments">
-                <ThemeSlider
-                  label="Mix percentage"
-                  value={mix}
-                  unit="%"
-                  max={100}
-                  valueText={`${mix}% primary`}
-                  onValueChange={onMixChange}
-                />
-                <ThemeSlider
-                  label="Transparency"
-                  value={transparency}
-                  unit="%"
-                  max={100}
-                  valueText={`${transparency}% transparent`}
-                  onValueChange={onTransparencyChange}
-                />
-                <ThemeSlider
-                  label="Blur"
-                  value={blur}
-                  unit="px"
-                  max={12}
-                  valueText={`${blur} pixels`}
-                  onValueChange={onBlurChange}
-                />
-              </Flex>
-
-              <Separator variant="solid" />
-
-              <Flex direction="column" gap="2" className="flex-1">
-                <Text>Radius</Text>
-
-                <Flex gap="1" wrap="wrap" className="flex-1">
-                  {radii.map((rad) => (
-                    <Button
-                      key={rad}
-                      radius="md"
-                      variant="outlined"
-                      className="flex-1"
-                      style={{ padding: 8, maxWidth: 50, maxHeight: 50 }}
-                      onClick={() => onRadiusChange?.(rad)}
-                    >
-                      <Box
-                        radius="none"
-                        radius-tl={rad}
-                        style={{
-                          height: 30,
-                          borderTopWidth: rad === radius ? 3 : 1,
-                          borderLeftWidth: rad === radius ? 3 : 1,
-                          borderColor:
-                            rad !== radius
-                              ? appearance === "dark"
-                                ? "white"
-                                : "black"
-                              : "",
-                        }}
-                      />
-                    </Button>
-                  ))}
-                </Flex>
-              </Flex>
-
-              <Separator variant="solid" />
-
-              <Flex direction="column" gap="2">
-                <Text>Shadow</Text>
-
-                <Flex gap="2" wrap="wrap" role="group" aria-label="Shadow">
-                  {shadows.map((level) => (
-                    <Button
-                      key={level}
-                      variant={shadow === level ? "solid" : "outlined"}
-                      aria-pressed={shadow === level}
-                      onClick={() => onShadowChange?.(level)}
-                    >
-                      {level === "none" ? "None" : level.toUpperCase()}
-                    </Button>
-                  ))}
-                </Flex>
-              </Flex>
-
-              <Separator variant="solid" />
-
-              <Flex direction="column" gap="2">
-                <Text>Spacing</Text>
-
-                <Flex gap="2" wrap="wrap" role="group" aria-label="Spacing">
-                  {spacings.map((space) => (
-                    <Button
-                      key={space}
-                      variant={spacing === space ? "solid" : "outlined"}
-                      aria-pressed={spacing === space}
-                      onClick={() => onSpacingChange?.(space)}
-                    >
-                      {space.toUpperCase()}
-                    </Button>
-                  ))}
-                </Flex>
+            <Flex align="center" justify="between" wrap="wrap" gap="2">
+              <Text>Appearance</Text>
+              <Flex gap="2" wrap="wrap" role="group" aria-label="Appearance">
+                {(["light", "dark", "system"] as const).map((mode) => (
+                  <Button
+                    key={mode}
+                    variant={selectedMode === mode ? "solid" : "outlined"}
+                    highContrast
+                    opacity={100}
+                    aria-pressed={selectedMode === mode}
+                    onClick={() => onAppearanceChange?.(mode)}
+                  >
+                    {mode.charAt(0).toUpperCase() + mode.slice(1)}
+                  </Button>
+                ))}
               </Flex>
             </Flex>
-          </Panel>
-        </Portal.Content>
-      </Portal.Root>
-    </>
+
+            <Separator variant="solid" />
+
+            <Flex gap="4" wrap="wrap" align="start">
+              <ThemeSwatches
+                label="Primary Color"
+                columns={7}
+                presets={themeColorPresets}
+                value={primary}
+                onChange={onPrimaryChange}
+              />
+              <ThemeSwatches
+                label="Gray"
+                columns={3}
+                presets={grayPresets}
+                value={gray}
+                onChange={onGrayChange}
+              />
+            </Flex>
+
+            <Separator variant="solid" />
+
+            <Flex
+              gap="4"
+              wrap="wrap"
+              role="group"
+              aria-label="Theme adjustments"
+            >
+              <ThemeSlider
+                label="Mix percentage"
+                value={mix}
+                unit="%"
+                max={100}
+                valueText={`${mix}% primary`}
+                onValueChange={onMixChange}
+              />
+              <ThemeSlider
+                label="Transparency"
+                value={transparency}
+                unit="%"
+                max={100}
+                valueText={`${transparency}% transparent`}
+                onValueChange={onTransparencyChange}
+              />
+              <ThemeSlider
+                label="Blur"
+                value={blur}
+                unit="px"
+                max={12}
+                valueText={`${blur} pixels`}
+                onValueChange={onBlurChange}
+              />
+            </Flex>
+
+            <Separator variant="solid" />
+
+            <Flex direction="column" gap="2">
+              <Text>Radius</Text>
+
+              <Flex gap="2" wrap="wrap" role="group" aria-label="Radius">
+                {radii.map(([rad, label]) => (
+                  <Button
+                    key={rad}
+                    variant="outlined"
+                    highContrast
+                    aria-label={label}
+                    aria-pressed={rad === radius}
+                    title={label}
+                    style={{ padding: 8 }}
+                    onClick={() => onRadiusChange?.(rad)}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="theme-radius-preview"
+                      data-radius-tl={rad}
+                    />
+                  </Button>
+                ))}
+              </Flex>
+            </Flex>
+
+            <Separator variant="solid" />
+
+            <Flex direction="column" gap="2">
+              <Text>Shadow</Text>
+
+              <Flex gap="2" wrap="wrap" role="group" aria-label="Shadow">
+                {shadows.map((level) => (
+                  <Button
+                    key={level}
+                    variant={shadow === level ? "solid" : "outlined"}
+                    highContrast
+                    opacity={100}
+                    aria-pressed={shadow === level}
+                    onClick={() => onShadowChange?.(level)}
+                  >
+                    {level === "none" ? "None" : level.toUpperCase()}
+                  </Button>
+                ))}
+              </Flex>
+            </Flex>
+
+            <Separator variant="solid" />
+
+            <Flex direction="column" gap="2">
+              <Text>Spacing</Text>
+
+              <Flex gap="2" wrap="wrap" role="group" aria-label="Spacing">
+                {spacings.map((space) => (
+                  <Button
+                    key={space}
+                    variant={spacing === space ? "solid" : "outlined"}
+                    highContrast
+                    opacity={100}
+                    aria-pressed={spacing === space}
+                    onClick={() => onSpacingChange?.(space)}
+                  >
+                    {space.toUpperCase()}
+                  </Button>
+                ))}
+              </Flex>
+            </Flex>
+          </Flex>
+        </Panel>
+      </Portal.Content>
+    </Portal.Root>
   );
 }
 
@@ -294,11 +315,16 @@ interface ThemeSwatchesProps {
   onChange?: (color: string) => void;
 }
 
-function ThemeSwatches({ label, columns, presets, value, onChange }: ThemeSwatchesProps) {
+function ThemeSwatches({
+  label,
+  columns,
+  presets,
+  value,
+  onChange,
+}: ThemeSwatchesProps) {
   const swatchSize = 40;
-  const padding = 4;
-  const gap = 4;
-  const rowWidth = columns * (swatchSize + 2 * (padding + 1)) + (columns - 1) * gap;
+  const gap = 12;
+  const rowWidth = columns * swatchSize + (columns - 1) * gap;
   const selectedRgb = parseColor(value).replace(/\s/g, "");
 
   return (
@@ -310,24 +336,20 @@ function ThemeSwatches({ label, columns, presets, value, onChange }: ThemeSwatch
           const title = name[0].toUpperCase() + name.slice(1);
 
           return (
-            <Box
+            <Button
               key={name}
-              style={{
-                padding,
-                border: "1px solid",
-                borderColor: selected ? "var(--gray-12)" : "transparent",
-              }}
+              style={{ minWidth: swatchSize, minHeight: swatchSize }}
+              className="theme-swatch"
+              opacity={100}
+              variant="solid"
+              color={hex}
+              aria-label={title}
+              aria-pressed={selected}
+              title={title}
+              onClick={() => onChange?.(hex)}
             >
-              <Button
-                style={{ display: "block", width: swatchSize, height: swatchSize, padding: 0 }}
-                variant="solid"
-                color={hex}
-                aria-label={title}
-                aria-pressed={selected}
-                title={title}
-                onClick={() => onChange?.(hex)}
-              />
-            </Box>
+              <span className="theme-swatch-label">{title}</span>
+            </Button>
           );
         })}
       </Flex>
@@ -344,7 +366,14 @@ interface ThemeSliderProps {
   onValueChange?: (value: number) => void;
 }
 
-function ThemeSlider({ label, value, unit, max, valueText, onValueChange }: ThemeSliderProps) {
+function ThemeSlider({
+  label,
+  value,
+  unit,
+  max,
+  valueText,
+  onValueChange,
+}: ThemeSliderProps) {
   return (
     <Flex gap="2" align="end" style={{ flex: "1 1 10rem" }}>
       <Slider.Root
@@ -358,8 +387,14 @@ function ThemeSlider({ label, value, unit, max, valueText, onValueChange }: Them
       >
         <Slider.Label position="top">{label}</Slider.Label>
       </Slider.Root>
-      <Text as="span" size="sm" className="min-w-10 tabular-nums" style={{ lineHeight: "24px" }}>
-        {value}{unit}
+      <Text
+        as="span"
+        size="sm"
+        className="min-w-10 tabular-nums"
+        style={{ lineHeight: "24px" }}
+      >
+        {value}
+        {unit}
       </Text>
     </Flex>
   );

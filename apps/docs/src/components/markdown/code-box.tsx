@@ -41,7 +41,7 @@ export const CodeBox = ({
   className,
   embedded = false,
 }: CodeBoxProps) => {
-  const { appearance } = useTheme();
+  const { resolvedAppearance } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const codeId = useId();
 
@@ -62,7 +62,7 @@ export const CodeBox = ({
 
   return (
     <div
-      data-code-theme={appearance === "dark" ? "dark" : "light"}
+      data-code-theme={resolvedAppearance}
       className={`code-panel ${embedded ? "code-panel-embedded" : ""} ${className ?? ""}`}
     >
       {title && !embedded && <div className="code-panel-title">{title}</div>}
