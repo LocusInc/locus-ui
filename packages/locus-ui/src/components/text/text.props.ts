@@ -20,6 +20,13 @@ const TextAs = [
   "mark",
   "sub",
   "sup",
+  "abbr",
+  "code",
+  "kbd",
+  "time",
+  "cite",
+  "del",
+  "ins",
 ] as const;
 
 const TextWeights = [
@@ -44,6 +51,7 @@ const TextWeights = [
 ] as const;
 
 const TextPropsDefs = {
+  /** Applies a muted color without changing native semantics or interaction. */
   disabled: {
     type: "boolean",
     dataAttr: "disabled",

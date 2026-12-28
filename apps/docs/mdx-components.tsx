@@ -41,19 +41,34 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     },
     h1: (props) => <DocsPageTitle id={slugify(props.children)} {...props} />,
     h2: (props) => (
-      <h2 id={slugify(props.children)}>
-        <Text mt="8" mb="4" className="text-3xl font-semibold" {...props} />
-      </h2>
+      <Text
+        as="h2"
+        id={slugify(props.children)}
+        mt="8"
+        mb="4"
+        className="text-3xl font-semibold"
+        {...props}
+      />
     ),
     h3: (props) => (
-      <h3 id={slugify(props.children)}>
-        <Text mt="8" mb="4" className="text-xl font-semibold" {...props} />
-      </h3>
+      <Text
+        as="h3"
+        id={slugify(props.children)}
+        mt="8"
+        mb="4"
+        className="text-xl font-semibold"
+        {...props}
+      />
     ),
     h4: (props) => (
-      <h4 id={slugify(props.children)}>
-        <Text mt="6" mb="3" className="text-lg font-semibold" {...props} />
-      </h4>
+      <Text
+        as="h4"
+        id={slugify(props.children)}
+        mt="6"
+        mb="3"
+        className="text-lg font-semibold"
+        {...props}
+      />
     ),
     p: (props) => <Text as="p" className="my-4 leading-7" {...props} />,
     code: (props) => (

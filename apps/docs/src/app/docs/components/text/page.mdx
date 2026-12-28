@@ -17,11 +17,11 @@ Display text with semantic elements, font sizes, colors, and font weights.
   color: var(--text-color);
 
   &[data-color] {
-    --text-color: var(--color-11, var(--gray-12));
+    --text-color: color-mix(in srgb, var(--color-11) 75%, var(--gray-12));
   }
 
   &[data-size="xl"] {
-    font-size: 24px;
+    font-size: 1.25rem;
   }
 
   &[data-weight="bold"] {
@@ -38,32 +38,43 @@ Display text with semantic elements, font sizes, colors, and font weights.
 <Text />
 ```
 
+## Accessibility
+
+**Headings** — Choose `as="h1"` through `as="h6"` to reflect the page hierarchy. Use `size` and `weight` to change how a heading looks without changing its level.
+
+**Emphasis** — Use `as="strong"` for importance and `as="em"` for stress. Use `weight` for visual styling alone.
+
+**Readability** — The built-in sizes scale with the root font size. Use `md` or larger for body copy and check that text wraps when readers enlarge it. Omit `size` to keep the existing font size.
+
+**Contrast** — Aim for at least 4.5:1 contrast for normal text against its actual background. Check custom colors in both themes. Include words or symbols alongside color to convey meaning.
+
+**Language and direction** — Pass `lang` and `dir` when a passage uses a different language or reading direction from the surrounding page.
+
 ## Examples
 
 ### Semantic elements
 
-`as` defaults to `p`. It accepts `p`, `span`, `div`, `h1` through `h6`, `strong`, `em`, `small`, `s`, `b`, `i`, `u`, `mark`, `sub`, and `sup`. Native attributes, events, and refs follow the selected element.
+`as` defaults to `p`. Native attributes, events, and refs follow the selected element.
 
-Choose the element for its meaning. Use `size` and `weight` to control its appearance; when omitted, font size and weight follow your existing styles and browser defaults.
+- Use `p`, `span`, `div`, or `h1` through `h6` for structure.
+- Use `strong`, `em`, `small`, `s`, `b`, `i`, `u`, `mark`, `sub`, or `sup` for inline text.
+- Use `abbr`, `code`, `kbd`, `time`, `cite`, `del`, or `ins` for abbreviations, code, keyboard input, dates and times, work titles, and edits.
 
 ```jsx
 <Flex direction="column" gap="3">
-  <Text as="h2" size="xl" weight="bold">
-    Section heading
+  <Text as="h4" size="xl" weight="bold">
+    Registration
   </Text>
   <Text>
-    A paragraph with{" "}
-    <Text as="strong" weight="semibold">
-      important text
-    </Text>
-    .
+    Register by <Text as="time" dateTime="2027-03-12">March 12, 2027</Text>.
+    {" "}<Text as="strong" weight="semibold">Places are limited.</Text>
   </Text>
 </Flex>
 ```
 
 ### Sizes
 
-`size` accepts `xs` (12px), `sm` (14px), `md` (16px), `lg` (18px), and `xl` (20px), or a custom CSS font size such as `2rem` or `clamp(1rem, 3vw, 2rem)`.
+The built-in sizes are `xs` (0.75rem), `sm` (0.875rem), `md` (1rem), `lg` (1.125rem), and `xl` (1.25rem). With a 16px root font, these resolve to 12, 14, 16, 18, and 20px. You can also supply a custom size such as `2rem` or `clamp(1rem, 3vw, 2rem)`.
 
 ```jsx
 <Flex direction="column" gap="2">
@@ -106,7 +117,7 @@ Use the existing `color` prop with a theme color, hex value, RGB function, or ra
 
 ### Spacing and disabled appearance
 
-`Text` also supports the shared margin and padding props. `disabled` applies a muted text color; it is a visual treatment and does not disable interaction.
+`Text` supports the shared margin and padding props. `disabled` applies a muted text color and leaves interaction and accessibility semantics unchanged.
 
 ```jsx
 <Text size="sm" mt="2" disabled>
