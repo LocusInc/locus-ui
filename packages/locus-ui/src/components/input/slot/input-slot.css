@@ -41,11 +41,11 @@
 
   &[data-variant="muted"] {
     --slot-fill: var(--input-slot-muted, var(--primary-5));
-    --slot-text: var(--input-slot-text, var(--primary-11));
+    --slot-text: var(--input-slot-text, var(--primary-12));
 
     &[data-color] {
       --slot-fill: var(--color-5, var(--input-slot-muted, var(--primary-5)));
-      --slot-text: var(--color-11, var(--input-slot-text, var(--primary-11)));
+      --slot-text: var(--color-12, var(--input-slot-text, var(--primary-12)));
     }
 
     background-color: rgb(
@@ -53,6 +53,15 @@
         var(--opacity, calc(0.65 * (100% - var(--transparency, 0%))))
     );
     color: var(--slot-text);
+
+    /* The translucent slot fill can sit on top of a tinted field. */
+    @supports (color: light-dark(oklch(from red min(l, 0.33) c h), white)) {
+      --slot-base: var(--color-value, var(--input-slot-base, rgb(var(--primary))));
+      color: light-dark(
+        oklch(from var(--slot-base) min(l, 0.33) c h),
+        oklch(from var(--slot-base) max(l, 0.92) c h)
+      );
+    }
   }
 }
 

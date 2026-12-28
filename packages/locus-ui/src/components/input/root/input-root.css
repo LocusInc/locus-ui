@@ -37,7 +37,8 @@
   --input-hover: var(--primary-5);
   --input-placeholder: var(--gray-11);
   --input-slot-muted: var(--primary-5);
-  --input-slot-text: var(--primary-11);
+  --input-slot-base: var(--color-value, rgb(var(--primary)));
+  --input-slot-text: var(--primary-12);
   --input-fill: transparent;
   --input-alpha: 0.85;
   --input-opacity: var(
@@ -74,7 +75,7 @@
     --input-focus: var(--color-9, var(--primary-9));
     --input-hover: var(--color-5, var(--primary-5));
     --input-slot-muted: var(--color-5, var(--primary-5));
-    --input-slot-text: var(--color-11, var(--primary-11));
+    --input-slot-text: var(--color-12, var(--primary-12));
   }
 
   /* Sizes */
