@@ -18,6 +18,12 @@
   --gray: 128, 128, 128;
 }
 
+@layer base {
+  :where([data-appearance]) {
+    color: var(--gray-12);
+  }
+}
+
 [data-appearance="light"],
 [data-appearance="inherit"] {
   color-scheme: light;

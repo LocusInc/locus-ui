@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import {
   forwardRef,
   HTMLAttributes,
@@ -357,7 +358,7 @@ const ThemeSub = forwardRef<HTMLDivElement, ThemeProps>((props, ref) => {
         data-theme-spacing={spacing}
         style={{ colorScheme: currentAppearance, ...colorStyle, ...style }}
         {...rest}
-        className="flex"
+        className={clsx("flex", rest.className)}
       >
         {children}
       </div>
