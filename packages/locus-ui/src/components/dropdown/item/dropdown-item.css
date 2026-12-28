@@ -34,10 +34,17 @@
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item[data-destructive] {
-  --dropdown-hover: var(--danger-5);
+  --dropdown-hover: var(--danger-3);
   --dropdown-focus: var(--danger-9);
 
-  color: var(--danger-11);
+  color: var(--danger-12);
+
+  @supports (color: light-dark(oklch(from red min(l, 0.35) c h), white)) {
+    color: light-dark(
+      oklch(from rgb(var(--danger)) min(l, 0.35) c h),
+      oklch(from rgb(var(--danger)) max(l, 0.84) c h)
+    );
+  }
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item-icon {
