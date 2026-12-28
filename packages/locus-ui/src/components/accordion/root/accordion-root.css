@@ -6,7 +6,6 @@
   --accordion-open: var(--gray-6);
   --accordion-divider: var(--gray-7);
   --accordion-outline: var(--gray-8);
-  --accordion-focus: var(--primary-9);
 
   display: flex;
   flex-direction: column;
@@ -25,7 +24,6 @@
     --accordion-open: var(--color-6, var(--gray-6));
     --accordion-divider: var(--color-7, var(--gray-7));
     --accordion-outline: var(--color-8, var(--gray-8));
-    --accordion-focus: var(--color-9, var(--primary-9));
   }
 
   &[data-variant="solid"] {

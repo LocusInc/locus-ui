@@ -29,7 +29,7 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--accordion-focus, currentColor);
+    outline: 2px solid var(--focus-ring, currentColor);
     outline-offset: -2px;
   }
 
