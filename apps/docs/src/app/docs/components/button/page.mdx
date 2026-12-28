@@ -70,14 +70,11 @@ Trigger an action with a native button. Omit `variant` to keep the browser’s a
 ## Accessibility
 
 Use text that describes the action. Give an icon-only button an `aria-label`
-or use `aria-labelledby` to reference visible text. Hide decorative icons
-from assistive technology so the action is announced once.
+or use `aria-labelledby` to reference visible text. Locus UI [icons](/docs/components/icons) are decorative by default, so the action is announced once.
 
 ```jsx code no-header
 <Button variant="outlined" aria-label="Next page">
-  <span aria-hidden="true">
-    <ChevronRight />
-  </span>
+  <ChevronRight />
 </Button>
 ```
 
