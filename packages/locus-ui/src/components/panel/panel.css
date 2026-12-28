@@ -8,6 +8,7 @@
     calc(var(--panel-alpha) * (100% - var(--transparency, 0%)))
   );
 
+  color: var(--gray-12);
   border: 1px solid transparent;
   border-radius: min(32px, var(--lcs-radius, 0px));
   backdrop-filter: var(--surface-blur);
@@ -18,11 +19,11 @@
   }
 
   &[data-color] {
-    --panel-fill: var(--color-3, var(--gray-3));
+    --panel-fill: var(--color-2, var(--gray-3));
     --panel-outline: var(--color-8, var(--gray-8));
   }
 
-  &[data-variant="outlined"] {
+  &:where([data-variant="outlined"]) {
     --panel-alpha: 0.8;
 
     border-color: var(--panel-outline);
@@ -30,5 +31,11 @@
 
   &[data-variant="muted"] {
     --panel-alpha: 0.6;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel[data-variant] {
+    border-color: CanvasText;
   }
 }

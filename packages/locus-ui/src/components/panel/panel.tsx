@@ -21,7 +21,7 @@ import {
   SpacingPropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
-import { PanelInternalProps, PanelPropsDefs } from "./panel.props";
+import { PanelElement, PanelInternalProps, PanelPropsDefs } from "./panel.props";
 
 interface PanelExternalProps
   extends
@@ -36,39 +36,42 @@ interface PanelExternalProps
   blur?: number | string;
 }
 
-type PanelProps = PanelInternalProps &
-  PanelExternalProps &
-  React.HTMLAttributes<HTMLDivElement>;
+type PanelProps<T extends PanelElement = "div"> = Omit<PanelInternalProps, "as"> &
+  PanelExternalProps & { as?: T } & Omit<
+    React.ComponentPropsWithoutRef<T>,
+    keyof PanelInternalProps | keyof PanelExternalProps
+  >;
 
-/**
- * A versatile container used to provide layout and styling capabilities.
- */
-const Panel = React.forwardRef<HTMLDivElement, PanelProps>((props, ref) => {
-  const { className, dataAttrs, children, color, blur, shadow, opacity, ...rest } = getComponentProps(
-    withBlurLength(props),
-    BlurPropDefs,
-    ShadowPropDefs,
-    PanelPropsDefs,
-    MarginPropDefs,
-    OpacityPropDefs,
-    PaddingPropDefs,
-    SpacingPropDef,
-    RadiusPropDefs,
-    RoundnessPropDef,
-    ColorPropDef,
-  );
+type PanelComponent = <T extends PanelElement = "div">(
+  props: PanelProps<T> & { ref?: React.ComponentPropsWithRef<T>["ref"] },
+) => React.ReactElement | null;
 
-  return (
-    <div
-      ref={ref}
-      className={clsx("panel", className)}
-      {...dataAttrs}
-      {...rest}
-    >
-      {children}
-    </div>
-  );
-});
-Panel.displayName = "Panel";
+/** A container with optional styling and native HTML semantics. */
+const PanelComponent = React.forwardRef<HTMLElement, PanelProps<PanelElement>>(
+  (props, ref) => {
+    const { as, className, dataAttrs, nativeProps, style } = getComponentProps(
+      withBlurLength(props),
+      BlurPropDefs,
+      ShadowPropDefs,
+      PanelPropsDefs,
+      MarginPropDefs,
+      OpacityPropDefs,
+      PaddingPropDefs,
+      SpacingPropDef,
+      RadiusPropDefs,
+      RoundnessPropDef,
+      ColorPropDef,
+    );
 
-export { Panel };
+    return React.createElement(as ?? "div", {
+      ...nativeProps,
+      ...dataAttrs,
+      ref,
+      className: clsx("panel", className),
+      style,
+    });
+  },
+);
+PanelComponent.displayName = "Panel";
+
+export const Panel = PanelComponent as PanelComponent;

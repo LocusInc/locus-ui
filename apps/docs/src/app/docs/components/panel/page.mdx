@@ -3,7 +3,7 @@ import { Flex, Panel, Text } from "@locus-ui/components";
 
 # Panel
 
-A versatile container used to provide layout and styling capabilities.
+Group related content with an optional background, border, and shadow.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -23,13 +23,14 @@ A versatile container used to provide layout and styling capabilities.
     calc(var(--panel-alpha) * (100% - var(--transparency, 0%)))
   );
 
+  color: var(--gray-12);
   border: 1px solid var(--panel-outline);
   border-radius: min(32px, var(--lcs-radius, 0px));
   backdrop-filter: var(--surface-blur);
   background-color: rgb(from var(--panel-fill) r g b / var(--panel-opacity));
 
   &[data-color] {
-    --panel-fill: var(--color-3, var(--gray-3));
+    --panel-fill: var(--color-2, var(--gray-3));
     --panel-outline: var(--color-8, var(--gray-8));
   }
 }
@@ -42,6 +43,27 @@ A versatile container used to provide layout and styling capabilities.
 ```jsx code no-header
 <Panel />
 ```
+
+## Accessibility
+
+**Structure** — Panel renders a `div` by default. Keep it for visual grouping. Use `as="section"` for a distinct topic, `article` for self-contained content, or `aside` for related information. You can also use `header`, `footer`, `nav`, and `main` when the panel serves that purpose on the page.
+
+**Landmarks** — Give an important section a name with `aria-labelledby` pointing to its visible heading. A named section becomes a region that screen reader users can navigate to directly. Reserve landmarks for useful destinations and give multiple navigation areas distinct names.
+
+**Headings** — Choose a heading level that fits the surrounding page. In this example the panel sits under a level-two heading.
+
+```jsx code no-header
+<Panel as="section" variant="outlined" p="4" aria-labelledby="settings-title">
+  <Text as="h3" id="settings-title" weight="semibold">
+    Account settings
+  </Text>
+  <Text>Manage your account preferences.</Text>
+</Panel>
+```
+
+**Interaction** — Panel adds no keyboard behavior or tab stop. Use a `Button` inside the panel for an action or a link for navigation.
+
+**Contrast** — Check normal text for at least 4.5:1 contrast against the final background. The surface behind a translucent panel affects readability. Styled panels keep a visible border in forced-colors mode.
 
 ## Examples
 
