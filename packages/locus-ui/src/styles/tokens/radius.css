@@ -13,7 +13,8 @@
   border-radius: var(--lcs-radius);
 }
 
-[data-theme-radius] {
+[data-theme-radius],
+[data-theme-roundness] {
   --lcs-radius: calc(var(--theme-roundness, 0px) * var(--theme-radius, 0));
 }
 

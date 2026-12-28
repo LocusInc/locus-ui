@@ -48,7 +48,7 @@
   width: calc(20px * var(--lcs-spacing, 1));
   height: calc(20px * var(--lcs-spacing, 1));
   border: 1px solid transparent;
-  border-radius: max(5px, var(--lcs-radius, 0px));
+  border-radius: var(--lcs-radius, 5px);
   overflow: hidden;
   background-color: rgb(from var(--checkbox-fill) r g b / var(--checkbox-opacity));
   transition:
@@ -81,30 +81,29 @@
     min-width: calc(12px * var(--lcs-spacing, 1));
     width: calc(12px * var(--lcs-spacing, 1));
     height: calc(12px * var(--lcs-spacing, 1));
-    border-radius: max(4px, var(--lcs-radius, 0px));
+    border-radius: var(--lcs-radius, 4px);
   }
   &[data-size="sm"] {
     min-width: calc(16px * var(--lcs-spacing, 1));
     width: calc(16px * var(--lcs-spacing, 1));
     height: calc(16px * var(--lcs-spacing, 1));
-    border-radius: max(5px, var(--lcs-radius, 0px));
   }
   &[data-size="lg"] {
     min-width: calc(24px * var(--lcs-spacing, 1));
     width: calc(24px * var(--lcs-spacing, 1));
     height: calc(24px * var(--lcs-spacing, 1));
-    border-radius: max(6px, var(--lcs-radius, 0px));
+    border-radius: var(--lcs-radius, 6px);
   }
   &[data-size="xl"] {
     min-width: calc(32px * var(--lcs-spacing, 1));
     width: calc(32px * var(--lcs-spacing, 1));
     height: calc(32px * var(--lcs-spacing, 1));
-    border-radius: max(8px, var(--lcs-radius, 0px));
+    border-radius: var(--lcs-radius, 8px);
   }
   &.size {
     width: var(--custom-size);
     height: var(--custom-size);
-    border-radius: calc(var(--custom-size) / 4);
+    border-radius: var(--lcs-radius, calc(var(--custom-size) / 4));
   }
 
   /* Disabled and Readonly */
