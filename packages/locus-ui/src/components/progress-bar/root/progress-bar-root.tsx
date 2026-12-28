@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import React, { FC, HTMLAttributes, isValidElement, useMemo } from "react";
+import { FC, HTMLAttributes, isValidElement } from "react";
 import {
   BlurPropDefs,
   ShadowPropDefs,
@@ -18,7 +18,6 @@ import {
 } from "../../../props";
 import {
   filterChildren,
-  matchesComponent,
   WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
@@ -26,6 +25,7 @@ import {
   ProgressBarFill,
   ProgressBarFillProps,
 } from "../fill/progress-bar-fill";
+import { getFillValue, toPercentage } from "../progress-bar-value";
 import { ProgressBarContext } from "../progress-bar-context";
 import {
   ProgressBarRootInternalProps,
@@ -51,64 +51,63 @@ type ProgressBarRootProps = AllProgressBarRootProps &
   >;
 
 const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
-  const { value, size, color, variant, className, dataAttrs, style, nativeProps } =
-    getComponentProps(
-      props,
-      ProgressBarRootPropsDefs,
-      BlurPropDefs,
-      ShadowPropDefs,
-      ColorPropDef,
-      MarginPropDefs,
-      RadiusPropDefs,
-      SizePropDef,
-    );
+  const {
+    value,
+    getValueText,
+    size,
+    color,
+    variant,
+    className,
+    dataAttrs,
+    style,
+    nativeProps,
+  } = getComponentProps(
+    props,
+    ProgressBarRootPropsDefs,
+    BlurPropDefs,
+    ShadowPropDefs,
+    ColorPropDef,
+    MarginPropDefs,
+    RadiusPropDefs,
+    SizePropDef,
+  );
 
   const validChildren = filterChildren(props.children, ALLOWED_CHILDREN, {
     parentDisplayName: ProgressBarRoot.displayName,
     allowedTypes: [ProgressBarFill],
   });
 
-  const { fills, totalValue } = useMemo(() => {
-    const fills = validChildren.filter(
-      (child) =>
-        isValidElement(child) && matchesComponent(child.type, ProgressBarFill),
-    );
-
-    if (fills.length > 0) {
-      const totalValue = fills.reduce<number>(
-        (sum, child) =>
-          sum +
-          (isValidElement(child)
-            ? ((child.props as ProgressBarFillProps).value ?? 0)
-            : 0),
-        0,
-      );
-
-      return {
-        fills,
-        totalValue,
-      };
-    }
-
-    return {
-      fills: [<ProgressBarFill value={value} />],
-      totalValue: value ?? 0,
-    };
-  }, [validChildren, value]);
+  const indeterminate = value === null;
+  const fills = indeterminate
+    ? []
+    : validChildren.filter(isValidElement<ProgressBarFillProps>);
+  const totalValue = fills.length
+    ? fills.reduce((sum, fill) => sum + getFillValue(fill.props.value), 0)
+    : Math.min(1, getFillValue(value));
+  const progress = Number(Math.min(1, totalValue).toPrecision(15));
+  const valueText =
+    nativeProps["aria-valuetext"] ??
+    (indeterminate ? undefined : getValueText?.(progress));
 
   return (
-    <ProgressBarContext.Provider value={{ color, variant, totalValue }}>
+    <ProgressBarContext.Provider
+      value={{ color, variant, totalValue, indeterminate }}
+    >
       <div
+        {...nativeProps}
+        {...dataAttrs}
         data-size={size}
         data-variant={variant}
+        data-indeterminate={indeterminate || undefined}
         className={clsx("progress-bar-root", className)}
-        {...dataAttrs}
         style={style}
-        {...nativeProps}
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={indeterminate ? undefined : toPercentage(progress)}
+        aria-valuetext={valueText}
       >
-        {fills.map((fill, index) => (
-          <React.Fragment key={index}>{fill}</React.Fragment>
-        ))}
+        {fills.length ? fills : <ProgressBarFill value={progress} />}
       </div>
     </ProgressBarContext.Provider>
   );

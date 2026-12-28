@@ -30,3 +30,37 @@
     --progress-alpha: 0.6;
   }
 }
+
+.progress-bar-root[data-variant][data-indeterminate] > .progress-bar-fill {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--progress-fill) 50%,
+    transparent 50%
+  ) 0 0 / 24px 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress-bar-root[data-variant][data-indeterminate] > .progress-bar-fill {
+    animation: progress-bar-indeterminate 1s linear infinite;
+
+    &:dir(rtl) {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes progress-bar-indeterminate {
+  to {
+    background-position-x: 24px;
+  }
+}
+
+@media (forced-colors: active) {
+  .progress-bar-root[data-variant] > .progress-bar-fill[data-variant] {
+    forced-color-adjust: none;
+    --progress-fill: Highlight;
+    --progress-alpha: 1;
+    --progress-opacity: 100%;
+  }
+}

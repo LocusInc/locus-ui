@@ -1,4 +1,8 @@
-import { GetPropDefTypes, PropDef } from "../../../props/prop-def";
+import {
+  FunctionPropDef,
+  GetPropDefTypes,
+  PropDef,
+} from "../../../props/prop-def";
 
 const ProgressBarVariants = ["solid", "outlined", "muted"] as const;
 
@@ -13,12 +17,19 @@ const ProgressBarRootPropsDefs = {
   } satisfies PropDef<(typeof ProgressBarVariants)[number]>,
 
   /**
-   * The value of the progress bar (filled state).
-   * Should be a number between 0 and 1 representing the percentage of completion.
+   * Completion from 0 to 1. Use null when the amount of work is unknown.
    */
   value: {
     type: "number",
+    nullable: true,
   } satisfies PropDef<number>,
+
+  /** Describe the normalized fraction for assistive technology. */
+  getValueText: {
+    type: "function",
+  } satisfies FunctionPropDef<(value: number) => string> as FunctionPropDef<
+    (value: number) => string
+  >,
 } as const;
 
 type ProgressBarRootInternalProps = GetPropDefTypes<

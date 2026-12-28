@@ -24,6 +24,7 @@
   }
 
   &[data-variant="outlined"] {
+    min-height: 3px;
     background-color: transparent;
     border: 1px solid var(--progress-outline);
   }
@@ -48,5 +49,12 @@
 
   &[data-size="xl"] {
     height: calc(8px * var(--lcs-spacing, 1));
+  }
+}
+
+@media (forced-colors: active) {
+  .progress-bar-root[data-variant] {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
   }
 }

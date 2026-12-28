@@ -539,9 +539,7 @@ export function Sandbox() {
               color={color}
               size="xl"
               value={0.6}
-              role="progressbar"
               aria-label={`${variant} ${color ?? "default"} upload progress`}
-              aria-valuenow={60}
               className="w-48"
             />
           )}
@@ -551,9 +549,7 @@ export function Sandbox() {
               <ProgressBar.Root
                 variant="solid"
                 size="xl"
-                role="progressbar"
                 aria-label="Project completion"
-                aria-valuenow={75}
                 className="w-full"
               >
                 <ProgressBar.Fill value={0.5} />

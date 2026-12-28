@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { FC, HTMLAttributes, useContext } from "react";
 import { ColorProp, ColorPropDef, MarginProps, SizeProp } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
+import { getFillValue, toPercentage } from "../progress-bar-value";
 import { ProgressBarContext } from "../progress-bar-context";
 import {
   ProgressBarFillInternalProps,
@@ -14,7 +15,7 @@ interface AllProgressBarFillProps
   extends ProgressBarFillInternalProps, ColorProp, MarginProps, SizeProp {}
 
 /**
- * A ProgressBarFill.
+ * A visual segment of the progress reported by ProgressBar.Root.
  */
 type ProgressBarFillProps = AllProgressBarFillProps &
   HTMLAttributes<HTMLDivElement>;
@@ -28,13 +29,19 @@ const ProgressBarFill: FC<ProgressBarFillProps> = (props) => {
       ColorPropDef,
     );
 
+  const fraction = getFillValue(value) / Math.max(1, context?.totalValue ?? 1);
+  const width = context?.indeterminate
+    ? undefined
+    : `${toPercentage(fraction)}%`;
+
   return (
     <div
       data-variant={context?.variant}
-      style={{ ...style, width: `${((value ?? 0) / ((context?.totalValue ?? 0) > 1 ? context!.totalValue! : 1)) * 100}%` }}
+      style={{ ...style, width }}
       className={clsx("progress-bar-fill", className)}
       {...dataAttrs}
       {...rest}
+      aria-hidden="true"
     />
   );
 };
