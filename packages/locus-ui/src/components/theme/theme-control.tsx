@@ -158,7 +158,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                 </Button>
               </Flex>
 
-              <Separator />
+              <Separator variant="solid" />
 
               <Flex gap="4" wrap="wrap" align="start">
                 <ThemeSwatches
@@ -177,7 +177,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                 />
               </Flex>
 
-              <Separator />
+              <Separator variant="solid" />
 
               <Flex gap="4" wrap="wrap" role="group" aria-label="Theme adjustments">
                 <ThemeSlider
@@ -206,7 +206,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                 />
               </Flex>
 
-              <Separator />
+              <Separator variant="solid" />
 
               <Flex direction="column" gap="2" className="flex-1">
                 <Text>Radius</Text>
@@ -241,7 +241,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                 </Flex>
               </Flex>
 
-              <Separator />
+              <Separator variant="solid" />
 
               <Flex direction="column" gap="2">
                 <Text>Shadow</Text>
@@ -260,7 +260,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
                 </Flex>
               </Flex>
 
-              <Separator />
+              <Separator variant="solid" />
 
               <Flex direction="column" gap="2">
                 <Text>Spacing</Text>

@@ -3,14 +3,14 @@ import { Flex, Panel, Separator, Text } from "@locus-ui/components";
 
 # Separator
 
-A component for visually separating content with a line.
+Separate groups of content with a horizontal or vertical divider.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Panel px="4" py="2" variant="outlined">
     <Flex gap="2" direction="column">
       <Text>My Movie</Text>
-      <Separator />
+      <Separator variant="solid" decorative />
       <Text>A movie made by me</Text>
     </Flex>
   </Panel>
@@ -41,11 +41,35 @@ A component for visually separating content with a line.
 <Separator />
 ```
 
+## Accessibility
+
+Use a semantic separator to mark a meaningful break between groups of content.
+`Separator` sets `role="separator"` and derives `aria-orientation` from
+`direction`. The default orientation is horizontal.
+
+```jsx code no-header
+<Flex direction="column" gap="2">
+  <Text>Account settings</Text>
+  <Separator variant="solid" />
+  <Text>Notification preferences</Text>
+</Flex>
+```
+
+Use `decorative` for a line that only adds visual spacing or emphasis, such as
+the line between a title and its description. This hides the divider from
+assistive technology and omits its role and orientation.
+
+```jsx code no-header
+<Separator variant="dashed" decorative />
+```
+
+Both kinds of separator are static and stay out of the Tab order.
+
 ## Examples
 
 ### Variants
 
-The `variant` prop controls the line style: `solid` (default), `dashed`, or `dotted`.
+Choose `solid`, `dashed`, or `dotted` to draw a line. Omit `variant` to keep the semantics and supply your own styles.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -60,20 +84,20 @@ The `variant` prop controls the line style: `solid` (default), `dashed`, or `dot
 
 ### Directions
 
-The `direction` prop controls the orientation: `horizontal` (default) or `vertical`.
+Set `direction` to `horizontal` or `vertical`. A vertical separator uses the height of its container.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
   <Flex gap="4" wrap="wrap">
     <Flex direction="column" gap="2">
       <Text>Top Text</Text>
-      <Separator direction="horizontal" />
+      <Separator variant="solid" direction="horizontal" />
       <Text>Bottom Text</Text>
     </Flex>
 
-    <Flex gap="2">
+    <Flex gap="2" className="h-6">
       <Text>Left Text</Text>
-      <Separator direction="vertical" />
+      <Separator variant="solid" direction="vertical" />
       <Text>Right Text</Text>
     </Flex>
   </Flex>

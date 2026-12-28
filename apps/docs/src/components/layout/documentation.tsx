@@ -110,7 +110,12 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
           {sidebar}
         </Flex>
 
-        <Separator direction="vertical" className="sm:block hidden" />
+        <Separator
+          decorative
+          direction="vertical"
+          variant="solid"
+          className="sm:block hidden"
+        />
 
         <Flex
           data-docs-content
@@ -121,6 +126,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         </Flex>
 
         <Separator
+          decorative
           direction="vertical"
           variant="dashed"
           className="lg:flex hidden opacity-20"

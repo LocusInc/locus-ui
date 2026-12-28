@@ -588,7 +588,6 @@ export function Sandbox() {
                   variant={variant}
                   color={color}
                   direction="horizontal"
-                  role="separator"
                   aria-label={`Horizontal ${variant} ${color ?? "default"} separator`}
                 />
               </Box>
@@ -596,8 +595,6 @@ export function Sandbox() {
                 variant={variant}
                 color={color}
                 direction="vertical"
-                role="separator"
-                aria-orientation="vertical"
                 aria-label={`Vertical ${variant} ${color ?? "default"} separator`}
               />
             </Flex>

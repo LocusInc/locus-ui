@@ -1,4 +1,4 @@
-.separator[data-direction] {
+.separator[data-variant] {
   --separator-line: var(--gray-7);
   --separator-opacity: var(--opacity, calc(100% - var(--transparency, 0%)));
 
@@ -30,5 +30,11 @@
     width: 1px;
     border-right: 1px var(--separator-style)
       rgb(from var(--separator-line) r g b / var(--separator-opacity));
+  }
+}
+
+@media (forced-colors: active) {
+  .separator[data-variant][data-direction] {
+    border-color: CanvasText;
   }
 }

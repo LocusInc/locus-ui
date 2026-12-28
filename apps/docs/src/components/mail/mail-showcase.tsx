@@ -52,7 +52,7 @@ export function MailShowcase() {
           </svg>
         </Button>
       </Flex>
-      <Separator variant="solid" />
+      <Separator variant="solid" decorative />
       <Grid
         p="4"
         gap="4"

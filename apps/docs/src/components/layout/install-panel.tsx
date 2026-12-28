@@ -13,7 +13,7 @@ export function InstallPanel({
       <Text size="sm" weight="semibold" px="4" py="2">
         {title}
       </Text>
-      <Separator variant="solid" />
+      <Separator variant="solid" decorative />
       <CodeBox title={title} language="bash" embedded themedCopyButton>
         {command}
       </CodeBox>

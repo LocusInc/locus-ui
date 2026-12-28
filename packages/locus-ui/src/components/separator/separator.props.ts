@@ -4,6 +4,12 @@ const directions = ["horizontal", "vertical"] as const;
 const variants = ["solid", "dashed", "dotted"] as const;
 
 const SeparatorPropsDefs = {
+  /** Hide a purely visual divider from assistive technology. */
+  decorative: {
+    type: "boolean",
+    default: false,
+  } satisfies PropDef<boolean>,
+
   /**
    * The direction of the separator.
    *
@@ -24,7 +30,6 @@ const SeparatorPropsDefs = {
   variant: {
     type: "enum",
     values: variants,
-    default: "solid",
     dataAttr: "variant",
   } satisfies PropDef<(typeof variants)[number]>,
 };
