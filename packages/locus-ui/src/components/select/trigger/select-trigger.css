@@ -67,8 +67,12 @@
 
   &:focus-visible,
   &:has(> .select-trigger:focus-visible) {
-    outline: 2px solid var(--select-focus, currentColor);
-    outline-offset: 0;
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 1px;
+
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
   }
 }
 

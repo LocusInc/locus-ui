@@ -26,7 +26,6 @@ Choose one option from a list using the keyboard or pointer.
   --select-menu: var(--gray-3);
   --select-hover: var(--primary-5);
   --select-outline: var(--gray-8);
-  --select-focus: var(--primary-9);
   --select-theme-opacity: calc(100% - var(--transparency, 0%));
 
   &[data-color] {
@@ -34,7 +33,6 @@ Choose one option from a list using the keyboard or pointer.
     --select-menu: var(--color-3, var(--gray-3));
     --select-hover: var(--color-5, var(--primary-5));
     --select-outline: var(--color-8, var(--gray-8));
-    --select-focus: var(--color-9, var(--primary-9));
   }
 }
 
@@ -53,8 +51,12 @@ button.select-trigger[data-variant="outlined"] {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--select-focus);
-    outline-offset: 0;
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 1px;
+
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
   }
 }
 
@@ -69,7 +71,13 @@ button.select-trigger[data-variant="outlined"] {
 }
 
 .select-item[data-variant][data-highlighted]:not([data-disabled]) {
-  background-color: var(--select-hover);
+  background-color: color-mix(in srgb, var(--select-hover) 65%, var(--gray-1));
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: -2px;
+
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
 }
 ```
 

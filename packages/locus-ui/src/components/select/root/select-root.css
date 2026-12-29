@@ -5,7 +5,6 @@
   --select-hover: var(--primary-5);
   --select-outline: var(--gray-8);
   --select-divider: var(--gray-7);
-  --select-focus: var(--primary-9);
   --select-theme-opacity: calc(100% - var(--transparency, 0%));
 
   &[data-color] {
@@ -14,7 +13,6 @@
     --select-hover: var(--color-5, var(--primary-5));
     --select-outline: var(--color-8, var(--gray-8));
     --select-divider: var(--color-7, var(--gray-7));
-    --select-focus: var(--color-9, var(--primary-9));
   }
 }
 
