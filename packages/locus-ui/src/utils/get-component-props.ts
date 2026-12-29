@@ -54,6 +54,7 @@ export function getComponentProps<
       prop.type === "boolean" ||
       prop.type === "string" ||
       prop.type === "number" ||
+      prop.type === "array" ||
       prop.type === "value | array" ||
       prop.type === "reactNode" ||
       prop.type === "function"

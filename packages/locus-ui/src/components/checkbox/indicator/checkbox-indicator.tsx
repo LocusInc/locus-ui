@@ -7,6 +7,7 @@ import {
   ColorPropDef,
   BlurPropDefs,
   OpacityPropDefs,
+  RadiusPropDefs,
   SizeProp,
   SizePropDef,
 } from "../../../props";
@@ -54,6 +55,7 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
       ColorPropDef,
       BlurPropDefs,
       OpacityPropDefs,
+      RadiusPropDefs,
       SizePropDef,
     );
 

@@ -7,6 +7,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CheckBoxGroup,
   Dropdown,
   Flex,
   Grid,
@@ -421,6 +422,28 @@ export function Sandbox() {
               ),
             },
           ]}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Checkbox Group">
+        <VariantColorMatrix
+          caption="Checkbox groups by variant and theme color"
+          variants={surfaceVariants}
+          renderSample={(variant, color) => (
+            <CheckBoxGroup
+              variant={variant}
+              color={color}
+              defaultValue={["read"]}
+              aria-label={`${variant} ${color} permissions`}
+            >
+              <Checkbox value="read">
+                <Checkbox.Label>Read</Checkbox.Label>
+              </Checkbox>
+              <Checkbox value="edit">
+                <Checkbox.Label>Edit</Checkbox.Label>
+              </Checkbox>
+            </CheckBoxGroup>
+          )}
         />
       </PreviewSection>
 

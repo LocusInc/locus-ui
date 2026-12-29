@@ -53,6 +53,12 @@ type EnumOrStringPropDef<T extends string> = {
   transform?: (value: string) => string;
 };
 
+type ArrayPropDef<T> = {
+  type: "array";
+  default?: readonly T[];
+  required?: boolean;
+};
+
 type ValueOrArrayPropDef<T> = {
   type: "value | array";
   default?: T | T[];
@@ -74,6 +80,7 @@ type BasePropDef<T = any> =
   | ReactNodePropDef<T>
   | EnumPropDef<T>
   | EnumOrStringPropDef<T & string>
+  | ArrayPropDef<T>
   | ValueOrArrayPropDef<T>
   | FunctionPropDef<T & ((...args: any[]) => any)>;
 
@@ -111,7 +118,9 @@ type GetPropDefType<Def> = Def extends BooleanPropDef
                 ? Def extends ResponsivePropDef<infer Type>
                   ? Responsive<Type>
                   : Type
-                : never;
+                : Def extends ArrayPropDef<infer Item>
+                  ? readonly Item[]
+                  : never;
 
 type GetPropDefTypes<P> = {
   [K in keyof P]?: P[K] extends { nullable: true }
@@ -120,4 +129,4 @@ type GetPropDefTypes<P> = {
 };
 
 export { Breakpoint, GetPropDefTypes, PropDef, Responsive };
-export type { FunctionPropDef, ReactNodePropDef, ValueOrArrayPropDef };
+export type { ArrayPropDef, FunctionPropDef, ReactNodePropDef, ValueOrArrayPropDef };

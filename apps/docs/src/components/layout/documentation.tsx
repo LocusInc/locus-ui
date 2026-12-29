@@ -285,6 +285,7 @@ const components = [
   { name: "Badge", path: "/docs/components/badge" },
   { name: "Button", path: "/docs/components/button" },
   { name: "Checkbox", path: "/docs/components/checkbox" },
+  { name: "Checkbox Group", path: "/docs/components/checkbox-group" },
   { name: "Dropdown", path: "/docs/components/dropdown" },
   { name: "Input", path: "/docs/components/input" },
   { name: "Panel", path: "/docs/components/panel" },

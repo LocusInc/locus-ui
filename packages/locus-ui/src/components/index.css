@@ -3,6 +3,7 @@
 @import "./box/box.css";
 @import "./button/button.css";
 @import "./checkbox/checkbox.css";
+@import "./checkbox-group/checkbox-group.css";
 @import "./container/container.css";
 @import "./dropdown/dropdown.css";
 @import "./flex/flex.css";

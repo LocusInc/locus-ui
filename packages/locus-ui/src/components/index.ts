@@ -3,6 +3,7 @@ export { Badge } from "./badge";
 export { Box } from "./box";
 export { Button } from "./button";
 export { Checkbox } from "./checkbox";
+export { CheckBoxGroup } from "./checkbox-group";
 export { Container } from "./container";
 export { Dropdown } from "./dropdown";
 export { Flex } from "./flex";

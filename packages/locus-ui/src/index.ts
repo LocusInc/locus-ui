@@ -4,6 +4,7 @@ export {
   Box,
   Button,
   Checkbox,
+  CheckBoxGroup,
   Container,
   Dropdown,
   Flex,

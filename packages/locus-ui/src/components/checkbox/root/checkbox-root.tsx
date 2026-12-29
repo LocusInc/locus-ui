@@ -32,6 +32,7 @@ import {
   WithOptionalStrictChildren,
 } from "../../../utils/filter-children";
 import { getComponentProps } from "../../../utils/get-component-props";
+import { useGroupedCheckbox } from "./use-grouped-checkbox";
 import { CheckboxContext } from "../checkbox-context";
 import {
   CheckboxIndicator,
@@ -70,7 +71,7 @@ type CheckboxRootProps = AllCheckboxRootProps &
 
 const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
   (props, ref) => {
-    const { children, color, ...rootProps } = props;
+    const { children, color, ...rootProps } = useGroupedCheckbox(props);
     const {
       name,
       size,

@@ -1,0 +1,127 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Checkbox, CheckBoxGroup } from "@locus-ui/components";
+
+# Checkbox Group
+
+Use a checkbox group to let people select any number of options. Give each
+[Checkbox](/docs/components/checkbox) a unique string `value` and set the
+shared form name on the group.
+
+```jsx featured
+<CheckBoxGroup name="updates" defaultValue={["replies", "mentions"]} variant="outlined">
+  <CheckBoxGroup.Label>Notify me about</CheckBoxGroup.Label>
+  <Checkbox value="replies">
+    <Checkbox.Label>Replies</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="mentions">
+    <Checkbox.Label>Mentions</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="reactions">
+    <Checkbox.Label>Reactions</Checkbox.Label>
+  </Checkbox>
+</CheckBoxGroup>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/checkbox-group" />
+
+## Anatomy
+
+```jsx code no-header
+<CheckBoxGroup.Root>
+  <CheckBoxGroup.Label />
+  <Checkbox.Root>
+    <Checkbox.Indicator />
+    <Checkbox.Label />
+  </Checkbox.Root>
+</CheckBoxGroup.Root>
+```
+
+`CheckBoxGroup` renders a fieldset. Place `CheckBoxGroup.Label` first to give it a
+visible legend. Both `Checkbox` and `Checkbox.Root` work inside the group.
+The group supplies the checked state, so set the selection on the group.
+
+## Forms
+
+Set `defaultValue` to the initial array of selected values. A form reset
+restores that selection. Each checked, enabled checkbox submits its own
+value. In the first example, `formData.getAll("updates")` initially returns
+`["replies", "mentions"]`.
+
+For a controlled group, pass `value` and `onValueChange`. The callback receives
+the full selection after each change. An empty array clears every checkbox.
+
+```jsx code
+import { useState } from "react";
+import { Checkbox, CheckBoxGroup } from "@locus-ui/components";
+
+function Channels() {
+  const [channels, setChannels] = useState(["email"]);
+
+  return (
+    <CheckBoxGroup
+      name="channels"
+      value={channels}
+      onValueChange={setChannels}
+      variant="solid"
+    >
+      <CheckBoxGroup.Label>Delivery channels</CheckBoxGroup.Label>
+      <Checkbox value="email">
+        <Checkbox.Label>Email</Checkbox.Label>
+      </Checkbox>
+      <Checkbox value="sms">
+        <Checkbox.Label>SMS</Checkbox.Label>
+      </Checkbox>
+    </CheckBoxGroup>
+  );
+}
+```
+
+## Accessibility
+
+Use `Checkbox.Label` to name each option. If the group has no visible
+legend, provide `aria-label` or `aria-labelledby`. Tab moves between enabled
+checkboxes. Space toggles the focused checkbox.
+
+## Examples
+
+### Horizontal layout
+
+Options stack vertically by default. Set `direction="row"` for a horizontal
+layout. Checkboxes inherit the group’s variant, color, and size. Override
+them on individual options as needed.
+
+```jsx
+<CheckBoxGroup direction="row" variant="solid" size="sm" defaultValue={["mon", "wed"]}>
+  <CheckBoxGroup.Label>Meeting days</CheckBoxGroup.Label>
+  <Checkbox value="mon">
+    <Checkbox.Label>Monday</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="wed">
+    <Checkbox.Label>Wednesday</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="fri">
+    <Checkbox.Label>Friday</Checkbox.Label>
+  </Checkbox>
+</CheckBoxGroup>
+```
+
+### Read-only and disabled options
+
+A `readonly` checkbox keeps its value and remains focusable. A `disabled`
+checkbox is excluded from form submission. Both props also work on the
+entire group.
+
+```jsx
+<CheckBoxGroup variant="muted" defaultValue={["read"]}>
+  <CheckBoxGroup.Label>Document permissions</CheckBoxGroup.Label>
+  <Checkbox value="read" readonly>
+    <Checkbox.Label>Read</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="edit">
+    <Checkbox.Label>Edit</Checkbox.Label>
+  </Checkbox>
+  <Checkbox value="delete" disabled>
+    <Checkbox.Label>Delete</Checkbox.Label>
+  </Checkbox>
+</CheckBoxGroup>
+```
