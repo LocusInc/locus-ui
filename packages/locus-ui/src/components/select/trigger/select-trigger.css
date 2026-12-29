@@ -1,5 +1,5 @@
 .select-trigger[data-variant] {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9,7 +9,9 @@
   cursor: pointer;
   min-height: 32px;
   max-height: fit-content;
-  min-width: 160px;
+  width: 160px;
+  min-width: 0;
+  max-width: 100%;
   gap: calc(8px * var(--lcs-spacing));
   padding: calc(4px * var(--lcs-spacing)) calc(8px * var(--lcs-spacing));
   outline: none;
@@ -19,11 +21,16 @@
     border-bottom-right-radius: 0 !important;
   }
 
+  .select-value {
+    overflow-wrap: anywhere;
+  }
+
   .select-value[data-placeholder] > .text {
     color: var(--gray-11);
   }
 
   .select-trigger-icon {
+    flex-shrink: 0;
     transition: transform 150ms ease-in-out;
   }
 
