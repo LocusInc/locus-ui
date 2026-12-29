@@ -1,7 +1,6 @@
 .dropdown-content[data-variant] {
   --dropdown-fill: var(--gray-3);
   --dropdown-hover: var(--primary-5);
-  --dropdown-focus: var(--primary-9);
   --dropdown-divider: var(--gray-7);
   --dropdown-outline: var(--gray-8);
   --dropdown-alpha: 1;
@@ -28,7 +27,6 @@
     --dropdown-hover: var(--color-5, var(--primary-5));
     --dropdown-divider: var(--color-7, var(--gray-7));
     --dropdown-outline: var(--color-8, var(--gray-8));
-    --dropdown-focus: var(--color-9, var(--primary-9));
   }
 }
 
@@ -47,7 +45,7 @@
 }
 
 .dropdown-content[data-variant]:focus-visible {
-  outline: 2px solid var(--dropdown-focus, currentColor);
+  outline: 2px solid var(--focus-ring, currentColor);
 }
 
 @media (forced-colors: active) {
@@ -55,8 +53,7 @@
     border-color: CanvasText;
   }
 
-  .dropdown-content[data-variant]:focus-visible,
-  .dropdown-content[data-variant][data-mode="menu"] .dropdown-item:focus-visible:not([data-disabled]) {
+  .dropdown-content[data-variant]:focus-visible {
     outline-color: Highlight;
   }
 

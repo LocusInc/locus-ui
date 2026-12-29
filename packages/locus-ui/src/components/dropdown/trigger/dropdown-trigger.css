@@ -1,6 +1,6 @@
 button[data-dropdown-trigger][data-dropdown-variant]:focus-visible {
-  outline: 2px solid var(--primary-9, currentColor);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 1px;
 }
 
 @media (forced-colors: active) {
