@@ -1,0 +1,38 @@
+.container:focus-visible {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+  .container:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.table {
+  --gap: calc(4px * var(--lcs-spacing, 1));
+}
+
+.table th {
+  text-align: start;
+}
+
+.table th > span {
+  display: block;
+}
+
+.table th[scope="col"] {
+  text-align: center;
+}
+
+.table :is(th[scope="col"], td) {
+  padding-inline-start: var(--gap);
+}
+
+.table :is(th[scope="colgroup"], [data-group-start]) {
+  padding-inline-start: calc(2 * var(--gap));
+}
+
+.table :is(thead tr + tr, tbody tr) > * {
+  padding-top: calc(2 * var(--gap));
+}
