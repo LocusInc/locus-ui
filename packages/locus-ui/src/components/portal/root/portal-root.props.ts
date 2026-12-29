@@ -11,10 +11,9 @@ const PortalRootPropsDefs = {
     default: false,
   } satisfies PropDef<boolean>,
 
-  /** Whether the portal is open. */
+  /** Controlled open state. Omit to let the portal manage its own state. */
   open: {
     type: "boolean",
-    default: false,
   } satisfies PropDef<boolean>,
 
   /** Callback fired when the open state changes. */

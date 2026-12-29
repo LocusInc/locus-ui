@@ -97,7 +97,7 @@ export function getComponentProps<
       }
 
       if (
-        prop.default &&
+        prop.default !== undefined &&
         !prop.cssProperty &&
         !prop.dataAttr &&
         !prop.className
@@ -143,7 +143,7 @@ export function getComponentProps<
 
             dataAttrs[`data-${prop.dataAttr}${usedBreakpoint}`] = propValue;
           }
-        } else if (prop.dataAttr && prop.default) {
+        } else if (prop.dataAttr && prop.default !== undefined) {
           if (!breakpoint) {
             extractedProps[key] = prop.default;
           }

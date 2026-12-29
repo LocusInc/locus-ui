@@ -1,0 +1,19 @@
+/* Only the list scrolls. The actions keep their own space in the same row. */
+.tabs-root:has(> .tabs-end-slot:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+
+  > :not(.tabs-list, .tabs-end-slot) {
+    grid-column: 1 / -1;
+  }
+}
+
+.tabs-end-slot:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: calc(8px * var(--lcs-spacing, 1));
+  padding-inline-start: calc(8px * var(--lcs-spacing, 1));
+}

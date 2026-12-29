@@ -29,7 +29,18 @@ export function focusContent(
   const targets = getFocusTargets(content, mode);
   const target = edge === "last" ? targets[targets.length - 1] : targets[0];
   (target ?? content).focus({ preventScroll: true });
-  target?.scrollIntoView({ block: "nearest" });
+
+  // The portal may still be unpositioned. Scroll only the menu, never the page.
+  if (target && content.scrollHeight > content.clientHeight) {
+    const top = content.getBoundingClientRect().top + content.clientTop;
+    const bottom = top + content.clientHeight;
+    const item = target.getBoundingClientRect();
+    if (item.top < top) {
+      content.scrollTop += item.top - top;
+    } else if (item.bottom > bottom) {
+      content.scrollTop += item.bottom - bottom;
+    }
+  }
 }
 
 export function submenuKey(trigger: HTMLElement | null) {

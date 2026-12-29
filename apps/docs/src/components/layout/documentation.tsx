@@ -302,6 +302,7 @@ const components = [
   { name: "Separator", path: "/docs/components/separator" },
   { name: "Slider", path: "/docs/components/slider" },
   { name: "Switch", path: "/docs/components/switch" },
+  { name: "Tabs", path: "/docs/components/tabs" },
   { name: "Text", path: "/docs/components/text" },
   { name: "TextArea", path: "/docs/components/textarea" },
   { name: "Theme", path: "/docs/components/theme" },

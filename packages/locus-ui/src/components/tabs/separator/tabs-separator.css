@@ -1,0 +1,14 @@
+.tabs-root > .tabs-separator {
+  --separator-line: var(--gray-6);
+}
+
+/* Share the selected tab's bottom border with the separator. */
+.tabs-root[data-variant="outlined"] > .tabs-separator {
+  --separator-line: var(--tabs-outline);
+  margin-block-start: -1px;
+}
+
+/* Clear lists already draw the line behind the active underline. */
+.tabs-root[data-variant="clear"] > .tabs-separator {
+  display: none;
+}

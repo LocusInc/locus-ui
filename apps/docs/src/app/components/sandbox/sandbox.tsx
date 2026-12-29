@@ -22,6 +22,7 @@ import {
   Skeleton,
   Slider,
   Switch,
+  Tabs,
   Text,
   TextArea,
   Tooltip,
@@ -209,6 +210,7 @@ function AccordionPreview({
 
 function VariantColorMatrix<Variant extends string>({
   caption,
+  alignTop = false,
   variants,
   colors = themeColorColumns,
   showDefault = false,
@@ -217,6 +219,7 @@ function VariantColorMatrix<Variant extends string>({
   extraRow,
 }: {
   caption: string;
+  alignTop?: boolean;
   variants: readonly Variant[];
   colors?: readonly ThemeColorColumn[];
   showDefault?: boolean;
@@ -259,7 +262,7 @@ function VariantColorMatrix<Variant extends string>({
           ))}
         </tr>
       </thead>
-      <tbody>
+      <tbody className={alignTop ? "[&>tr>*]:align-top" : undefined}>
         {variants.map((variant) => (
           <tr key={variant}>
             <th scope="row">
@@ -784,6 +787,38 @@ export function Sandbox() {
         />
       </PreviewSection>
 
+      <PreviewSection title="Tabs">
+        <VariantColorMatrix
+          caption="Tabs by variant and theme color"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Tabs.Root variant={variant} color={color} className="w-84">
+              <Tabs.List aria-label={`${variant} ${color ?? "default"} review`}>
+                <Tabs.Trigger value="model">Model</Tabs.Trigger>
+                <Tabs.Trigger value="notes" count={3}>Notes</Tabs.Trigger>
+                <Tabs.Trigger value="archive" disabled>Archive</Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.EndSlot>
+                <Dropdown.Root variant="outlined">
+                  <Dropdown.Trigger asChild>
+                    <Button variant="clear" size="sm" color={color}>More</Button>
+                  </Dropdown.Trigger>
+                  <Dropdown.Content>
+                    <Dropdown.Item>Share review</Dropdown.Item>
+                    <Dropdown.Item>Export notes</Dropdown.Item>
+                  </Dropdown.Content>
+                </Dropdown.Root>
+              </Tabs.EndSlot>
+              <Tabs.Separator />
+              <Tabs.Content value="model">Revision B</Tabs.Content>
+              <Tabs.Content value="notes">3 open notes</Tabs.Content>
+              <Tabs.Content value="archive">Earlier revisions</Tabs.Content>
+            </Tabs.Root>
+          )}
+        />
+      </PreviewSection>
+
       <PreviewSection title="Text">
         <Flex direction="column" gap="2">
           <Text size="xl" weight="bold">
@@ -810,6 +845,7 @@ export function Sandbox() {
       <PreviewSection title="TextArea">
         <VariantColorMatrix
           caption="TextArea variants by theme color and state"
+          alignTop
           variants={controlVariants}
           showDefault
           renderSample={(variant, color) => (

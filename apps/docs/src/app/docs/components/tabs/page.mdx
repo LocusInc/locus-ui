@@ -1,0 +1,204 @@
+import { Button, CheckMark, Dropdown, Flex, Input, Tabs, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import ControlledTabs from "@/components/documentation/tabs-controlled";
+
+# Tabs
+
+Switch between related panels while keeping your place in each one.
+
+```jsx featured
+<Tabs.Root variant="clear" defaultValue="model" className="w-full">
+  <Tabs.List aria-label="Project review">
+    <Tabs.Trigger value="model">Model</Tabs.Trigger>
+    <Tabs.Trigger value="drawings" count={12}>Drawings</Tabs.Trigger>
+    <Tabs.Trigger value="corrections" count={2}>Corrections</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="model">Building A · Revision B</Tabs.Content>
+  <Tabs.Content value="drawings">12 sheets submitted for review.</Tabs.Content>
+  <Tabs.Content value="corrections">Confirm the stair width and exit clearance.</Tabs.Content>
+</Tabs.Root>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/tabs" />
+
+## Anatomy
+
+```jsx code no-header
+<Tabs.Root>
+  <Tabs.List>
+    <Tabs.Trigger />
+  </Tabs.List>
+  <Tabs.EndSlot />
+  <Tabs.Separator />
+  <Tabs.Content />
+</Tabs.Root>
+```
+
+Place one `Tabs.List` directly inside the root. Give each trigger a unique
+string `value` and use the same value on its content panel. The first enabled
+trigger is selected unless you supply `defaultValue` or a controlled `value`.
+
+Add an optional `<Tabs.Separator />` after `Tabs.List` to divide the tabs from their panels.
+The `clear` variant already includes this line.
+
+## Accessibility
+
+Name the list with `aria-label` or `aria-labelledby`. Each trigger is a native
+button linked to its panel. Disabled tabs are skipped.
+
+- **Tab** and **Shift+Tab** move focus through enabled tabs without changing panels. Set `tabNavigation={false}` on `Tabs.List` for a single tab stop.
+- **Left and Right Arrow** move between enabled tabs and wrap at either end.
+- **Home and End** move to the first and last enabled tabs.
+- **Enter** opens the focused tab. To activate tabs immediately with arrow keys, Home, or End, set `activationMode="automatic"` on `Tabs.Root`.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, `muted`, or `clear`. Omit `variant` for native buttons.
+
+```jsx
+<Flex direction="column" gap="5" className="w-full">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Flex key={variant} align="start" wrap="wrap" gap="4">
+      <Text weight="semibold" className="w-20 text-left capitalize" mt="2">
+        {variant}
+      </Text>
+      <Tabs.Root variant={variant} className="grow basis-56">
+        <Tabs.List aria-label={variant + " view"}>
+          <Tabs.Trigger value="summary">Summary</Tabs.Trigger>
+          <Tabs.Trigger value="history">History</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Separator />
+        <Tabs.Content value="summary">Current revision</Tabs.Content>
+        <Tabs.Content value="history">Previous revisions</Tabs.Content>
+      </Tabs.Root>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Sticky end slot
+
+Place `Tabs.EndSlot` after `Tabs.List` and before any separator. The slot stays
+visible as the tabs scroll. Use it for buttons, menus, or status text.
+Press **Tab** to focus Reports, then **Enter** to open it. After the last tab, **Tab** moves to Actions.
+
+```jsx
+<Tabs.Root variant="clear" className="w-full">
+  <Tabs.List aria-label="Project files">
+    <Tabs.Trigger value="drawings">Drawings</Tabs.Trigger>
+    <Tabs.Trigger value="reports">Reports</Tabs.Trigger>
+    <Tabs.Trigger value="specs">Specifications</Tabs.Trigger>
+    <Tabs.Trigger value="permits">Permits</Tabs.Trigger>
+    <Tabs.Trigger value="attachments">Attachments</Tabs.Trigger>
+    <Tabs.Trigger value="archive">Archive</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.EndSlot>
+    <Dropdown.Root variant="outlined">
+      <Dropdown.Trigger asChild>
+        <Button variant="muted" size="sm">Actions</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item>Upload files</Dropdown.Item>
+        <Dropdown.Item>New folder</Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  </Tabs.EndSlot>
+  <Tabs.Content value="drawings">12 sheets submitted for review.</Tabs.Content>
+  <Tabs.Content value="reports">Two inspection reports.</Tabs.Content>
+  <Tabs.Content value="specs">Electrical specifications updated yesterday.</Tabs.Content>
+  <Tabs.Content value="permits">One permit awaiting approval.</Tabs.Content>
+  <Tabs.Content value="attachments">Three site photos.</Tabs.Content>
+  <Tabs.Content value="archive">No archived files.</Tabs.Content>
+</Tabs.Root>
+```
+
+### Preserving panel state
+
+Enter a drawing number, switch to Notes, then return to Drawings. Inactive
+panels stay mounted and hidden by default, so their inputs and scroll
+positions survive the switch. Use `keepMounted={false}` to unmount inactive
+children and reset their local state.
+
+```jsx
+<Tabs.Root variant="outlined" className="w-full">
+  <Tabs.List aria-label="Review workspace">
+    <Tabs.Trigger value="drawings">Drawings</Tabs.Trigger>
+    <Tabs.Trigger value="notes">Notes</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="drawings">
+    <Input.Root variant="outlined" placeholder="A-12">
+      <Input.Label>Drawing number</Input.Label>
+    </Input.Root>
+  </Tabs.Content>
+  <Tabs.Content value="notes">Include the revision number on each sheet.</Tabs.Content>
+</Tabs.Root>
+```
+
+### Icons, counts, and disabled tabs
+
+Pass a decorative `icon` and a numeric `count` to a trigger. Keep a text label
+or provide an accessible name. Counts can be zero.
+
+```jsx
+<Tabs.Root variant="muted" size="sm" className="w-full">
+  <Tabs.List aria-label="Correction status">
+    <Tabs.Trigger value="open" count={0}>Open</Tabs.Trigger>
+    <Tabs.Trigger value="done" icon={<CheckMark />} count={4}>Resolved</Tabs.Trigger>
+    <Tabs.Trigger value="archived" disabled>Archived</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="open">No outstanding corrections.</Tabs.Content>
+  <Tabs.Content value="done">Four corrections were resolved.</Tabs.Content>
+  <Tabs.Content value="archived">Archived corrections</Tabs.Content>
+</Tabs.Root>
+```
+
+### Controlled selection and manual activation
+
+Use `value` with `onValueChange` to control the active tab. The default
+manual mode lets you explore tabs before loading their contents.
+Try the arrow keys in this narrow list, then press Enter. Updating the count
+keeps the active tab in view.
+
+export const controlledTabsCode = `"use client";
+
+import { useState } from "react";
+import { Button, Tabs } from "@locus-ui/components";
+
+export default function ControlledTabs() {
+  const [view, setView] = useState("overview");
+  const [count, setCount] = useState(9);
+
+  function handleAddDrawing() {
+    setCount(count + 1);
+  }
+
+  return (
+    <Tabs.Root
+      className="w-full max-w-72"
+      variant="solid"
+      value={view}
+      onValueChange={setView}
+      activationMode="manual"
+    >
+      <Tabs.List aria-label="Review queue">
+        <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+        <Tabs.Trigger value="drawings" count={count}>Drawings</Tabs.Trigger>
+        <Tabs.Trigger value="requests">Change requests</Tabs.Trigger>
+        <Tabs.Trigger value="revisions">Revisions</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="overview">Review the latest submission.</Tabs.Content>
+      <Tabs.Content value="drawings">{count} drawings attached.</Tabs.Content>
+      <Tabs.Content value="requests">No pending changes.</Tabs.Content>
+      <Tabs.Content value="revisions">Revision B is current.</Tabs.Content>
+      <Button variant="outlined" size="sm" mt="3" onClick={handleAddDrawing}>
+        Add drawing
+      </Button>
+    </Tabs.Root>
+  );
+}`;
+
+<PreviewBox code={controlledTabsCode} px={{ initial: "4", xs: "8" }}>
+  <ControlledTabs />
+</PreviewBox>

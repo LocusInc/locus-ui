@@ -1,0 +1,25 @@
+.tabs-root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabs-root[data-variant] {
+  --tabs-accent: var(--primary-9);
+  --tabs-text: var(--primary-11);
+  --tabs-muted-rest: var(--primary-4);
+  --tabs-muted-hover: var(--primary-5);
+  --tabs-muted-active: var(--primary-6);
+  --tabs-muted-text: var(--primary-12);
+  --tabs-outline: var(--primary-8);
+  --tabs-spacing: var(--lcs-spacing, 1);
+
+  &[data-color] {
+    --tabs-accent: var(--color-9);
+    --tabs-text: var(--color-11);
+    --tabs-muted-rest: var(--color-4);
+    --tabs-muted-hover: var(--color-5);
+    --tabs-muted-active: var(--color-6);
+    --tabs-muted-text: var(--color-12);
+    --tabs-outline: var(--color-8);
+  }
+}

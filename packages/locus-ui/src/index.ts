@@ -20,6 +20,7 @@ export {
   Skeleton,
   Slider,
   Switch,
+  Tabs,
   Text,
   TextArea,
   Theme,

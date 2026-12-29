@@ -1,0 +1,6 @@
+@import "./root/tabs-root.css";
+@import "./list/tabs-list.css";
+@import "./trigger/tabs-trigger.css";
+@import "./end-slot/tabs-end-slot.css";
+@import "./separator/tabs-separator.css";
+@import "./content/tabs-content.css";

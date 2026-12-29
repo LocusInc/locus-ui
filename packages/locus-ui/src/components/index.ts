@@ -19,6 +19,7 @@ export { Separator } from "./separator";
 export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
 export { Switch } from "./switch";
+export { Tabs } from "./tabs";
 export { Text } from "./text";
 export { TextArea } from "./textarea";
 export { Theme, ThemeColors, ThemeControl, useTheme } from "./theme";
