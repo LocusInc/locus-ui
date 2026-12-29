@@ -23,7 +23,7 @@ The `p` prop accepts scale values `0`–`8` for consistent spacing.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center">
+  <Flex gap="2" wrap="wrap" align="center" justify="center" className="whitespace-nowrap">
     {[0, 1, 2, 3, 4, 5, 6, 8].map((num) => (
       <Box
         key={num}
@@ -43,7 +43,7 @@ Use `p`, `pt`, `pb`, `pl`, `pr`, `px`, and `py` for directional padding control.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center">
+  <Flex gap="2" wrap="wrap" align="center" justify="center" className="whitespace-nowrap">
     <Box p="2" className="border border-(--gray-7)">
       p = 2
     </Box>
