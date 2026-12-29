@@ -12,7 +12,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 w-full border-t border-(--gray-3) text-sm text-(--gray-12)">
+    <footer className="mt-16 w-full border-t border-(--gray-3) text-sm text-(--gray-12) max-md:pb-12">
       <Box pt="6" pb="8" className={styles.container}>
         <Link href="/" className="hover:underline">
           <Text as="span" className="font-semibold">

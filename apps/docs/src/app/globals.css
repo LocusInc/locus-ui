@@ -25,6 +25,7 @@ body {
 
 html {
   scroll-padding-top: 6rem;
+  scroll-padding-bottom: 5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
