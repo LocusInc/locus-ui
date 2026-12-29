@@ -23,7 +23,7 @@ The `spacing` prop sets the overall spacing scale for an element: `xs`, `sm`, `m
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center">
+  <Flex gap="2" wrap="wrap" align="center" justify="center">
     {["xs", "sm", "md", "lg", "xl"].map((size) => (
       <Box
         p="4"
