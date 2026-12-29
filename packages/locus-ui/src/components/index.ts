@@ -12,6 +12,7 @@ export { Panel } from "./panel";
 export { Portal } from "./portal";
 export { ProgressBar } from "./progress-bar";
 export { Radio } from "./radio";
+export { RadioGroup } from "./radio-group";
 export { Select } from "./select";
 export { Separator } from "./separator";
 export { Skeleton } from "./skeleton";

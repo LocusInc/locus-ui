@@ -1,0 +1,128 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Radio, RadioGroup } from "@locus-ui/components";
+
+# Radio Group
+
+Use a radio group when only one option can be selected. Give each
+[Radio](/docs/components/radio) a unique string `value` and set the shared
+`name` on the group.
+
+```jsx featured
+<RadioGroup name="frequency" defaultValue="weekly" variant="outlined">
+  <RadioGroup.Label>Summary frequency</RadioGroup.Label>
+  <Radio value="daily">
+    <Radio.Label>Daily</Radio.Label>
+  </Radio>
+  <Radio value="weekly">
+    <Radio.Label>Weekly</Radio.Label>
+  </Radio>
+  <Radio value="never">
+    <Radio.Label>Never</Radio.Label>
+  </Radio>
+</RadioGroup>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/radio-group" />
+
+## Anatomy
+
+```jsx code no-header
+<RadioGroup.Root>
+  <RadioGroup.Label />
+  <Radio.Root>
+    <Radio.Indicator />
+    <Radio.Label />
+  </Radio.Root>
+</RadioGroup.Root>
+```
+
+`RadioGroup` renders a fieldset. Put `RadioGroup.Label` first to give the set
+a visible legend. Each `Radio.Label` names one option.
+
+## Forms
+
+Set `defaultValue` for an initial selection. A form reset restores that value.
+Set `required` to require a choice. The form submits the selected option’s
+value under the group name. Provide a name for a predictable form key.
+Groups without a name generate their own so they work independently.
+
+Use `value` and `onValueChange` together for a controlled group. The callback
+receives the selected string. The group manages each radio’s checked state.
+
+```jsx code
+import { useState } from "react";
+import { Radio, RadioGroup } from "@locus-ui/components";
+
+function Delivery() {
+  const [method, setMethod] = useState("email");
+
+  return (
+    <RadioGroup
+      name="delivery"
+      value={method}
+      onValueChange={setMethod}
+      variant="solid"
+    >
+      <RadioGroup.Label>Delivery method</RadioGroup.Label>
+      <Radio value="email">
+        <Radio.Label>Email</Radio.Label>
+      </Radio>
+      <Radio value="sms">
+        <Radio.Label>SMS</Radio.Label>
+      </Radio>
+    </RadioGroup>
+  );
+}
+```
+
+## Accessibility
+
+Supply `aria-label` or `aria-labelledby` if the group has no visible legend.
+Tab moves into or out of the group. Arrow keys move the selection between
+enabled options. Space selects the focused radio.
+
+## Examples
+
+### Horizontal layout
+
+Options stack vertically by default. Set `direction="row"` to lay them out
+horizontally. The radios inherit the group’s variant, size, and color.
+Individual radios can override these styles.
+
+```jsx
+<RadioGroup
+  name="density"
+  direction="row"
+  variant="solid"
+  size="sm"
+  defaultValue="compact"
+>
+  <RadioGroup.Label>Inbox density</RadioGroup.Label>
+  <Radio value="compact">
+    <Radio.Label>Compact</Radio.Label>
+  </Radio>
+  <Radio value="comfortable">
+    <Radio.Label>Comfortable</Radio.Label>
+  </Radio>
+</RadioGroup>
+```
+
+### Disabled options
+
+Disable a single radio or set `disabled` on the entire group. Disabled
+options are skipped during keyboard navigation and form submission.
+
+```jsx
+<RadioGroup name="access" variant="muted" defaultValue="viewer">
+  <RadioGroup.Label>Access level</RadioGroup.Label>
+  <Radio value="viewer">
+    <Radio.Label>Viewer</Radio.Label>
+  </Radio>
+  <Radio value="editor">
+    <Radio.Label>Editor</Radio.Label>
+  </Radio>
+  <Radio value="owner" disabled>
+    <Radio.Label>Owner</Radio.Label>
+  </Radio>
+</RadioGroup>
+```

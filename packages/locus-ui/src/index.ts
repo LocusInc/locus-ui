@@ -13,6 +13,7 @@ export {
   Portal,
   ProgressBar,
   Radio,
+  RadioGroup,
   Select,
   Separator,
   Skeleton,

@@ -29,6 +29,7 @@ import {
   RadioRootInternalProps,
   RadioRootPropsDefs,
 } from "./radio-root.props";
+import { useGroupedRadio } from "./use-grouped-radio";
 import { useRadioInput } from "./use-radio-input";
 
 interface AllRadioRootProps
@@ -58,7 +59,7 @@ const ALLOWED_CHILDREN = [
 
 const RadioRoot = forwardRef<HTMLInputElement, RadioRootProps>(
   (props, ref) => {
-    const { children, size, color, blur, opacity, shadow, ...rootProps } = props;
+    const { children, size, color, blur, opacity, shadow, ...rootProps } = useGroupedRadio(props);
     const {
       variant,
       highContrast,

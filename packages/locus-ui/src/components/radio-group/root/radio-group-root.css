@@ -1,0 +1,19 @@
+.radio-group-root {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--lcs-spacing, 1));
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  &[data-direction="row"] {
+    flex-flow: row wrap;
+    column-gap: calc(16px * var(--lcs-spacing, 1));
+  }
+
+  > .radio-group-label {
+    padding: 0;
+    margin-bottom: calc(8px * var(--lcs-spacing, 1));
+  }
+}

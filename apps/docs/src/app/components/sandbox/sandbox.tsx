@@ -15,6 +15,7 @@ import {
   Portal,
   ProgressBar,
   Radio,
+  RadioGroup,
   Select,
   Separator,
   Skeleton,
@@ -594,6 +595,28 @@ export function Sandbox() {
                 />
               ))}
             </Flex>
+          )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Radio Group">
+        <VariantColorMatrix
+          caption="Radio groups by variant and theme color"
+          variants={surfaceVariants}
+          renderSample={(variant, color) => (
+            <RadioGroup
+              variant={variant}
+              color={color}
+              defaultValue="weekly"
+              aria-label={`${variant} ${color} frequency`}
+            >
+              <Radio value="daily">
+                <Radio.Label>Daily</Radio.Label>
+              </Radio>
+              <Radio value="weekly">
+                <Radio.Label>Weekly</Radio.Label>
+              </Radio>
+            </RadioGroup>
           )}
         />
       </PreviewSection>
