@@ -135,6 +135,10 @@ Use `getValueText` when a number needs units or a descriptive name. An explicit
 - **Home and End** move to the lowest and highest available values.
 - **Page Up and Page Down** adjust by larger increments in browsers that support them.
 
+Styled sliders show a 2px keyboard focus ring around the entire control with
+a 1px offset. On custom backgrounds, override `--focus-ring` if needed to
+maintain at least 3:1 contrast against the surrounding surface.
+
 A `readonly` slider stays focusable and keeps its value. A `disabled` slider
 is skipped when tabbing and excluded from form submission.
 

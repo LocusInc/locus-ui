@@ -177,8 +177,8 @@
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid var(--slider-accent, currentColor);
-      outline-offset: 2px;
+      outline: 2px solid var(--focus-ring, currentColor);
+      outline-offset: 1px;
       border-radius: 32px;
     }
 
