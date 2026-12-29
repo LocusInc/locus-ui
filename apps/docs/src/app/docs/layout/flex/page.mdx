@@ -7,7 +7,7 @@ A flexible layout component for arranging children with configurable gap, direct
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="4" direction="row" align="center">
+  <Flex gap="4" direction="row" wrap="wrap" align="center">
     <Box px="2" py="1" className="border">
       Item 1
     </Box>
@@ -262,20 +262,16 @@ The `wrap` prop controls flex wrapping: `nowrap`, `wrap`, or `wrap-reverse`.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex wrap="wrap" gap="4">
+  <Flex wrap="wrap" gap="4" className="max-w-full">
     {["nowrap", "wrap", "wrap-reverse"].map((wrap) => (
-      <Box key={wrap} px="2" py="1">
+      <Box key={wrap} px="2" py="1" className="min-w-0">
         <Text>{wrap}</Text>
-        <Flex wrap={wrap} gap="2" style={{ width: "200px" }}>
-          <Box px="2" py="1" className="border">
-            Item 1
-          </Box>
-          <Box px="2" py="1" className="border">
-            Item 2
-          </Box>
-          <Box px="2" py="1" className="border">
-            Item 3
-          </Box>
+        <Flex wrap={wrap} gap="2" className="w-[200px] max-w-full">
+          {[1, 2, 3].map((item) => (
+            <Box key={item} px={wrap === "nowrap" ? "1" : "2"} py="1" className="border">
+              Item {item}
+            </Box>
+          ))}
         </Flex>
       </Box>
     ))}
