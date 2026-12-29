@@ -2,6 +2,7 @@
 
 import { TableOfContents } from "@/components/documentation/table-of-contents";
 import {
+  Button,
   Flex,
   Portal,
   Separator,
@@ -9,7 +10,7 @@ import {
 } from "@locus-ui/components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./documentation.module.css";
 import layoutStyles from "./site-layout.module.css";
 
@@ -22,40 +23,88 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
     pathname === "/docs/mail" || pathname.startsWith("/docs/mail/");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const focusDesktopNav = useRef(false);
+  const destination = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!sidebarOpen) {
+      return;
+    }
+
+    // Match the md breakpoint used by the desktop navigation.
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    function closeOnDesktop() {
+      if (desktop.matches) {
+        focusDesktopNav.current = true;
+        setSidebarOpen(false);
+      }
+    }
+
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    // Wait for the destination and for Portal to restore focus on dismissal.
+    if (sidebarOpen) {
+      return;
+    }
+
+    if (focusDesktopNav.current) {
+      focusDesktopNav.current = false;
+      const nav = document.getElementById("desktop-docs-nav");
+      const link = nav?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
+        ?? nav?.querySelector("a");
+      link?.focus();
+    } else if (destination.current === pathname) {
+      destination.current = null;
+      const content = document.getElementById("docs-content");
+      content?.focus({ preventScroll: true });
+      content?.scrollIntoView({ block: "start" });
+    }
+  }, [pathname, sidebarOpen]);
+
+  function handleNavigate(path: string) {
+    destination.current = path;
+    setSidebarOpen(false);
+  }
+
+  const onNavigate = sidebarOpen ? handleNavigate : undefined;
   const sidebar = (
     <>
       <SideBarLinks
         title="Documentation"
         components={packages}
-        onNavigate={() => setSidebarOpen(false)}
+        onNavigate={onNavigate}
       />
       {isMail ? (
         <SideBarLinks
           title="Locus Mail"
           components={mail}
-          onNavigate={() => setSidebarOpen(false)}
+          onNavigate={onNavigate}
         />
       ) : !isIndex ? (
         <>
           <SideBarLinks
             title="Overview"
             components={overview}
-            onNavigate={() => setSidebarOpen(false)}
+            onNavigate={onNavigate}
           />
           <SideBarLinks
             title="Layout"
             components={layout}
-            onNavigate={() => setSidebarOpen(false)}
+            onNavigate={onNavigate}
           />
           <SideBarLinks
             title="Components"
             components={components}
-            onNavigate={() => setSidebarOpen(false)}
+            onNavigate={onNavigate}
           />
           <SideBarLinks
             title="Properties"
             components={properties}
-            onNavigate={() => setSidebarOpen(false)}
+            onNavigate={onNavigate}
           />
         </>
       ) : null}
@@ -66,7 +115,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
     <Flex direction="column">
       <Flex gap="4" pt="8" className={`${layoutStyles.container} relative flex-1`}>
         {/* Mobile sidebar via Portal */}
-        <Portal.Root open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <Portal.Root modal open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <Portal.Trigger asChild>
             <button
               aria-label="Open sidebar"
@@ -88,16 +137,27 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
             </button>
           </Portal.Trigger>
           <Portal.Backdrop variant="shadow" />
-          <Portal.Content position="tl">
-            <Flex
-              as="nav"
-              aria-label="Documentation"
-              gap="2"
-              p="4"
-              direction="column"
-              className="h-dvh w-64 bg-(--gray-1) overflow-y-auto"
-            >
-              {sidebar}
+          <Portal.Content
+            position="tl"
+            aria-label="Documentation menu"
+            initialFocusRef={closeRef}
+          >
+            <Flex direction="column" className="h-dvh w-64 max-w-full bg-(--gray-1)">
+              <Flex justify="end" px="4" pt="4">
+                <Portal.Close asChild ref={closeRef}>
+                  <Button variant="clear" highContrast>Close</Button>
+                </Portal.Close>
+              </Flex>
+              <Flex
+                as="nav"
+                aria-label="Documentation"
+                gap="2"
+                p="4"
+                direction="column"
+                className="min-h-0 overflow-y-auto"
+              >
+                {sidebar}
+              </Flex>
             </Flex>
           </Portal.Content>
         </Portal.Root>
@@ -105,6 +165,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         {/* Desktop sidebar */}
         <Flex
           as="nav"
+          id="desktop-docs-nav"
           aria-label="Documentation"
           gap="2"
           direction="column"
@@ -156,7 +217,7 @@ const SideBarLinks = ({
 }: {
   title: string;
   components: Array<{ name: string; path: string }>;
-  onNavigate?: () => void;
+  onNavigate?: (path: string) => void;
 }) => {
   const pathname = usePathname();
 
@@ -178,7 +239,7 @@ const SideBarLinks = ({
               key={component.name}
               href={component.path}
               aria-current={isActive ? "page" : undefined}
-              onClick={onNavigate}
+              onNavigate={() => onNavigate?.(component.path)}
               className={`${styles.navLink} ${styles.sidebarLink} rounded-r-lg pl-2`}
             >
               <Text as="span" px="2" style={{ color: "inherit" }}>
