@@ -27,6 +27,12 @@ html {
   scroll-padding-top: 6rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-docs-content] [tabindex="-1"]:target) {
+    scroll-behavior: smooth;
+  }
+}
+
 a:focus-visible {
   outline: 2px solid rgb(var(--primary));
   outline-offset: 5px;

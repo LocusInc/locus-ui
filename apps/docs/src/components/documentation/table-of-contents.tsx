@@ -89,17 +89,27 @@ export const TableOfContents = () => {
       return;
     }
 
-    const handleScroll = () => {
-      let currentId = headings[0]?.id ?? "";
+    const root = document.documentElement;
+    const updateActiveHeading = () => {
+      // Allow for fractional pixels when native fragment scrolling settles.
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+      const atEnd = window.scrollY + root.clientHeight >= root.scrollHeight - 1;
+      let currentId = headings[0].id;
 
       for (const { id } of headings) {
         const el = document.getElementById(id);
         if (!el) {
           continue;
         }
-        if (el.getBoundingClientRect().top <= 20) {
+
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset) {
           currentId = id;
-        } else {
+        } else if (!atEnd || top >= root.clientHeight) {
+          break;
+        } else if (window.location.hash === `#${id}`) {
+          // Short final sections cannot scroll all the way to the header.
+          currentId = id;
           break;
         }
       }
@@ -107,26 +117,25 @@ export const TableOfContents = () => {
       setActiveId(currentId);
     };
 
-    document.addEventListener("scroll", handleScroll, {
-      passive: true,
-      capture: true,
-    });
-    handleScroll();
+    const handleHashChange = () => {
+      const id = window.location.hash.slice(1);
+      if (headings.some((heading) => heading.id === id)) {
+        document.getElementById(id)?.focus({ preventScroll: true });
+      }
+      updateActiveHeading();
+    };
 
-    return () =>
-      document.removeEventListener("scroll", handleScroll, { capture: true });
+    window.addEventListener("scroll", updateActiveHeading, { passive: true });
+    window.addEventListener("resize", updateActiveHeading);
+    window.addEventListener("hashchange", handleHashChange);
+    updateActiveHeading();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveHeading);
+      window.removeEventListener("resize", updateActiveHeading);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   }, [headings]);
-
-  const handleLinkClick = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    id: string,
-  ) => {
-    event.preventDefault();
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-    });
-    setActiveId(id);
-  };
 
   if (headings.length === 0) {
     return null;
@@ -153,7 +162,6 @@ export const TableOfContents = () => {
               key={heading.id}
               href={`#${heading.id}`}
               aria-current={isActive ? "location" : undefined}
-              onClick={(event) => handleLinkClick(event, heading.id)}
               className={`${styles.navLink} ${heading.level === 1 ? "min-h-10 flex items-center" : "block py-0.5"} min-w-0 border-l border-transparent whitespace-normal wrap-anywhere`}
               style={{ paddingLeft: `${8 + (heading.level - 1) * 12}px` }}
             >

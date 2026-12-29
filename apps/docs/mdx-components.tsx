@@ -39,10 +39,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         </CodeBox>
       );
     },
-    h1: (props) => <DocsPageTitle id={slugify(props.children)} {...props} />,
+    h1: (props) => (
+      <DocsPageTitle id={slugify(props.children)} tabIndex={-1} {...props} />
+    ),
     h2: (props) => (
       <Text
         as="h2"
+        tabIndex={-1}
         id={slugify(props.children)}
         mt="8"
         mb="4"
@@ -53,6 +56,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h3: (props) => (
       <Text
         as="h3"
+        tabIndex={-1}
         id={slugify(props.children)}
         mt="8"
         mb="4"
