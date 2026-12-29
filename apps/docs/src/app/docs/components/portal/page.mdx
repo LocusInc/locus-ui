@@ -105,6 +105,8 @@ A portal component for rendering content in an overlay, supporting fixed positio
 
 **Non-modal content** — By default, opening a portal leaves focus in place and allows interaction with the page. Use this for supplementary content such as the anchored examples below. Positioning and backdrop styles do not enable modal behavior.
 
+Non-modal portals without an explicit role share an “Overlays” landmark while open. Menus, listboxes, and tooltips inside it keep their own roles.
+
 **Custom controls** — `Portal.Trigger` and `Portal.Close` render buttons. With `asChild`, use a keyboard-accessible control that forwards its props and ref. Call `event.preventDefault()` in its click handler to cancel the action.
 
 ## Examples

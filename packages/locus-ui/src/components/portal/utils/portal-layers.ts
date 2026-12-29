@@ -9,7 +9,7 @@ interface PortalLayer {
   anchor?: HTMLElement | null;
 }
 
-// Portals are siblings under document.body, including menus opened inside dialogs.
+// Registration order includes menus opened inside dialogs.
 const layers: PortalLayer[] = [];
 const madeInert = new Set<HTMLElement>();
 let unlock: (() => void) | undefined;
@@ -21,7 +21,12 @@ function activeLayers() {
 
 function syncBackground() {
   const active = activeLayers();
-  for (const node of Array.from(document.body.children)) {
+  // An overlay opened inside a dialog can share a region with a background
+  // overlay. Apply inert to each layer independently.
+  const nodes = document.body.querySelectorAll(
+    ":scope > :not([data-portal-region]), :scope > [data-portal-region] > *",
+  );
+  for (const node of Array.from(nodes)) {
     if (!(node instanceof HTMLElement) || node.matches("script, style, link")) {
       continue;
     }

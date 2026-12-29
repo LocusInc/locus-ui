@@ -7,15 +7,14 @@ import {
   HTMLAttributes,
   useCallback,
   useContext,
-  useEffect,
   useLayoutEffect,
   useRef,
-  useState,
 } from "react";
 import ReactDOM from "react-dom";
 import { AlignProp, AlignPropDef } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { ThemeContext } from "../../theme/theme-context";
+import { usePortalContainer } from "../utils/use-portal-container";
 import { registerPortal } from "../utils/portal-layers";
 import { usePortalContext } from "../portal-context";
 import {
@@ -39,9 +38,6 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     const portalContext = usePortalContext();
     const themeContext = useContext(ThemeContext);
     const contentRef = useRef<HTMLDivElement>(null);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => setMounted(true), []);
 
     const {
       initialFocusRef,
@@ -85,6 +81,8 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     );
 
     const { open, modal, triggerRef, contentId, onOpenChange } = portalContext;
+    const container = usePortalContainer(open, !modal && !rest.role);
+
     // Keep the layer in place when a controlled parent supplies a new callback.
     const dismissRef = useRef(onOpenChange);
 
@@ -93,7 +91,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     }, [onOpenChange]);
 
     useLayoutEffect(() => {
-      if (!open || !mounted || !contentRef.current) {
+      if (!container || !contentRef.current) {
         return;
       }
 
@@ -105,10 +103,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
         anchor: anchorRef.current,
         dismiss: () => dismissRef.current?.(false),
       });
-    }, [open, mounted, modal, initialFocusRef, triggerRef, anchorRef]);
-
-    const container =
-      portalContext.open && mounted && globalThis?.document?.body;
+    }, [container, modal, initialFocusRef, triggerRef, anchorRef]);
 
     if (!container) {
       return null;
