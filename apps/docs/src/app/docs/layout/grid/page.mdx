@@ -218,7 +218,13 @@ The `gap` prop controls the spacing between grid items using predefined scale va
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Grid columns="4" gap="4">
+  <Grid
+    gap="4"
+    className="w-full"
+    style={{
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 9rem), 1fr))",
+    }}
+  >
     {["0", "1", "2", "3", "4", "5", "6", "7", "8"].map((gap) => (
       <Box key={gap} px="2" py="1">
         <Text>{gap}</Text>
@@ -248,8 +254,8 @@ The `columns` prop sets the number of grid columns: `1` through `12`.
         <Text>{col}</Text>
         <Grid columns={col} gap="2">
           {Array.from({ length: Number(col) }).map((_, i) => (
-            <Box key={i} px="2" py="1" className="border">
-              Item {i + 1}
+            <Box key={i} p="1" className="border">
+              {i + 1}
             </Box>
           ))}
         </Grid>
@@ -265,7 +271,13 @@ The `rows` prop sets the number of grid rows: `1` through `6`.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Grid columns="3" gap="4">
+  <Grid
+    gap="4"
+    className="w-full"
+    style={{
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 5rem), 1fr))",
+    }}
+  >
     {["1", "2", "3", "4", "5", "6"].map((row) => (
       <Box key={row} px="2" py="1">
         <Text>{row}</Text>
@@ -288,25 +300,31 @@ The `flow` prop controls the auto-placement direction: `row`, `column`, `dense`,
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Grid columns="2" gap="4">
+  <Grid
+    gap="4"
+    className="w-full"
+    style={{
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 14rem), 1fr))",
+    }}
+  >
     {["row", "column", "dense", "row-dense", "column-dense"].map((flow) => (
       <Box key={flow} px="2" py="1">
         <Text>{flow}</Text>
         <Grid columns="3" rows="2" flow={flow} gap="2">
-          <Box px="2" py="1" className="border col-span-2">
-            Item 1
+          <Box p="1" className="border col-span-2">
+            1
           </Box>
-          <Box px="2" py="1" className="border col-span-2">
-            Item 2
+          <Box p="1" className="border col-span-2">
+            2
           </Box>
-          <Box px="2" py="1" className="border">
-            Item 3
+          <Box p="1" className="border">
+            3
           </Box>
-          <Box px="2" py="1" className="border">
-            Item 4
+          <Box p="1" className="border">
+            4
           </Box>
-          <Box px="2" py="1" className="border">
-            Item 5
+          <Box p="1" className="border">
+            5
           </Box>
         </Grid>
       </Box>
@@ -351,7 +369,13 @@ The `align` prop controls the block-axis alignment: `start`, `end`, `center`, `s
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Grid columns="2" gap="4">
+  <Grid
+    gap="4"
+    className="w-full"
+    style={{
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 8rem), 1fr))",
+    }}
+  >
     {["start", "end", "center", "stretch", "baseline"].map((align) => (
       <Box key={align} px="2" py="1">
         <Text>{align}</Text>
