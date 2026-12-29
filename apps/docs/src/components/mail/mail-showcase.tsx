@@ -85,14 +85,14 @@ export function MailShowcase() {
           style={{ backgroundColor: dark ? "#242429" : "#faf9f6" }}
         >
           <Text
-            color={mutedColor}
+            style={{ color: mutedColor }}
             className="text-xs uppercase tracking-widest"
           >
             LOCUS / WELCOME
           </Text>
           <Text
             as="h2"
-            color={textColor}
+            style={{ color: textColor }}
             mt="6"
             weight="semibold"
             className="text-3xl wrap-break-word"
@@ -100,7 +100,7 @@ export function MailShowcase() {
             Welcome, {name || "friend"}.
           </Text>
           {message.trim() && (
-            <Text color={textColor} mt="4" className="wrap-anywhere">
+            <Text style={{ color: textColor }} mt="4" className="wrap-anywhere">
               {message}
             </Text>
           )}
@@ -109,7 +109,7 @@ export function MailShowcase() {
             className="border-t pt-4"
             style={{ borderColor: dark ? "#45454b" : "#deddd9" }}
           >
-            <Text color={mutedColor} className="text-sm">
+            <Text style={{ color: mutedColor }} className="text-sm">
               Made with React. Ready for your inbox.
             </Text>
           </Box>
