@@ -15,6 +15,7 @@ export {
   ProgressBar,
   Radio,
   RadioGroup,
+  SegmentedControl,
   Select,
   Separator,
   Skeleton,

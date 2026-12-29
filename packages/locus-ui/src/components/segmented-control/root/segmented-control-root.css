@@ -1,0 +1,51 @@
+.segmented-control-root[data-variant] {
+  --segment-gap: calc(3px * var(--lcs-spacing, 1));
+  --segment-radius: var(--lcs-radius, 4px);
+  --segment-accent: var(--primary-9);
+  --segment-base: var(--color-value, rgb(var(--primary)));
+  --segment-text: var(--primary-11);
+  --segment-size: medium;
+
+  display: flex;
+  flex-flow: row wrap;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  gap: var(--segment-gap);
+  background: var(--gray-3);
+  border-radius: calc(var(--segment-radius) + var(--segment-gap));
+  padding: var(--segment-gap);
+
+  &[data-layout="equal"] {
+    width: 100%;
+    container-type: inline-size;
+
+    > .segmented-control-item {
+      flex: 1 1 0;
+    }
+  }
+
+  &[data-color] {
+    --segment-accent: var(--color-9);
+    --segment-text: var(--color-11);
+  }
+
+  &[data-size="xs"] {
+    --segment-size: x-small;
+  }
+
+  &[data-size="sm"] {
+    --segment-size: small;
+  }
+
+  &[data-size="lg"] {
+    --segment-size: large;
+  }
+
+  &[data-size="xl"] {
+    --segment-size: x-large;
+  }
+}

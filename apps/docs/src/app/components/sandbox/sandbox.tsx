@@ -17,6 +17,7 @@ import {
   ProgressBar,
   Radio,
   RadioGroup,
+  SegmentedControl,
   Select,
   Separator,
   Skeleton,
@@ -668,6 +669,34 @@ export function Sandbox() {
         />
       </PreviewSection>
 
+      <PreviewSection title="Segmented Control">
+        <VariantColorMatrix
+          caption="Segmented controls by variant and theme color"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <SegmentedControl.Root
+              variant={variant}
+              color={color}
+              className="w-full! *:grow"
+              aria-label={`${variant} ${color ?? "default"} review status`}
+              defaultValue="review"
+              size="sm"
+            >
+              <SegmentedControl.Item value="all" count={12}>
+                All
+              </SegmentedControl.Item>
+              <SegmentedControl.Item value="review" count={3}>
+                Needs review
+              </SegmentedControl.Item>
+              <SegmentedControl.Item value="blocked" count={0} disabled>
+                Blocked
+              </SegmentedControl.Item>
+            </SegmentedControl.Root>
+          )}
+        />
+      </PreviewSection>
+
       <PreviewSection title="Select">
         <VariantColorMatrix
           caption="Select variants by theme color"
@@ -796,13 +825,19 @@ export function Sandbox() {
             <Tabs.Root variant={variant} color={color} className="w-84">
               <Tabs.List aria-label={`${variant} ${color ?? "default"} review`}>
                 <Tabs.Trigger value="model">Model</Tabs.Trigger>
-                <Tabs.Trigger value="notes" count={3}>Notes</Tabs.Trigger>
-                <Tabs.Trigger value="archive" disabled>Archive</Tabs.Trigger>
+                <Tabs.Trigger value="notes" count={3}>
+                  Notes
+                </Tabs.Trigger>
+                <Tabs.Trigger value="archive" disabled>
+                  Archive
+                </Tabs.Trigger>
               </Tabs.List>
               <Tabs.EndSlot>
                 <Dropdown.Root variant="outlined">
                   <Dropdown.Trigger asChild>
-                    <Button variant="clear" size="sm" color={color}>More</Button>
+                    <Button variant="clear" size="sm" color={color}>
+                      More
+                    </Button>
                   </Dropdown.Trigger>
                   <Dropdown.Content>
                     <Dropdown.Item>Share review</Dropdown.Item>

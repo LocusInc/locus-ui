@@ -14,6 +14,7 @@
 @import "./progress-bar/progress-bar.css";
 @import "./radio/radio.css";
 @import "./radio-group/radio-group.css";
+@import "./segmented-control/segmented-control.css";
 @import "./select/select.css";
 @import "./skeleton/skeleton.css";
 @import "./separator/separator.css";

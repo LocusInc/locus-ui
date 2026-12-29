@@ -297,6 +297,7 @@ const components = [
   { name: "Progress Bar", path: "/docs/components/progress-bar" },
   { name: "Radio", path: "/docs/components/radio" },
   { name: "Radio Group", path: "/docs/components/radio-group" },
+  { name: "Segmented Control", path: "/docs/components/segmented-control" },
   { name: "Select", path: "/docs/components/select" },
   { name: "Skeleton", path: "/docs/components/skeleton" },
   { name: "Separator", path: "/docs/components/separator" },

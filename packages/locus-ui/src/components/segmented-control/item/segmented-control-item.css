@@ -1,0 +1,162 @@
+.segmented-control-item[data-variant] {
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: var(--segment-radius);
+  color: var(--gray-11);
+
+  .segmented-control-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .segmented-control-icon {
+    display: inline-flex;
+
+    > svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  .segmented-control-count {
+    padding-inline: 0.45em;
+    border-radius: 999px;
+    font-size: max(0.75rem, 0.875em);
+    font-variant-numeric: tabular-nums;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .segmented-control-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+    font-size: var(--segment-size);
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    padding: calc(0.375em * var(--lcs-spacing, 1)) calc(0.75em * var(--lcs-spacing, 1));
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 24px;
+  }
+
+  &:has(:disabled) {
+    opacity: 0.5;
+  }
+
+  &:hover:has(:enabled:not(:checked)) {
+    background: color-mix(in srgb, var(--segment-accent) 12%, transparent);
+    color: var(--gray-12);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 1px;
+  }
+
+  &:has(:checked) {
+    color: var(--segment-text);
+  }
+}
+
+.segmented-control-item[data-variant="solid"]:has(:checked) {
+  background: var(--segment-accent);
+  color: var(--gray-1);
+
+  @supports (color: contrast-color(white)) {
+    color: contrast-color(var(--segment-accent));
+  }
+}
+
+.segmented-control-item[data-variant="outlined"]:has(:checked) {
+  --segment-fill: transparent;
+  --segment-alpha: 0;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.segmented-control-item[data-variant="muted"]:has(:checked) {
+  --segment-fill: var(--color-4, var(--primary-4));
+  --segment-alpha: 0.6;
+  --segment-light-max: 0.42;
+  --segment-dark-min: 0.8;
+  backdrop-filter: var(--blur, none);
+}
+
+/* Keep label and count widths stable when the selection changes. */
+.segmented-control-item:is([data-variant="outlined"], [data-variant="muted"]) .segmented-control-label {
+  font-weight: bold;
+}
+
+.segmented-control-item:is([data-variant="outlined"], [data-variant="muted"]):has(:checked) {
+  --segment-opacity: var(
+    --opacity,
+    calc(var(--segment-alpha) * (100% - var(--transparency, 0%)))
+  );
+
+  background: rgb(from var(--segment-fill) r g b / calc(alpha * var(--segment-opacity)));
+  color: var(--color-12, var(--primary-12));
+
+  @supports (color: light-dark(oklch(from red min(l, 0.5) c h), white)) {
+    color: light-dark(
+      oklch(from var(--segment-base) min(l, var(--segment-light-max, 0.5)) c h),
+      oklch(from var(--segment-base) max(l, var(--segment-dark-min, 0.74)) c h)
+    );
+  }
+
+  &:has(:enabled):is(:hover, :has(:focus-visible)) {
+    --segment-fill: var(--color-5, var(--primary-5));
+    --segment-alpha: 0.6;
+    --segment-light-max: 0.42;
+    --segment-dark-min: 0.8;
+  }
+
+  &:has(:enabled):active {
+    --segment-fill: var(--color-6, var(--primary-6));
+    --segment-alpha: 0.75;
+    --segment-light-max: 0.35;
+    --segment-dark-min: 0.9;
+  }
+}
+
+.segmented-control-item[data-variant="clear"]:has(:checked) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: inset 0 -2px var(--segment-accent);
+}
+
+@container (14rem < width <= 22rem) {
+  .segmented-control-root[data-layout="equal"] > .segmented-control-item[data-variant] .segmented-control-label {
+    flex-direction: column;
+    padding-inline: 0.25em;
+  }
+}
+
+@container (width <= 14rem) {
+  .segmented-control-root[data-layout="equal"] > .segmented-control-item[data-variant] {
+    flex-basis: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .segmented-control-item[data-variant]:has(:checked) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
