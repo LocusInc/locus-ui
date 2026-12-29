@@ -91,6 +91,8 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
           <Portal.Backdrop variant="shadow" />
           <Portal.Content position="tl">
             <Flex
+              as="nav"
+              aria-label="Documentation"
               gap="2"
               p="4"
               direction="column"
@@ -103,6 +105,8 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
         {/* Desktop sidebar */}
         <Flex
+          as="nav"
+          aria-label="Documentation"
           gap="2"
           direction="column"
           className="flex-1 md:flex! hidden! self-start"
@@ -118,6 +122,9 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
         />
 
         <Flex
+          as="main"
+          id="docs-content"
+          tabIndex={-1}
           data-docs-content
           direction="column"
           className={`${styles.content} flex-4 min-w-0 min-h-fit lg:px-8 bg-(--gray-1)`}
