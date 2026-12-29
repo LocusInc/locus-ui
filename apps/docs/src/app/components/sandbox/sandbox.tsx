@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollableTable } from "@/components/scrollable-table";
 import {
   Accordion,
   Badge,
@@ -224,68 +225,68 @@ function VariantColorMatrix<Variant extends string>({
     : colors;
 
   return (
-    <Box radius="none" className="overflow-x-auto lg:overflow-visible">
-      <table className="w-max border-separate border-spacing-x-2 border-spacing-y-2 text-left">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">
+    <ScrollableTable
+      caption={caption}
+      className="w-max border-separate border-spacing-x-2 border-spacing-y-2 text-left"
+    >
+      <thead>
+        <tr>
+          <th scope="col">
+            <Text as="span" size="sm" weight="semibold">
+              Variant
+            </Text>
+          </th>
+          {colorColumns.map(([label]) => (
+            <th key={label} scope="col">
               <Text as="span" size="sm" weight="semibold">
-                Variant
+                {label}
               </Text>
             </th>
-            {colorColumns.map(([label]) => (
-              <th key={label} scope="col">
-                <Text as="span" size="sm" weight="semibold">
-                  {label}
-                </Text>
-              </th>
+          ))}
+          {extraColumns.map(({ label }) => (
+            <th key={label} scope="col">
+              <Text as="span" size="sm" weight="semibold">
+                {label}
+              </Text>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {variants.map((variant) => (
+          <tr key={variant}>
+            <th scope="row">
+              <Text
+                as="span"
+                size="sm"
+                weight="normal"
+                className="capitalize"
+              >
+                {variant}
+              </Text>
+            </th>
+            {colorColumns.map(([label, color]) => (
+              <td key={label}>{renderSample(variant, color)}</td>
             ))}
-            {extraColumns.map(({ label }) => (
-              <th key={label} scope="col">
-                <Text as="span" size="sm" weight="semibold">
-                  {label}
-                </Text>
-              </th>
+            {extraColumns.map(({ label, render }) => (
+              <td key={label}>{render(variant)}</td>
             ))}
           </tr>
-        </thead>
-        <tbody>
-          {variants.map((variant) => (
-            <tr key={variant}>
-              <th scope="row">
-                <Text
-                  as="span"
-                  size="sm"
-                  weight="normal"
-                  className="capitalize"
-                >
-                  {variant}
-                </Text>
-              </th>
-              {colorColumns.map(([label, color]) => (
-                <td key={label}>{renderSample(variant, color)}</td>
-              ))}
-              {extraColumns.map(({ label, render }) => (
-                <td key={label}>{render(variant)}</td>
-              ))}
-            </tr>
-          ))}
-          {extraRow && (
-            <tr>
-              <th scope="row">
-                <Text as="span" size="sm" weight="normal">
-                  {extraRow.label}
-                </Text>
-              </th>
-              <td colSpan={colorColumns.length + extraColumns.length}>
-                {extraRow.content}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </Box>
+        ))}
+        {extraRow && (
+          <tr>
+            <th scope="row">
+              <Text as="span" size="sm" weight="normal">
+                {extraRow.label}
+              </Text>
+            </th>
+            <td colSpan={colorColumns.length + extraColumns.length}>
+              {extraRow.content}
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </ScrollableTable>
   );
 }
 

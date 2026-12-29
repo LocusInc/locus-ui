@@ -1,0 +1,10 @@
+.container:focus-visible {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+  .container:focus-visible {
+    outline-color: Highlight;
+  }
+}
