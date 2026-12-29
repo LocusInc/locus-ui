@@ -34,6 +34,7 @@
   --input-muted: var(--gray-5);
   --input-outline: var(--gray-8);
   --input-focus: var(--primary-9);
+  --input-ring: var(--focus-ring, currentColor);
   --input-hover: var(--primary-5);
   --input-placeholder: var(--gray-11);
   --input-slot-muted: var(--primary-5);
@@ -129,14 +130,22 @@
   &:focus-within {
     --input-outline: var(--input-focus);
 
-    outline: 2px solid var(--input-focus, currentColor);
-    outline-offset: 0;
+    outline: 2px solid var(--input-ring);
+    outline-offset: 1px;
     border-color: var(--input-outline);
   }
 
   &[data-invalid="true"] {
     --input-focus: var(--danger-9, currentColor);
     --input-outline: var(--input-focus);
+    --input-ring: var(--danger-12, currentColor);
+
+    @supports (color: light-dark(oklch(from red min(l, 0.49) c h), white)) {
+      --input-ring: light-dark(
+        oklch(from rgb(var(--danger)) min(l, 0.49) c h),
+        oklch(from rgb(var(--danger)) max(l, 0.8) c h)
+      );
+    }
 
     border-color: var(--input-outline);
   }

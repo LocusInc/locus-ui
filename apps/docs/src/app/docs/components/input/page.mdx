@@ -46,6 +46,10 @@ native validation and add an asterisk to the label.
 - **Clicking the label** focuses the input.
 - **Read-only** inputs remain focusable and selectable. **Disabled** inputs are skipped when tabbing.
 
+Styled inputs show a 2px focus ring with a 1px offset around the field.
+Invalid fields use the theme’s danger color for the ring. When a slot control
+receives keyboard focus, an inset outline identifies the active control.
+
 ## Validation
 
 Your application decides when to show an error. A populated `Input.Error`
