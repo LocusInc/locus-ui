@@ -23,9 +23,9 @@ The `radius` prop accepts values `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex direction="column" gap="2">
+  <Flex direction="column" gap="2" className="min-w-0">
     {["1", "2", "3", "4", "5", "6"].map((number) => (
-      <Flex key={number} gap="2">
+      <Flex key={number} gap="2" wrap="wrap" justify="center" className="whitespace-nowrap">
         {["none", "xs", "sm", "md", "lg", "xl", "full"].map((radius) => (
           <Box
             p="2"
@@ -108,7 +108,7 @@ Use `radius-t`, `radius-r`, `radius-b`, and `radius-l` to set radius on specific
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2">
+  <Flex gap="2" wrap={{ initial: "wrap", sm: "nowrap" }} justify="center">
     <Box
       p="2"
       radius-t="xl"
@@ -151,7 +151,7 @@ Use `radius-tl`, `radius-tr`, `radius-br`, and `radius-bl` to set radius on indi
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2">
+  <Flex gap="2" wrap={{ initial: "wrap", sm: "nowrap" }} justify="center">
     <Box
       p="2"
       radius-tl="xl"
