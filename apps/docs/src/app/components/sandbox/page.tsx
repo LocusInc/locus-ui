@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 
 export default function SandboxPage() {
   return (
-    <main className={`${styles.container} py-10 text-(--gray-12)`}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={`${styles.container} py-10 text-(--gray-12)`}
+    >
       <Text as="h1" className="text-4xl font-semibold">
         Sandbox
       </Text>

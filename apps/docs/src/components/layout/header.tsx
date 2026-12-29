@@ -17,11 +17,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-(--gray-3) bg-(--gray-1) text-(--gray-12)">
-      {inDocs && (
-        <a href="#docs-content" className={styles.skipLink}>
-          Skip to content
-        </a>
-      )}
+      <a href="#main-content" className={styles.skipLink}>
+        Skip to content
+      </a>
       <Flex
         align="baseline"
         gap={{ initial: "2", sm: "8" }}

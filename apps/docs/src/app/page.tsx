@@ -10,7 +10,11 @@ import actionStyles from "@/components/layout/title-links.module.css";
 export default function Home() {
   return (
     <Box className={marketing.background}>
-      <main className={`${layoutStyles.container} pb-20`}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={`${layoutStyles.container} pb-20`}
+      >
         <Grid
           gap="8"
           align="center"

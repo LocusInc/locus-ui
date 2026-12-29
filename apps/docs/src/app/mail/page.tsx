@@ -17,7 +17,11 @@ export const metadata: Metadata = {
 export default function MailPage() {
   return (
     <Box className={marketing.background}>
-      <main className={`${layoutStyles.container} pb-20`}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={`${layoutStyles.container} pb-20`}
+      >
         <Box className={marketing.hero}>
           <Grid
             gap="8"

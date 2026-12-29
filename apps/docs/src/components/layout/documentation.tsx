@@ -59,7 +59,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
       link?.focus();
     } else if (destination.current === pathname) {
       destination.current = null;
-      const content = document.getElementById("docs-content");
+      const content = document.getElementById("main-content");
       content?.focus({ preventScroll: true });
       content?.scrollIntoView({ block: "start" });
     }
@@ -183,7 +183,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
         <Flex
           as="main"
-          id="docs-content"
+          id="main-content"
           tabIndex={-1}
           data-docs-content
           direction="column"
