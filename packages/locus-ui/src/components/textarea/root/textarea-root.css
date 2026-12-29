@@ -1,0 +1,19 @@
+.input-layout[data-variant]:has(> .input > textarea[data-auto-grow]) {
+  width: 100%;
+}
+
+.input[data-variant] > textarea.input-field {
+  resize: vertical;
+}
+
+.input > textarea.input-field[data-auto-grow] {
+  box-sizing: content-box;
+  field-sizing: content;
+  resize: none;
+  overflow-y: auto;
+}
+
+.input-layout[data-variant] > .textarea-count {
+  text-align: end;
+  font-size: smaller;
+}

@@ -1,200 +1,23 @@
 "use client";
 
-import clsx from "clsx";
-import {
-  Children,
-  cloneElement,
-  forwardRef,
-  InputHTMLAttributes,
-  isValidElement,
-  ReactElement,
-  ReactNode,
-  useId,
-} from "react";
-import {
-  ColorProp,
-  ColorPropDef,
-  MarginPropDefs,
-  MarginProps,
-  BlurPropDefs,
-  ShadowPropDefs,
-  OpacityPropDefs,
-  BlurProps,
-  ShadowProps,
-  OpacityProps,
-  PaddingPropDefs,
-  PaddingProps,
-  RadiusPropDefs,
-  RadiusProps,
-  SizeProp,
-  SizePropDef,
-} from "../../../props";
-import { matchesComponent } from "../../../utils/filter-children";
-import { getComponentProps } from "../../../utils/get-component-props";
-import { InputRootInternalProps, InputRootPropsDefs } from "./input-root.props";
-import { InputContext } from "../input-context";
-import {
-  InputDescription,
-  InputDescriptionProps,
-} from "../description/input-description";
-import { InputError, InputErrorProps } from "../error/input-error";
-import { InputLabel, InputLabelProps } from "../label/input-label";
+import { forwardRef, InputHTMLAttributes } from "react";
+import { InputLayoutProps, useInputLayout } from "./use-input-layout";
 
-type InputChild =
-  | ReactElement<InputLabelProps, typeof InputLabel>
-  | ReactElement<InputDescriptionProps, typeof InputDescription>
-  | ReactElement<InputErrorProps, typeof InputError>
-  | null
-  | undefined
-  | false;
-
-type InputRootProps = InputRootInternalProps &
-  ColorProp &
-  MarginProps &
-  BlurProps &
-  ShadowProps &
-  OpacityProps &
-  PaddingProps &
-  RadiusProps &
-  SizeProp &
+type InputRootProps = InputLayoutProps &
   Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "children"> & {
-    /** Content before the native input, such as an icon or prefix. */
-    startSlot?: ReactNode;
-    /** Content after the native input, such as a badge or button. */
-    endSlot?: ReactNode;
-    /** Native input size in characters; use size for the visual size. */
+    /** Native input size in characters. Use size for the visual size. */
     htmlSize?: number;
-    /** Label, helper text, and validation feedback for this field. */
-    children?: InputChild | InputChild[];
   };
 
-function hasContent(children: ReactNode) {
-  return Children.toArray(children).some(
-    (child) => typeof child !== "string" || child.trim().length > 0,
-  );
-}
+const InputRoot = forwardRef<HTMLInputElement, InputRootProps>(
+  ({ htmlSize, type = "text", ...props }, ref) => {
+    const { fieldProps, renderLayout } = useInputLayout(props);
 
-const InputRoot = forwardRef<HTMLInputElement, InputRootProps>((props, ref) => {
-  const {
-    className,
-    style,
-    dataAttrs,
-    color,
-    blur,
-    shadow,
-    opacity,
-    variant,
-    size,
-    startSlot,
-    endSlot,
-    htmlSize,
-    disabled,
-    readOnly,
-    children,
-    id,
-    type = "text",
-    ...rest
-  } = getComponentProps(
-    props,
-    InputRootPropsDefs,
-    ColorPropDef,
-    MarginPropDefs,
-    BlurPropDefs,
-    ShadowPropDefs,
-    OpacityPropDefs,
-    PaddingPropDefs,
-    RadiusPropDefs,
-    SizePropDef,
-  );
-
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
-  const parts = Children.toArray(children);
-  const label = parts.find(
-    (child): child is ReactElement<InputLabelProps> =>
-      isValidElement<InputLabelProps>(child) &&
-      matchesComponent(child.type, InputLabel),
-  );
-  const description = parts.find(
-    (child): child is ReactElement<InputDescriptionProps> =>
-      isValidElement<InputDescriptionProps>(child) &&
-      matchesComponent(child.type, InputDescription),
-  );
-  const error = parts.find(
-    (child): child is ReactElement<InputErrorProps> =>
-      isValidElement<InputErrorProps>(child) &&
-      matchesComponent(child.type, InputError),
-  );
-  const labelPosition = label?.props.position ?? "top";
-  const insideLabel = labelPosition === "inside";
-
-  const descriptionId = description?.props.id ?? `${inputId}-description`;
-  const errorId = error?.props.id ?? `${inputId}-error`;
-  const hasError = hasContent(error?.props.children);
-  const invalid = hasError || rest["aria-invalid"];
-  const describedBy = new Set(rest["aria-describedby"]?.match(/\S+/g));
-  if (hasContent(description?.props.children)) {
-    describedBy.add(descriptionId);
-  }
-  if (hasError) {
-    describedBy.add(errorId);
-  }
-
-  const field = (
-    <div
-      data-skeleton="block"
-      className={clsx("input", className)}
-      style={style}
-      {...dataAttrs}
-      data-size={size}
-      data-variant={variant}
-      data-disabled={disabled ? true : undefined}
-      data-readonly={readOnly ? true : undefined}
-      data-invalid={invalid && invalid !== "false" ? true : undefined}
-    >
-      {startSlot != null && (
-        <div className="input-slot" data-side="start">
-          {startSlot}
-        </div>
-      )}
-      {insideLabel && label}
-      <input
-        {...rest}
-        ref={ref}
-        id={inputId}
-        aria-invalid={invalid}
-        aria-describedby={Array.from(describedBy).join(" ") || undefined}
-        className="input-field"
-        type={type}
-        size={htmlSize}
-        disabled={disabled}
-        readOnly={readOnly}
-      />
-      {endSlot != null && (
-        <div className="input-slot" data-side="end">
-          {endSlot}
-        </div>
-      )}
-    </div>
-  );
-
-  return (
-    <InputContext.Provider
-      value={{ inputId, disabled, required: rest.required, variant }}
-    >
-      <div
-        className="input-layout"
-        data-variant={variant}
-        data-label-position={label ? labelPosition : undefined}
-      >
-        {!insideLabel && label}
-        {field}
-        {description && cloneElement(description, { id: descriptionId })}
-        {error && cloneElement(error, { id: errorId })}
-      </div>
-    </InputContext.Provider>
-  );
-});
+    return renderLayout(
+      <input {...fieldProps} ref={ref} type={type} size={htmlSize} />,
+    );
+  },
+);
 InputRoot.displayName = "Input.Root";
 
 export { InputRoot };

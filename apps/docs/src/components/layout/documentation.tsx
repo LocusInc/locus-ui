@@ -1,13 +1,7 @@
 "use client";
 
 import { TableOfContents } from "@/components/documentation/table-of-contents";
-import {
-  Button,
-  Flex,
-  Portal,
-  Separator,
-  Text,
-} from "@locus-ui/components";
+import { Button, Flex, Portal, Separator, Text } from "@locus-ui/components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -54,8 +48,9 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
     if (focusDesktopNav.current) {
       focusDesktopNav.current = false;
       const nav = document.getElementById("desktop-docs-nav");
-      const link = nav?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
-        ?? nav?.querySelector("a");
+      const link =
+        nav?.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ??
+        nav?.querySelector("a");
       link?.focus();
     } else if (destination.current === pathname) {
       destination.current = null;
@@ -113,7 +108,11 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
   return (
     <Flex direction="column">
-      <Flex gap="4" pt="8" className={`${layoutStyles.container} relative flex-1`}>
+      <Flex
+        gap="4"
+        pt="8"
+        className={`${layoutStyles.container} relative flex-1`}
+      >
         {/* Mobile sidebar via Portal */}
         <Portal.Root modal open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <Portal.Trigger asChild>
@@ -142,10 +141,15 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
             aria-label="Documentation menu"
             initialFocusRef={closeRef}
           >
-            <Flex direction="column" className="h-dvh w-64 max-w-full bg-(--gray-1)">
+            <Flex
+              direction="column"
+              className="h-dvh w-64 max-w-full bg-(--gray-1)"
+            >
               <Flex justify="end" px="4" pt="4">
                 <Portal.Close asChild ref={closeRef}>
-                  <Button variant="clear" highContrast>Close</Button>
+                  <Button variant="clear" highContrast>
+                    Close
+                  </Button>
                 </Portal.Close>
               </Flex>
               <Flex
@@ -299,6 +303,7 @@ const components = [
   { name: "Slider", path: "/docs/components/slider" },
   { name: "Switch", path: "/docs/components/switch" },
   { name: "Text", path: "/docs/components/text" },
+  { name: "TextArea", path: "/docs/components/textarea" },
   { name: "Theme", path: "/docs/components/theme" },
   { name: "Tooltip", path: "/docs/components/tooltip" },
 ];

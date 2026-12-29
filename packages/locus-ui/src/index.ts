@@ -21,6 +21,7 @@ export {
   Slider,
   Switch,
   Text,
+  TextArea,
   Theme,
   ThemeColors,
   ThemeControl,

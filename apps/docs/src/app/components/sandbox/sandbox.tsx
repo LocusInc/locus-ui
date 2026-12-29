@@ -23,6 +23,7 @@ import {
   Slider,
   Switch,
   Text,
+  TextArea,
   Tooltip,
 } from "@locus-ui/components";
 import Link from "next/link";
@@ -142,7 +143,12 @@ function PortalExample({
           className="w-[min(24rem,calc(100dvw-2rem))]"
         >
           <Flex direction="column" gap="5">
-            <Text as="h2" id={`backdrop-${variant}`} size="lg" weight="semibold">
+            <Text
+              as="h2"
+              id={`backdrop-${variant}`}
+              size="lg"
+              weight="semibold"
+            >
               Portal preview
             </Text>
             <Flex direction="column" gap="3">
@@ -160,7 +166,9 @@ function PortalExample({
             </Flex>
             <Flex justify="end" className="border-t border-(--gray-6) pt-4">
               <Portal.Close asChild>
-                <Button variant="solid" px="4">Close</Button>
+                <Button variant="solid" px="4">
+                  Close
+                </Button>
               </Portal.Close>
             </Flex>
           </Flex>
@@ -184,17 +192,13 @@ function AccordionPreview({
       }
     >
       <Accordion.Item value="details">
-        <Accordion.Header>
-          Details
-        </Accordion.Header>
+        <Accordion.Header>Details</Accordion.Header>
         <Accordion.Content>
           <Text p="2">Additional details about the project.</Text>
         </Accordion.Content>
       </Accordion.Item>
       <Accordion.Item value="notes">
-        <Accordion.Header>
-          Notes
-        </Accordion.Header>
+        <Accordion.Header>Notes</Accordion.Header>
         <Accordion.Content>
           <Text p="2">Notes for collaborators.</Text>
         </Accordion.Content>
@@ -259,12 +263,7 @@ function VariantColorMatrix<Variant extends string>({
         {variants.map((variant) => (
           <tr key={variant}>
             <th scope="row">
-              <Text
-                as="span"
-                size="sm"
-                weight="normal"
-                className="capitalize"
-              >
+              <Text as="span" size="sm" weight="normal" className="capitalize">
                 {variant}
               </Text>
             </th>
@@ -518,7 +517,10 @@ export function Sandbox() {
         />
 
         <Text as="h3" mt="4" mb="2" weight="semibold">
-          <Link href="/docs/properties/blur" className="hover:underline focus-visible:underline">
+          <Link
+            href="/docs/properties/blur"
+            className="hover:underline focus-visible:underline"
+          >
             Backdrop blur
           </Link>
         </Text>
@@ -527,11 +529,18 @@ export function Sandbox() {
           p="4"
           className="max-w-2xl grid-cols-1 sm:grid-cols-3 rounded-lg"
           style={{
-            background: "repeating-linear-gradient(125deg, black 0 12px, rgb(var(--primary)) 12px 24px)",
+            background:
+              "repeating-linear-gradient(125deg, black 0 12px, rgb(var(--primary)) 12px 24px)",
           }}
         >
           {[0, undefined, 10].map((blur) => (
-            <Panel key={blur ?? "theme"} variant="outlined" opacity={60} blur={blur} p="4">
+            <Panel
+              key={blur ?? "theme"}
+              variant="outlined"
+              opacity={60}
+              blur={blur}
+              p="4"
+            >
               <Text weight="semibold">
                 {blur === undefined ? "Theme" : `${blur}px`}
               </Text>
@@ -541,11 +550,19 @@ export function Sandbox() {
         </Grid>
 
         <Text as="h3" mt="4" mb="2" weight="semibold">
-          <Link href="/docs/properties/shadow" className="hover:underline focus-visible:underline">
+          <Link
+            href="/docs/properties/shadow"
+            className="hover:underline focus-visible:underline"
+          >
             Shadow
           </Link>
         </Text>
-        <Flex gap="4" wrap="wrap" p="4" className="w-fit rounded-lg bg-[rgb(var(--primary))]">
+        <Flex
+          gap="4"
+          wrap="wrap"
+          p="4"
+          className="w-fit rounded-lg bg-[rgb(var(--primary))]"
+        >
           {shadowLevels.map((shadow) => (
             <Panel
               key={shadow ?? "theme"}
@@ -555,7 +572,11 @@ export function Sandbox() {
               className="min-w-20 text-center"
             >
               <Text size="sm" weight="semibold">
-                {shadow === undefined ? "Theme" : shadow === "none" ? "None" : shadow.toUpperCase()}
+                {shadow === undefined
+                  ? "Theme"
+                  : shadow === "none"
+                    ? "None"
+                    : shadow.toUpperCase()}
               </Text>
             </Panel>
           ))}
@@ -690,11 +711,7 @@ export function Sandbox() {
         <Box className="max-w-3xl">
           <Variants values={skeletonVariants}>
             {(variant) => (
-              <Panel
-                variant="outlined"
-                p="3"
-                aria-busy="true"
-              >
+              <Panel variant="outlined" p="3" aria-busy="true">
                 <Flex direction="column" gap="3">
                   <Flex gap="2" align="center">
                     <Skeleton
@@ -788,6 +805,39 @@ export function Sandbox() {
             Disabled text
           </Text>
         </Flex>
+      </PreviewSection>
+
+      <PreviewSection title="TextArea">
+        <VariantColorMatrix
+          caption="TextArea variants by theme color and state"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <TextArea.Root
+              variant={variant}
+              color={color}
+              aria-label={`${variant} ${color ?? "default"} note`}
+              placeholder="Review notes"
+              className="w-40"
+              rows={2}
+            />
+          )}
+          extraColumns={[
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <TextArea.Root
+                  variant={variant}
+                  aria-label={`${variant} disabled note`}
+                  placeholder="Disabled"
+                  rows={2}
+                  disabled
+                  className="w-40"
+                />
+              ),
+            },
+          ]}
+        />
       </PreviewSection>
 
       <PreviewSection title="Tooltip">

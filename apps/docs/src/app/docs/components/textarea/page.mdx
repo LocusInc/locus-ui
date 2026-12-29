@@ -1,0 +1,232 @@
+import { Flex, TextArea } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import ReviewNote from "@/components/documentation/textarea-controlled";
+
+# TextArea
+
+Use a native textarea for multiline notes, references, and explanations.
+For a single line, use [Input](/docs/components/input).
+
+```jsx featured
+<TextArea.Root
+  name="note"
+  variant="outlined"
+  placeholder="Add a drawing reference…"
+  rows={3}
+  autoGrow
+  maxRows={6}
+  maxLength={1000}
+  showCount
+>
+  <TextArea.Label>Review note</TextArea.Label>
+  <TextArea.Description>
+    Include the sheet number and revision.
+  </TextArea.Description>
+</TextArea.Root>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/textarea" />
+
+## Anatomy
+
+```jsx code no-header
+<TextArea.Root startSlot={<TextArea.Slot />} endSlot={<TextArea.Slot />}>
+  <TextArea.Label />
+  <TextArea.Description />
+  <TextArea.Error />
+</TextArea.Root>
+```
+
+## Accessibility
+
+`TextArea.Label` connects to the textarea automatically. Use `aria-label` or
+`aria-labelledby` when the field has no visible label. The description,
+remaining count, and error are associated with the field alongside any
+existing `aria-describedby` references.
+
+Enter inserts a new line. Tab moves to the next focusable control.
+
+## Validation
+
+Use `required` for native validation. A nonempty `TextArea.Error` marks the
+field invalid and announces the message. Keep the draft in place until a
+save succeeds so the author can correct it or retry.
+
+```jsx
+<TextArea.Root variant="outlined" required defaultValue="See drawing A-12.">
+  <TextArea.Label>Reason for deferral</TextArea.Label>
+  <TextArea.Error>Explain what needs to change on A-12.</TextArea.Error>
+</TextArea.Root>
+```
+
+## Forms
+
+Set `name` to submit the text, including line breaks. Use `defaultValue` for
+an initial draft that resets with the form. For controlled editing, supply
+`value` and update it in `onChange`. The ref points to the native textarea.
+
+### Conditional requirements
+
+Select **Defer decision** and validate an empty note. Enter an explanation,
+then clear the checkbox. The note stays in place when it becomes optional.
+
+export const reviewNoteCode = `"use client";
+
+import { Button, Checkbox, Flex, TextArea } from "@locus-ui/components";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
+
+export default function ReviewNote() {
+  const [note, setNote] = useState("");
+  const [defer, setDefer] = useState(false);
+  const [error, setError] = useState("");
+  const field = useRef<HTMLTextAreaElement>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (defer && !note.trim()) {
+      setError("Explain why the review needs more time.");
+      field.current?.focus();
+    } else {
+      setError("");
+    }
+  }
+
+  function handleCheckedChange(checked: boolean) {
+    setDefer(checked);
+    setError("");
+  }
+
+  function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
+    setNote(event.currentTarget.value);
+    setError("");
+  }
+
+  return (
+    <form
+      className="w-full max-w-80"
+      noValidate
+      onSubmit={handleSubmit}
+    >
+      <Flex direction="column" gap="3">
+        <Checkbox
+          variant="outlined"
+          checked={defer}
+          onCheckedChange={handleCheckedChange}
+        >
+          <Checkbox.Label>Defer decision</Checkbox.Label>
+        </Checkbox>
+        <TextArea.Root
+          ref={field}
+          name="note"
+          variant="outlined"
+          required={defer}
+          rows={3}
+          autoGrow
+          maxRows={6}
+          maxLength={1000}
+          showCount
+          value={note}
+          onChange={handleChange}
+        >
+          <TextArea.Label>Review note</TextArea.Label>
+          <TextArea.Description>
+            {defer ? "Explain the delay." : "Optional for this review."}
+          </TextArea.Description>
+          <TextArea.Error>{error}</TextArea.Error>
+        </TextArea.Root>
+        <Button type="submit" variant="solid">
+          Validate note
+        </Button>
+      </Flex>
+    </form>
+  );
+}`;
+
+<PreviewBox code={reviewNoteCode} px={{ initial: "4", xs: "8" }}>
+  <ReviewNote />
+</PreviewBox>
+
+## Examples
+
+### Variants
+
+Choose the same four variants as Input, or omit `variant` for a native textarea.
+
+```jsx
+<Flex gap="4" wrap="wrap">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <TextArea.Root
+      key={variant}
+      variant={variant}
+      rows={2}
+      placeholder="Write a note"
+    >
+      <TextArea.Label>{variant}</TextArea.Label>
+    </TextArea.Root>
+  ))}
+</Flex>
+```
+
+### Rows and character limits
+
+`rows` sets the initial height and defaults to 3. Enable `autoGrow` to expand
+as text wraps. At `maxRows` (8 by default), the field scrolls vertically.
+Use `maxLength` to limit input and `showCount` to display the remaining count.
+
+```jsx
+<TextArea.Root
+  variant="muted"
+  rows={2}
+  autoGrow
+  maxRows={4}
+  maxLength={120}
+  showCount
+>
+  <TextArea.Label>Short note</TextArea.Label>
+</TextArea.Root>
+```
+
+### Sizes
+
+`size` adjusts the text and padding independently of the row count.
+
+```jsx
+<Flex gap="4" wrap="wrap">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <TextArea.Root key={size} size={size} variant="outlined" rows={2}>
+      <TextArea.Label>{size}</TextArea.Label>
+    </TextArea.Root>
+  ))}
+</Flex>
+```
+
+### Labels and slots
+
+Position a label at the top, bottom, left, right, or inside the field.
+Use `startSlot` or `endSlot` for adjacent content.
+
+```jsx
+<TextArea.Root
+  variant="outlined"
+  rows={2}
+  startSlot={<TextArea.Slot px="2">A-12</TextArea.Slot>}
+>
+  <TextArea.Label position="left">Revision notes</TextArea.Label>
+</TextArea.Root>
+```
+
+### States
+
+A read-only textarea remains focusable and submits its value. A disabled
+textarea is skipped during keyboard navigation and form submission.
+
+```jsx
+<Flex gap="4" wrap="wrap">
+  <TextArea.Root variant="muted" readOnly defaultValue="Revision B approved.">
+    <TextArea.Label>Read-only note</TextArea.Label>
+  </TextArea.Root>
+  <TextArea.Root variant="muted" disabled placeholder="Review closed">
+    <TextArea.Label>Disabled note</TextArea.Label>
+  </TextArea.Root>
+</Flex>
+```

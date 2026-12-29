@@ -20,6 +20,7 @@ export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
 export { Switch } from "./switch";
 export { Text } from "./text";
+export { TextArea } from "./textarea";
 export { Theme, ThemeColors, ThemeControl, useTheme } from "./theme";
 export type {
   ThemeAppearance,
