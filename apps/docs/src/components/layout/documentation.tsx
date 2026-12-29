@@ -201,7 +201,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
         <Flex
           px="4"
-          className="w-56 flex-none min-w-0 lg:flex! hidden! sticky top-12 self-start max-h-[calc(100dvh-3rem)] overflow-y-auto"
+          className="w-56 flex-none min-w-0 lg:flex! hidden! sticky top-24 self-start max-h-[calc(100dvh-11rem)] overflow-y-auto"
         >
           <TableOfContents />
         </Flex>
