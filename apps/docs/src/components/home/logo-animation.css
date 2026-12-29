@@ -83,11 +83,16 @@
   animation-play-state: paused !important;
 }
 .logo-animation-control {
-  opacity: 0.45;
+  opacity: 0.8;
 }
 .logo-animation-control:hover,
 .logo-animation-control:focus-visible {
   opacity: 1;
+}
+@media (forced-colors: active) {
+  .logo-animation-control {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-animation-layer {
