@@ -5,6 +5,7 @@ import {
   useId,
   useRef,
   useState,
+  type ComponentProps,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -14,6 +15,7 @@ export const PreviewBox = ({
   title,
   column = false,
   featured = false,
+  px = "8",
   code,
   styles,
   children,
@@ -21,6 +23,7 @@ export const PreviewBox = ({
   title?: string;
   column?: boolean;
   featured?: boolean;
+  px?: ComponentProps<typeof Flex>["px"];
   code?: string;
   styles?: string;
   children: ReactNode;
@@ -69,7 +72,7 @@ export const PreviewBox = ({
   return (
     <div className="docs-preview my-2">
       <Flex
-        px="8"
+        px={px}
         py="6"
         gap="4"
         wrap="wrap"
