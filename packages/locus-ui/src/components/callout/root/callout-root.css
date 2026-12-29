@@ -1,0 +1,80 @@
+/* Keep the live region mounted without reserving space. */
+.callout-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.callout-root[data-variant] {
+  --callout-gap: calc(12px * var(--lcs-spacing, 1));
+  --callout-ink: color-mix(in srgb, var(--color-9) 45%, var(--gray-12));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--callout-gap) calc(16px * var(--lcs-spacing, 1));
+  border: 1px solid transparent;
+  border-radius: var(--lcs-radius, 4px);
+  color: var(--gray-12);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  backdrop-filter: var(--surface-blur, none);
+
+  &[data-variant="solid"] {
+    background-color: var(--color-9);
+    color: var(--gray-1);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(var(--color-9));
+    }
+
+    --callout-ink: currentColor;
+  }
+
+  &[data-variant="outlined"] {
+    border-color: var(--color-8);
+  }
+
+  &[data-variant="muted"] {
+    background-color: color-mix(in srgb, var(--color-4) 60%, transparent);
+  }
+
+  &[data-variant="clear"] {
+    padding: 0;
+  }
+
+  .callout-message {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(6px * var(--lcs-spacing, 1));
+  }
+
+  .callout-body {
+    min-width: 0;
+  }
+
+  .callout-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 1.5em;
+    color: var(--callout-ink);
+
+    > svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .callout-root[data-variant] {
+    border-color: CanvasText;
+  }
+}

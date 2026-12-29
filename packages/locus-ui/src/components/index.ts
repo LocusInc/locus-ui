@@ -2,6 +2,7 @@ export { Accordion } from "./accordion";
 export { Badge } from "./badge";
 export { Box } from "./box";
 export { Button } from "./button";
+export { Callout } from "./callout";
 export { Checkbox } from "./checkbox";
 export { CheckBoxGroup } from "./checkbox-group";
 export { Container } from "./container";

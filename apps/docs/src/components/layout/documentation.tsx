@@ -288,6 +288,7 @@ const components = [
   { name: "Accordion", path: "/docs/components/accordion" },
   { name: "Badge", path: "/docs/components/badge" },
   { name: "Button", path: "/docs/components/button" },
+  { name: "Callout", path: "/docs/components/callout" },
   { name: "Checkbox", path: "/docs/components/checkbox" },
   { name: "Checkbox Group", path: "/docs/components/checkbox-group" },
   { name: "Dropdown", path: "/docs/components/dropdown" },

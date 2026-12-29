@@ -1,0 +1,6 @@
+.callout-root[data-variant] > .callout-dismiss {
+  margin-inline-start: var(--callout-gap);
+  color: inherit;
+  font-size: 1.125em;
+  line-height: 1;
+}

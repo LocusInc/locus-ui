@@ -6,8 +6,10 @@ import {
   Badge,
   Box,
   Button,
+  Callout,
   Checkbox,
   CheckBoxGroup,
+  CheckMark,
   Dropdown,
   Flex,
   Grid,
@@ -322,6 +324,37 @@ function SwitchPair({
   );
 }
 
+const calloutExamples = [
+  { severity: undefined, label: "Default", title: "Review tip", description: "Pin a sheet for quick access." },
+  { severity: "info", label: "Information", title: "New revision", description: "Revision B is available." },
+  { severity: "success", label: "Success", title: "Ready to submit", description: "All checks passed." },
+  { severity: "warning", label: "Warning", title: "Limited access", description: "Two sheets are locked." },
+] as const;
+
+function CalloutPreview({ variant }: { variant: (typeof controlVariants)[number] }) {
+  const [saved, setSaved] = useState(false);
+
+  function handleRetry() {
+    setSaved(!saved);
+  }
+
+  return (
+    <Callout.Root
+      variant={variant}
+      severity={saved ? "success" : "error"}
+      announcement="polite"
+    >
+      <Callout.Title>{saved ? "Review saved" : "Save failed"}</Callout.Title>
+      <Callout.Description>
+        {saved ? "Your changes are up to date." : "Try saving your review again."}
+      </Callout.Description>
+      <Callout.Action onClick={handleRetry}>
+        {saved ? "Reset" : "Retry"}
+      </Callout.Action>
+    </Callout.Root>
+  );
+}
+
 export function Sandbox() {
   return (
     <Flex direction="column" className="gap-12">
@@ -371,6 +404,45 @@ export function Sandbox() {
             },
           ]}
         />
+      </PreviewSection>
+
+      <PreviewSection title="Callout">
+        <Flex direction="column" gap="3">
+          <Grid className="max-lg:hidden! lg:grid-cols-[5rem_repeat(5,minmax(0,1fr))]" gap="2">
+            <Text weight="bold">Variant</Text>
+            {calloutExamples.map(({ label }) => (
+              <Text key={label} weight="bold">{label}</Text>
+            ))}
+            <Text weight="bold">Error</Text>
+          </Grid>
+          {controlVariants.map((variant) => (
+            <Grid
+              key={variant}
+              gap="2"
+              className="items-start sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[5rem_repeat(5,minmax(0,1fr))]"
+            >
+              <Text weight="bold" className="capitalize max-lg:col-span-full">{variant}</Text>
+              {calloutExamples.map(({ severity, label, title, description }) => (
+                <Flex key={label} direction="column" gap="1">
+                  <Text weight="semibold" className="lg:sr-only">{label}</Text>
+                  <Callout.Root
+                    variant={variant}
+                    severity={severity}
+                    icon={severity === "success" ? <CheckMark /> : undefined}
+                  >
+                    <Callout.Title>{title}</Callout.Title>
+                    <Callout.Description>{description}</Callout.Description>
+                    {severity === "warning" && <Callout.Dismiss />}
+                  </Callout.Root>
+                </Flex>
+              ))}
+              <Flex direction="column" gap="1">
+                <Text weight="semibold" className="lg:sr-only">Error</Text>
+                <CalloutPreview variant={variant} />
+              </Flex>
+            </Grid>
+          ))}
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Checkbox">

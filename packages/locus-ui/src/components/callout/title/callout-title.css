@@ -1,0 +1,5 @@
+.callout-root[data-variant] .callout-title {
+  display: block;
+  color: var(--callout-ink);
+  font-weight: 700;
+}

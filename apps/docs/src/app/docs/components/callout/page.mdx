@@ -1,0 +1,152 @@
+import { Callout, CheckMark, Flex, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import SaveCallout from "@/components/documentation/callout-retry";
+
+# Callout
+
+Highlight a tip, explain a decision, or show feedback beside the content it concerns.
+
+```jsx featured
+<Callout.Root variant="muted">
+  <Callout.Title>Review tip</Callout.Title>
+  <Callout.Description>Pin a sheet to keep it in view while comparing revisions.</Callout.Description>
+  <Callout.Dismiss />
+</Callout.Root>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/callout" />
+
+## Anatomy
+
+```jsx code no-header
+<Callout.Root>
+  <Callout.Title />
+  <Callout.Description />
+  <Callout.Action />
+  <Callout.Dismiss />
+</Callout.Root>
+```
+
+Use plain text or pair an optional `Callout.Title` with `Callout.Description`.
+Add a decorative `icon` to the root. `Callout.Action` accepts Button props. Use `Callout.Dismiss`
+to let someone close the message. Callouts stay visible until dismissed or resolved.
+
+## Accessibility
+
+Use the title or message to explain the outcome in words so color is never the only cue.
+Choose how updates are announced independently of severity with `announcement`.
+
+- `passive` (default) displays feedback without a live announcement.
+- `polite` uses a status region for updates that can wait, such as a completed save.
+- `urgent` uses an alert region for changes that need immediate attention.
+
+Keep the root mounted and change its contents to announce updates without moving
+focus. An empty message takes up no space.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, `muted`, or `clear`. Omit `variant` for unstyled feedback.
+
+```jsx
+<Flex direction="column" gap="4" className="w-full">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Flex key={variant} gap="4" align="center" wrap="wrap">
+      <Text weight="semibold" className="w-20 capitalize">{variant}</Text>
+      <Callout.Root variant={variant} className="grow basis-56">
+        <Callout.Title>New revision</Callout.Title>
+        <Callout.Description>Revision B is ready for review.</Callout.Description>
+      </Callout.Root>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Color
+
+Callouts use `primary` when you omit both `color` and `severity`. An explicit
+`color` takes precedence over `severity`. Use a theme color, hex, or RGB value.
+
+```jsx
+<Flex direction="column" gap="3" className="w-full">
+  <Callout.Root variant="muted" color="secondary">
+    <Callout.Title>Keyboard shortcut</Callout.Title>
+    <Callout.Description>Press Shift and click to select a range of sheets.</Callout.Description>
+  </Callout.Root>
+  <Callout.Root variant="outlined" color="#7C83FF">
+    <Callout.Title>Shared workspace</Callout.Title>
+    <Callout.Description>Your team can see comments on this revision.</Callout.Description>
+  </Callout.Root>
+</Flex>
+```
+
+### Severity
+
+Use `severity` as a shortcut for the `info`, `success`, or `warning` theme color.
+The `error` severity uses `danger`. Severity adds no text and does not change announcements.
+
+```jsx
+<Flex direction="column" gap="3" className="w-full">
+  <Callout.Root variant="muted" severity="info">
+    <Callout.Title>Review feedback</Callout.Title>
+    <Callout.Description>Three sheets have new comments.</Callout.Description>
+  </Callout.Root>
+  <Callout.Root variant="muted" severity="success" icon={<CheckMark />}>
+    <Callout.Title>All checks passed</Callout.Title>
+    <Callout.Description>Revision B is ready to submit.</Callout.Description>
+  </Callout.Root>
+  <Callout.Root variant="muted" severity="warning">
+    <Callout.Title>One sheet is locked</Callout.Title>
+    <Callout.Description>Unlock the sheet before editing it.</Callout.Description>
+  </Callout.Root>
+  <Callout.Root variant="muted" severity="error">
+    <Callout.Title>Upload failed</Callout.Title>
+    <Callout.Description>Choose a smaller file and try again.</Callout.Description>
+  </Callout.Root>
+</Flex>
+```
+
+### Retry and dismiss
+
+Select **Retry** to simulate a successful save. The button stays in place in
+the keyboard order. To manage visibility yourself, pass `open` and
+`onOpenChange`. For an initial visibility setting, use `defaultOpen`.
+
+export const retryCode = `"use client";
+
+import { useState } from "react";
+import { Callout, CheckMark } from "@locus-ui/components";
+
+export default function SaveCallout() {
+  const [saved, setSaved] = useState(false);
+
+  function handleRetry() {
+    setSaved(!saved);
+  }
+
+  return (
+    <Callout.Root
+      className="w-full max-w-80"
+      severity={saved ? "success" : "error"}
+      announcement="polite"
+      variant="muted"
+      icon={saved ? <CheckMark /> : undefined}
+    >
+      <Callout.Title>{saved ? "Review saved" : "Couldn’t save your review"}</Callout.Title>
+      <Callout.Description>
+        {saved
+          ? "Your changes are up to date."
+          : "Your notes are still here. Check your connection and try saving the review again."}
+      </Callout.Description>
+      <Callout.Action onClick={handleRetry}>
+        {saved ? "Simulate failure" : "Retry"}
+      </Callout.Action>
+      <Callout.Dismiss />
+    </Callout.Root>
+  );
+}`;
+
+<PreviewBox code={retryCode} px={{ initial: "4", xs: "8" }}>
+  <SaveCallout />
+</PreviewBox>

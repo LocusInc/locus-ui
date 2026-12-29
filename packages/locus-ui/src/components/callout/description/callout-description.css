@@ -1,0 +1,3 @@
+.callout-root[data-variant] .callout-title + .callout-description {
+  margin-block-start: calc(4px * var(--lcs-spacing, 1));
+}

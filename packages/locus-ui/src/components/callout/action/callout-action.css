@@ -1,0 +1,17 @@
+.callout-root[data-variant] > .callout-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8px * var(--lcs-spacing, 1));
+  margin-block-start: var(--callout-gap);
+
+  .callout-action {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.callout-root[data-variant] .callout-action[data-variant="outlined"] {
+  --button-text: var(--callout-ink);
+}
