@@ -1,0 +1,137 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { Flex, Radio } from "@locus-ui/components";
+
+# Radio
+
+Use radio buttons to choose one option from a set. Give each option the same
+`name` and a distinct `value`.
+
+```jsx featured
+<fieldset>
+  <legend>Summary frequency</legend>
+  <Flex gap="4" wrap="wrap" mt="2">
+    <Radio name="frequency" value="daily" variant="outlined" defaultChecked>
+      <Radio.Label>Daily</Radio.Label>
+    </Radio>
+    <Radio name="frequency" value="weekly" variant="outlined">
+      <Radio.Label>Weekly</Radio.Label>
+    </Radio>
+  </Flex>
+</fieldset>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/radio" />
+
+## Anatomy
+
+```jsx code no-header
+<Radio.Root>
+  <Radio.Indicator />
+  <Radio.Label />
+</Radio.Root>
+```
+
+`Radio` renders a native radio input and supplies an indicator by default.
+Include `Radio.Indicator` to override its size or variant. Omit both variants to
+keep the browser’s appearance. The label accepts `left`, `right`, `top`, or
+`bottom` as its position.
+
+## Forms
+
+Use `defaultChecked` on one option to set the initial selection. Resetting
+the form restores that selection. Add `required` to any member to require a
+choice. Only the selected, enabled option contributes a value to form data.
+
+For controlled inputs, derive every `checked` prop from the same value.
+`onCheckedChange` fires on the newly selected radio. The browser clears
+the previous one without firing a second change event.
+
+```jsx code
+import { useState } from "react";
+import { Radio } from "@locus-ui/components";
+
+function Delivery() {
+  const [delivery, setDelivery] = useState("Email");
+
+  function handleDeliveryChange(method) {
+    return function handleCheckedChange(checked) {
+      if (checked) {
+        setDelivery(method);
+      }
+    };
+  }
+
+  return (
+    <fieldset>
+      <legend>Delivery method</legend>
+      {["Email", "SMS"].map((method) => (
+        <Radio
+          key={method}
+          name="delivery"
+          value={method}
+          variant="solid"
+          checked={delivery === method}
+          onCheckedChange={handleDeliveryChange(method)}
+        >
+          <Radio.Label>{method}</Radio.Label>
+        </Radio>
+      ))}
+    </fieldset>
+  );
+}
+```
+
+## Accessibility
+
+Use a `fieldset` and `legend` to name the set. Each `Radio.Label` links to its
+input automatically. For an option without visible text, supply `aria-label`
+or `aria-labelledby` on `Radio`. Its ref points to the input.
+
+- **Tab** moves into or out of the set.
+- **Arrow keys** select the next or previous enabled option.
+- **Space** selects the focused option.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, or `muted`. Use `color` to change the accent
+or `highContrast` for a stronger solid fill.
+
+```jsx
+<Flex gap="4" wrap="wrap">
+  {["solid", "outlined", "muted"].map((variant) => (
+    <Radio
+      key={variant}
+      name="appearance"
+      value={variant}
+      variant={variant}
+      defaultChecked={variant === "solid"}
+    >
+      <Radio.Label>{variant}</Radio.Label>
+    </Radio>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Choose a preset or pass a CSS length such as `18px`. The styled control
+keeps a minimum hit area of 24 by 24 pixels.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Radio
+      key={size}
+      name="size"
+      value={size}
+      variant="solid"
+      size={size}
+      defaultChecked={size === "md"}
+    >
+      <Radio.Label>{size}</Radio.Label>
+    </Radio>
+  ))}
+</Flex>
+```

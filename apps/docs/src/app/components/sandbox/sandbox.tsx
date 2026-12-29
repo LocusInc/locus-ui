@@ -14,6 +14,7 @@ import {
   Panel,
   Portal,
   ProgressBar,
+  Radio,
   Select,
   Separator,
   Skeleton,
@@ -572,6 +573,28 @@ export function Sandbox() {
               </ProgressBar.Root>
             ),
           }}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Radio">
+        <VariantColorMatrix
+          caption="Radio button variants by theme color"
+          variants={surfaceVariants}
+          renderSample={(variant, color) => (
+            <Flex gap="3" align="center">
+              {["First", "Second"].map((option) => (
+                <Radio
+                  key={option}
+                  name={`sample-${variant}-${color}`}
+                  value={option}
+                  variant={variant}
+                  color={color}
+                  defaultChecked={option === "First"}
+                  aria-label={`${option} ${variant} ${color} option`}
+                />
+              ))}
+            </Flex>
+          )}
         />
       </PreviewSection>
 

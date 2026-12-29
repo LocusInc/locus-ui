@@ -290,6 +290,7 @@ const components = [
   { name: "Panel", path: "/docs/components/panel" },
   { name: "Portal", path: "/docs/components/portal" },
   { name: "Progress Bar", path: "/docs/components/progress-bar" },
+  { name: "Radio", path: "/docs/components/radio" },
   { name: "Select", path: "/docs/components/select" },
   { name: "Skeleton", path: "/docs/components/skeleton" },
   { name: "Separator", path: "/docs/components/separator" },

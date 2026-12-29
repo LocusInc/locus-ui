@@ -1,0 +1,34 @@
+.radio-root[data-variant] {
+  display: flex;
+  gap: calc(12px * var(--lcs-spacing, 1));
+
+  &:not([data-align]) {
+    align-items: center;
+  }
+
+  &:has(.radio-label[data-position="left"]) {
+    flex-direction: row-reverse;
+  }
+
+  &:has(.radio-label[data-position="top"]) {
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+
+  &:has(.radio-label[data-position="bottom"]) {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .radio-label {
+    cursor: pointer;
+  }
+
+  &[data-disabled] {
+    opacity: 0.6;
+
+    .radio-label {
+      cursor: not-allowed;
+    }
+  }
+}
