@@ -73,6 +73,7 @@ export const CodeBox = ({
         <CopyCodeButton code={children} themed={themedCopyButton} />
         <pre
           className="code-box"
+          role="group"
           tabIndex={0}
           aria-label={title ?? `${language} code`}
         >
