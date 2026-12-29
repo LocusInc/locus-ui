@@ -79,13 +79,13 @@ export function ColorScaleTable() {
                   data-group-start={groupStart || undefined}
                 >
                   <Box
+                    aria-hidden="true"
                     title={variable}
                     radius="sm"
-                    className="h-10 ring-1 ring-inset ring-(--gray-3)"
+                    className={`${styles.swatch} h-10 ring-1 ring-inset ring-(--gray-3)`}
                     style={{ backgroundColor: `var(${variable})` }}
-                  >
-                    <span className="sr-only">{variable}</span>
-                  </Box>
+                  />
+                  <span className="sr-only">{variable}</span>
                 </td>
               );
             })}

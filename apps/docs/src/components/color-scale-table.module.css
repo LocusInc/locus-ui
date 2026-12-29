@@ -25,3 +25,12 @@
 .table :is(thead tr + tr, tbody tr) > * {
   padding-top: calc(2 * var(--gap));
 }
+
+@media (forced-colors: active) {
+  .swatch {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    box-shadow: none;
+  }
+}
