@@ -30,7 +30,7 @@ export function Footer() {
                 <Link
                   key={href}
                   href={href}
-                  className="inline-flex items-center gap-2 opacity-70 hover:opacity-100 hover:underline focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--primary))]"
+                  className="inline-flex items-center gap-2 opacity-70 hover:opacity-100 hover:underline"
                 >
                   {label === "GitHub" && <GitHubIcon />}
                   {label === "npm" && <NpmIcon />}

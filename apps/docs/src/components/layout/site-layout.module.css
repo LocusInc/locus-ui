@@ -17,8 +17,3 @@
 .skipLink:not(:focus) {
   transform: translateY(calc(-100% - 1rem));
 }
-
-.skipLink:focus-visible {
-  outline: 2px solid var(--focus-ring, currentColor);
-  outline-offset: 1px;
-}
