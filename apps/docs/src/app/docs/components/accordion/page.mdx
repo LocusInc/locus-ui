@@ -7,7 +7,7 @@ Show and hide sections of related content using keyboard-accessible headings.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Accordion.Root variant="muted">
+  <Accordion.Root headingLevel={2} variant="muted">
     <Accordion.Item value="item-1">
       <Accordion.Header>
         <Text as="span">Item 1</Text>
@@ -203,7 +203,7 @@ Accordion supports `solid`, `outlined`, `muted`, and `clear`.
   direction="column"
 >
   {["solid", "outlined", "muted", "clear"].map((variant) => (
-    <Accordion.Root key={variant} variant={variant}>
+    <Accordion.Root key={variant} headingLevel={4} variant={variant}>
       <Accordion.Item value="item-1">
         <Accordion.Header>
           <Text as="span">Item 1</Text>
@@ -241,7 +241,7 @@ The `multiple` prop allows multiple accordion items to be expanded simultaneousl
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Accordion.Root multiple variant="muted">
+  <Accordion.Root headingLevel={4} multiple variant="muted">
     <Accordion.Item value="item-1">
       <Accordion.Header>
         <Text as="span">Item 1</Text>
