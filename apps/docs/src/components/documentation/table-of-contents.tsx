@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import styles from "../layout/documentation.module.css";
 
 interface TocItem {
   id: string;
@@ -137,7 +138,7 @@ export const TableOfContents = () => {
         {indicator && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-px bg-[rgb(var(--primary))] transition-[transform,height] duration-200 ease-out motion-reduce:transition-none"
+            className={`${styles.indicator} pointer-events-none absolute top-0 left-0 w-px transition-[transform,height] duration-200 ease-out motion-reduce:transition-none`}
             style={{
               transform: `translateY(${indicator.top}px)`,
               height: indicator.height,
@@ -153,9 +154,7 @@ export const TableOfContents = () => {
               href={`#${heading.id}`}
               aria-current={isActive ? "location" : undefined}
               onClick={(event) => handleLinkClick(event, heading.id)}
-              className={`${heading.level === 1 ? "min-h-10 flex items-center" : "block py-0.5"} min-w-0 border-l border-transparent whitespace-normal wrap-anywhere transition-colors hover:text-[rgb(var(--primary))] ${
-                isActive ? "text-[rgb(var(--primary))]" : "text-(--gray-12)"
-              }`}
+              className={`${styles.navLink} ${heading.level === 1 ? "min-h-10 flex items-center" : "block py-0.5"} min-w-0 border-l border-transparent whitespace-normal wrap-anywhere`}
               style={{ paddingLeft: `${8 + (heading.level - 1) * 12}px` }}
             >
               {heading.text}

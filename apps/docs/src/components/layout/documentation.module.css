@@ -1,3 +1,59 @@
+.navLink,
+.indicator {
+  --nav-accent: var(--primary-12);
+
+  @supports (color: light-dark(oklch(from red min(l, 0.42) c h), white)) {
+    --nav-accent: light-dark(
+      oklch(from rgb(var(--primary)) min(l, 0.42) c h),
+      oklch(from rgb(var(--primary)) max(l, 0.8) c h)
+    );
+  }
+}
+
+.navLink {
+  color: var(--gray-12);
+}
+
+.navLink:is([aria-current], :hover) {
+  color: var(--nav-accent);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: -2px;
+}
+
+.sidebarLink {
+  border-left: 2px solid var(--gray-3);
+}
+
+.sidebarLink:is([aria-current], :hover) {
+  border-left-color: currentColor;
+}
+
+.sidebarLink:hover {
+  background-color: rgba(var(--primary), 0.08);
+}
+
+.indicator {
+  background-color: var(--nav-accent);
+}
+
+@media (forced-colors: active) {
+  .navLink:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .navLink[aria-current] {
+    text-decoration: underline;
+  }
+
+  .indicator {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}
+
 .content :is(ul, ol) {
   padding-left: 1.5rem;
   margin-block: 1rem;

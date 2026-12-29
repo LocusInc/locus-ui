@@ -2,7 +2,6 @@
 
 import { TableOfContents } from "@/components/documentation/table-of-contents";
 import {
-  Box,
   Flex,
   Portal,
   Separator,
@@ -180,24 +179,11 @@ const SideBarLinks = ({
               href={component.path}
               aria-current={isActive ? "page" : undefined}
               onClick={onNavigate}
-              className="focus:outline-0 focus:outline-[rgba(var(--primary),0.4)] focus:outline-border-[rgba(var(--primary),_0.4)] focus:bg-[rgba(var(--primary),0.2)] focus:border-[rgba(var(--primary),0.4)] rounded-r-lg"
+              className={`${styles.navLink} ${styles.sidebarLink} rounded-r-lg pl-2`}
             >
-              <Box
-                radius-r="lg"
-                radius-l="none"
-                className={`border-l-2 hover:border-[rgb(var(--primary))] hover:bg-[rgba(var(--primary),0.2)] pl-2 ${
-                  isActive
-                    ? "border-[rgb(var(--primary))]"
-                    : "border-(--gray-3)"
-                }`}
-              >
-                <Text
-                  px="2"
-                  style={{ color: isActive ? "rgb(var(--primary))" : "" }}
-                >
-                  {component.name}
-                </Text>
-              </Box>
+              <Text as="span" px="2" style={{ color: "inherit" }}>
+                {component.name}
+              </Text>
             </Link>
           );
         })}
