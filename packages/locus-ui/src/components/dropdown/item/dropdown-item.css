@@ -1,3 +1,9 @@
+@media (forced-colors: none) {
+  .dropdown-content:not([data-variant]) .dropdown-item > [data-dropdown-label] {
+    color: inherit;
+  }
+}
+
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item {
   display: flex;
   align-items: center;

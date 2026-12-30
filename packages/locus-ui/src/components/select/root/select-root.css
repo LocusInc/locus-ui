@@ -1,3 +1,10 @@
+@media (forced-colors: none) {
+  .select-root:not([data-variant]) > .select-label > .text,
+  .select-trigger:not([data-variant]) > .select-value > .text {
+    color: inherit;
+  }
+}
+
 /* Keep the intrinsic default below consumer width utilities. */
 @layer components {
   :where(.select-root[data-variant]) {

@@ -1,3 +1,7 @@
+.checkbox-group-root:not([data-variant]) > .checkbox-group-label > .text {
+  color: inherit;
+}
+
 .checkbox-group-root {
   display: flex;
   flex-direction: column;

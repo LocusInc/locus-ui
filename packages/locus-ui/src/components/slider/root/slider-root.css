@@ -1,3 +1,7 @@
+.slider-root:not([data-variant]) > .slider-label > .text {
+  color: inherit;
+}
+
 .slider-root[data-variant] {
   border-radius: var(--lcs-radius);
   --slider-diameter: calc(20px * var(--lcs-spacing, 1));

@@ -1,3 +1,7 @@
+.radio-root:not([data-variant]) > .radio-label > .text {
+  color: inherit;
+}
+
 .radio-root[data-variant] {
   display: flex;
   gap: calc(12px * var(--lcs-spacing, 1));

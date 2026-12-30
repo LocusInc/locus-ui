@@ -1,3 +1,7 @@
+.switch-root:not([data-variant]) > .switch-label > .text {
+  color: inherit;
+}
+
 .switch-root[data-variant] {
   display: flex;
   flex-direction: row;

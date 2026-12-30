@@ -1,3 +1,7 @@
+.radio-group-root:not([data-variant]) > .radio-group-label > .text {
+  color: inherit;
+}
+
 .radio-group-root {
   display: flex;
   flex-direction: column;
