@@ -1,0 +1,85 @@
+.code[data-multiline] {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code[data-variant] {
+  --code-fill: var(--gray-3);
+  --code-border: var(--gray-8);
+  --code-solid: var(--gray-12);
+  --code-opacity: var(--opacity, calc(100% - var(--transparency, 0%)));
+
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: var(--custom-size, 0.875em);
+  font-variant-ligatures: none;
+  color: var(--gray-12);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  &[data-color] {
+    --code-fill: var(--color-3);
+    --code-border: var(--color-8);
+    --code-solid: var(--color-9);
+
+    color: color-mix(in srgb, var(--color-11) 65%, var(--gray-12));
+  }
+
+  &:not([data-variant="clear"]) {
+    padding: calc(1px * var(--lcs-spacing, 1)) calc(5px * var(--lcs-spacing, 1));
+    border-radius: var(--lcs-radius, 4px);
+    box-shadow: var(--lcs-shadow, none);
+    backdrop-filter: var(--surface-blur, none);
+
+    &[data-multiline] {
+      padding: calc(12px * var(--lcs-spacing, 1)) calc(16px * var(--lcs-spacing, 1));
+    }
+  }
+
+  &[data-variant="solid"] {
+    background-color: rgb(from var(--code-solid) r g b / var(--code-opacity));
+    color: var(--gray-1);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(color-mix(in srgb, var(--code-solid) var(--code-opacity), var(--gray-1)));
+    }
+  }
+
+  &[data-variant="outlined"] {
+    border: 1px solid var(--code-border);
+  }
+
+  &[data-variant="muted"] {
+    background-color: rgb(from var(--code-fill) r g b / var(--code-opacity));
+  }
+
+  &[data-size="xs"] {
+    font-size: 0.75rem;
+  }
+
+  &[data-size="sm"] {
+    font-size: 0.875rem;
+  }
+
+  &[data-size="md"] {
+    font-size: 1rem;
+  }
+
+  &[data-size="lg"] {
+    font-size: 1.125rem;
+  }
+
+  &[data-size="xl"] {
+    font-size: 1.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .code[data-variant]:is([data-variant="muted"], [data-variant="solid"]) {
+    border: 1px solid CanvasText;
+  }
+}

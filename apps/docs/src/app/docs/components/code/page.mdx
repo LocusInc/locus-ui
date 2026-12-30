@@ -1,0 +1,83 @@
+import { Code, Flex, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+
+# Code
+
+Mark up a command, variable, or short snippet inside a sentence.
+
+```jsx featured
+<Text>
+  Run <Code variant="muted">npm run dev</Code> to start the local server.
+</Text>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/code" />
+
+## Anatomy
+
+```jsx code no-header
+<Code />
+```
+
+`Code` renders a native `<code>` element and forwards its ref and HTML attributes.
+Pass source text as children. For snippets containing JSX, use a string expression.
+
+## Accessibility
+
+Explain what a command does in the surrounding text. Keep prompts and line numbers
+outside the snippet so readers can copy it directly.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, `muted`, or `clear`. Omit `variant` for native styling.
+
+```jsx
+<Flex direction="column" gap="4" className="w-full">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Flex key={variant} gap="4" align="center" wrap="wrap">
+      <Text weight="semibold" className="w-20 capitalize">{variant}</Text>
+      <Code variant={variant}>npm run build</Code>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Colors
+
+Use a theme color, hex value, or RGB value. The default palette is neutral.
+
+```jsx
+<Flex gap="3" wrap="wrap">
+  <Code variant="muted" color="primary">useState()</Code>
+  <Code variant="muted" color="secondary">useEffect()</Code>
+  <Code variant="muted" color="#7C83FF">useRef()</Code>
+</Flex>
+```
+
+### Sizes
+
+By default, styled code scales with the surrounding text. Set `size` to a size token
+or a CSS length to override it.
+
+```jsx
+<Flex direction="column" align="start" gap="3">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Code key={size} variant="outlined" size={size}>
+      {size + " · getUser()"}
+    </Code>
+  ))}
+</Flex>
+```
+
+### Multiple lines
+
+Set `multiline` to preserve indentation and line breaks. The snippet fills the
+available width and wraps long lines without changing the text you copy.
+
+```jsx
+<Code variant="muted" multiline>
+  {'function greet(name) {\n  return "Hello, " + name;\n}'}
+</Code>
+```

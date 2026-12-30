@@ -11,6 +11,7 @@ import {
   Checkbox,
   CheckBoxGroup,
   CheckMark,
+  Code,
   Dialog,
   Dropdown,
   Flex,
@@ -522,6 +523,23 @@ export function Sandbox() {
             </CheckBoxGroup>
           )}
         />
+      </PreviewSection>
+
+      <PreviewSection title="Code">
+        <VariantColorMatrix
+          caption="Code variants by theme color"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Code variant={variant} color={color}>getUser()</Code>
+          )}
+        />
+        <Text mt="3">
+          Run <Code variant="muted">npm run dev</Code> to start the local server.
+        </Text>
+        <Code variant="muted" multiline mt="3" className="max-w-md">
+          {'function greet(name) {\n  return "Hello, " + name;\n}'}
+        </Code>
       </PreviewSection>
 
       <PreviewSection title="Dialog">

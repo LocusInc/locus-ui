@@ -6,6 +6,7 @@ export {
   Callout,
   Checkbox,
   CheckBoxGroup,
+  Code,
   Container,
   Dialog,
   Dropdown,
