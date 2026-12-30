@@ -1,5 +1,5 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Box, Flex, Text } from "@locus-ui/components";
+import { Box, Button, Flex, Text } from "@locus-ui/components";
 
 # Radius Property
 
@@ -14,6 +14,19 @@ Controls the border-radius of elements. Supports scaled values, custom values, r
 ```
 
 <ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/props/radius.prop.ts" />
+
+## Default behavior
+
+Styled components use the theme radius unless a parent sets a different `radius`.
+The nearest override applies to styled descendants. Omit both `variant` and
+`radius` to leave an element’s own corners unchanged.
+
+```jsx code no-header
+<Button>Native corners</Button>
+<Button variant="solid">Theme radius</Button>
+<Button radius="lg">Large radius</Button>
+<Button variant="solid" radius="none">Square corners</Button>
+```
 
 ## Examples
 
@@ -47,7 +60,18 @@ The `radius` prop accepts values `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full
 
 ### Inheritance
 
-Radius values can be inherited from parent elements using `radius="inherit"`, or fall back to the theme default.
+A styled button inside a rounded box automatically uses the box’s radius.
+Set `radius="theme"` to return to the theme radius, or use `radius="inherit"`
+to apply the parent’s radius to an unstyled element.
+
+```jsx
+<Box radius="xl" p="4" className="border border-(--gray-7)">
+  <Flex gap="3" wrap="wrap">
+    <Button variant="solid">Parent radius</Button>
+    <Button variant="solid" radius="theme">Theme radius</Button>
+  </Flex>
+</Box>
+```
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -55,14 +79,14 @@ Radius values can be inherited from parent elements using `radius="inherit"`, or
     <Text>No Radius</Text>
     <Box radius="xl" p="2" className="border border-(--gray-7)">
       <Text>XL Radius</Text>
-      <Box p="2" className="border border-(--gray-7)">
-        <Text>Default/Theme</Text>
+      <Box radius="theme" p="2" className="border border-(--gray-7)">
+        <Text>Theme</Text>
       </Box>
     </Box>
     <Box radius="inherit" p="2" className="border mt-2 border-(--gray-7)">
       <Text>Inherit</Text>
-      <Box p="2" className="border border-(--gray-7)">
-        <Text>Default/Theme</Text>
+      <Box radius="theme" p="2" className="border border-(--gray-7)">
+        <Text>Theme</Text>
       </Box>
     </Box>
   </Box>
@@ -76,8 +100,8 @@ Radius values can be inherited from parent elements using `radius="inherit"`, or
     >
       <Text>Inherit</Text>
     </Box>
-    <Box p="2" mt="2" className="border border-(--gray-7)">
-      <Text>Default/Theme</Text>
+    <Box radius="theme" p="2" mt="2" className="border border-(--gray-7)">
+      <Text>Theme</Text>
     </Box>
   </Box>
 </Flex>

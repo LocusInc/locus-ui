@@ -47,7 +47,6 @@ const Link = forwardRef<HTMLAnchorElement, LinkRootProps>((props, ref) => {
       ref={ref}
       className={clsx("link", variant && "text", className)}
       style={style}
-      data-radius={variant ? dataAttrs["data-radius"] : undefined}
       data-skeleton="text"
       href={disabled ? undefined : nativeProps.href}
       role={disabled ? "link" : nativeProps.role}

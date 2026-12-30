@@ -27,7 +27,7 @@ type CodeRootProps = CodeRootInternalProps &
   Omit<ComponentPropsWithoutRef<"code">, "color">;
 
 const Code = forwardRef<HTMLElement, CodeRootProps>((props, ref) => {
-  const { variant, className, dataAttrs, nativeProps, style } = getComponentProps(
+  const { className, dataAttrs, nativeProps, style } = getComponentProps(
     props,
     CodeRootPropsDefs,
     BlurPropDefs,
@@ -47,7 +47,6 @@ const Code = forwardRef<HTMLElement, CodeRootProps>((props, ref) => {
       ref={ref}
       className={clsx("code", className)}
       style={style}
-      data-radius={variant ? dataAttrs["data-radius"] : undefined}
       data-skeleton="text"
     />
   );

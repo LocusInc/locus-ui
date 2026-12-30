@@ -1,4 +1,5 @@
 .slider-root[data-variant] {
+  border-radius: var(--lcs-radius);
   --slider-diameter: calc(20px * var(--lcs-spacing, 1));
   --slider-height: calc(8px * var(--lcs-spacing, 1));
   --slider-track: var(--gray-6);

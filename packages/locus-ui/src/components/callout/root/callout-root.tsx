@@ -95,7 +95,6 @@ const CalloutRoot = forwardRef<HTMLDivElement, CalloutRootProps>((props, ref) =>
         ref={ref}
         className={show ? clsx("callout-root", className) : "callout-empty"}
         style={show ? style : undefined}
-        data-radius={variant ? dataAttrs["data-radius"] : undefined}
       >
         <div className="callout-message" role={role} aria-atomic={role ? true : undefined}>
           {show && (

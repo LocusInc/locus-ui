@@ -1,5 +1,11 @@
 /* All corners radius */
 
+/* Variants inherit the nearest resolved radius until a local override changes it. */
+:where([data-variant][data-roundness]:not([data-roundness="theme"])),
+[data-radius] {
+  --lcs-radius: calc(var(--component-roundness, var(--theme-roundness, 0px)) * var(--component-radius));
+}
+
 [data-radius] {
   --radius-1: calc(3px * var(--component-radius));
   --radius-2: calc(4px * var(--component-radius));
@@ -8,13 +14,13 @@
   --radius-5: calc(12px * var(--component-radius));
   --radius-6: calc(16px * var(--component-radius));
 
-  --component-radius: var(--custom-radius, var(--theme-radius));
-  --lcs-radius: calc(var(--component-roundness, var(--theme-roundness, 0px)) * var(--component-radius));
   border-radius: var(--lcs-radius);
 }
 
 [data-theme-radius],
 [data-theme-roundness] {
+  --component-radius: var(--theme-radius);
+  --component-roundness: var(--theme-roundness);
   --lcs-radius: calc(var(--theme-roundness, 0px) * var(--theme-radius, 0));
 }
 
@@ -70,9 +76,13 @@
   }
 }
 
-.lcs-radius {
-  --component-radius: var(--custom-radius);
-  border-radius: var(--component-radius);
+/* Custom lengths are already resolved. Inherit the parent's resolved length too. */
+.lcs-radius:not([data-radius=""]) {
+  --lcs-radius: var(--custom-radius);
+}
+
+[data-radius="inherit"].lcs-radius {
+  --lcs-radius: inherit;
 }
 
 /* Top corners radius */

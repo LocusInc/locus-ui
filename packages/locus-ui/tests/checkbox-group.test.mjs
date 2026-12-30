@@ -36,17 +36,22 @@ test("Checkbox group accessibility in Chrome", async (t) => {
   const output = async () => JSON.parse(await page.locator("output").innerText());
 
   await box("Read").waitFor();
-  // A square container must not override the theme on nested controls.
+  // Styled controls follow the nearest radius override, then the theme.
   await page.locator("body").evaluate((body) => {
     body.dataset.themeRoundness = "3";
     body.dataset.themeRadius = "md";
   });
-  await form.evaluate((node) => {
-    node.style.setProperty("--lcs-radius", "0px");
-  });
   const radii = () => page.locator(".checkbox-indicator").evaluateAll(
     (nodes) => [...new Set(nodes.map((node) => getComputedStyle(node).borderRadius))],
   );
+  assert.deepEqual(await radii(), ["6px"]);
+  await form.evaluate((node) => {
+    node.style.setProperty("--lcs-radius", "0px");
+  });
+  assert.deepEqual(await radii(), ["0px"]);
+  await form.evaluate((node) => {
+    node.style.removeProperty("--lcs-radius");
+  });
   assert.deepEqual(await radii(), ["6px"]);
   await page.locator("body").evaluate((body) => {
     body.dataset.themeRadius = "none";

@@ -1,4 +1,5 @@
 .progress-bar-root[data-variant] {
+  border-radius: var(--lcs-radius);
   box-shadow: var(--lcs-shadow, none);
   --progress-track: var(--gray-6);
   --progress-muted: var(--gray-5);

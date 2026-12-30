@@ -20,19 +20,19 @@ const RadiusPropDefs = {
    * @example radius="26px" // 26px border-radius custom value
    * @example radius={{ initial: "none", lg: "full" }} // responsive border-radius
    *
-   * @default "theme" // uses the theme's default border-radius value or none if not set
+   * Styled variants inherit the nearest radius override or the theme radius.
+   * Without a variant, set radius explicitly to opt into rounding.
    *
    * @link
    * https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius
    */
   radius: {
     type: "enum | string",
-    values: radii,
-    default: "theme",
+    values: [...radii, "theme"],
     dataAttr: "radius",
     className: "lcs-radius",
     responsive: true,
-  } satisfies PropDef<(typeof radii)[number]>,
+  } satisfies PropDef<(typeof radii)[number] | "theme">,
 
   /**
    * Sets the top border-radius of the element.

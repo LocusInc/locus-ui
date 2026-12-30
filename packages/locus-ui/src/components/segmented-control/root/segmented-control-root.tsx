@@ -145,7 +145,6 @@ const SegmentedControlRoot = forwardRef<HTMLFieldSetElement, SegmentedControlRoo
         <fieldset
           {...fieldsetProps}
           {...dataAttrs}
-          data-radius={variant || props.radius ? dataAttrs["data-radius"] : undefined}
           ref={ref}
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
