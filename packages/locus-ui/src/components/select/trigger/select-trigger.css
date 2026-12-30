@@ -20,6 +20,10 @@
   padding: 0 calc(8px * var(--lcs-spacing, 1));
   outline: none;
 
+  &:disabled {
+    cursor: not-allowed;
+  }
+
   &[data-state="open"] {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
@@ -77,7 +81,12 @@
     border: 1px solid transparent;
   }
 
-  &:not(:disabled, [data-disabled]):hover {
+  &:is(:disabled, [data-disabled], :has(> .select-trigger:disabled)) {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
+  }
+
+  &:not(:disabled, [data-disabled], :has(> .select-trigger:disabled)):hover {
     --select-fill: var(--select-hover);
   }
 

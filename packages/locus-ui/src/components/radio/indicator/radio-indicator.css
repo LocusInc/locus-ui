@@ -122,9 +122,19 @@
     border-color: ButtonText;
     outline-color: Highlight;
 
+    .radio-input:disabled + & {
+      border-color: GrayText;
+    }
+
     .radio-dot {
       forced-color-adjust: none;
       background: ButtonText;
     }
   }
+}
+
+/* An indicator can supply its own variant without a styled root. */
+.radio-root:not([data-variant]) .radio-control[data-variant]:has(> :disabled) {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
 }

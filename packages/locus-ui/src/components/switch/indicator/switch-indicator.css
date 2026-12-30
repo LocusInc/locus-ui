@@ -57,9 +57,7 @@
     }
   }
 
-  /* Disabled and Readonly */
-  &[data-disabled="true"],
-  &[data-readonly="true"] {
+  &[data-readonly="true"]:not([data-disabled]) {
     cursor: not-allowed;
     opacity: 0.6;
   }

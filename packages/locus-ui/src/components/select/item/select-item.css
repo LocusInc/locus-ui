@@ -26,7 +26,12 @@
   }
 
   &[data-disabled] {
-    opacity: 0.6;
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
   }
 
   &:not([data-variant="clear"]) {

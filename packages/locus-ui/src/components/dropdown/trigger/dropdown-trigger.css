@@ -8,3 +8,8 @@ button[data-dropdown-trigger][data-dropdown-variant]:focus-visible {
     outline-color: Highlight;
   }
 }
+
+button[data-dropdown-trigger][data-dropdown-variant]:disabled {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
+}

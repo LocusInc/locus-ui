@@ -59,6 +59,22 @@ Set these CSS variables on `:root` to customize the dimensions across themes and
 
 The theme sets `--focus-ring` from the active color and appearance. Check keyboard focus in both light and dark mode if you override the color.
 
+### Disabled controls
+
+Styled controls use `--disabled-opacity` to dim disabled controls to 60% opacity.
+Set it on `:root` to change the opacity across themes and portals. Readonly controls
+keep their own styling and remain focusable.
+
+```css code no-header
+@media (forced-colors: none) {
+  :root {
+    --disabled-opacity: 0.75;
+  }
+}
+```
+
+In forced-colors mode, the default is full opacity so system colors stay visible.
+
 ## Examples
 
 ### Appearance

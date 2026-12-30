@@ -7,7 +7,7 @@
     cursor: pointer;
   }
 
-  &[data-disabled="true"] .switch-label,
+  &:has(> .switch-control > .switch-input:disabled) .switch-label,
   &[data-readonly="true"] .switch-label {
     cursor: not-allowed;
   }
@@ -16,8 +16,9 @@
     align-items: center;
   }
 
-  &[data-disabled="true"] {
-    opacity: 0.6;
+  &:has(> .switch-control > .switch-input:disabled) {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
   }
 
   /* Label positions */
@@ -35,7 +36,7 @@
     flex-direction: row-reverse;
   }
 
-  &:not([data-disabled="true"], [data-readonly="true"]):hover {
+  &:not(:has(> .switch-control > .switch-input:disabled), [data-readonly="true"]):hover {
     .switch-container[data-variant] {
       border-color: var(--switch-accent);
 
@@ -185,6 +186,10 @@
   .switch-root[data-variant] .switch-container[data-variant] {
     border-color: ButtonText;
     background-color: Canvas;
+
+    .switch-input:disabled + & {
+      border-color: GrayText;
+    }
 
     .switch-input:focus-visible + & {
       outline-color: Highlight;

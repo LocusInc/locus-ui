@@ -51,11 +51,12 @@
     min-height: max(24px, var(--lcs-control-height) - 2 * var(--segment-inset));
   }
 
-  &:has(:disabled) {
-    opacity: 0.5;
+  &:has(> .segmented-control-input:disabled) {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
   }
 
-  &:hover:has(:enabled:not(:checked)) {
+  &:hover:has(> .segmented-control-input:enabled:not(:checked)) {
     background: color-mix(in srgb, var(--segment-accent) 12%, transparent);
     color: var(--gray-12);
   }
@@ -114,14 +115,14 @@
     );
   }
 
-  &:has(:enabled):is(:hover, :has(:focus-visible)) {
+  &:has(> .segmented-control-input:enabled):is(:hover, :has(:focus-visible)) {
     --segment-fill: var(--color-5, var(--primary-5));
     --segment-alpha: 0.6;
     --segment-light-max: 0.42;
     --segment-dark-min: 0.8;
   }
 
-  &:has(:enabled):active {
+  &:has(> .segmented-control-input:enabled):active {
     --segment-fill: var(--color-6, var(--primary-6));
     --segment-alpha: 0.75;
     --segment-light-max: 0.35;
@@ -145,9 +146,18 @@
 }
 
 @media (forced-colors: active) {
+  .segmented-control-item[data-variant]:has(> .segmented-control-input:disabled) {
+    color: GrayText;
+  }
+
   .segmented-control-item[data-variant]:has(:checked) {
     background: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
+
+    &:has(> .segmented-control-input:disabled) {
+      background: GrayText;
+      color: Canvas;
+    }
   }
 }

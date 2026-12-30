@@ -45,8 +45,8 @@
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item[data-disabled] {
-  cursor: default;
-  opacity: 0.6;
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item[data-destructive] {

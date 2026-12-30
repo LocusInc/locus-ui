@@ -42,7 +42,7 @@
     --slider-accent: var(--color-9, var(--primary-9));
   }
 
-  &:hover:not([data-disabled="true"], [data-readonly="true"]) {
+  &:hover:not(:has(> .slider-input:disabled), [data-readonly="true"]) {
     --slider-accent: var(--primary-10);
     --slider-outline: var(--slider-accent);
 
@@ -98,8 +98,8 @@
     --slider-diameter: var(--custom-size);
   }
 
-  &[data-disabled="true"] {
-    opacity: 0.6;
+  &:has(> .slider-input:disabled) {
+    opacity: var(--disabled-opacity, 0.6);
     cursor: not-allowed;
 
     .slider-input {
@@ -209,6 +209,16 @@
     .slider-fill {
       forced-color-adjust: none;
       background: Highlight;
+    }
+
+    &:has(> .slider-input:disabled) {
+      .slider-fill {
+        background: GrayText;
+      }
+
+      .slider-indicator[data-variant] {
+        border-color: GrayText;
+      }
     }
 
     .slider-input:focus-visible {

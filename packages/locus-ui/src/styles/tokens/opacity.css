@@ -1,3 +1,13 @@
+@layer base {
+  :where(:root) {
+    --disabled-opacity: 0.6;
+
+    @media (forced-colors: active) {
+      --disabled-opacity: 1;
+    }
+  }
+}
+
 [data-opacity] {
   --opacity: calc(clamp(0, var(--custom-opacity), 100) * 1%);
 }

@@ -12,13 +12,13 @@
     align-items: center;
   }
 
-  &[data-disabled="true"],
+  &:has(> .checkbox-control > .checkbox-input:disabled),
   &[data-readonly="true"] {
     cursor: not-allowed !important;
   }
 
-  &[data-disabled="true"] {
-    opacity: 0.6;
+  &:has(> .checkbox-control > .checkbox-input:disabled) {
+    opacity: var(--disabled-opacity, 0.6);
   }
 
   &:has(.checkbox-label[data-position="top"]) {

@@ -24,8 +24,9 @@
     cursor: pointer;
   }
 
-  &[data-disabled] {
-    opacity: 0.6;
+  &:has(> .radio-control > .radio-input:disabled) {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
 
     .radio-label {
       cursor: not-allowed;

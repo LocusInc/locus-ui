@@ -129,7 +129,7 @@
   }
 
   /* Shared states */
-  &:hover:where(:not([data-disabled], [data-readonly], [data-invalid], :focus-within)) {
+  &:hover:where(:not(:has(> .input-field:disabled), [data-readonly], [data-invalid], :focus-within)) {
     --input-fill: var(--input-hover);
     --input-alpha: 0.6;
 
@@ -159,8 +159,8 @@
     border-color: var(--input-outline);
   }
 
-  &[data-disabled="true"] {
-    opacity: 0.5;
+  &:has(> .input-field:disabled) {
+    opacity: var(--disabled-opacity, 0.6);
     cursor: not-allowed;
   }
 
@@ -199,7 +199,7 @@
       outline-color: Highlight;
     }
 
-    &[data-disabled] {
+    &:has(> .input-field:disabled) {
       opacity: 1;
       border-color: GrayText;
     }

@@ -48,10 +48,12 @@
     outline-offset: var(--focus-ring-inset, -2px);
   }
 
-  &[data-variant="solid"]:hover,
-  &[data-variant="outlined"]:hover,
-  &[data-variant="muted"]:hover,
-  &[data-variant="clear"]:hover {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--disabled-opacity, 0.6);
+  }
+
+  &:enabled:hover {
     --accordion-header-fill: var(--accordion-hover);
     --accordion-header-alpha: 0.2;
   }
@@ -65,7 +67,7 @@
     --accordion-header-alpha: 0.6;
   }
 
-  &[data-variant="clear"]:not(:hover) {
+  &[data-variant="clear"]:not(:enabled:hover) {
     background-color: transparent;
   }
 

@@ -67,7 +67,7 @@
     fill: var(--checkbox-mark, var(--checkbox-text));
   }
 
-  &:not([data-disabled="true"], [data-readonly="true"]):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
+  :is(.checkbox-root:hover .checkbox-input:enabled, .checkbox-input:focus-visible) + &:not([data-readonly="true"]) {
     --checkbox-fill: var(--checkbox-hover);
   }
 
@@ -106,9 +106,7 @@
     border-radius: var(--lcs-radius, calc(var(--custom-size) / 4));
   }
 
-  /* Disabled and Readonly */
-  &[data-disabled="true"],
-  &[data-readonly="true"] {
+  &[data-readonly="true"]:not([data-disabled]) {
     cursor: not-allowed;
     opacity: 0.6;
   }
@@ -118,7 +116,7 @@
     --checkbox-alpha: 0.9;
     --checkbox-mark: var(--gray-12);
 
-    &:where(:not([data-disabled="true"], [data-readonly="true"])):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
+    :is(.checkbox-root:hover .checkbox-input:enabled, .checkbox-input:focus-visible) + &:not([data-readonly="true"]) {
       --checkbox-fill: var(--checkbox-accent-hover);
     }
 
@@ -146,7 +144,7 @@
     border-color: var(--gray-8);
 
     &:is([data-checked="true"], [data-indeterminate="true"]),
-    &:not([data-disabled="true"], [data-readonly="true"]):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
+    :is(.checkbox-root:hover .checkbox-input:enabled, .checkbox-input:focus-visible) + &:not([data-readonly="true"]) {
       border-color: var(--checkbox-accent);
     }
   }
@@ -158,7 +156,7 @@
       --checkbox-fill: var(--checkbox-active);
       --checkbox-alpha: 0.65;
 
-      &:not([data-disabled="true"], [data-readonly="true"]):is(.checkbox-root:hover *, .checkbox-input:focus-visible + *) {
+      :is(.checkbox-root:hover .checkbox-input:enabled, .checkbox-input:focus-visible) + &:not([data-readonly="true"]) {
         --checkbox-alpha: 0.85;
       }
     }
@@ -183,8 +181,14 @@
       outline-color: Highlight;
     }
 
-    &[data-disabled="true"] {
+    .checkbox-input:disabled + & {
       border-color: GrayText;
     }
   }
+}
+
+/* An indicator can supply its own variant without a styled root. */
+.checkbox-root:not([data-variant]) .checkbox-control[data-variant]:has(> :disabled) {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
 }

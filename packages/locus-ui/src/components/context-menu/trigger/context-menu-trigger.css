@@ -2,3 +2,12 @@
   outline: var(--focus-ring-width, 2px) solid var(--focus-ring, currentColor);
   outline-offset: calc(var(--focus-ring-offset, 1px) + 1px);
 }
+
+.context-menu-trigger[data-variant][aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity, 0.6);
+
+  @media (forced-colors: active) {
+    color: GrayText;
+  }
+}
