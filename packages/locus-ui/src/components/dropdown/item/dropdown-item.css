@@ -32,8 +32,8 @@
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item:focus-visible:not([data-disabled]) {
-  outline: 2px solid var(--focus-ring, currentColor);
-  outline-offset: -2px;
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, currentColor);
+  outline-offset: var(--focus-ring-inset, -2px);
 
   &:where([data-destructive]) {
     outline-color: currentColor;

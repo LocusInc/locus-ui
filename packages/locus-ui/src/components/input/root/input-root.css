@@ -139,8 +139,8 @@
   &:focus-within {
     --input-outline: var(--input-focus);
 
-    outline: 2px solid var(--input-ring);
-    outline-offset: 1px;
+    outline: var(--focus-ring-width, 2px) solid var(--input-ring);
+    outline-offset: var(--focus-ring-offset, 1px);
     border-color: var(--input-outline);
   }
 

@@ -43,6 +43,22 @@ The Theme component provides global and scoped theming for your application. It 
 
 **Contrast** — Check custom palettes in both appearances, especially when changing transparency or placing text over images. Aim for at least 4.5:1 for normal text. In forced-colors mode, swatches show color names and selected buttons have a double border.
 
+### Focus rings
+
+Styled controls use a 2px ring with a 1px gap. Controls inside clipped surfaces, such as menu items, draw the ring inside the edge with a -2px offset. Some controls reserve extra space for borders or selection indicators.
+
+Set these CSS variables on `:root` to customize the dimensions across themes and portals. For example, this makes the ring thicker and keeps inset rings fully visible.
+
+```css code no-header
+:root {
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --focus-ring-inset: -3px;
+}
+```
+
+The theme sets `--focus-ring` from the active color and appearance. Check keyboard focus in both light and dark mode if you override the color.
+
 ## Examples
 
 ### Appearance

@@ -39,8 +39,8 @@
 
   &[data-highlighted] {
     background-color: color-mix(in srgb, var(--select-hover) 65%, var(--gray-1));
-    outline: 2px solid var(--focus-ring, currentColor);
-    outline-offset: -2px;
+    outline: var(--focus-ring-width, 2px) solid var(--focus-ring, currentColor);
+    outline-offset: var(--focus-ring-inset, -2px);
 
     @media (forced-colors: active) {
       outline-color: Highlight;

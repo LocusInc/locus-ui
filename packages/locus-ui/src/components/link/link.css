@@ -80,8 +80,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--focus-ring, currentColor);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width, 2px) solid var(--focus-ring, currentColor);
+    outline-offset: calc(var(--focus-ring-offset, 1px) + 1px);
   }
 
   &[data-disabled] {

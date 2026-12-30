@@ -66,8 +66,8 @@
 }
 
 .input[data-variant] > .input-slot :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+  outline: var(--focus-ring-width, 2px) solid currentColor;
+  outline-offset: var(--focus-ring-inset, -2px);
 }
 
 @media (forced-colors: active) {

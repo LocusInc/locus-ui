@@ -19,14 +19,14 @@
     --segment-wrap: wrap;
     --segment-overflow: visible;
     --segment-min-width: 0px;
-    --segment-focus-offset: 1px;
+    --segment-focus-offset: var(--focus-ring-offset, 1px);
   }
 
   .segmented-control-root[data-variant][data-segment-wrap="nowrap"] {
     --segment-wrap: nowrap;
     --segment-overflow: auto;
     --segment-min-width: max-content;
-    --segment-focus-offset: -2px;
+    --segment-focus-offset: var(--focus-ring-inset, -2px);
   }
 }
 
