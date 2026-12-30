@@ -8,6 +8,7 @@ export {
   CheckBoxGroup,
   Code,
   Container,
+  ContextMenu,
   Dialog,
   Dropdown,
   Flex,

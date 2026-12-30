@@ -1,0 +1,141 @@
+import { ContextMenu, Flex, Panel, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import SheetActions from "@/components/documentation/context-menu-actions";
+
+# Context Menu
+
+Show actions for a specific item. Right-click the sheet or focus it and press
+**Shift+F10** to open its menu.
+
+```jsx featured
+<ContextMenu.Root variant="outlined">
+  <ContextMenu.Trigger aria-label="Site plan" className="w-full max-w-sm">
+    <Panel variant="outlined" p="5">
+      <Text weight="semibold">Site plan</Text>
+      <Text size="sm">Right-click for sheet actions</Text>
+    </Panel>
+  </ContextMenu.Trigger>
+  <ContextMenu.Content>
+    <ContextMenu.Item>Rename</ContextMenu.Item>
+    <ContextMenu.Item>Duplicate</ContextMenu.Item>
+    <ContextMenu.Separator />
+    <ContextMenu.Item destructive>Remove</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/context-menu" />
+
+## Anatomy
+
+```jsx code no-header
+<ContextMenu.Root>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Item />
+    <ContextMenu.Separator />
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
+
+Place the trigger and content directly inside the root. The trigger wraps the target
+in a focusable div. A right-click opens the menu at the pointer. A regular click
+keeps its usual behavior. Set `disabled` on the trigger to keep the browser menu.
+
+## Accessibility
+
+Give the trigger an accessible name. The **Menu** key and **Shift+F10** open the
+menu beside the focused trigger. Focus moves to the first enabled item.
+
+- Use the arrow keys, **Home**, **End**, or type the start of a label to move between items.
+- Press **Enter** or **Space** to select an action. Disabled items are skipped.
+- Press **Escape** to close the menu and return focus to the trigger.
+
+Provide a visible way to access the same actions on touch screens.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, or `muted` on the root to style the menu.
+Omit `variant` for unstyled content. Right-click each target to compare the menus.
+
+```jsx
+<Flex direction="column" gap="3" className="w-full">
+  {["solid", "outlined", "muted"].map((variant) => (
+    <Flex key={variant} align="center" gap="4" wrap="wrap">
+      <Text weight="semibold" className="w-20 capitalize">{variant}</Text>
+      <ContextMenu.Root variant={variant}>
+        <ContextMenu.Trigger aria-label={variant + " actions"} className="grow">
+          <Panel variant="outlined" p="3">Right-click here</Panel>
+        </ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Item>Open</ContextMenu.Item>
+          <ContextMenu.Item>Duplicate</ContextMenu.Item>
+          <ContextMenu.Item disabled>Move</ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Controlled actions
+
+Use `open` and `onOpenChange` to open the same menu from an **Actions** button.
+Try pinning the sheet or duplicating it. Each item's `onSelect` handles pointer
+and keyboard selection. Set `closeOnSelect={false}` to keep the menu open after
+a selection.
+
+export const actionsCode = `"use client";
+
+import { useState } from "react";
+import { Button, ContextMenu, Flex, Panel, Text } from "@locus-ui/components";
+
+export default function SheetActions() {
+  const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [copies, setCopies] = useState(0);
+
+  function handleOpen() {
+    setOpen(true);
+  }
+
+  function handlePin() {
+    setPinned(!pinned);
+  }
+
+  function handleDuplicate() {
+    setCopies(copies + 1);
+  }
+
+  return (
+    <ContextMenu.Root variant="outlined" open={open} onOpenChange={setOpen}>
+      <ContextMenu.Trigger aria-label="Floor plan" className="w-full max-w-md">
+        <Panel variant="outlined" p="4">
+          <Flex align="center" justify="between" wrap="wrap" gap="3">
+            <Flex direction="column" gap="1" role="status">
+              <Text weight="semibold">Floor plan{pinned && " · Pinned"}</Text>
+              <Text size="sm">Copies made: {copies}</Text>
+            </Flex>
+            <Button variant="muted" aria-haspopup="menu" aria-expanded={open} onClick={handleOpen}>
+              Actions
+            </Button>
+          </Flex>
+        </Panel>
+      </ContextMenu.Trigger>
+      <ContextMenu.Content>
+        <ContextMenu.Item onSelect={handlePin}>
+          {pinned ? "Unpin" : "Pin"}
+        </ContextMenu.Item>
+        <ContextMenu.Item onSelect={handleDuplicate}>Duplicate</ContextMenu.Item>
+        <ContextMenu.Separator />
+        <ContextMenu.Item disabled>Archive</ContextMenu.Item>
+      </ContextMenu.Content>
+    </ContextMenu.Root>
+  );
+}`;
+
+<PreviewBox code={actionsCode} px={{ initial: "4", xs: "8" }}>
+  <SheetActions />
+</PreviewBox>

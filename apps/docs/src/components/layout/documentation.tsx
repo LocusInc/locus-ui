@@ -292,6 +292,7 @@ const components = [
   { name: "Checkbox", path: "/docs/components/checkbox" },
   { name: "Checkbox Group", path: "/docs/components/checkbox-group" },
   { name: "Code", path: "/docs/components/code" },
+  { name: "Context Menu", path: "/docs/components/context-menu" },
   { name: "Dialog", path: "/docs/components/dialog" },
   { name: "Dropdown", path: "/docs/components/dropdown" },
   { name: "Input", path: "/docs/components/input" },

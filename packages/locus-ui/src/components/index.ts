@@ -7,6 +7,7 @@ export { Checkbox } from "./checkbox";
 export { CheckBoxGroup } from "./checkbox-group";
 export { Code } from "./code";
 export { Container } from "./container";
+export { ContextMenu } from "./context-menu";
 export { Dialog } from "./dialog";
 export { Dropdown } from "./dropdown";
 export { Flex } from "./flex";

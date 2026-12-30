@@ -1,5 +1,6 @@
 "use client";
 
+import SheetActions from "@/components/documentation/context-menu-actions";
 import RenameSheet from "@/components/documentation/dialog-rename";
 import { ScrollableTable } from "@/components/scrollable-table";
 import {
@@ -12,6 +13,7 @@ import {
   CheckBoxGroup,
   CheckMark,
   Code,
+  ContextMenu,
   Dialog,
   Dropdown,
   Flex,
@@ -540,6 +542,28 @@ export function Sandbox() {
         <Code variant="muted" multiline mt="3" className="max-w-md">
           {'function greet(name) {\n  return "Hello, " + name;\n}'}
         </Code>
+      </PreviewSection>
+
+      <PreviewSection title="Context Menu">
+        <Variants values={surfaceVariants}>
+          {(variant) => (
+            <ContextMenu.Root variant={variant}>
+              <ContextMenu.Trigger aria-label={variant + " sheet actions"}>
+                <Panel variant="outlined" p="4">Right-click here</Panel>
+              </ContextMenu.Trigger>
+              <ContextMenu.Content>
+                <ContextMenu.Item>Rename</ContextMenu.Item>
+                <ContextMenu.Item>Duplicate</ContextMenu.Item>
+                <ContextMenu.Item disabled>Move</ContextMenu.Item>
+                <ContextMenu.Separator />
+                <ContextMenu.Item destructive>Remove</ContextMenu.Item>
+              </ContextMenu.Content>
+            </ContextMenu.Root>
+          )}
+        </Variants>
+        <Flex mt="4">
+          <SheetActions />
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Dialog">
