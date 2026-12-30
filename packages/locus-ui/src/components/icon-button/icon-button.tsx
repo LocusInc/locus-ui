@@ -6,7 +6,10 @@ import { Button } from "../button";
 import type { ButtonRootProps } from "../button/button";
 import type { IconButtonInternalProps } from "./icon-button.props";
 
-type IconButtonProps = Omit<ButtonRootProps, "children" | "aria-label" | "aria-labelledby"> &
+type IconButtonProps = Omit<
+  ButtonRootProps,
+  "children" | "startIcon" | "endIcon" | "aria-label" | "aria-labelledby"
+> &
   IconButtonInternalProps &
   Required<Pick<IconButtonInternalProps, "children">> &
   (

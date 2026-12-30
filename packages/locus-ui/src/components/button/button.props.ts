@@ -1,4 +1,5 @@
-import { GetPropDefTypes, PropDef } from "../../props/prop-def";
+import type { ReactElement } from "react";
+import type { GetPropDefTypes, PropDef, ReactNodePropDef } from "../../props/prop-def";
 
 const ButtonVariants = ["solid", "outlined", "muted", "clear"] as const;
 
@@ -11,6 +12,16 @@ const ButtonRootPropsDefs = {
     values: ButtonVariants,
     dataAttr: "variant",
   } satisfies PropDef<(typeof ButtonVariants)[number]>,
+
+  /** Decorative icon before the label, on the right in RTL layouts. */
+  startIcon: {
+    type: "reactNode",
+  } as ReactNodePropDef<ReactElement>,
+
+  /** Decorative icon after the label, on the left in RTL layouts. */
+  endIcon: {
+    type: "reactNode",
+  } as ReactNodePropDef<ReactElement>,
 
   /**
    * Enables high contrast mode for better visibility.

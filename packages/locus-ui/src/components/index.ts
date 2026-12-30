@@ -12,7 +12,7 @@ export { Dialog } from "./dialog";
 export { Dropdown } from "./dropdown";
 export { Flex } from "./flex";
 export { Grid } from "./grid";
-export { IconButton } from "./icon-button";
+export { IconButton, type IconButtonProps } from "./icon-button";
 export { Input } from "./input";
 export { Link } from "./link";
 export { Panel } from "./panel";

@@ -35,6 +35,17 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("button-icons-" + appearance, async ({ page }) => {
+    await render(page, 400, 300, { kind: "button-icons", appearance });
+    const icons = page.getByRole("region", { name: "Sizes" }).locator("svg");
+    const sizes = await icons.evaluateAll((elements) => elements.map((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      return [width, height];
+    }));
+    expect(sizes).toEqual([[14, 14], [16, 16], [18, 18], [20, 20], [24, 24]]);
+    await capture(page, "button-icons-" + appearance);
+  });
+
   test("icon-button-" + appearance, async ({ page }) => {
     await render(page, 320, 320, { kind: "icon-button", appearance });
     await page.keyboard.press("Tab");
@@ -88,6 +99,31 @@ for (const appearance of ["light", "dark"]) {
     await capture(page, "rounded-" + appearance);
   });
 }
+
+test("button-icons preserve names, direction and loading dimensions", async ({ page }) => {
+  await render(page, 400, 300, { kind: "button-icons", appearance: "light" });
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  await expect(button("Native").locator("svg")).toHaveCSS("width", "13px");
+  await expect(page.getByRole("img", { name: "Check mark" })).toHaveCount(0);
+
+  const approve = button("Approved");
+  const rtl = button("Review changes");
+  for (const control of [approve, rtl]) {
+    const start = await control.locator('[data-side="start"]').boundingBox();
+    const end = await control.locator('[data-side="end"]').boundingBox();
+    expect(start.x < end.x).toBe(control === approve);
+    expect(start.width).toBe(18);
+    expect(end.width).toBe(18);
+  }
+
+  const before = await approve.boundingBox();
+  await approve.press("Enter");
+  await expect(approve).toBeDisabled();
+  await expect(approve).toHaveAttribute("aria-busy", "true");
+  await expect(approve.locator(":scope > span")).toHaveCSS("opacity", "0");
+  await expect(approve.locator(".button-spinner")).toBeVisible();
+  expect(await approve.boundingBox()).toEqual(before);
+});
 
 test("icon-button labels, keyboard activation and tooltip", async ({ page }) => {
   await render(page, 320, 380, { kind: "icon-button", appearance: "light" });

@@ -74,6 +74,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     className,
     style,
     dataAttrs,
+    startIcon,
+    endIcon,
     disabled,
     loading,
     readonly,
@@ -156,7 +158,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <span>{children}</span>
+      <span>
+        {startIcon && (
+          <span className="button-icon" data-side="start" aria-hidden="true">
+            {startIcon}
+          </span>
+        )}
+        {children}
+        {endIcon && (
+          <span className="button-icon" data-side="end" aria-hidden="true">
+            {endIcon}
+          </span>
+        )}
+      </span>
       {loading && dataAttrs["data-variant"] && <ButtonSpinner />}
     </button>
   );

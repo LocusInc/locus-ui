@@ -4,6 +4,7 @@ import {
   Accordion,
   Button,
   CheckMark,
+  ChevronDown,
   ChevronRight,
   ContextMenu,
   Dropdown,
@@ -17,6 +18,47 @@ import {
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function ButtonIcons() {
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <>
+      <section className="actions" aria-label="Sizes">
+        {["xs", "sm", "md", "lg", "xl"].map((size) => (
+          <Button key={size} variant="outlined" size={size} startIcon={<CheckMark />}>
+            {size.toUpperCase()}
+          </Button>
+        ))}
+      </section>
+      <section className="actions" aria-label="Actions">
+        <Button variant="solid" endIcon={<ChevronRight />}>Continue</Button>
+        <Button
+          variant="muted"
+          startIcon={<CheckMark aria-label="Check mark" />}
+          endIcon={<ChevronDown />}
+          loading={loading}
+          onClick={() => setLoading(true)}
+        >
+          Approved
+        </Button>
+        <Button variant="clear" loading startIcon={<CheckMark />}>Save</Button>
+      </section>
+      <section className="actions" aria-label="Layout">
+        <Button
+          variant="outlined"
+          dir="rtl"
+          style={{ width: 136 }}
+          startIcon={<CheckMark />}
+          endIcon={<ChevronDown />}
+        >
+          Review changes
+        </Button>
+        <Button endIcon={<ChevronRight width={13} height={13} />}>Native</Button>
+      </section>
+    </>
+  );
+}
 
 function IconButtons() {
   const [approved, setApproved] = useState(false);
@@ -184,6 +226,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "button-icons") {
+    return <ButtonIcons />;
+  }
   if (kind === "icon-button") {
     return <IconButtons />;
   }

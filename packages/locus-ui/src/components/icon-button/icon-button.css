@@ -3,17 +3,4 @@
   width: var(--lcs-control-height);
   height: var(--lcs-control-height);
   padding: 0;
-
-  .icon-button-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--lcs-control-icon-size);
-    height: var(--lcs-control-icon-size);
-
-    > svg {
-      width: 100%;
-      height: 100%;
-    }
-  }
 }

@@ -1,11 +1,10 @@
 import SaveButton from "@/components/documentation/button-loading";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Button, Flex } from "@locus-ui/components";
+import { Button, CheckMark, ChevronDown, ChevronRight, Flex } from "@locus-ui/components";
 
 # Button
 
 Trigger an action with a native button. Omit `variant` to keep the browser’s appearance.
-For an action with only an icon, use [Icon Button](/docs/components/icon-button).
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
@@ -71,15 +70,9 @@ For an action with only an icon, use [Icon Button](/docs/components/icon-button)
 
 ## Accessibility
 
-Use text that describes the action. Give an icon-only button an `aria-label`
-or use `aria-labelledby` to reference visible text. Locus UI icons are
-decorative by default, so the action is announced once.
-
-```jsx code no-header
-<Button variant="outlined" aria-label="Next page">
-  <ChevronRight />
-</Button>
-```
+Use text that describes the action. Icons passed through `startIcon` and
+`endIcon` are hidden from screen readers, so the label should make sense
+on its own. For an icon-only action, use [Icon Button](/docs/components/icon-button).
 
 - **Tab and Shift+Tab** move focus between controls.
 - **Enter** activates the focused button.
@@ -169,6 +162,30 @@ To manage the size of the button component you can provide a default or custom s
   ))}
 </Flex>
 ```
+
+### Icons
+
+Use `startIcon` before the label, `endIcon` after it, or both. The positions
+follow the text direction. Styled buttons size the icons with the button
+and keep them centered when the label wraps.
+
+```jsx
+<Flex gap="3" wrap="wrap" align="center" justify="center">
+  <Button variant="solid" startIcon={<CheckMark />}>
+    Save changes
+  </Button>
+  <Button variant="outlined" endIcon={<ChevronRight />}>
+    Continue
+  </Button>
+  <Button variant="muted" startIcon={<CheckMark />} endIcon={<ChevronDown />}>
+    Approved
+  </Button>
+</Flex>
+```
+
+Pass a Locus UI icon, a third-party icon, or a custom SVG. Omit `variant` to
+control icon sizing and spacing yourself. During loading, a styled button
+keeps the space occupied by both icons and the label while showing the spinner.
 
 ### States
 

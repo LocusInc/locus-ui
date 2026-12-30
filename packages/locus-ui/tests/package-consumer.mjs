@@ -25,6 +25,13 @@ test("the packed library supports Vite, TypeScript and CommonJS consumers", asyn
 
     export const appearance: ThemeAppearance = "dark";
     export const control: typeof Button = Button;
+    export const icons = <Button startIcon={<CheckMark />} endIcon={<CheckMark />}>Save</Button>;
+    // @ts-expect-error Button icons must be elements.
+    const invalid = <Button startIcon="check">Save</Button>;
+    // @ts-expect-error IconButton only accepts its single child icon.
+    const extraStart = <IconButton label="Save" startIcon={<CheckMark />}><CheckMark /></IconButton>;
+    // @ts-expect-error IconButton only accepts its single child icon.
+    const extraEnd = <IconButton label="Save" endIcon={<CheckMark />}><CheckMark /></IconButton>;
     export const named = <IconButton label="Save"><CheckMark /></IconButton>;
     export const labelled = <IconButton labelledBy="save-label"><CheckMark /></IconButton>;
     // @ts-expect-error An icon alone does not name the button.

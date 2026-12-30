@@ -12,6 +12,8 @@ import {
   Checkbox,
   CheckBoxGroup,
   CheckMark,
+  ChevronDown,
+  ChevronRight,
   Code,
   ContextMenu,
   Dialog,
@@ -411,6 +413,17 @@ export function Sandbox() {
             },
           ]}
         />
+        <Flex gap="3" wrap="wrap" align="center">
+          <Button variant="solid" startIcon={<CheckMark />}>
+            Save changes
+          </Button>
+          <Button variant="outlined" endIcon={<ChevronRight />}>
+            Continue
+          </Button>
+          <Button variant="muted" startIcon={<CheckMark />} endIcon={<ChevronDown />}>
+            Approved
+          </Button>
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Callout">
