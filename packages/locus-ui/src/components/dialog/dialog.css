@@ -1,0 +1,5 @@
+@import "./content/dialog-content.css";
+@import "./title/dialog-title.css";
+@import "./description/dialog-description.css";
+@import "./body/dialog-body.css";
+@import "./actions/dialog-actions.css";

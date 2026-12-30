@@ -1,0 +1,208 @@
+import { Dialog, Flex, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import RenameSheet from "@/components/documentation/dialog-rename";
+
+# Dialog
+
+Ask for confirmation, edit a record, or preview details without leaving the current page.
+
+```jsx featured
+<Dialog.Root>
+  <Dialog.Trigger variant="solid">Publish revision</Dialog.Trigger>
+  <Dialog.Content variant="outlined">
+    <Dialog.Title>Publish revision B?</Dialog.Title>
+    <Dialog.Description>Everyone on the project will see the new sheets.</Dialog.Description>
+    <Dialog.Actions>
+      <Dialog.Close variant="clear">Cancel</Dialog.Close>
+      <Dialog.Close variant="solid">Publish</Dialog.Close>
+    </Dialog.Actions>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/dialog" />
+
+## Anatomy
+
+```jsx code no-header
+<Dialog.Root>
+  <Dialog.Trigger />
+  <Dialog.Content>
+    <Dialog.Title />
+    <Dialog.Description />
+    <Dialog.Body />
+    <Dialog.Actions>
+      <Dialog.Close />
+    </Dialog.Actions>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+Place a title and optional description directly inside `Dialog.Content`.
+Keep `Dialog.Actions` beside the scrollable body. Both `Dialog.Trigger` and
+`Dialog.Close` accept Button props. Use a regular Button for an action that
+should keep the dialog open until it succeeds.
+
+## Accessibility
+
+The native modal uses `Dialog.Title` as its accessible name and links the description
+when present. The rest of the page is inert while the dialog is open.
+Focus starts on the first focusable control. To choose another target, pass
+`initialFocus={() => input.current}` to `Dialog.Content`.
+
+Closing returns focus to the opener. If an action removes that button, pass
+`fallbackFocus={() => listHeading.current}` to `Dialog.Content` and make the
+heading focusable with `tabIndex={-1}`.
+
+## Examples
+
+### Variants
+
+Choose `solid`, `outlined`, or `muted` on the content. Omit `variant` for native styling.
+
+```jsx
+<Flex gap="3" wrap="wrap">
+  {["solid", "outlined", "muted"].map((variant) => (
+    <Dialog.Root key={variant}>
+      <Dialog.Trigger variant={variant} className="capitalize">{variant}</Dialog.Trigger>
+      <Dialog.Content variant={variant}>
+        <Dialog.Title>Review complete</Dialog.Title>
+        <Dialog.Description>All sheets have been checked.</Dialog.Description>
+        <Dialog.Actions>
+          <Dialog.Close variant="solid">Done</Dialog.Close>
+        </Dialog.Actions>
+      </Dialog.Content>
+    </Dialog.Root>
+  ))}
+</Flex>
+```
+
+### Long preview
+
+Click outside the dialog or press Escape to close it by default. Set
+`closeOnBackdrop={false}` on `Dialog.Content` to ignore outside clicks.
+Set `closeOnEscape={false}` to disable Escape independently.
+
+Focus the body and use Page Down to scroll while the actions stay in view.
+
+```jsx
+<Dialog.Root>
+  <Dialog.Trigger variant="outlined">Preview sheets</Dialog.Trigger>
+  <Dialog.Content variant="outlined">
+    <Dialog.Title>Revision B</Dialog.Title>
+    <Dialog.Description>Review the sheets before approving this revision.</Dialog.Description>
+    <Dialog.Body tabIndex={0}>
+      <Flex direction="column" gap="3">
+        {Array.from({ length: 24 }, (_, index) => (
+          <Flex key={index} direction="column" gap="1">
+            <Text weight="semibold">Sheet A-{101 + index}</Text>
+            <Text>Level {index + 1} floor plan · Updated door clearances</Text>
+          </Flex>
+        ))}
+      </Flex>
+    </Dialog.Body>
+    <Dialog.Actions>
+      <Dialog.Close variant="clear">Cancel</Dialog.Close>
+      <Dialog.Close variant="solid">Approve</Dialog.Close>
+    </Dialog.Actions>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+### Controlled form
+
+Use `defaultOpen` for initial visibility or control `open` with `onOpenChange`.
+This form ignores close requests while saving. Try a blank name to see validation.
+The first valid save simulates a failure. Retry to save the name locally.
+
+export const renameCode = `"use client";
+
+import { ChangeEvent, SubmitEvent, useId, useRef, useState } from "react";
+import { Button, Dialog, Input } from "@locus-ui/components";
+
+export default function RenameSheet() {
+  const formId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("Floor plan");
+  const [draft, setDraft] = useState(name);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function changeOpen(next: boolean) {
+    if (saving) {
+      return;
+    }
+    if (next) {
+      setDraft(name);
+      setError("");
+      setFailed(false);
+    }
+    setOpen(next);
+  }
+
+  async function save(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving) {
+      return;
+    }
+    if (!draft.trim()) {
+      setError("Enter a sheet name.");
+      input.current?.focus();
+      return;
+    }
+
+    setSaving(true);
+    setError("");
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    setSaving(false);
+    if (!failed) {
+      setFailed(true);
+      setError("Couldn’t save your changes. Try again.");
+      input.current?.focus();
+      return;
+    }
+    setName(draft.trim());
+    setOpen(false);
+  }
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    setDraft(event.currentTarget.value);
+    setError("");
+  }
+
+  return (
+    <Dialog.Root open={open} onOpenChange={changeOpen}>
+      <Dialog.Trigger variant="outlined">Rename {name}</Dialog.Trigger>
+      <Dialog.Content variant="outlined" initialFocus={() => input.current}>
+        <Dialog.Title>Rename sheet</Dialog.Title>
+        <Dialog.Body>
+          <form id={formId} onSubmit={save} className="p-1">
+            <Input.Root
+              ref={input}
+              variant="outlined"
+              value={draft}
+              readOnly={saving}
+              maxLength={40}
+              onChange={handleChange}
+            >
+              <Input.Label>Sheet name</Input.Label>
+              <Input.Error>{error}</Input.Error>
+            </Input.Root>
+          </form>
+        </Dialog.Body>
+        <Dialog.Actions>
+          <Dialog.Close variant="clear" disabled={saving}>Cancel</Dialog.Close>
+          <Button variant="solid" type="submit" form={formId} disabled={saving}>
+            {saving ? "Saving…" : failed ? "Retry" : "Save"}
+          </Button>
+        </Dialog.Actions>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}`;
+
+<PreviewBox code={renameCode} px={{ initial: "4", xs: "8" }}>
+  <RenameSheet />
+</PreviewBox>

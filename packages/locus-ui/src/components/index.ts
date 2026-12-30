@@ -6,6 +6,7 @@ export { Callout } from "./callout";
 export { Checkbox } from "./checkbox";
 export { CheckBoxGroup } from "./checkbox-group";
 export { Container } from "./container";
+export { Dialog } from "./dialog";
 export { Dropdown } from "./dropdown";
 export { Flex } from "./flex";
 export { Grid } from "./grid";

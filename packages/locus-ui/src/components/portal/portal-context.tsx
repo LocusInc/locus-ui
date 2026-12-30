@@ -8,7 +8,7 @@ interface PortalContextValue {
   contentId: string;
   onOpenChange?: (open: boolean) => void;
   /** Ref to the trigger element, used as default anchor */
-  triggerRef: React.MutableRefObject<HTMLElement | null>;
+  triggerRef: React.RefObject<HTMLElement | null>;
   /** Custom anchor element ref (overrides trigger as anchor) */
   anchorRef?: React.RefObject<HTMLElement | null>;
 }

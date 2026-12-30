@@ -7,6 +7,7 @@ export {
   Checkbox,
   CheckBoxGroup,
   Container,
+  Dialog,
   Dropdown,
   Flex,
   Grid,

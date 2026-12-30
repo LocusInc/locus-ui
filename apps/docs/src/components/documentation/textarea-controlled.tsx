@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Checkbox, Flex, TextArea } from "@locus-ui/components";
-import { ChangeEvent, FormEvent, useRef, useState } from "react";
+import { ChangeEvent, SubmitEvent, useRef, useState } from "react";
 
 export default function ReviewNote() {
   const [note, setNote] = useState("");
@@ -9,7 +9,7 @@ export default function ReviewNote() {
   const [error, setError] = useState("");
   const field = useRef<HTMLTextAreaElement>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (defer && !note.trim()) {
       setError("Explain why the review needs more time.");

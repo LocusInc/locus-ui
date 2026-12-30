@@ -291,6 +291,7 @@ const components = [
   { name: "Callout", path: "/docs/components/callout" },
   { name: "Checkbox", path: "/docs/components/checkbox" },
   { name: "Checkbox Group", path: "/docs/components/checkbox-group" },
+  { name: "Dialog", path: "/docs/components/dialog" },
   { name: "Dropdown", path: "/docs/components/dropdown" },
   { name: "Input", path: "/docs/components/input" },
   { name: "Panel", path: "/docs/components/panel" },

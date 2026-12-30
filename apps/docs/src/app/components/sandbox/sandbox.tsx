@@ -1,5 +1,6 @@
 "use client";
 
+import RenameSheet from "@/components/documentation/dialog-rename";
 import { ScrollableTable } from "@/components/scrollable-table";
 import {
   Accordion,
@@ -10,6 +11,7 @@ import {
   Checkbox,
   CheckBoxGroup,
   CheckMark,
+  Dialog,
   Dropdown,
   Flex,
   Grid,
@@ -520,6 +522,48 @@ export function Sandbox() {
             </CheckBoxGroup>
           )}
         />
+      </PreviewSection>
+
+      <PreviewSection title="Dialog">
+        <Variants values={surfaceVariants}>
+          {(variant) => (
+            <Dialog.Root>
+              <Dialog.Trigger variant={variant}>Review revision</Dialog.Trigger>
+              <Dialog.Content variant={variant}>
+                <Dialog.Title>Approve revision B?</Dialog.Title>
+                <Dialog.Description>All sheets have passed review.</Dialog.Description>
+                <Dialog.Actions>
+                  <Dialog.Close variant="clear">Cancel</Dialog.Close>
+                  <Dialog.Close variant="solid">Approve</Dialog.Close>
+                </Dialog.Actions>
+              </Dialog.Content>
+            </Dialog.Root>
+          )}
+        </Variants>
+        <Flex gap="3" mt="4" wrap="wrap">
+          <RenameSheet />
+          <Dialog.Root>
+            <Dialog.Trigger variant="outlined">Preview sheets</Dialog.Trigger>
+            <Dialog.Content variant="outlined">
+              <Dialog.Title>Revision B</Dialog.Title>
+              <Dialog.Description>Review the sheets before approving this revision.</Dialog.Description>
+              <Dialog.Body tabIndex={0}>
+                <Flex direction="column" gap="3">
+                  {Array.from({ length: 24 }, (_, index) => (
+                    <Flex key={index} direction="column" gap="1">
+                      <Text weight="semibold">Sheet A-{101 + index}</Text>
+                      <Text>Level {index + 1} floor plan · Updated door clearances</Text>
+                    </Flex>
+                  ))}
+                </Flex>
+              </Dialog.Body>
+              <Dialog.Actions>
+                <Dialog.Close variant="clear">Cancel</Dialog.Close>
+                <Dialog.Close variant="solid">Approve</Dialog.Close>
+              </Dialog.Actions>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Dropdown">
