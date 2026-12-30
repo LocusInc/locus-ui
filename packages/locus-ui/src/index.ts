@@ -14,6 +14,7 @@ export {
   Flex,
   Grid,
   Input,
+  Link,
   Panel,
   Portal,
   ProgressBar,

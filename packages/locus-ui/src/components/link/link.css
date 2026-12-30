@@ -1,0 +1,108 @@
+.link[data-variant] {
+  --link-ink: var(--primary-11);
+
+  text-decoration-line: none;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  &[data-color] {
+    --link-ink: var(--color-11);
+  }
+
+  &:not([data-variant="clear"]) {
+    --link-accent: var(--primary-9);
+    --link-surface: var(--primary-4);
+    --link-hover: var(--primary-5);
+    --link-opacity: var(--opacity, calc(var(--link-alpha) * (100% - var(--transparency, 0%))));
+
+    padding: calc(1px * var(--lcs-spacing, 1)) calc(6px * var(--lcs-spacing, 1));
+    border-radius: var(--lcs-radius, 4px);
+    box-shadow: var(--lcs-shadow, none);
+    backdrop-filter: var(--surface-blur, none);
+
+    &[data-color] {
+      --link-accent: var(--color-9);
+      --link-surface: var(--color-4);
+      --link-hover: var(--color-5);
+    }
+  }
+
+  &[data-variant="solid"] {
+    --link-alpha: 0.9;
+
+    background-color: rgb(from var(--link-accent) r g b / var(--link-opacity));
+    color: var(--gray-1);
+
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(color-mix(in srgb, var(--link-accent) var(--link-opacity), var(--gray-1)));
+    }
+
+    &:any-link:is(:hover, :focus-visible) {
+      --link-accent: var(--primary-10);
+
+      &[data-color] {
+        --link-accent: var(--color-10);
+      }
+    }
+  }
+
+  &:is([data-variant="outlined"], [data-variant="muted"]) {
+    --link-alpha: 0.6;
+    --link-base: var(--color-value, rgb(var(--primary)));
+
+    color: var(--link-ink);
+    color: light-dark(
+      oklch(from var(--link-base) min(l, var(--link-light-max, 0.5)) c h),
+      oklch(from var(--link-base) max(l, var(--link-dark-min, 0.74)) c h)
+    );
+
+    &:any-link:is(:hover, :focus-visible) {
+      background-color: rgb(from var(--link-hover) r g b / var(--link-opacity));
+    }
+  }
+
+  &[data-variant="outlined"] {
+    border: 1px solid currentColor;
+  }
+
+  &[data-variant="muted"] {
+    --link-light-max: 0.42;
+    --link-dark-min: 0.8;
+
+    background-color: rgb(from var(--link-surface) r g b / var(--link-opacity));
+  }
+
+  &[data-variant="clear"] {
+    color: color-mix(in srgb, var(--link-ink) 70%, var(--gray-12));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring, currentColor);
+    outline-offset: 2px;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  &[data-variant="clear"]:not([data-underline]),
+  &[data-underline="always"],
+  &[data-underline="hover"]:any-link:is(:hover, :focus-visible) {
+    text-decoration-line: underline;
+  }
+
+  &:any-link:hover {
+    text-decoration-thickness: 0.12em;
+  }
+}
+
+@media (forced-colors: active) {
+  .link[data-variant][data-disabled] {
+    color: GrayText;
+    opacity: 1;
+  }
+}

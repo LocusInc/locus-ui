@@ -19,6 +19,7 @@ import {
   Flex,
   Grid,
   Input,
+  Link,
   Panel,
   Portal,
   ProgressBar,
@@ -35,7 +36,7 @@ import {
   TextArea,
   Tooltip,
 } from "@locus-ui/components";
-import Link from "next/link";
+import NextLink from "next/link";
 import { type ComponentProps, type ReactNode, useState } from "react";
 
 const surfaceVariants = ["solid", "outlined", "muted"] as const;
@@ -64,12 +65,12 @@ function PreviewSection({
   return (
     <section id={slug} className="min-w-0 scroll-mt-20">
       <Text as="h2" mb="2" className="text-xl font-semibold">
-        <Link
+        <NextLink
           href={`/docs/components/${slug}`}
           className="hover:underline focus-visible:underline"
         >
           {title}
-        </Link>
+        </NextLink>
       </Text>
 
       {children}
@@ -667,6 +668,32 @@ export function Sandbox() {
         />
       </PreviewSection>
 
+      <PreviewSection title="Link">
+        <VariantColorMatrix
+          caption="Link variants by theme color and state"
+          variants={controlVariants}
+          renderSample={(variant, color) => (
+            <Link variant={variant} color={color} href="/docs/components/link">
+              View docs
+            </Link>
+          )}
+          extraColumns={[
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <Link variant={variant} href="/docs/components/link" disabled>
+                  View docs
+                </Link>
+              ),
+            },
+          ]}
+        />
+        <Text mt="3">
+          Compare <Link variant="clear" href="#button">Button</Link> and{" "}
+          <Link variant="clear" href="#link">Link</Link> styles.
+        </Text>
+      </PreviewSection>
+
       <PreviewSection title="Panel">
         <VariantColorMatrix
           caption="Panel variants by theme color"
@@ -679,12 +706,12 @@ export function Sandbox() {
         />
 
         <Text as="h3" mt="4" mb="2" weight="semibold">
-          <Link
+          <NextLink
             href="/docs/properties/blur"
             className="hover:underline focus-visible:underline"
           >
             Backdrop blur
-          </Link>
+          </NextLink>
         </Text>
         <Grid
           gap="3"
@@ -712,12 +739,12 @@ export function Sandbox() {
         </Grid>
 
         <Text as="h3" mt="4" mb="2" weight="semibold">
-          <Link
+          <NextLink
             href="/docs/properties/shadow"
             className="hover:underline focus-visible:underline"
           >
             Shadow
-          </Link>
+          </NextLink>
         </Text>
         <Flex
           gap="4"

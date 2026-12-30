@@ -1,0 +1,90 @@
+import { Flex, Link, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+
+# Link
+
+Use a link to navigate to another page, a file, or a section of the current page.
+
+```jsx featured
+<Text>
+  Jump to the <Link variant="clear" href="#variants">link variants</Link> below.
+</Text>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/link" />
+
+## Anatomy
+
+```jsx code no-header
+<Link href="/docs/components/link">Link documentation</Link>
+```
+
+`Link` renders a native anchor. It forwards its ref and accepts standard anchor
+attributes such as `href`, `target`, `rel`, `download`, and `aria-current`.
+
+## Accessibility
+
+Describe the destination in the link text. Keep links in paragraphs underlined
+so readers can identify them without relying on color. Use a Button for actions
+such as saving changes or opening a dialog.
+
+Press **Tab** to focus a link and **Enter** to follow it. If a link opens a new
+tab, include that information in its label.
+
+## Examples
+
+### Variants
+
+Use `clear` inside a sentence. Choose `solid`, `outlined`, or `muted` for a
+standalone link. Omit `variant` to keep the page’s native anchor styles.
+
+```jsx
+<Flex direction="column" gap="4" className="w-full">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Flex key={variant} align="center" gap="4" wrap="wrap">
+      <Text weight="semibold" className="w-20 capitalize">{variant}</Text>
+      <Link variant={variant} href="#anatomy">View anatomy</Link>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Colors
+
+Links use the primary color by default. Pass a theme color, hex value, or RGB value
+to `color`.
+
+```jsx
+<Flex wrap="wrap" gap="4">
+  <Link variant="clear" color="primary" href="#anatomy">Anatomy</Link>
+  <Link variant="clear" color="secondary" href="#accessibility">Accessibility</Link>
+  <Link variant="clear" color="#7C83FF" href="#examples">Examples</Link>
+</Flex>
+```
+
+### Sizes and weights
+
+Links inherit surrounding typography by default. Use the same `size` and
+`weight` values as Text to emphasize a destination.
+
+```jsx
+<Flex wrap="wrap" align="center" gap="4">
+  <Link variant="clear" size="sm" href="#anatomy">Anatomy</Link>
+  <Link variant="clear" size="md" weight="medium" href="#variants">Variants</Link>
+  <Link variant="clear" size="lg" weight="bold" href="#colors">Colors</Link>
+</Flex>
+```
+
+### Disabled
+
+Set `disabled` to remove the destination and skip the link during keyboard
+navigation. The link stays visible and exposes `aria-disabled` to assistive
+technology.
+
+```jsx
+<Flex wrap="wrap" align="center" gap="4">
+  <Link variant="clear" href="#examples">Examples</Link>
+  <Link variant="clear" href="#variants" disabled>Variants</Link>
+  <Link variant="clear" href="#colors">Colors</Link>
+</Flex>
+```

@@ -13,6 +13,7 @@ export { Dropdown } from "./dropdown";
 export { Flex } from "./flex";
 export { Grid } from "./grid";
 export { Input } from "./input";
+export { Link } from "./link";
 export { Panel } from "./panel";
 export { Portal } from "./portal";
 export { ProgressBar } from "./progress-bar";
