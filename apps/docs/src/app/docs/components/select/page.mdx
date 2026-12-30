@@ -180,6 +180,32 @@ at least 32px tall. Longer labels wrap onto additional lines.
 </Flex>
 ```
 
+### Width
+
+Apply `w-full` to `Select.Root` to fill its container. You can also use a
+responsive width utility or set `style={{ width: "100%" }}`. The trigger
+starts at 160px and can grow to fit its text. In narrower layouts, the placeholder
+or selected value stays on one line with an ellipsis. Open the menu to read
+long options in full.
+
+```jsx
+<Flex direction="column" gap="4" className="w-full">
+  <Select.Root variant="outlined" className="w-full" defaultValue="ca">
+    <Select.Label>Country</Select.Label>
+    <Select.Trigger />
+    <Select.Content>
+      <Select.Item value="ca">Canada</Select.Item>
+      <Select.Item value="us">United States</Select.Item>
+      <Select.Item value="mx">Mexico</Select.Item>
+    </Select.Content>
+  </Select.Root>
+</Flex>
+```
+
+The open menu follows the trigger width as the layout changes. With an inside
+label, it matches the entire control. Set `style={{ width: "18rem" }}` on
+`Select.Content` to choose a different menu width.
+
 ### Label Positions
 
 Set `position` on `Select.Label` to `top`, `bottom`, `left`, `right`, or `inside`.

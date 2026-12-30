@@ -13,6 +13,7 @@
   line-height: 1.5;
   max-height: fit-content;
   width: 160px;
+  width: calc-size(max-content, max(160px, size));
   min-width: 0;
   max-width: 100%;
   gap: calc(8px * var(--lcs-spacing));
@@ -25,7 +26,10 @@
   }
 
   .select-value {
-    overflow-wrap: anywhere;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .select-value[data-placeholder] > .text {

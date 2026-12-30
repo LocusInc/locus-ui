@@ -93,10 +93,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
             data-align={align}
             data-trigger-variant={variant}
             className={clsx("select-content", className)}
-            style={{
-              width: variant ? anchorRef.current?.getBoundingClientRect().width : undefined,
-              ...style,
-            }}
+            style={style}
             onMouseDown={handleMouseDown}
           >
             <SelectViewport>{children}</SelectViewport>

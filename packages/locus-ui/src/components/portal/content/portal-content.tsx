@@ -53,6 +53,9 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       ...rest
     } = getComponentProps(props, PortalContentPropsDefs, AlignPropDef);
 
+    const { open, modal, triggerRef, contentId, onOpenChange } = portalContext;
+    const container = usePortalContainer(open, !modal && !rest.role);
+
     // Determine anchor element (custom anchorRef or triggerRef)
     const anchorRef = portalContext.anchorRef ?? portalContext.triggerRef;
 
@@ -64,7 +67,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       align: align as AnchorAlign,
       sideOffset: parseInt(sideOffset, 10) || 0,
       alignOffset: parseInt(alignOffset, 10) || 0,
-      enabled: anchored && portalContext.open,
+      enabled: anchored && !!container,
     });
 
     // Compose refs
@@ -79,9 +82,6 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       },
       [ref],
     );
-
-    const { open, modal, triggerRef, contentId, onOpenChange } = portalContext;
-    const container = usePortalContainer(open, !modal && !rest.role);
 
     // Keep the layer in place when a controlled parent supplies a new callback.
     const dismissRef = useRef(onOpenChange);

@@ -1,5 +1,7 @@
 .select-content[data-trigger-variant] {
   --select-alpha: 0.9;
+  box-sizing: border-box;
+  width: var(--lcs-anchor-width);
 
   background-color: rgb(
     from var(--select-menu) r g b /

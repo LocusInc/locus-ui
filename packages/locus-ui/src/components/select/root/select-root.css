@@ -1,3 +1,10 @@
+/* Keep the intrinsic default below consumer width utilities. */
+@layer components {
+  :where(.select-root[data-variant]) {
+    width: fit-content;
+  }
+}
+
 .select-root[data-variant],
 .select-content[data-trigger-variant] {
   --select-surface: var(--gray-5);
@@ -20,7 +27,6 @@
   flex: 0 1 auto;
   display: flex;
   gap: calc(8px * var(--lcs-spacing, 1));
-  width: fit-content;
   min-width: 0;
   max-width: 100%;
   max-height: fit-content;
@@ -35,6 +41,7 @@
 
     & > .select-trigger {
       min-height: 0;
+      max-height: none;
       align-self: stretch;
     }
   }
@@ -42,6 +49,12 @@
   &:has(.select-trigger[data-state="open"]) {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
+  }
+
+  /* The trigger sets the intrinsic width and fills wider stacked layouts. */
+  &:has(> .select-label:is([data-position="top"], [data-position="bottom"])) > .select-trigger {
+    flex: none;
+    min-width: 100%;
   }
 
   &:has(.select-label[data-position="top"]) {

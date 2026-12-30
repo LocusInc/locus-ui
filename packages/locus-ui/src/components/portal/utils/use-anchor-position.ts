@@ -41,8 +41,6 @@ export function useAnchorPosition({
   enabled = true,
 }: UseAnchorPositionOptions): AnchorPosition | null {
   const [position, setPosition] = React.useState<AnchorPosition | null>(null);
-  // Force update counter to trigger recalculation
-  const [, _forceUpdate] = React.useReducer((x) => x + 1, 0);
 
   const updatePosition = React.useCallback(() => {
     const anchor = anchorRef.current;
@@ -54,6 +52,8 @@ export function useAnchorPosition({
     }
 
     const anchorRect = anchor.getBoundingClientRect();
+    // Apply the anchor width before measuring content that may wrap to fit.
+    content.style.setProperty("--lcs-anchor-width", `${anchorRect.width}px`);
     const contentRect = content.getBoundingClientRect();
 
     let top = 0;
@@ -124,36 +124,42 @@ export function useAnchorPosition({
       Math.min(top, viewportHeight - contentRect.height + window.scrollY)
     );
 
-    setPosition({ top, left });
+    setPosition((previous) =>
+      previous?.top === top && previous.left === left ? previous : { top, left },
+    );
   }, [anchorRef, contentRef, side, align, sideOffset, alignOffset, enabled]);
 
-  // Update position when enabled changes or on mount
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!enabled) {
       setPosition(null);
       return;
     }
 
-    // Try multiple times to ensure refs are set
+    let frame: number | undefined;
     let attempts = 0;
-    const maxAttempts = 10;
+    const observer = new ResizeObserver(updatePosition);
 
-    const tryUpdate = () => {
-      attempts++;
-      if (anchorRef.current && contentRef.current) {
+    function attach() {
+      const anchor = anchorRef.current;
+      const content = contentRef.current;
+      if (anchor && content) {
         updatePosition();
-      } else if (attempts < maxAttempts) {
-        requestAnimationFrame(tryUpdate);
+        observer.observe(anchor, { box: "border-box" });
+        observer.observe(content, { box: "border-box" });
+      } else if (attempts++ < 10) {
+        frame = requestAnimationFrame(attach);
       }
-    };
+    }
 
-    requestAnimationFrame(tryUpdate);
-
-    // Update on scroll and resize
+    attach();
     window.addEventListener("scroll", updatePosition, true);
     window.addEventListener("resize", updatePosition);
 
     return () => {
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+      }
+      observer.disconnect();
       window.removeEventListener("scroll", updatePosition, true);
       window.removeEventListener("resize", updatePosition);
     };
