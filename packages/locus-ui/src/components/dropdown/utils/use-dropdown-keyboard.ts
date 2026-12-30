@@ -1,6 +1,6 @@
 import { KeyboardEvent, KeyboardEventHandler, useEffect } from "react";
 import { useDropdownContext } from "../dropdown-context";
-import { getFocusTargets, submenuKey } from "./dropdown-focus";
+import { focusMenuItem, getFocusTargets, submenuKey } from "./dropdown-focus";
 import { useDropdownTypeahead } from "./use-dropdown-typeahead";
 
 export function useDropdownKeyboard(
@@ -39,7 +39,7 @@ export function useDropdownKeyboard(
       event.preventDefault();
       event.stopPropagation();
       context.close();
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -85,12 +85,17 @@ export function useDropdownKeyboard(
           return;
         }
         event.preventDefault();
-        search(key, items, index)?.focus();
+        const match = search(key, items, index);
+        if (match) {
+          focusMenuItem(event.currentTarget, match);
+        }
         return;
     }
 
     reset();
     event.preventDefault();
-    target?.focus();
+    if (target) {
+      focusMenuItem(event.currentTarget, target);
+    }
   };
 }

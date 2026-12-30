@@ -109,20 +109,9 @@ export function useAnchorPosition({
       }
     }
 
-    // Add scroll offset for fixed positioning
-    top += window.scrollY;
-    left += window.scrollX;
-
-    // Clamp to viewport bounds
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-
-    // Prevent going off-screen
-    left = Math.max(0, Math.min(left, viewportWidth - contentRect.width));
-    top = Math.max(
-      0,
-      Math.min(top, viewportHeight - contentRect.height + window.scrollY)
-    );
+    // Clamp in viewport coordinates before converting to document coordinates.
+    left = window.scrollX + Math.max(0, Math.min(left, window.innerWidth - contentRect.width));
+    top = window.scrollY + Math.max(0, Math.min(top, window.innerHeight - contentRect.height));
 
     setPosition((previous) =>
       previous?.top === top && previous.left === left ? previous : { top, left },

@@ -49,7 +49,7 @@ export function MenuProvider({
     if (parentDropdown) {
       parentDropdown.closeTree(restoreFocus);
     } else if (restoreFocus) {
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     }
   }
 

@@ -5,9 +5,9 @@ import {
   forwardRef,
   HTMLAttributes,
   ReactNode,
-  useCallback,
-  useRef,
-  useEffect,
+  useContext,
+  useImperativeHandle,
+  useLayoutEffect,
 } from "react";
 import {
   ColorProp,
@@ -25,6 +25,7 @@ import {
 import { getComponentProps } from "../../../utils/get-component-props";
 import { focusContent } from "../utils/dropdown-focus";
 import { useDropdownKeyboard } from "../utils/use-dropdown-keyboard";
+import { PortalPositionedContext } from "../../portal/portal-context";
 import { Portal } from "../../portal/portal";
 import { DropdownVariant, useDropdownContext } from "../dropdown-context";
 import {
@@ -52,6 +53,24 @@ type DropdownContentProps = AllDropdownContentProps &
   Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
     children?: ReactNode;
   };
+
+// Read positioning state inside the portal so focus follows the first layout.
+const DropdownSurface = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  (props, ref) => {
+    const { contentRef, initialFocus, mode } = useDropdownContext();
+    const positioned = useContext(PortalPositionedContext);
+    useImperativeHandle(ref, () => contentRef.current!, [contentRef]);
+
+    useLayoutEffect(() => {
+      if (positioned && contentRef.current) {
+        focusContent(contentRef.current, mode, initialFocus.current);
+      }
+    }, [positioned, contentRef, initialFocus, mode]);
+
+    return <div {...props} ref={contentRef} />;
+  },
+);
+DropdownSurface.displayName = "DropdownSurface";
 
 /**
  * Renders dropdown content in a portal, anchored to the trigger. In menu mode it
@@ -96,32 +115,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           : "right"
         : "bottom");
 
-    const { contentRef, initialFocus } = context;
-    const lastContent = useRef<HTMLDivElement | null>(null);
     const handleKeyDown = useDropdownKeyboard(onKeyDown);
-
-    useEffect(() => {
-      if (!context.open) {
-        lastContent.current = null;
-      }
-    }, [context.open]);
-
-    const setRefs = useCallback(
-      (node: HTMLDivElement | null) => {
-        contentRef.current = node;
-        if (node && lastContent.current !== node) {
-          lastContent.current = node;
-          focusContent(node, mode, initialFocus.current);
-        }
-
-        if (typeof forwardedRef === "function") {
-          forwardedRef(node);
-        } else if (forwardedRef) {
-          forwardedRef.current = node;
-        }
-      },
-      [contentRef, forwardedRef, initialFocus, mode],
-    );
 
     if (!context.open) {
       return null;
@@ -136,10 +130,10 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           sideOffset={sideOffset}
           alignOffset={alignOffset}
         >
-          <div
+          <DropdownSurface
             {...dataAttrs}
             {...rest}
-            ref={setRefs}
+            ref={forwardedRef}
             dir={direction}
             id={context.contentId}
             tabIndex={rest.tabIndex ?? -1}
@@ -161,7 +155,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
             onKeyDown={handleKeyDown}
           >
             {children}
-          </div>
+          </DropdownSurface>
         </Portal.Content>
       </Portal.Root>
     );

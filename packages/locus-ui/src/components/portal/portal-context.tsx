@@ -13,6 +13,9 @@ interface PortalContextValue {
   anchorRef?: React.RefObject<HTMLElement | null>;
 }
 
+/** Wait for the measured position before focusing or revealing an item. */
+export const PortalPositionedContext = React.createContext(true);
+
 const PortalContext = React.createContext<PortalContextValue | undefined>(
   undefined
 );

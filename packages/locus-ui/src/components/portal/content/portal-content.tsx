@@ -16,7 +16,7 @@ import { getComponentProps } from "../../../utils/get-component-props";
 import { ThemeContext } from "../../theme/theme-context";
 import { usePortalContainer } from "../utils/use-portal-container";
 import { registerPortal } from "../utils/portal-layers";
-import { usePortalContext } from "../portal-context";
+import { PortalPositionedContext, usePortalContext } from "../portal-context";
 import {
   AnchorAlign,
   AnchorSide,
@@ -70,6 +70,8 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       enabled: anchored && !!container,
     });
 
+    const positioned = !anchored || anchorPosition !== null;
+
     // Compose refs
     const setRefs = useCallback(
       (node: HTMLDivElement | null) => {
@@ -91,7 +93,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     }, [onOpenChange]);
 
     useLayoutEffect(() => {
-      if (!container || !contentRef.current) {
+      if (!positioned || !container || !contentRef.current) {
         return;
       }
 
@@ -103,7 +105,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
         anchor: anchorRef.current,
         dismiss: () => dismissRef.current?.(false),
       });
-    }, [container, modal, initialFocusRef, triggerRef, anchorRef]);
+    }, [positioned, container, modal, initialFocusRef, triggerRef, anchorRef]);
 
     if (!container) {
       return null;
@@ -114,13 +116,13 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
       colorScheme: themeContext?.resolvedAppearance,
       ...themeContext?.colorStyle,
       ...style,
-      ...(anchored && anchorPosition
-        ? {
-            position: "absolute",
-            top: anchorPosition.top,
-            left: anchorPosition.left,
-          }
-        : {}),
+      ...(anchored && {
+        // Measure at the viewport origin without extending the document.
+        position: anchorPosition ? "absolute" : "fixed",
+        top: anchorPosition?.top ?? 0,
+        left: anchorPosition?.left ?? 0,
+      }),
+      ...(!positioned && { visibility: "hidden" }),
     };
 
     const portalContent = (
@@ -141,7 +143,9 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
         tabIndex={modal ? -1 : rest.tabIndex}
         {...dataAttrs}
       >
-        <div className="portal-content">{children}</div>
+        <PortalPositionedContext.Provider value={positioned}>
+          <div className="portal-content">{children}</div>
+        </PortalPositionedContext.Provider>
       </div>
     );
 

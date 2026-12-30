@@ -35,7 +35,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         return;
       }
 
-      event.currentTarget.focus();
+      event.currentTarget.focus({ preventScroll: true });
       if (keyboard.open) {
         keyboard.close();
       } else {

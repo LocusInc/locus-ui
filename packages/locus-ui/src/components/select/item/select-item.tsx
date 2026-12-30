@@ -3,6 +3,8 @@
 import clsx from "clsx";
 import * as React from "react";
 import { getComponentProps } from "../../../utils/get-component-props";
+import { scrollItemIntoView } from "../../../utils/scroll-item-into-view";
+import { PortalPositionedContext } from "../../portal/portal-context";
 import { useComposedRefs } from "../utils/user-composed-refs";
 import { useSelectContext } from "../select-context";
 import { SelectItemIndicator } from "./select-item-indicator";
@@ -32,11 +34,19 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
     const itemRef = React.useRef<HTMLDivElement>(null);
     const composedRef = useComposedRefs(ref, itemRef);
 
+    const positioned = React.useContext(PortalPositionedContext);
+
     React.useLayoutEffect(() => {
-      if (highlighted) {
-        itemRef.current?.scrollIntoView({ block: "nearest" });
+      const item = itemRef.current;
+      if (!positioned || !highlighted || !item) {
+        return;
       }
-    }, [highlighted]);
+
+      const viewport = item.closest<HTMLElement>(".select-viewport");
+      if (viewport) {
+        scrollItemIntoView(viewport, item);
+      }
+    }, [positioned, highlighted]);
 
     if (!option) {
       return null;
@@ -50,7 +60,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       nativeProps.onClick?.(event);
       if (!event.defaultPrevented) {
         keyboard.choose(option.value);
-        context.triggerRef.current?.focus();
+        context.triggerRef.current?.focus({ preventScroll: true });
       }
     };
 
