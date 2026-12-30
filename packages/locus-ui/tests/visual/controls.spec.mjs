@@ -35,6 +35,11 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("spinner-" + appearance, async ({ page }) => {
+    await render(page, 320, 200, { kind: "spinner", appearance });
+    await capture(page, "spinner-" + appearance);
+  });
+
   test("kbd-" + appearance, async ({ page }) => {
     await render(page, 320, 280, { kind: "kbd", appearance });
     await capture(page, "kbd-" + appearance);
@@ -105,6 +110,32 @@ for (const appearance of ["light", "dark"]) {
   });
 }
 
+test("spinner sizing, status, keyboard focus and motion preferences", async ({ page }) => {
+  await render(page, 320, 200, { kind: "spinner", appearance: "light" });
+  await expect(page.getByRole("status")).toHaveText("Loading documents");
+  await expect(page.locator(".spinner:not([aria-hidden])")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Saving" })).toBeDisabled();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+
+  const sizes = await page.locator(".spinner[data-size] svg").evaluateAll((icons) =>
+    icons.map((icon) => icon.getBoundingClientRect().width),
+  );
+  expect(sizes).toEqual([14, 16, 18, 20, 24, 48, 14, 16, 18, 20, 24, 48]);
+
+  for (const variant of ["lines", "ring"]) {
+    await expect(page.locator(`.spinner[data-variant="${variant}"] svg`).first()).toHaveCSS("animation-name", "none");
+  }
+
+  await page.emulateMedia({ reducedMotion: "no-preference", forcedColors: "active" });
+  await expect(page.locator(".spinner:not([data-variant]) svg")).toHaveCSS("animation-name", "none");
+  for (const variant of ["lines", "ring"]) {
+    const icon = page.locator(`.spinner[data-variant="${variant}"] svg`).first();
+    await expect(icon).toHaveCSS("animation-name", "lcs-spinner-rotate");
+    await expect(icon).toBeVisible();
+  }
+});
+
 test("kbd preserves keyboard text and stays out of the tab order", async ({ page }) => {
   await render(page, 320, 280, { kind: "kbd", appearance: "light" });
   const native = page.locator("kbd:not([data-variant])");
@@ -144,8 +175,8 @@ test("button-icons preserve names, direction and loading dimensions", async ({ p
   await approve.press("Enter");
   await expect(approve).toBeDisabled();
   await expect(approve).toHaveAttribute("aria-busy", "true");
-  await expect(approve.locator(":scope > span")).toHaveCSS("opacity", "0");
-  await expect(approve.locator(".button-spinner")).toBeVisible();
+  await expect(approve.locator(":scope > span:first-child")).toHaveCSS("opacity", "0");
+  await expect(approve.locator(".spinner")).toBeVisible();
   expect(await approve.boundingBox()).toEqual(before);
 });
 

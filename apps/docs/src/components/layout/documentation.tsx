@@ -310,6 +310,7 @@ const components = [
   { name: "Skeleton", path: "/docs/components/skeleton" },
   { name: "Separator", path: "/docs/components/separator" },
   { name: "Slider", path: "/docs/components/slider" },
+  { name: "Spinner", path: "/docs/components/spinner" },
   { name: "Switch", path: "/docs/components/switch" },
   { name: "Tabs", path: "/docs/components/tabs" },
   { name: "Text", path: "/docs/components/text" },

@@ -1,0 +1,47 @@
+@keyframes lcs-spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.spinner-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.spinner[data-variant] {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+.spinner[data-variant],
+.spinner[data-size] {
+  font-size: var(--lcs-control-icon-size, 18px);
+}
+
+.spinner.size {
+  font-size: var(--custom-size);
+}
+
+.spinner[data-color] {
+  color: var(--color-11);
+}
+
+.spinner[data-opacity]:not([data-opacity="theme"]) {
+  opacity: var(--opacity);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner[data-variant="lines"] > svg {
+    animation: lcs-spinner-rotate 800ms steps(8) infinite;
+  }
+
+  .spinner[data-variant="ring"] > svg {
+    animation: lcs-spinner-rotate 800ms linear infinite;
+  }
+}

@@ -34,6 +34,7 @@ import {
   Separator,
   Skeleton,
   Slider,
+  Spinner,
   Switch,
   Tabs,
   Text,
@@ -1028,6 +1029,22 @@ export function Sandbox() {
             />
           )}
         />
+      </PreviewSection>
+
+      <PreviewSection title="Spinner">
+        <VariantColorMatrix
+          caption="Spinner variants by theme color"
+          variants={["lines", "ring"] as const}
+          showDefault
+          renderSample={(variant, color) => (
+            <Spinner variant={variant} color={color} />
+          )}
+        />
+        <Flex align="center" gap="3" wrap="wrap">
+          {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            <Spinner key={size} variant="lines" size={size} />
+          ))}
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Switch">

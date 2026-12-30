@@ -1,0 +1,87 @@
+import { Flex, Spinner, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+
+# Spinner
+
+Show that work is in progress when the time remaining is unknown.
+
+```jsx featured
+<Flex align="center" gap="2">
+  <Spinner variant="lines" />
+  <Text as="span">Loading documents…</Text>
+</Flex>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/spinner" />
+
+## Anatomy
+
+```jsx code no-header
+<Spinner />
+```
+
+## Accessibility
+
+**Labels** — Spinner is decorative by default and stays out of the tab order.
+When the spinner appears alone, set `label` to describe the operation.
+This exposes the text to screen readers in a `role="status"` region.
+
+```jsx code no-header
+<Spinner variant="ring" label="Loading documents" />
+```
+
+**Status updates** — If you already have a visible status message, leave
+the spinner decorative. Keep the status region mounted and update its text
+when the operation finishes.
+
+```jsx code no-header
+<Flex align="center" gap="2">
+  {loading && <Spinner variant="lines" />}
+  <Text as="span" role="status">
+    {loading ? "Loading documents…" : "Documents loaded"}
+  </Text>
+</Flex>
+```
+
+**Motion** — Both variants stay still when the user prefers reduced motion.
+
+## Examples
+
+### Variants
+
+Use `lines` for a stepped animation or `ring` for a smoothly rotating arc.
+Omit `variant` for a static graphic that inherits the surrounding font size and color.
+
+```jsx
+<Flex align="center" gap="4">
+  <Spinner variant="lines" />
+  <Spinner variant="ring" />
+</Flex>
+```
+
+### Sizes
+
+Styled spinners use the shared control icon sizes. Set `size` to a CSS length
+for a custom diameter.
+
+```jsx
+<Flex align="center" gap="3" wrap="wrap">
+  {["xs", "sm", "md", "lg", "xl", "48px"].map((size) => (
+    <Spinner key={size} variant="lines" size={size} />
+  ))}
+</Flex>
+```
+
+### Colors
+
+```jsx
+<Flex align="center" gap="3" wrap="wrap">
+  {["primary", "secondary", "success", "danger"].map((color) => (
+    <Spinner key={color} variant="ring" color={color} size="xl" />
+  ))}
+</Flex>
+```
+
+[Button](/docs/components/button#loading) and [IconButton](/docs/components/icon-button)
+include a spinner when styled and loading. Use [Progress Bar](/docs/components/progress-bar)
+when you know how much work is complete.

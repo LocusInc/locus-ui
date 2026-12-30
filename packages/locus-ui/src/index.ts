@@ -27,6 +27,7 @@ export {
   Separator,
   Skeleton,
   Slider,
+  Spinner,
   Switch,
   Tabs,
   Text,

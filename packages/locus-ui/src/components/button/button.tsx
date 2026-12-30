@@ -27,6 +27,7 @@ import {
   SizePropDef,
 } from "../../props";
 import { getComponentProps } from "../../utils/get-component-props";
+import { Spinner } from "../spinner";
 import { ButtonRootInternalProps, ButtonRootPropsDefs } from "./button.props";
 
 interface AllButtonRootProps
@@ -43,31 +44,6 @@ interface AllButtonRootProps
 
 type ButtonRootProps = AllButtonRootProps &
   ButtonHTMLAttributes<HTMLButtonElement>;
-
-function ButtonSpinner() {
-  return (
-    <svg
-      className="button-spinner"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    >
-      {Array.from({ length: 8 }, (_, index) => (
-        <line
-          key={index}
-          x1="12"
-          y1="2"
-          x2="12"
-          y2="6.5"
-          transform={`rotate(${-45 * index} 12 12)`}
-          opacity={1 - index * 0.12}
-        />
-      ))}
-    </svg>
-  );
-}
 
 const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   const {
@@ -171,7 +147,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
           </span>
         )}
       </span>
-      {loading && dataAttrs["data-variant"] && <ButtonSpinner />}
+      {loading && dataAttrs["data-variant"] && <Spinner variant="lines" />}
     </button>
   );
 });

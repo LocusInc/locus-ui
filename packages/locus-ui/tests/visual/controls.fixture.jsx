@@ -14,12 +14,33 @@ import {
   Kbd,
   SegmentedControl,
   Select,
+  Spinner,
   Tabs,
   TextArea,
   Text,
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function Spinners() {
+  return (
+    <>
+      {["lines", "ring"].map((variant) => (
+        <Flex key={variant} as="section" className="actions" align="center">
+          {["xs", "sm", "md", "lg", "xl", "48px"].map((size) => (
+            <Spinner key={size} variant={variant} size={size} color="primary" />
+          ))}
+        </Flex>
+      ))}
+      <Flex align="center" gap="3">
+        <Spinner />
+        <Spinner variant="ring" label="Loading documents" />
+        <Button variant="solid" loading>Saving</Button>
+        <Button variant="outlined">Cancel</Button>
+      </Flex>
+    </>
+  );
+}
 
 function Keycaps() {
   return (
@@ -264,6 +285,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "spinner") {
+    return <Spinners />;
+  }
   if (kind === "kbd") {
     return <Keycaps />;
   }

@@ -26,6 +26,7 @@ export { Select } from "./select";
 export { Separator } from "./separator";
 export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
+export { Spinner } from "./spinner";
 export { Switch } from "./switch";
 export { Tabs } from "./tabs";
 export { Text } from "./text";

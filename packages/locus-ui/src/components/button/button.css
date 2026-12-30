@@ -4,12 +4,6 @@
   }
 }
 
-@keyframes lcs-button-spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
 .button[data-variant] {
   box-shadow: var(--lcs-shadow, none);
   --button-rest: var(--primary-4);
@@ -50,7 +44,7 @@
     backdrop-filter: var(--blur, none);
   }
 
-  & > span {
+  & > span:first-child {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -96,21 +90,17 @@
     cursor: progress;
 
     /* Keep the label in layout and in the accessible name. */
-    & > span {
+    & > span:first-child {
       opacity: 0;
     }
 
-    & > .button-spinner {
+    & > .spinner {
       position: absolute;
       inset: 0;
       margin: auto;
       width: var(--lcs-control-icon-size, 18px);
       height: var(--lcs-control-icon-size, 18px);
       pointer-events: none;
-
-      @media (prefers-reduced-motion: no-preference) {
-        animation: lcs-button-spin 800ms steps(8) infinite;
-      }
 
       @media (forced-colors: active) {
         forced-color-adjust: none;
