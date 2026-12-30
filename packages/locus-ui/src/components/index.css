@@ -14,6 +14,7 @@
 @import "./grid/grid.css";
 @import "./icon-button/icon-button.css";
 @import "./input/input.css";
+@import "./kbd/kbd.css";
 @import "./link/link.css";
 @import "./panel/panel.css";
 @import "./portal/portal.css";

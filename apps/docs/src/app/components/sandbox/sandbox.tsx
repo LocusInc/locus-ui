@@ -22,6 +22,7 @@ import {
   Grid,
   IconButton,
   Input,
+  Kbd,
   Link,
   Panel,
   Portal,
@@ -710,6 +711,22 @@ export function Sandbox() {
             },
           ]}
         />
+      </PreviewSection>
+
+      <PreviewSection title="Kbd">
+        <VariantColorMatrix
+          caption="Keyboard shortcuts by variant and theme color"
+          variants={controlVariants}
+          showDefault
+          renderSample={(variant, color) => (
+            <Kbd variant={variant} color={color}>Shift + Tab</Kbd>
+          )}
+        />
+        <Flex align="center" gap="3" wrap="wrap">
+          {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+            <Kbd key={size} size={size} variant="outlined">Enter</Kbd>
+          ))}
+        </Flex>
       </PreviewSection>
 
       <PreviewSection title="Link">

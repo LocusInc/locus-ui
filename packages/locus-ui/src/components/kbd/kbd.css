@@ -1,0 +1,86 @@
+.kbd-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.kbd[data-variant] {
+  --kbd-fill: var(--gray-3);
+  --kbd-border: var(--gray-8);
+  --kbd-ink: var(--gray-12);
+
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: var(--custom-size, 0.875em);
+  font-variant-ligatures: none;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--kbd-ink);
+  box-shadow: var(--lcs-shadow, var(--kbd-shadow, none));
+
+  &[data-color] {
+    --kbd-fill: var(--color-3);
+    --kbd-border: var(--color-8);
+    --kbd-ink: var(--color-12);
+  }
+
+  &[data-variant="solid"] {
+    background-color: var(--kbd-ink);
+    color: var(--gray-1);
+
+    @supports (color: contrast-color(white)) {
+      &[data-color] {
+        background-color: var(--color-9);
+        color: contrast-color(var(--color-9));
+      }
+    }
+  }
+
+  &[data-variant="outlined"] {
+    --kbd-shadow: 0 1px 0 var(--kbd-border);
+    background-color: var(--gray-2);
+    border: 1px solid var(--kbd-border);
+  }
+
+  &[data-variant="muted"] {
+    background-color: var(--kbd-fill);
+  }
+
+  &[data-size="xs"] {
+    font-size: 0.6875rem;
+  }
+
+  &[data-size="sm"] {
+    font-size: 0.75rem;
+  }
+
+  &[data-size="md"] {
+    font-size: 0.875rem;
+  }
+
+  &[data-size="lg"] {
+    font-size: 1rem;
+  }
+
+  &[data-size="xl"] {
+    font-size: 1.125rem;
+  }
+}
+
+/* Explicit padding and radius props take precedence over keycap defaults. */
+:where(.kbd[data-variant]:not([data-variant="clear"])) {
+  min-width: 1.6em;
+  padding: calc(0.1em * var(--lcs-spacing, 1)) calc(0.4em * var(--lcs-spacing, 1));
+  border-radius: var(--lcs-radius, 4px);
+}
+
+@media (forced-colors: active) {
+  .kbd[data-variant]:not([data-variant="clear"]) {
+    border: 1px solid CanvasText;
+  }
+}

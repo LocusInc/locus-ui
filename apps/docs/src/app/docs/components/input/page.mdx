@@ -1,4 +1,4 @@
-import { Badge, Button, Input, Flex } from "@locus-ui/components";
+import { Badge, Button, Input, Flex, Kbd } from "@locus-ui/components";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 
 import SearchField from "@/components/documentation/input-controlled";
@@ -215,8 +215,20 @@ Use `startSlot` and `endSlot` for icons, text, or other components. Components i
       </Input.Slot>
     }
   />
+  <Input.Root
+    variant="outlined"
+    aria-label="Find a file"
+    placeholder="Find a file"
+    endSlot={
+      <Input.Slot variant="clear" px="2">
+        <Kbd variant="muted" size="sm">/</Kbd>
+      </Input.Slot>
+    }
+  />
 </Flex>
 ```
+
+[Kbd](/docs/components/kbd) displays a shortcut hint. Your application handles the key press.
 
 #### Slot Variants
 

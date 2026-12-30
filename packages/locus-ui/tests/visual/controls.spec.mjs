@@ -35,6 +35,11 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("kbd-" + appearance, async ({ page }) => {
+    await render(page, 320, 280, { kind: "kbd", appearance });
+    await capture(page, "kbd-" + appearance);
+  });
+
   test("button-icons-" + appearance, async ({ page }) => {
     await render(page, 400, 300, { kind: "button-icons", appearance });
     const icons = page.getByRole("region", { name: "Sizes" }).locator("svg");
@@ -99,6 +104,25 @@ for (const appearance of ["light", "dark"]) {
     await capture(page, "rounded-" + appearance);
   });
 }
+
+test("kbd preserves keyboard text and stays out of the tab order", async ({ page }) => {
+  await render(page, 320, 280, { kind: "kbd", appearance: "light" });
+  const native = page.locator("kbd:not([data-variant])");
+  await expect(native).toHaveCSS("display", "inline");
+  await expect(native).toHaveCSS("padding", "0px");
+  await expect(native).toHaveCSS("border-width", "0px");
+  await expect(page.getByText("Shift + Tab")).toHaveCSS("white-space", "nowrap");
+  await expect(page.locator(".input-slot kbd")).toMatchAriaSnapshot(`- text: Command K`);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("textbox", { name: "Search" })).toBeFocused();
+
+  await page.emulateMedia({ forcedColors: "active" });
+  for (const variant of ["solid", "outlined", "muted"]) {
+    const key = page.locator(`kbd[data-variant="${variant}"]`).first();
+    await expect(key).toHaveCSS("border-width", "1px");
+    await expect(key).toHaveCSS("forced-color-adjust", "auto");
+  }
+});
 
 test("button-icons preserve names, direction and loading dimensions", async ({ page }) => {
   await render(page, 400, 300, { kind: "button-icons", appearance: "light" });

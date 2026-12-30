@@ -6,6 +6,7 @@ import {
   Dropdown,
   Flex,
   Input,
+  Kbd,
   SegmentedControl,
   Select,
 } from "@locus-ui/components";
@@ -84,7 +85,7 @@ Input’s text and icon sizes and uses `rows` for its height.
         htmlSize={4}
         aria-label={`Search (${size})`}
         placeholder="Find"
-        endSlot={<Input.Slot px="1"><kbd>/</kbd></Input.Slot>}
+        endSlot={<Input.Slot px="1"><Kbd variant="muted" size="xs">/</Kbd></Input.Slot>}
       />
       <Select.Root variant="outlined" size={size} placeholder="Sort" aria-label={`Sort (${size})`}>
         <Select.Trigger style={{ width: 112 }} />

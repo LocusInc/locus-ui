@@ -8,8 +8,10 @@ import {
   ChevronRight,
   ContextMenu,
   Dropdown,
+  Flex,
   IconButton,
   Input,
+  Kbd,
   SegmentedControl,
   Select,
   Tabs,
@@ -18,6 +20,42 @@ import {
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function Keycaps() {
+  return (
+    <>
+      <Flex as="section" align="center" className="actions" aria-label="Variants">
+        {["solid", "outlined", "muted", "clear"].map((variant) => (
+          <Kbd key={variant} variant={variant}>Enter</Kbd>
+        ))}
+        <Text as="span"><Kbd>Native</Kbd></Text>
+      </Flex>
+      <Flex as="section" align="center" className="actions" aria-label="Sizes">
+        {["xs", "sm", "md", "lg", "xl"].map((size) => (
+          <Kbd key={size} variant="outlined" size={size}>Tab</Kbd>
+        ))}
+      </Flex>
+      <Flex as="section" align="center" className="actions" aria-label="Colors">
+        {["primary", "secondary", "success", "danger"].map((color) => (
+          <Kbd key={color} variant="solid" color={color}>Esc</Kbd>
+        ))}
+      </Flex>
+      <Text>
+        Press <Kbd variant="outlined">Shift + Tab</Kbd> to go back.
+      </Text>
+      <Input.Root
+        aria-label="Search"
+        placeholder="Search"
+        variant="outlined"
+        endSlot={
+          <Input.Slot variant="clear" px="2">
+            <Kbd size="sm" variant="muted" aria-label="Command K">⌘K</Kbd>
+          </Input.Slot>
+        }
+      />
+    </>
+  );
+}
 
 function ButtonIcons() {
   const [loading, setLoading] = useState(false);
@@ -226,6 +264,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "kbd") {
+    return <Keycaps />;
+  }
   if (kind === "button-icons") {
     return <ButtonIcons />;
   }

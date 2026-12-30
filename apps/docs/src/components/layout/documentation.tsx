@@ -298,6 +298,7 @@ const components = [
   { name: "Dropdown", path: "/docs/components/dropdown" },
   { name: "Icon Button", path: "/docs/components/icon-button" },
   { name: "Input", path: "/docs/components/input" },
+  { name: "Kbd", path: "/docs/components/kbd" },
   { name: "Link", path: "/docs/components/link" },
   { name: "Panel", path: "/docs/components/panel" },
   { name: "Portal", path: "/docs/components/portal" },

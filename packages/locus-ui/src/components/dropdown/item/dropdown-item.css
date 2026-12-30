@@ -73,7 +73,7 @@
   flex: none;
   min-width: var(--lcs-control-icon-size, 16px);
 
-  & > kbd {
+  & > kbd:not(.kbd) {
     font-size: max(0.75rem, 0.875em);
     line-height: 1.25;
     white-space: nowrap;

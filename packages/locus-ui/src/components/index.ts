@@ -14,6 +14,7 @@ export { Flex } from "./flex";
 export { Grid } from "./grid";
 export { IconButton, type IconButtonProps } from "./icon-button";
 export { Input } from "./input";
+export { Kbd } from "./kbd";
 export { Link } from "./link";
 export { Panel } from "./panel";
 export { Portal } from "./portal";

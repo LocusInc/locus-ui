@@ -1,4 +1,4 @@
-import { CheckMark, ContextMenu, Flex, Panel, Text } from "@locus-ui/components";
+import { CheckMark, ContextMenu, Flex, Kbd, Panel, Text } from "@locus-ui/components";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 import SheetActions from "@/components/documentation/context-menu-actions";
 
@@ -17,7 +17,7 @@ Show actions for a specific item. Right-click the sheet or focus it and press
   </ContextMenu.Trigger>
   <ContextMenu.Content>
     <ContextMenu.Item>Rename</ContextMenu.Item>
-    <ContextMenu.Item>Duplicate</ContextMenu.Item>
+    <ContextMenu.Item trailingIcon={<Kbd variant="muted" size="sm">Ctrl+D</Kbd>}>Duplicate</ContextMenu.Item>
     <ContextMenu.Separator />
     <ContextMenu.Item destructive>Remove</ContextMenu.Item>
   </ContextMenu.Content>
@@ -52,6 +52,10 @@ menu beside the focused trigger. Focus moves to the first enabled item.
 - Press **Escape** to close the menu and return focus to the trigger.
 
 Provide a visible way to access the same actions on touch screens.
+
+Use [Kbd](/docs/components/kbd) in `trailingIcon` for a visual shortcut hint.
+The slot is hidden from screen readers. If your app implements the shortcut,
+set `aria-keyshortcuts` on the menu item as well.
 
 ## Examples
 

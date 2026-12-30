@@ -21,10 +21,11 @@ test("the packed library supports Vite, TypeScript and CommonJS consumers", asyn
   const entry = join(root, "main.tsx");
   writeFileSync(join(root, "package.json"), JSON.stringify({ type: "module" }));
   writeFileSync(entry, `
-    import { Button, CheckMark, IconButton, type ThemeAppearance } from "@locus-ui/components";
+    import { Button, CheckMark, IconButton, Kbd, type ThemeAppearance } from "@locus-ui/components";
 
     export const appearance: ThemeAppearance = "dark";
     export const control: typeof Button = Button;
+    export const key = <Kbd variant="outlined" size="sm">Enter</Kbd>;
     export const icons = <Button startIcon={<CheckMark />} endIcon={<CheckMark />}>Save</Button>;
     // @ts-expect-error Button icons must be elements.
     const invalid = <Button startIcon="check">Save</Button>;

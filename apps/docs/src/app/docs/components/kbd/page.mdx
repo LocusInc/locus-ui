@@ -1,0 +1,89 @@
+import { Flex, Kbd, Text } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+
+# Kbd
+
+Display a key or shortcut alongside the action it performs.
+
+```jsx featured
+<Text>
+  Press <Kbd variant="outlined">Shift</Kbd> + <Kbd variant="outlined">Tab</Kbd> to move focus back.
+</Text>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/kbd" />
+
+## Anatomy
+
+```jsx code no-header
+<Kbd />
+```
+
+## Accessibility
+
+**Key names** — Use familiar names such as “Escape” and “Enter”. For compact
+symbols, provide a spoken equivalent with `aria-label`.
+
+```jsx
+<Kbd variant="outlined" aria-label="Command K">⌘K</Kbd>
+```
+
+**Keyboard behavior** — Kbd displays a hint. It does not receive focus by
+default or register a shortcut. Handle the keys in your application and set
+`aria-keyshortcuts` on the control that performs the action.
+
+## Examples
+
+### Variants
+
+Kbd renders a native `<kbd>` element and forwards its ref. Omit `variant`
+to keep the browser’s keyboard text styling.
+
+```jsx
+<Flex align="center" gap="3" wrap="wrap">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <Kbd key={variant} variant={variant}>Enter</Kbd>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+By default, styled keycaps scale with surrounding text. Set `size` to choose
+a fixed size, including a custom CSS length.
+
+```jsx
+<Flex align="center" gap="3" wrap="wrap">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Kbd key={size} variant="outlined" size={size}>Tab</Kbd>
+  ))}
+</Flex>
+```
+
+### Colors
+
+```jsx
+<Flex align="center" gap="3" wrap="wrap">
+  {["primary", "secondary", "success", "danger"].map((color) => (
+    <Kbd key={color} variant="solid" color={color}>Esc</Kbd>
+  ))}
+</Flex>
+```
+
+### Combinations
+
+Use one keycap for a short combination. For longer sequences, separate the
+keys so the line can wrap between them.
+
+```jsx
+<Flex align="center" gap="2" wrap="wrap">
+  <Kbd variant="muted">Ctrl</Kbd>
+  <Text as="span">+</Text>
+  <Kbd variant="muted">Shift</Kbd>
+  <Text as="span">+</Text>
+  <Kbd variant="muted">P</Kbd>
+</Flex>
+```
+
+See [Input slots](/docs/components/input#slots), [Dropdown](/docs/components/dropdown),
+and [Context Menu](/docs/components/context-menu) for shortcut hints in controls.

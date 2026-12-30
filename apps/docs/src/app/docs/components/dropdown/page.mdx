@@ -5,6 +5,7 @@ import {
   CheckMark,
   ChevronRight,
   Dropdown,
+  Kbd,
   Text,
   Flex,
 } from "@locus-ui/components";
@@ -22,7 +23,7 @@ A portal-backed dropdown for action menus, separators, nested dropdowns, and cus
 
     <Dropdown.Content>
       <Dropdown.Item>Edit</Dropdown.Item>
-      <Dropdown.Item>Duplicate</Dropdown.Item>
+      <Dropdown.Item trailingIcon={<Kbd variant="muted" size="sm">Ctrl+D</Kbd>}>Duplicate</Dropdown.Item>
       <Dropdown.Separator />
       <Dropdown.Item destructive>Delete</Dropdown.Item>
     </Dropdown.Content>
@@ -81,6 +82,10 @@ to show keyboard focus in your own styles.
 Use `mode="custom"` for forms and other interactive content. The controls
 keep their own keyboard behavior. **Escape** closes the panel unless a control
 handles it with `preventDefault()`.
+
+Use [Kbd](/docs/components/kbd) in `trailingIcon` for a visual shortcut hint.
+The slot is hidden from screen readers. If your app implements the shortcut,
+set `aria-keyshortcuts` on the menu item as well.
 
 ## Examples
 

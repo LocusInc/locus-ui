@@ -15,6 +15,7 @@ export {
   Grid,
   IconButton,
   Input,
+  Kbd,
   Link,
   Panel,
   Portal,
