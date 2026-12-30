@@ -18,6 +18,7 @@ import {
   Dropdown,
   Flex,
   Grid,
+  IconButton,
   Input,
   Link,
   Panel,
@@ -634,6 +635,36 @@ export function Sandbox() {
               </Dropdown.Content>
             </Dropdown.Root>
           )}
+        />
+      </PreviewSection>
+
+      <PreviewSection title="Icon Button">
+        <VariantColorMatrix
+          caption="Icon button variants by theme color and state"
+          variants={controlVariants}
+          renderSample={(variant, color) => (
+            <IconButton variant={variant} color={color} label="Confirm">
+              <CheckMark />
+            </IconButton>
+          )}
+          extraColumns={[
+            {
+              label: "Disabled",
+              render: (variant) => (
+                <IconButton variant={variant} disabled label="Confirm">
+                  <CheckMark />
+                </IconButton>
+              ),
+            },
+            {
+              label: "Loading",
+              render: (variant) => (
+                <IconButton variant={variant} loading label="Confirm">
+                  <CheckMark />
+                </IconButton>
+              ),
+            },
+          ]}
         />
       </PreviewSection>
 

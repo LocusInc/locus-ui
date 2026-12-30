@@ -1,0 +1,126 @@
+import { CheckMark, ChevronLeft, ChevronRight, Flex, IconButton, Text, Tooltip } from "@locus-ui/components";
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+
+# Icon Button
+
+Use an icon for a familiar action when space is limited. Give the button an
+accessible name that describes the action.
+
+```jsx featured
+<Flex gap="3" align="center">
+  <IconButton variant="outlined" label="Previous page">
+    <ChevronLeft />
+  </IconButton>
+  <IconButton variant="outlined" label="Next page">
+    <ChevronRight />
+  </IconButton>
+</Flex>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/icon-button" />
+
+## Anatomy
+
+```jsx code no-header
+<IconButton label="Confirm">
+  <CheckMark />
+</IconButton>
+```
+
+Pass a single icon as the child. Omit `variant` to keep the native button
+appearance and the icon’s own dimensions. Icon Button forwards its ref to the native
+button and shares [Button](/docs/components/button) styles and states.
+
+## Accessibility
+
+**Accessible name** — Provide `label` or `labelledBy`. The icon is hidden
+from screen readers, so the button needs a text name that tells people what
+will happen when they activate it.
+
+**`label`** — Use this when there’s no visible text naming the action.
+For example, `label="Next page"` sets `aria-label="Next page"` on the button
+without displaying any text.
+
+**`labelledBy`** — Use this when visible text already names the action. Pass
+the text element’s ID. Icon Button sets `aria-labelledby` to that ID so the
+accessible name updates whenever the text changes.
+
+```jsx
+<Flex align="center" gap="2">
+  <Text as="span" id="approve-request">Approve request</Text>
+  <IconButton variant="solid" labelledBy="approve-request">
+    <CheckMark />
+  </IconButton>
+</Flex>
+```
+
+**Keyboard** — Use **Tab** to focus the button and **Enter** or **Space**
+to activate it. For a toggle, keep the name stable and set `aria-pressed`.
+
+**Tooltips** — A tooltip can explain an action or show a shortcut. Keep the
+accessible name on the button even when a tooltip is present.
+
+## Examples
+
+### Variants
+
+```jsx
+<Flex gap="3" wrap="wrap" align="center">
+  {["solid", "outlined", "muted", "clear"].map((variant) => (
+    <IconButton key={variant} variant={variant} label="Confirm">
+      <CheckMark />
+    </IconButton>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Styled buttons use the shared [control sizes](/docs/properties/size). The
+default is `md`. The icon scales with the button.
+
+```jsx
+<Flex gap="3" wrap="wrap" align="center">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <IconButton key={size} size={size} variant="solid" label="Next page">
+      <ChevronRight />
+    </IconButton>
+  ))}
+</Flex>
+```
+
+### States
+
+A `readonly` button keeps its tab stop. A `disabled` or `loading` button skips
+it. During loading, the spinner replaces the visible icon and the accessible
+name stays the same.
+
+```jsx
+<Flex gap="3" wrap="wrap" align="center">
+  <IconButton variant="outlined" label="Confirm" readonly>
+    <CheckMark />
+  </IconButton>
+  <IconButton variant="outlined" label="Confirm" disabled>
+    <CheckMark />
+  </IconButton>
+  <IconButton variant="outlined" label="Confirm" loading>
+    <CheckMark />
+  </IconButton>
+</Flex>
+```
+
+### Tooltip
+
+Use `asChild` so the icon button itself receives focus. Hover or focus the
+button to reveal the description.
+
+```jsx
+<Tooltip.Root>
+  <Tooltip.Trigger asChild>
+    <IconButton variant="muted" label="Next page">
+      <ChevronRight />
+    </IconButton>
+  </Tooltip.Trigger>
+  <Tooltip.Content variant="outlined">Go to page 2</Tooltip.Content>
+</Tooltip.Root>
+```

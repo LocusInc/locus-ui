@@ -13,6 +13,7 @@ export {
   Dropdown,
   Flex,
   Grid,
+  IconButton,
   Input,
   Link,
   Panel,
@@ -37,6 +38,7 @@ export {
 } from "./components";
 
 export type {
+  IconButtonProps,
   ThemeAppearance,
   ThemeColorConfig,
   ThemeRadius,

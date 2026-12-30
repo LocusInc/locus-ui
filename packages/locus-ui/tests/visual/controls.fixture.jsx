@@ -1,16 +1,72 @@
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
   Button,
+  CheckMark,
+  ChevronRight,
   ContextMenu,
   Dropdown,
+  IconButton,
   Input,
   SegmentedControl,
   Select,
   Tabs,
   TextArea,
+  Text,
   Theme,
+  Tooltip,
 } from "@locus-ui/components";
+
+function IconButtons() {
+  const [approved, setApproved] = useState(false);
+
+  return (
+    <>
+      <section className="actions" aria-label="Sizes">
+        {["xs", "sm", "md", "lg", "xl"].map((size) => (
+          <IconButton key={size} size={size} variant="outlined" label="Next">
+            <ChevronRight />
+          </IconButton>
+        ))}
+      </section>
+      <section className="actions" aria-label="Variants">
+        {["solid", "outlined", "muted", "clear"].map((variant) => (
+          <IconButton key={variant} variant={variant} label="Confirm">
+            <CheckMark />
+          </IconButton>
+        ))}
+      </section>
+      <section className="actions" aria-label="States">
+        <IconButton variant="solid" label="Saving" loading>
+          <CheckMark />
+        </IconButton>
+        <IconButton variant="solid" label="Unavailable" disabled>
+          <CheckMark />
+        </IconButton>
+        <IconButton variant="solid" label="Read only" readonly>
+          <CheckMark />
+        </IconButton>
+        <Text as="span" id="label">Approve</Text>
+        <IconButton
+          labelledBy="label"
+          aria-pressed={approved}
+          onClick={() => setApproved(!approved)}
+        >
+          <CheckMark width={20} height={20} aria-label="Decorative" />
+        </IconButton>
+      </section>
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <IconButton variant="muted" label="Next page">
+            <ChevronRight />
+          </IconButton>
+        </Tooltip.Trigger>
+        <Tooltip.Content variant="outlined">Go to page 2</Tooltip.Content>
+      </Tooltip.Root>
+    </>
+  );
+}
 
 function ProjectSelect(props) {
   return (
@@ -128,6 +184,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "icon-button") {
+    return <IconButtons />;
+  }
   if (kind === "responsive") {
     return <Responsive />;
   }

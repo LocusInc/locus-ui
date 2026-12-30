@@ -296,6 +296,7 @@ const components = [
   { name: "Context Menu", path: "/docs/components/context-menu" },
   { name: "Dialog", path: "/docs/components/dialog" },
   { name: "Dropdown", path: "/docs/components/dropdown" },
+  { name: "Icon Button", path: "/docs/components/icon-button" },
   { name: "Input", path: "/docs/components/input" },
   { name: "Link", path: "/docs/components/link" },
   { name: "Panel", path: "/docs/components/panel" },

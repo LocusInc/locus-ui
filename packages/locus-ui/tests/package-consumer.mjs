@@ -18,20 +18,26 @@ test("the packed library supports Vite, TypeScript and CommonJS consumers", asyn
   }).trim();
   execFileSync("tar", ["-xf", join(root, archive), "-C", library, "--strip-components=1"]);
 
-  const entry = join(root, "main.ts");
+  const entry = join(root, "main.tsx");
   writeFileSync(join(root, "package.json"), JSON.stringify({ type: "module" }));
   writeFileSync(entry, `
-    import { Button, type ThemeAppearance } from "@locus-ui/components";
+    import { Button, CheckMark, IconButton, type ThemeAppearance } from "@locus-ui/components";
 
     export const appearance: ThemeAppearance = "dark";
     export const control: typeof Button = Button;
+    export const named = <IconButton label="Save"><CheckMark /></IconButton>;
+    export const labelled = <IconButton labelledBy="save-label"><CheckMark /></IconButton>;
+    // @ts-expect-error An icon alone does not name the button.
+    const unnamed = <IconButton><CheckMark /></IconButton>;
+    // @ts-expect-error IconButton requires an icon element.
+    const textOnly = <IconButton label="Save">Save</IconButton>;
   `);
 
   const require = createRequire(entry);
   execFileSync(process.execPath, [
     require.resolve("typescript/bin/tsc"),
     "--noEmit", "--strict", "--skipLibCheck", "--module", "esnext",
-    "--moduleResolution", "bundler", "--target", "esnext", entry,
+    "--moduleResolution", "bundler", "--target", "esnext", "--jsx", "react-jsx", entry,
   ], { cwd: root, stdio: "inherit" });
 
   assert.ok(require("@locus-ui/components").Button);

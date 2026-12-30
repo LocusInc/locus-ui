@@ -35,6 +35,30 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("icon-button-" + appearance, async ({ page }) => {
+    await render(page, 320, 320, { kind: "icon-button", appearance });
+    await page.keyboard.press("Tab");
+    const sizes = page.getByRole("button", { name: "Next", exact: true });
+    await expect(sizes.first()).toBeFocused();
+    const dimensions = await sizes.evaluateAll((buttons) => buttons.map((button) => {
+      const box = button.getBoundingClientRect();
+      const icon = button.querySelector("svg").getBoundingClientRect();
+      return [
+        box.width, box.height, icon.width, icon.height,
+        icon.left - box.left - (box.width - icon.width) / 2,
+        icon.top - box.top - (box.height - icon.height) / 2,
+      ];
+    }));
+    expect(dimensions).toEqual([
+      [24, 24, 14, 14, 0, 0],
+      [32, 32, 16, 16, 0, 0],
+      [40, 40, 18, 18, 0, 0],
+      [48, 48, 20, 20, 0, 0],
+      [56, 56, 24, 24, 0, 0],
+    ]);
+    await capture(page, "icon-button-" + appearance);
+  });
+
   for (const kind of ["sizes", "variants"]) {
     const name = kind + "-" + appearance;
     test(name, async ({ page }) => {
@@ -64,6 +88,32 @@ for (const appearance of ["light", "dark"]) {
     await capture(page, "rounded-" + appearance);
   });
 }
+
+test("icon-button labels, keyboard activation and tooltip", async ({ page }) => {
+  await render(page, 320, 380, { kind: "icon-button", appearance: "light" });
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  await expect(button("Saving")).toBeDisabled();
+  await expect(button("Saving")).toHaveAttribute("aria-busy", "true");
+  await expect(button("Unavailable")).toBeDisabled();
+  await expect(button("Read only")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("img", { name: "Decorative" })).toHaveCount(0);
+  const approve = button("Approve");
+  await expect(approve).toHaveAttribute("aria-labelledby", "label");
+  await expect(button("Next page")).toHaveAttribute("aria-label", "Next page");
+  await expect(approve).toHaveAttribute("type", "button");
+  await expect(approve.locator("svg")).toHaveCSS("width", "20px");
+  await approve.press("Enter");
+  await expect(approve).toHaveAttribute("aria-pressed", "true");
+  await approve.press("Space");
+  await expect(approve).toHaveAttribute("aria-pressed", "false");
+  await page.keyboard.press("Tab");
+  await expect(button("Next page")).toBeFocused();
+  await expect(page.getByRole("tooltip")).toBeVisible();
+  await expect(button("Next page")).toHaveAccessibleDescription("Go to page 2");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tooltip")).toBeHidden();
+  await expect(button("Next page")).toBeFocused();
+});
 
 // Pair sizes and variants to exercise each without a full Cartesian product.
 for (const kind of ["select", "dropdown", "context-menu"]) {
