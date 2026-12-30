@@ -59,4 +59,5 @@ const Badge: React.FC<BadgeRootProps> = (props) => {
   );
 };
 
-export { AllBadgeRootProps, Badge, BadgeRootProps };
+export type { AllBadgeRootProps, BadgeRootProps };
+export { Badge };

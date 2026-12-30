@@ -164,4 +164,5 @@ const SwitchRoot = forwardRef<HTMLInputElement, SwitchRootProps>(
 );
 SwitchRoot.displayName = "Switch.Root";
 
-export { AllSwitchRootProps, SwitchRoot, SwitchRootProps };
+export type { AllSwitchRootProps, SwitchRootProps };
+export { SwitchRoot };

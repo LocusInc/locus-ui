@@ -109,4 +109,5 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
 };
 AccordionHeader.displayName = "Accordion.Header";
 
-export { AccordionHeader, AccordionHeaderProps, AllAccordionHeaderProps };
+export type { AccordionHeaderProps, AllAccordionHeaderProps };
+export { AccordionHeader };

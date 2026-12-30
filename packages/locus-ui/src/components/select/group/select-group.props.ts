@@ -8,4 +8,5 @@ const SelectGroupsPropDefs = {
 
 type SelectGroupInternalProps = GetPropDefTypes<typeof SelectGroupsPropDefs>;
 
-export { SelectGroupInternalProps, SelectGroupsPropDefs };
+export type { SelectGroupInternalProps };
+export { SelectGroupsPropDefs };

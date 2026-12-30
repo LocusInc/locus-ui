@@ -8,8 +8,5 @@ type SelectTriggerInternalProps = GetPropDefTypes<
   typeof SelectTriggerPropsDefs
 >;
 
-export {
-  SelectTriggerInternalProps,
-  SelectTriggerPropsDefs,
-  SelectTriggerVariant,
-};
+export type { SelectTriggerInternalProps, SelectTriggerVariant };
+export { SelectTriggerPropsDefs };

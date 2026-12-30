@@ -92,4 +92,5 @@ const SwitchRootPropsDefs = {
 
 type SwitchRootInternalProps = GetPropDefTypes<typeof SwitchRootPropsDefs>;
 
-export { SwitchRootInternalProps, SwitchRootPropsDefs, SwitchVariants };
+export type { SwitchRootInternalProps };
+export { SwitchRootPropsDefs, SwitchVariants };

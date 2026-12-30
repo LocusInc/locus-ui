@@ -91,4 +91,5 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
 );
 SelectItem.displayName = "Select.Item";
 
-export { AllSelectItemProps, SelectItem, SelectItemProps };
+export type { AllSelectItemProps, SelectItemProps };
+export { SelectItem };

@@ -35,4 +35,5 @@ const PortalRootPropsDefs = {
 
 type PortalRootInternalProps = GetPropDefTypes<typeof PortalRootPropsDefs>;
 
-export { PortalRootInternalProps, PortalRootPropsDefs };
+export type { PortalRootInternalProps };
+export { PortalRootPropsDefs };

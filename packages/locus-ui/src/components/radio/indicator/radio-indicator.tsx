@@ -70,8 +70,5 @@ const RadioIndicator = React.forwardRef<HTMLSpanElement, RadioIndicatorProps>(
 );
 RadioIndicator.displayName = "Radio.Indicator";
 
-export {
-  AllRadioIndicatorProps,
-  RadioIndicator,
-  RadioIndicatorProps,
-};
+export type { AllRadioIndicatorProps, RadioIndicatorProps };
+export { RadioIndicator };

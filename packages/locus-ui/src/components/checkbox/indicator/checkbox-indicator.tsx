@@ -106,4 +106,5 @@ const CheckboxIndicator: React.FC<CheckboxIndicatorProps> = React.forwardRef<
 });
 CheckboxIndicator.displayName = "Checkbox.Indicator";
 
-export { AllCheckboxIndicatorProps, CheckboxIndicator, CheckboxIndicatorProps };
+export type { AllCheckboxIndicatorProps, CheckboxIndicatorProps };
+export { CheckboxIndicator };

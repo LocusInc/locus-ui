@@ -14,4 +14,5 @@ type ProgressBarFillInternalProps = GetPropDefTypes<
   typeof ProgressBarFillPropsDefs
 >;
 
-export { ProgressBarFillInternalProps, ProgressBarFillPropsDefs };
+export type { ProgressBarFillInternalProps };
+export { ProgressBarFillPropsDefs };

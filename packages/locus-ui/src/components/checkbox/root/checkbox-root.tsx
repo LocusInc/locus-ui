@@ -209,4 +209,5 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
 );
 CheckboxRoot.displayName = "Checkbox.Root";
 
-export { AllCheckboxRootProps, CheckboxRoot, CheckboxRootProps };
+export type { AllCheckboxRootProps, CheckboxRootProps };
+export { CheckboxRoot };

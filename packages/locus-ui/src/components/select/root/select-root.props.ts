@@ -47,4 +47,5 @@ const SelectRootPropsDefs = {
 
 type SelectRootInternalProps = GetPropDefTypes<typeof SelectRootPropsDefs>;
 
-export { SelectRootInternalProps, SelectRootPropsDefs, SelectVariant };
+export type { SelectRootInternalProps, SelectVariant };
+export { SelectRootPropsDefs };

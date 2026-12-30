@@ -106,4 +106,5 @@ const TooltipContent: FC<TooltipContentProps> = (props) => {
 };
 TooltipContent.displayName = "Tooltip.Content";
 
-export { AllTooltipContentProps, TooltipContent, TooltipContentProps };
+export type { AllTooltipContentProps, TooltipContentProps };
+export { TooltipContent };

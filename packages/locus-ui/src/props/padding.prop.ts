@@ -151,4 +151,5 @@ const PaddingPropDefs = {
 
 type PaddingProps = GetPropDefTypes<typeof PaddingPropDefs>;
 
-export { PaddingPropDefs, PaddingProps };
+export type { PaddingProps };
+export { PaddingPropDefs };

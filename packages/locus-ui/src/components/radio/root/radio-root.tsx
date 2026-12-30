@@ -115,4 +115,5 @@ const RadioRoot = forwardRef<HTMLInputElement, RadioRootProps>(
 );
 RadioRoot.displayName = "Radio";
 
-export { AllRadioRootProps, RadioRoot, RadioRootProps };
+export type { AllRadioRootProps, RadioRootProps };
+export { RadioRoot };

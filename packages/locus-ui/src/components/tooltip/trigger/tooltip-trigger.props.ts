@@ -14,4 +14,5 @@ type TooltipTriggerInternalProps = GetPropDefTypes<
   typeof TooltipTriggerPropsDefs
 >;
 
-export { TooltipTriggerInternalProps, TooltipTriggerPropsDefs };
+export type { TooltipTriggerInternalProps };
+export { TooltipTriggerPropsDefs };

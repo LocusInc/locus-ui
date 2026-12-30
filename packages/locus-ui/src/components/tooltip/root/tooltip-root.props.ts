@@ -82,4 +82,5 @@ const TooltipRootPropsDefs = {
 
 type TooltipRootInternalProps = GetPropDefTypes<typeof TooltipRootPropsDefs>;
 
-export { TooltipRootInternalProps, TooltipRootPropsDefs, TooltipVariants };
+export type { TooltipRootInternalProps };
+export { TooltipRootPropsDefs, TooltipVariants };

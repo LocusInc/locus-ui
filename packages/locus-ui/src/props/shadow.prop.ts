@@ -14,4 +14,5 @@ const ShadowPropDefs = {
 
 type ShadowProps = GetPropDefTypes<typeof ShadowPropDefs>;
 
-export { shadows, ShadowPropDefs, ShadowProps };
+export type { ShadowProps };
+export { shadows, ShadowPropDefs };

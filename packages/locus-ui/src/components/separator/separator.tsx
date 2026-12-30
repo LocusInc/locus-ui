@@ -53,4 +53,5 @@ const Separator: FC<SeparatorProps> = (props) => {
 };
 Separator.displayName = "Separator";
 
-export { AllSeparatorProps, Separator, SeparatorProps };
+export type { AllSeparatorProps, SeparatorProps };
+export { Separator };

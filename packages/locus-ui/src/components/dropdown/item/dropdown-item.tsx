@@ -190,4 +190,5 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
 );
 DropdownItem.displayName = "Dropdown.Item";
 
-export { AllDropdownItemProps, DropdownItem, DropdownItemProps };
+export type { AllDropdownItemProps, DropdownItemProps };
+export { DropdownItem };

@@ -15,4 +15,5 @@ const RadioGroupLabel = forwardRef<HTMLLegendElement, RadioGroupLabelProps>(
 );
 RadioGroupLabel.displayName = "RadioGroup.Label";
 
-export { RadioGroupLabel, RadioGroupLabelProps };
+export type { RadioGroupLabelProps };
+export { RadioGroupLabel };

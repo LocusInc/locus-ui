@@ -18,4 +18,5 @@ const AccordionItemPropDefs = {
 
 type AccordionItemInternalProps = GetPropDefTypes<typeof AccordionItemPropDefs>;
 
-export { AccordionItemInternalProps, AccordionItemPropDefs };
+export type { AccordionItemInternalProps };
+export { AccordionItemPropDefs };

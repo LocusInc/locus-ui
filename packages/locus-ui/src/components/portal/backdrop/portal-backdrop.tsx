@@ -74,4 +74,5 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
 );
 PortalBackdrop.displayName = "Portal.Backdrop";
 
-export { AllPortalBackdropProps, PortalBackdrop, PortalBackdropProps };
+export type { AllPortalBackdropProps, PortalBackdropProps };
+export { PortalBackdrop };

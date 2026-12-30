@@ -36,4 +36,5 @@ const SeparatorPropsDefs = {
 
 type SeparatorInternalProps = GetPropDefTypes<typeof SeparatorPropsDefs>;
 
-export { SeparatorInternalProps, SeparatorPropsDefs };
+export type { SeparatorInternalProps };
+export { SeparatorPropsDefs };

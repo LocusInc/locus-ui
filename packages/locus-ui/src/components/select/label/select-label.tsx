@@ -43,4 +43,5 @@ const SelectLabel = React.forwardRef<HTMLLabelElement, SelectLabelProps>(
 );
 SelectLabel.displayName = "Select.Label";
 
-export { AllSelectLabelProps, SelectLabel, SelectLabelProps };
+export type { AllSelectLabelProps, SelectLabelProps };
+export { SelectLabel };

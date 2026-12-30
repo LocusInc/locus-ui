@@ -159,4 +159,5 @@ const MarginPropDefs = {
 
 type MarginProps = GetPropDefTypes<typeof MarginPropDefs>;
 
-export { MarginPropDefs, MarginProps };
+export type { MarginProps };
+export { MarginPropDefs };

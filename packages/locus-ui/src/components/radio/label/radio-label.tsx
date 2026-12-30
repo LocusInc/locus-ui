@@ -42,4 +42,5 @@ const RadioLabel = React.forwardRef<HTMLLabelElement, RadioLabelProps>(
 );
 RadioLabel.displayName = "Radio.Label";
 
-export { AllRadioLabelProps, RadioLabel, RadioLabelProps };
+export type { AllRadioLabelProps, RadioLabelProps };
+export { RadioLabel };

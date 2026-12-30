@@ -151,4 +151,5 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
 );
 SliderRoot.displayName = "Slider.Root";
 
-export { AllSliderRootProps, SliderRoot, SliderRootProps };
+export type { AllSliderRootProps, SliderRootProps };
+export { SliderRoot };

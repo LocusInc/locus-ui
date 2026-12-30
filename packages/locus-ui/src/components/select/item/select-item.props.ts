@@ -18,4 +18,5 @@ const SelectItemPropDefs = {
 
 type SelectItemInternalProps = GetPropDefTypes<typeof SelectItemPropDefs>;
 
-export { SelectItemInternalProps, SelectItemPropDefs };
+export type { SelectItemInternalProps };
+export { SelectItemPropDefs };

@@ -27,4 +27,5 @@ function usePortalContext() {
   return context;
 }
 
-export { PortalContext, PortalContextProps, usePortalContext };
+export type { PortalContextProps };
+export { PortalContext, usePortalContext };

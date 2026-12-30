@@ -12,4 +12,5 @@ type RadioIndicatorInternalProps = GetPropDefTypes<
   typeof RadioIndicatorPropDefs
 >;
 
-export { RadioIndicatorInternalProps, RadioIndicatorPropDefs };
+export type { RadioIndicatorInternalProps };
+export { RadioIndicatorPropDefs };

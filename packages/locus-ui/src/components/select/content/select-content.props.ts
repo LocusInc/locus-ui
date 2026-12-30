@@ -33,4 +33,5 @@ const SelectContentPropDefs = {
 
 type SelectContentInternalProps = GetPropDefTypes<typeof SelectContentPropDefs>;
 
-export { SelectContentInternalProps, SelectContentPropDefs };
+export type { SelectContentInternalProps };
+export { SelectContentPropDefs };

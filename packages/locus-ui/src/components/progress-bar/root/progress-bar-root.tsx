@@ -114,4 +114,5 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
 };
 ProgressBarRoot.displayName = "ProgressBar.Root";
 
-export { AllProgressBarRootProps, ProgressBarRoot, ProgressBarRootProps };
+export type { AllProgressBarRootProps, ProgressBarRootProps };
+export { ProgressBarRoot };

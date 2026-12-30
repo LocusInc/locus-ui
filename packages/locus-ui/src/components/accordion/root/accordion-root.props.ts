@@ -56,8 +56,5 @@ type AccordionRootInternalProps = GetPropDefTypes<
   typeof AccordionRootPropsDefs
 >;
 
-export {
-  AccordionRootInternalProps,
-  AccordionRootPropsDefs,
-  AccordionVariants,
-};
+export type { AccordionRootInternalProps };
+export { AccordionRootPropsDefs, AccordionVariants };

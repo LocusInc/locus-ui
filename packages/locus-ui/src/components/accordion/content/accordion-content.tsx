@@ -71,4 +71,5 @@ const AccordionContent: FC<AccordionContentProps> = (props) => {
 };
 AccordionContent.displayName = "Accordion.Content";
 
-export { AccordionContent, AccordionContentProps, AllAccordionContentProps };
+export type { AccordionContentProps, AllAccordionContentProps };
+export { AccordionContent };

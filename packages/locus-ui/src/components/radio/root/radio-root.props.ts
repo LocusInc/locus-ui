@@ -31,4 +31,5 @@ const RadioRootPropsDefs = {
 
 type RadioRootInternalProps = GetPropDefTypes<typeof RadioRootPropsDefs>;
 
-export { RadioRootInternalProps, RadioRootPropsDefs, RadioVariants };
+export type { RadioRootInternalProps };
+export { RadioRootPropsDefs, RadioVariants };

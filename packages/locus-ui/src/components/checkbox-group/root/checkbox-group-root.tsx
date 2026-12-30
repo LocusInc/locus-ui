@@ -71,4 +71,5 @@ const CheckBoxGroupRoot = forwardRef<HTMLFieldSetElement, CheckBoxGroupRootProps
 );
 CheckBoxGroupRoot.displayName = "CheckBoxGroup";
 
-export { AllCheckBoxGroupRootProps, CheckBoxGroupRoot, CheckBoxGroupRootProps };
+export type { AllCheckBoxGroupRootProps, CheckBoxGroupRootProps };
+export { CheckBoxGroupRoot };

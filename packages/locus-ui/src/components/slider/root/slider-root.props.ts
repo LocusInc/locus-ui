@@ -96,4 +96,5 @@ const SliderRootPropsDefs = {
 
 type SliderRootInternalProps = GetPropDefTypes<typeof SliderRootPropsDefs>;
 
-export { SliderRootInternalProps, SliderRootPropsDefs, SliderVariants };
+export type { SliderRootInternalProps };
+export { SliderRootPropsDefs, SliderVariants };

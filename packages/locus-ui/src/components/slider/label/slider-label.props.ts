@@ -13,4 +13,5 @@ const SliderLabelPropDefs = {
 
 type SliderLabelInternalProps = GetPropDefTypes<typeof SliderLabelPropDefs>;
 
-export { SliderLabelInternalProps, SliderLabelPropDefs };
+export type { SliderLabelInternalProps };
+export { SliderLabelPropDefs };

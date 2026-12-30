@@ -40,8 +40,5 @@ const DropdownSeparator = forwardRef<HTMLDivElement, DropdownSeparatorProps>(
 );
 DropdownSeparator.displayName = "Dropdown.Separator";
 
-export {
-  AllDropdownSeparatorProps,
-  DropdownSeparator,
-  DropdownSeparatorProps,
-};
+export type { AllDropdownSeparatorProps, DropdownSeparatorProps };
+export { DropdownSeparator };

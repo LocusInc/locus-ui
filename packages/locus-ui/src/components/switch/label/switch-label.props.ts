@@ -19,9 +19,5 @@ const SwitchLabelPropDefs = {
 
 type SwitchLabelInternalProps = GetPropDefTypes<typeof SwitchLabelPropDefs>;
 
-export {
-  LabelPosition,
-  labelPositions,
-  SwitchLabelInternalProps,
-  SwitchLabelPropDefs,
-};
+export type { LabelPosition, SwitchLabelInternalProps };
+export { labelPositions, SwitchLabelPropDefs };

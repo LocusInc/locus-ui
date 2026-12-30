@@ -15,4 +15,5 @@ const BadgeRootPropsDefs = {
 
 type BadgeRootInternalProps = GetPropDefTypes<typeof BadgeRootPropsDefs>;
 
-export { BadgeRootInternalProps, BadgeRootPropsDefs, BadgeVariants };
+export type { BadgeRootInternalProps };
+export { BadgeRootPropsDefs, BadgeVariants };

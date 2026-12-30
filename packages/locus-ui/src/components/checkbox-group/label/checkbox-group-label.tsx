@@ -15,4 +15,5 @@ const CheckBoxGroupLabel = forwardRef<HTMLLegendElement, CheckBoxGroupLabelProps
 );
 CheckBoxGroupLabel.displayName = "CheckBoxGroup.Label";
 
-export { CheckBoxGroupLabel, CheckBoxGroupLabelProps };
+export type { CheckBoxGroupLabelProps };
+export { CheckBoxGroupLabel };

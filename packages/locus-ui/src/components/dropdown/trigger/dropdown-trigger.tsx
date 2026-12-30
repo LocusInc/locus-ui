@@ -197,4 +197,5 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
 );
 DropdownTrigger.displayName = "Dropdown.Trigger";
 
-export { AllDropdownTriggerProps, DropdownTrigger, DropdownTriggerProps };
+export type { AllDropdownTriggerProps, DropdownTriggerProps };
+export { DropdownTrigger };

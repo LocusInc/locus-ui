@@ -94,4 +94,5 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
 };
 DropdownRoot.displayName = "Dropdown.Root";
 
-export { AllDropdownRootProps, DropdownRoot, DropdownRootProps };
+export type { AllDropdownRootProps, DropdownRootProps };
+export { DropdownRoot };

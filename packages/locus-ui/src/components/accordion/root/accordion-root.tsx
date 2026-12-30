@@ -123,4 +123,5 @@ const AccordionRoot: FC<AccordionRootProps> = (props) => {
 
 AccordionRoot.displayName = "Accordion";
 
-export { AccordionRoot, AccordionRootProps, AllAccordionRootProps };
+export type { AccordionRootProps, AllAccordionRootProps };
+export { AccordionRoot };

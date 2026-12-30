@@ -110,4 +110,5 @@ const CheckboxRootPropsDefs = {
 
 type CheckboxRootInternalProps = GetPropDefTypes<typeof CheckboxRootPropsDefs>;
 
-export { CheckboxRootInternalProps, CheckboxRootPropsDefs, CheckboxVariants };
+export type { CheckboxRootInternalProps };
+export { CheckboxRootPropsDefs, CheckboxVariants };

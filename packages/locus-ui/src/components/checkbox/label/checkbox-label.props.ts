@@ -19,9 +19,5 @@ const CheckboxLabelPropDefs = {
 
 type CheckboxLabelInternalProps = GetPropDefTypes<typeof CheckboxLabelPropDefs>;
 
-export {
-  CheckboxLabelInternalProps,
-  CheckboxLabelPropDefs,
-  LabelPosition,
-  labelPositions,
-};
+export type { CheckboxLabelInternalProps, LabelPosition };
+export { CheckboxLabelPropDefs, labelPositions };

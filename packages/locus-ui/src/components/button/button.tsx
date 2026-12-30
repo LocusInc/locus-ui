@@ -134,4 +134,5 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
 });
 Button.displayName = "Button";
 
-export { AllButtonRootProps, Button, ButtonRootProps };
+export type { AllButtonRootProps, ButtonRootProps };
+export { Button };

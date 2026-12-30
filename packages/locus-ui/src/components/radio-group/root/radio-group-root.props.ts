@@ -44,4 +44,5 @@ type RadioGroupRootInternalProps = GetPropDefTypes<
   typeof RadioGroupRootPropsDefs
 >;
 
-export { RadioGroupRootInternalProps, RadioGroupRootPropsDefs };
+export type { RadioGroupRootInternalProps };
+export { RadioGroupRootPropsDefs };

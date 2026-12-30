@@ -87,4 +87,5 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 );
 SelectTrigger.displayName = "Select.Trigger";
 
-export { AllSelectTriggerProps, SelectTrigger, SelectTriggerProps };
+export type { AllSelectTriggerProps, SelectTriggerProps };
+export { SelectTrigger };

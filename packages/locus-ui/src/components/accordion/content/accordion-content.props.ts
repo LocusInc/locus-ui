@@ -11,4 +11,5 @@ type AccordionContentInternalProps = GetPropDefTypes<
   typeof AccordionContentPropDefs
 >;
 
-export { AccordionContentInternalProps, AccordionContentPropDefs };
+export type { AccordionContentInternalProps };
+export { AccordionContentPropDefs };

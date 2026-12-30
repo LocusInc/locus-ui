@@ -92,4 +92,5 @@ const AccordionItem: FC<AccordionItemProps> = (props) => {
 };
 AccordionItem.displayName = "Accordion.Item";
 
-export { AccordionItem, AccordionItemProps, AllAccordionItemProps };
+export type { AccordionItemProps, AllAccordionItemProps };
+export { AccordionItem };

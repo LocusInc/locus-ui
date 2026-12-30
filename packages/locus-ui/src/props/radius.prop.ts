@@ -193,4 +193,5 @@ const RadiusPropDefs = {
 
 type RadiusProps = GetPropDefTypes<typeof RadiusPropDefs>;
 
-export { radii, RadiusPropDefs, RadiusProps };
+export type { RadiusProps };
+export { radii, RadiusPropDefs };

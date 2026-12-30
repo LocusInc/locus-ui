@@ -42,4 +42,5 @@ const ButtonRootPropsDefs = {
 
 type ButtonRootInternalProps = GetPropDefTypes<typeof ButtonRootPropsDefs>;
 
-export { ButtonRootInternalProps, ButtonRootPropsDefs, ButtonVariants };
+export type { ButtonRootInternalProps };
+export { ButtonRootPropsDefs, ButtonVariants };

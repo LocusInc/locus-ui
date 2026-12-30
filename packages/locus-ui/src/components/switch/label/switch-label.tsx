@@ -42,4 +42,5 @@ const SwitchLabel = React.forwardRef<HTMLLabelElement, SwitchLabelProps>(
 );
 SwitchLabel.displayName = "Switch.Label";
 
-export { AllSwitchLabelProps, SwitchLabel, SwitchLabelProps };
+export type { AllSwitchLabelProps, SwitchLabelProps };
+export { SwitchLabel };

@@ -211,4 +211,5 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
 };
 SelectRoot.displayName = "Select.Root";
 
-export { AllSelectRootProps, SelectRoot, SelectRootProps };
+export type { AllSelectRootProps, SelectRootProps };
+export { SelectRoot };

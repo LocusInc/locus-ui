@@ -16,4 +16,5 @@ const OpacityPropDefs = {
 
 type OpacityProps = GetPropDefTypes<typeof OpacityPropDefs>;
 
-export { OpacityPropDefs, OpacityProps };
+export type { OpacityProps };
+export { OpacityPropDefs };

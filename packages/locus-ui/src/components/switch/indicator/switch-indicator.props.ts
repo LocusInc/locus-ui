@@ -16,4 +16,5 @@ type SwitchIndicatorInternalProps = GetPropDefTypes<
   typeof SwitchIndicatorPropDefs
 >;
 
-export { SwitchIndicatorInternalProps, SwitchIndicatorPropDefs };
+export type { SwitchIndicatorInternalProps };
+export { SwitchIndicatorPropDefs };

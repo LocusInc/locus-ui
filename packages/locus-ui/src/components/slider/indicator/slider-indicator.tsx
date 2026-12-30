@@ -36,4 +36,5 @@ const SliderIndicator = forwardRef<HTMLSpanElement, SliderIndicatorProps>(
 );
 SliderIndicator.displayName = "Slider.Indicator";
 
-export { AllSliderIndicatorProps, SliderIndicator, SliderIndicatorProps };
+export type { AllSliderIndicatorProps, SliderIndicatorProps };
+export { SliderIndicator };

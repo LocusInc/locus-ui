@@ -53,4 +53,5 @@ const TooltipRoot: FC<TooltipRootProps> = (props) => {
 };
 TooltipRoot.displayName = "Tooltip.Root";
 
-export { AllTooltipRootProps, TooltipRoot, TooltipRootProps };
+export type { AllTooltipRootProps, TooltipRootProps };
+export { TooltipRoot };

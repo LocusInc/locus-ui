@@ -21,4 +21,5 @@ type AccordionHeaderInternalProps = GetPropDefTypes<
   typeof AccordionHeaderPropDefs
 >;
 
-export { AccordionHeaderInternalProps, AccordionHeaderPropDefs };
+export type { AccordionHeaderInternalProps };
+export { AccordionHeaderPropDefs };

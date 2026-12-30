@@ -18,4 +18,5 @@ const SizePropDef = {
 
 type SizeProp = GetPropDefTypes<typeof SizePropDef>;
 
-export { SizeProp, SizePropDef, Sizes };
+export type { SizeProp };
+export { SizePropDef, Sizes };

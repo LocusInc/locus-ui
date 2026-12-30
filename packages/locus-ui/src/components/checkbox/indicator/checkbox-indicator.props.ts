@@ -16,4 +16,5 @@ type CheckboxIndicatorInternalProps = GetPropDefTypes<
   typeof CheckboxIndicatorPropDefs
 >;
 
-export { CheckboxIndicatorInternalProps, CheckboxIndicatorPropDefs };
+export type { CheckboxIndicatorInternalProps };
+export { CheckboxIndicatorPropDefs };

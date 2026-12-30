@@ -19,9 +19,5 @@ const RadioLabelPropDefs = {
 
 type RadioLabelInternalProps = GetPropDefTypes<typeof RadioLabelPropDefs>;
 
-export {
-  RadioLabelInternalProps,
-  RadioLabelPropDefs,
-  LabelPosition,
-  labelPositions,
-};
+export type { RadioLabelInternalProps, LabelPosition };
+export { RadioLabelPropDefs, labelPositions };

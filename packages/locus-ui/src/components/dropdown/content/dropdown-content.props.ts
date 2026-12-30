@@ -61,9 +61,9 @@ type DropdownContentInternalProps = GetPropDefTypes<
   typeof DropdownContentPropsDefs
 >;
 
+export type { DropdownContentInternalProps };
 export {
   DropdownContentAlignments,
-  DropdownContentInternalProps,
   DropdownContentModes,
   DropdownContentPropsDefs,
   DropdownContentSides,

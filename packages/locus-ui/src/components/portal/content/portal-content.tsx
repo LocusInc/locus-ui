@@ -159,4 +159,5 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
 );
 PortalContent.displayName = "Portal.Content";
 
-export { AllPortalContentProps, PortalContent, PortalContentProps };
+export type { AllPortalContentProps, PortalContentProps };
+export { PortalContent };

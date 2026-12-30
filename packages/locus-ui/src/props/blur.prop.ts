@@ -30,4 +30,5 @@ function withBlurLength<T extends { blur?: number | string; style?: React.CSSPro
   };
 }
 
-export { BlurPropDefs, BlurProps, withBlurLength };
+export type { BlurProps };
+export { BlurPropDefs, withBlurLength };

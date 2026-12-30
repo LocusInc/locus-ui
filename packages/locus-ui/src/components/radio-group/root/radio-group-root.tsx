@@ -65,4 +65,5 @@ const RadioGroupRoot = forwardRef<HTMLFieldSetElement, RadioGroupRootProps>(
 );
 RadioGroupRoot.displayName = "RadioGroup";
 
-export { AllRadioGroupRootProps, RadioGroupRoot, RadioGroupRootProps };
+export type { AllRadioGroupRootProps, RadioGroupRootProps };
+export { RadioGroupRoot };

@@ -171,9 +171,9 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
 );
 DropdownContent.displayName = "Dropdown.Content";
 
-export {
+export type {
   AllDropdownContentProps,
-  DropdownContent,
   DropdownContentProps,
   DropdownVariant as DropdownContentVariant,
 };
+export { DropdownContent };

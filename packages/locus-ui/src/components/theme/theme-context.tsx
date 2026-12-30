@@ -57,4 +57,5 @@ function useTheme() {
   return context;
 }
 
-export { ThemeContext, ThemeContextProps, useTheme };
+export type { ThemeContextProps };
+export { ThemeContext, useTheme };

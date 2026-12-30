@@ -36,8 +36,5 @@ type ProgressBarRootInternalProps = GetPropDefTypes<
   typeof ProgressBarRootPropsDefs
 >;
 
-export {
-  ProgressBarRootInternalProps,
-  ProgressBarRootPropsDefs,
-  ProgressBarVariants,
-};
+export type { ProgressBarRootInternalProps };
+export { ProgressBarRootPropsDefs, ProgressBarVariants };

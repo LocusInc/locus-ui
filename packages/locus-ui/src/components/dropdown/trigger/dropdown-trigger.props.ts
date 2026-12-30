@@ -14,4 +14,5 @@ type DropdownTriggerInternalProps = GetPropDefTypes<
   typeof DropdownTriggerPropsDefs
 >;
 
-export { DropdownTriggerInternalProps, DropdownTriggerPropsDefs };
+export type { DropdownTriggerInternalProps };
+export { DropdownTriggerPropsDefs };

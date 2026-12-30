@@ -23,4 +23,5 @@ const SpacingPropDef = {
 
 type SpacingProp = GetPropDefTypes<typeof SpacingPropDef>;
 
-export { SpacingProp, SpacingPropDef, spacingValues };
+export type { SpacingProp };
+export { SpacingPropDef, spacingValues };

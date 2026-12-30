@@ -22,4 +22,5 @@ const RoundnessPropDef = {
 
 type RoundnessProp = GetPropDefTypes<typeof RoundnessPropDef>;
 
-export { roundness, RoundnessProp, RoundnessPropDef };
+export type { RoundnessProp };
+export { roundness, RoundnessPropDef };

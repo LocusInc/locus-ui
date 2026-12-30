@@ -128,5 +128,5 @@ type GetPropDefTypes<P> = {
     : GetPropDefType<P[K]>;
 };
 
-export { Breakpoint, GetPropDefTypes, PropDef, Responsive };
+export type { Breakpoint, GetPropDefTypes, PropDef, Responsive };
 export type { ArrayPropDef, FunctionPropDef, ReactNodePropDef, ValueOrArrayPropDef };

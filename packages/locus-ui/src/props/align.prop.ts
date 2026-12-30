@@ -15,4 +15,5 @@ const AlignPropDef = {
 
 type AlignProp = GetPropDefTypes<typeof AlignPropDef>;
 
-export { Alignments, AlignProp, AlignPropDef };
+export type { AlignProp };
+export { Alignments, AlignPropDef };

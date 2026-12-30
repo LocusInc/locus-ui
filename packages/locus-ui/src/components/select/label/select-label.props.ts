@@ -14,9 +14,5 @@ const SelectLabelPropDefs = {
 
 type SelectLabelInternalProps = GetPropDefTypes<typeof SelectLabelPropDefs>;
 
-export {
-  LabelPosition,
-  labelPositions,
-  SelectLabelInternalProps,
-  SelectLabelPropDefs,
-};
+export type { LabelPosition, SelectLabelInternalProps };
+export { labelPositions, SelectLabelPropDefs };

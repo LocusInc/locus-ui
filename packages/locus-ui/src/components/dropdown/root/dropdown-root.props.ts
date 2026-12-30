@@ -46,8 +46,5 @@ type DropdownRootInternalProps = GetPropDefTypes<
   typeof DropdownRootPropsDefs
 >;
 
-export {
-  DropdownRootInternalProps,
-  DropdownRootPropsDefs,
-  DropdownVariants,
-};
+export type { DropdownRootInternalProps };
+export { DropdownRootPropsDefs, DropdownVariants };

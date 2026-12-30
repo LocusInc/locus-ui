@@ -16,4 +16,5 @@ type TooltipContentInternalProps = GetPropDefTypes<
   typeof TooltipContentPropsDefs
 >;
 
-export { TooltipContentInternalProps, TooltipContentPropsDefs };
+export type { TooltipContentInternalProps };
+export { TooltipContentPropsDefs };

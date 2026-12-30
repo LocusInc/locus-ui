@@ -7,4 +7,5 @@ const SliderIndicatorPropDefs = {
 
 type SliderIndicatorInternalProps = GetPropDefTypes<typeof SliderIndicatorPropDefs>;
 
-export { SliderIndicatorInternalProps, SliderIndicatorPropDefs };
+export type { SliderIndicatorInternalProps };
+export { SliderIndicatorPropDefs };

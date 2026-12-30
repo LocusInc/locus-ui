@@ -62,4 +62,5 @@ const DropdownItemPropsDefs = {
 
 type DropdownItemInternalProps = GetPropDefTypes<typeof DropdownItemPropsDefs>;
 
-export { DropdownItemInternalProps, DropdownItemPropsDefs };
+export type { DropdownItemInternalProps };
+export { DropdownItemPropsDefs };

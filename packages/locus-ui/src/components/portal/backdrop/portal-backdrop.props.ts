@@ -27,4 +27,5 @@ type PortalBackdropInternalProps = {
   variant?: (typeof variants)[number];
 };
 
-export { PortalBackdropInternalProps, PortalBackdropPropsDefs };
+export type { PortalBackdropInternalProps };
+export { PortalBackdropPropsDefs };

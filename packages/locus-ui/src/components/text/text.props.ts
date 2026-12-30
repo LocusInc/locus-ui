@@ -86,5 +86,6 @@ type TextInternalProps = GetPropDefTypes<typeof TextPropsDefs>;
 
 type TextElement = (typeof TextAs)[number];
 
-export { TextInternalProps, TextPropsDefs };
+export type { TextInternalProps };
+export { TextPropsDefs };
 export type { TextElement };

@@ -27,4 +27,5 @@ const ColorPropDef = {
 
 type ColorProp = GetPropDefTypes<typeof ColorPropDef>;
 
-export { ColorProp, ColorPropDef, Colors };
+export type { ColorProp };
+export { ColorPropDef, Colors };

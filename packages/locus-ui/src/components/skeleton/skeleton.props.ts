@@ -32,4 +32,5 @@ const SkeletonPropsDefs = {
 
 type SkeletonInternalProps = GetPropDefTypes<typeof SkeletonPropsDefs>;
 
-export { SkeletonInternalProps, SkeletonPropsDefs };
+export type { SkeletonInternalProps };
+export { SkeletonPropsDefs };

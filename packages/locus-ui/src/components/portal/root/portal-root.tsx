@@ -99,4 +99,5 @@ const PortalRoot: FC<PortalRootProps> = (props) => {
 };
 PortalRoot.displayName = "Portal.Root";
 
-export { AllPortalRootProps, PortalRoot, PortalRootProps };
+export type { AllPortalRootProps, PortalRootProps };
+export { PortalRoot };

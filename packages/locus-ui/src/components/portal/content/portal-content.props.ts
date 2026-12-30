@@ -69,4 +69,5 @@ type PortalContentInternalProps = GetPropDefTypes<
   typeof PortalContentPropsDefs
 >;
 
-export { PortalContentInternalProps, PortalContentPropsDefs };
+export type { PortalContentInternalProps };
+export { PortalContentPropsDefs };

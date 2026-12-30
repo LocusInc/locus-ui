@@ -18,4 +18,5 @@ const SelectViewport = React.forwardRef<HTMLDivElement, SelectViewportProps>(
 );
 SelectViewport.displayName = "Select.Viewport";
 
-export { SelectViewport, SelectViewportProps };
+export type { SelectViewportProps };
+export { SelectViewport };
