@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "test:visual": "npm run test:visual --workspace=packages/locus-ui --",
+    "test:visual:update": "npm run test:visual:update --workspace=packages/locus-ui --",
     "dev": "concurrently -k -n UI,DOCS -c green,blue \"npm run dev:ui --workspace=packages/locus-ui\" \"npm run dev --workspace=apps/docs\"",
     "dev:ui": "tsup --watch src --silent",
     "build:ui": "tsup",

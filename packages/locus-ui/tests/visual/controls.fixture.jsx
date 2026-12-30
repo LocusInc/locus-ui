@@ -1,0 +1,164 @@
+import { createRoot } from "react-dom/client";
+import {
+  Accordion,
+  Button,
+  ContextMenu,
+  Dropdown,
+  Input,
+  SegmentedControl,
+  Select,
+  Tabs,
+  TextArea,
+  Theme,
+} from "@locus-ui/components";
+
+function ProjectSelect(props) {
+  return (
+    <Select.Root aria-label="Project" placeholder="Choose project" {...props}>
+      <Select.Trigger />
+      <Select.Content>
+        <Select.Item value="library">Library</Select.Item>
+        <Select.Item value="website">Website</Select.Item>
+        <Select.Item value="archive" disabled>Archive</Select.Item>
+      </Select.Content>
+    </Select.Root>
+  );
+}
+
+function Actions({ kind, size, variant }) {
+  const Menu = kind === "dropdown" ? Dropdown : ContextMenu;
+
+  return (
+    <Menu.Root variant={variant} size={size}>
+      {kind === "dropdown" ? (
+        <Dropdown.Trigger asChild>
+          <Button variant={variant} size={size}>Actions</Button>
+        </Dropdown.Trigger>
+      ) : (
+        <ContextMenu.Trigger aria-label="Project">Project</ContextMenu.Trigger>
+      )}
+      <Menu.Content>
+        <Menu.Item>Rename</Menu.Item>
+        <Menu.Item disabled>Duplicate</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item destructive>Remove</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  );
+}
+
+function Controls({ size, variant, responsive = false }) {
+  const props = { size, variant };
+  const selectVariant = variant === "muted" ? "outlined" : variant;
+
+  return (
+    <div className="controls">
+      <div className="fields">
+        <Button {...props}>Save</Button>
+        <Input.Root
+          {...props}
+          aria-label="Search"
+          placeholder="Search"
+          endSlot={variant && (
+            <Input.Slot px="2">
+              <kbd>⌘K</kbd>
+            </Input.Slot>
+          )}
+        />
+        <ProjectSelect
+          size={size}
+          variant={selectVariant}
+          className="wide"
+          defaultValue="library"
+        />
+        <SegmentedControl.Root
+          {...props}
+          aria-label="Status"
+          defaultValue="all"
+          layout={responsive ? "equal" : "content"}
+          wrap="wrap"
+        >
+          <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+          <SegmentedControl.Item value="open">
+            {responsive ? "Needs review" : "Open"}
+          </SegmentedControl.Item>
+          <SegmentedControl.Item value="done" disabled>Done</SegmentedControl.Item>
+        </SegmentedControl.Root>
+      </div>
+
+      <div className="panels">
+        <TextArea.Root {...props} aria-label="Notes" rows={2} defaultValue="Project notes" />
+        <Tabs.Root {...props}>
+          <Tabs.List aria-label="Project view">
+            <Tabs.Trigger value="list">List</Tabs.Trigger>
+            <Tabs.Trigger value="board">Board</Tabs.Trigger>
+            <Tabs.Trigger value="files" disabled>Files</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="list">All projects</Tabs.Content>
+          <Tabs.Content value="board">Board view</Tabs.Content>
+          <Tabs.Content value="files">Attachments</Tabs.Content>
+        </Tabs.Root>
+        <Accordion.Root {...props}>
+          <Accordion.Item value="details" open>
+            <Accordion.Header>Details</Accordion.Header>
+            <Accordion.Content>Shared workspace</Accordion.Content>
+          </Accordion.Item>
+          <Accordion.Item value="history">
+            <Accordion.Header>History</Accordion.Header>
+            <Accordion.Content>Recent edits</Accordion.Content>
+          </Accordion.Item>
+        </Accordion.Root>
+      </div>
+    </div>
+  );
+}
+
+function Responsive() {
+  return (
+    <>
+      <div className="actions">
+        <Button variant="outlined">Focus</Button>
+        <Button variant="muted">Hover</Button>
+        <Button variant="solid" disabled>Disabled</Button>
+        <Button variant="solid" loading>Saving</Button>
+      </div>
+      <Controls responsive variant="outlined" size="md" />
+    </>
+  );
+}
+
+function Example({ kind, size, variant }) {
+  if (kind === "responsive") {
+    return <Responsive />;
+  }
+  if (kind === "select") {
+    return <ProjectSelect size={size} variant={variant} className="wide" />;
+  }
+  if (kind === "dropdown" || kind === "context-menu") {
+    return <Actions kind={kind} size={size} variant={variant} />;
+  }
+
+  const sizes = kind === "sizes";
+  const rows = sizes
+    ? ["xs", "sm", "md", "lg", "xl"]
+    : ["solid", "outlined", "muted", "clear", "unstyled"];
+
+  return rows.map((row) => (
+    <section key={row}>
+      <h2>{row === "muted" ? "Muted (Select uses outlined)" : row}</h2>
+      <Controls
+        size={sizes ? row : "md"}
+        variant={sizes ? "solid" : row === "unstyled" ? undefined : row}
+      />
+    </section>
+  ));
+}
+
+const { appearance, radius, ...example } = window.fixture;
+createRoot(document.getElementById("root")).render(
+  <Theme appearance={appearance} radius={radius}>
+    <main>
+      <Example {...example} />
+    </main>
+  </Theme>,
+);
