@@ -56,6 +56,7 @@ type DropdownRootProps = AllDropdownRootProps &
 const DropdownRoot: FC<DropdownRootProps> = (props) => {
   const {
     variant,
+    size,
     open: openProp,
     defaultOpen,
     onOpenChange,
@@ -81,6 +82,7 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
   return (
     <MenuProvider
       variant={variant}
+      size={size}
       open={openProp}
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}

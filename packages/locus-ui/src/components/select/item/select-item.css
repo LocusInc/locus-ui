@@ -2,14 +2,27 @@
   display: flex;
   align-items: center;
   gap: calc(8px * var(--lcs-spacing, 1));
-  min-height: 32px;
+  box-sizing: border-box;
+  min-height: var(--lcs-menu-item-height, 32px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   flex-shrink: 0;
 
   .select-item-mark {
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    flex: none;
+    width: var(--lcs-control-icon-size, 18px);
+    margin-inline-start: calc(4px * var(--lcs-spacing, 1));
+  }
+
+  .select-item-indicator {
+    display: flex;
+
+    > svg {
+      width: var(--lcs-control-icon-size, 18px);
+      height: var(--lcs-control-icon-size, 18px);
+    }
   }
 
   &[data-disabled] {

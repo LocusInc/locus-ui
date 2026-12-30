@@ -4,9 +4,12 @@ const Sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const SizePropDef = {
   /**
-   * Sets the size of the component.
+   * Selects a size from "xs", "sm", "md", "lg", or "xl".
+   * Styled controls default to "md". The scale adjusts their minimum height,
+   * text, and icons. Components that support custom sizes also accept CSS lengths.
    *
-   * @example size="md" // medium sized component
+   * @example size="sm"
+   * @example size="3rem"
    */
   size: {
     type: "enum | string",

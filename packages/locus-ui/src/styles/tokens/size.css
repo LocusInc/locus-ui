@@ -1,0 +1,63 @@
+:where(
+  .accordion-root,
+  .button,
+  .dropdown-content[data-mode="menu"],
+  .input,
+  .select-root,
+  .segmented-control-root,
+  .tabs-root
+):where([data-variant]),
+:where(.select-content[data-trigger-variant]) {
+  --lcs-control-height: 40px;
+  --lcs-control-icon-size: 18px;
+  --control-font-size: medium;
+
+  &:where([data-size="xs"]) {
+    --lcs-control-height: 24px;
+    --lcs-control-icon-size: 14px;
+    --control-font-size: x-small;
+  }
+
+  &:where([data-size="sm"]) {
+    --lcs-control-height: 32px;
+    --lcs-control-icon-size: 16px;
+    --control-font-size: small;
+  }
+
+  &:where([data-size="lg"]) {
+    --lcs-control-height: 48px;
+    --lcs-control-icon-size: 20px;
+    --control-font-size: large;
+  }
+
+  &:where([data-size="xl"]) {
+    --lcs-control-height: 56px;
+    --lcs-control-icon-size: 24px;
+    --control-font-size: x-large;
+  }
+
+  &:where(.size) {
+    --lcs-control-height: var(--custom-size);
+  }
+}
+
+:where(.select-content[data-trigger-variant], .dropdown-content[data-variant][data-mode="menu"]) {
+  --lcs-menu-item-height: max(24px, 12px + var(--lcs-control-height) / 2);
+  font-size: var(--control-font-size);
+}
+
+:where(
+  .accordion-header[data-variant] > .accordion-header-indicator,
+  .button[data-variant] > span,
+  .input[data-variant] > .input-slot,
+  .input[data-variant] > .input-slot > .input-slot-content
+) > :where(svg[data-auto-size]),
+:where(
+  .dropdown-content[data-variant][data-mode="menu"] .dropdown-item-icon,
+  .segmented-control-item[data-variant] .segmented-control-icon,
+  .tabs-trigger[data-variant] > .tabs-icon
+) > :where(svg[data-auto-size], svg:not([width], [height])) {
+  width: var(--lcs-control-icon-size);
+  height: var(--lcs-control-icon-size);
+  flex-shrink: 0;
+}

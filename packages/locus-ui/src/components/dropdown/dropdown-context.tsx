@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import type { SizeProp } from "../../props";
 
 /**
  * Controls whether dropdown content behaves like a keyboard-navigable menu or
@@ -17,7 +18,7 @@ export type DropdownVariant = "solid" | "outlined" | "muted";
  * Internal dropdown state shared between Root, Trigger, Content, Item, and
  * Separator.
  */
-export interface DropdownContextValue {
+export interface DropdownContextValue extends SizeProp {
   treeId: string;
   variant?: DropdownVariant;
   open: boolean;

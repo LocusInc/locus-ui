@@ -4,7 +4,9 @@
   --segment-accent: var(--primary-9);
   --segment-base: var(--color-value, rgb(var(--primary)));
   --segment-text: var(--primary-11);
-  --segment-size: medium;
+
+  /* Keep each radio at least 24px tall, including at compact sizes. */
+  --segment-inset: clamp(0px, (var(--lcs-control-height) - 24px) / 2, var(--segment-gap));
 
   display: flex;
   flex-flow: row wrap;
@@ -17,7 +19,7 @@
   gap: var(--segment-gap);
   background: var(--gray-3);
   border-radius: calc(var(--segment-radius) + var(--segment-gap));
-  padding: var(--segment-gap);
+  padding: var(--segment-inset) var(--segment-gap);
 
   &[data-layout="equal"] {
     width: 100%;
@@ -31,21 +33,5 @@
   &[data-color] {
     --segment-accent: var(--color-9);
     --segment-text: var(--color-11);
-  }
-
-  &[data-size="xs"] {
-    --segment-size: x-small;
-  }
-
-  &[data-size="sm"] {
-    --segment-size: small;
-  }
-
-  &[data-size="lg"] {
-    --segment-size: large;
-  }
-
-  &[data-size="xl"] {
-    --segment-size: x-large;
   }
 }

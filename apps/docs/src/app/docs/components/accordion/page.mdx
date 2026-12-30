@@ -84,7 +84,16 @@ Show and hide sections of related content using keyboard-accessible headings.
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(8px * var(--lcs-spacing, 1)) calc(12px * var(--lcs-spacing, 1));
+  box-sizing: border-box;
+  min-height: var(--lcs-control-height, 40px);
+  font-size: var(--control-font-size, medium);
+  line-height: 1.5;
+  padding-inline: calc(12px * var(--lcs-spacing, 1));
+  padding-block: clamp(
+    0px,
+    (var(--lcs-control-height, 40px) - 1.5em - 1px) / 2,
+    8px * var(--lcs-spacing, 1)
+  );
   cursor: pointer;
   user-select: none;
 
@@ -106,7 +115,12 @@ Show and hide sections of related content using keyboard-accessible headings.
     justify-content: center;
     transition: transform 200ms ease;
     flex-shrink: 0;
-    margin-left: calc(8px * var(--lcs-spacing, 1));
+    margin-inline-start: calc(8px * var(--lcs-spacing, 1));
+
+    > svg {
+      width: var(--lcs-control-icon-size, 18px);
+      height: var(--lcs-control-icon-size, 18px);
+    }
   }
 
   &[data-open="true"] {
@@ -228,6 +242,27 @@ Accordion supports `solid`, `outlined`, `muted`, and `clear`.
         </Accordion.Header>
         <Accordion.Content>
           <Text>This is the content of Item 3.</Text>
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Set `size` on `Accordion.Root` to adjust the minimum header height, text, and
+chevron. The default is `md`. Headers grow to fit wrapped text, and the panel
+content keeps its own text size.
+
+```jsx
+<Flex direction="column" gap="3" className="w-full">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Accordion.Root key={size} variant="muted" size={size} headingLevel={4}>
+      <Accordion.Item value="details">
+        <Accordion.Header>{size.toUpperCase()} · Project details</Accordion.Header>
+        <Accordion.Content>
+          <Text>Last updated by Alex Jones.</Text>
         </Accordion.Content>
       </Accordion.Item>
     </Accordion.Root>

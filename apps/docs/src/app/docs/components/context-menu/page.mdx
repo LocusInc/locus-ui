@@ -1,4 +1,4 @@
-import { ContextMenu, Flex, Panel, Text } from "@locus-ui/components";
+import { CheckMark, ContextMenu, Flex, Panel, Text } from "@locus-ui/components";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 import SheetActions from "@/components/documentation/context-menu-actions";
 
@@ -76,6 +76,29 @@ Omit `variant` for unstyled content. Right-click each target to compare the menu
         </ContextMenu.Content>
       </ContextMenu.Root>
     </Flex>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Set `size` on `ContextMenu.Root` to use the same row and icon sizes as
+[Dropdown](/docs/components/dropdown#sizes). The target keeps its own dimensions.
+Right-click a target or focus it and press **Shift+F10** to compare sizes.
+
+```jsx
+<Flex gap="3" wrap="wrap">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <ContextMenu.Root key={size} variant="outlined" size={size}>
+      <ContextMenu.Trigger aria-label={size + " menu"}>
+        <Panel variant="outlined" p="3">{size.toUpperCase()}</Panel>
+      </ContextMenu.Trigger>
+      <ContextMenu.Content>
+        <ContextMenu.Item leadingIcon={<CheckMark />}>Mark done</ContextMenu.Item>
+        <ContextMenu.Item>Duplicate</ContextMenu.Item>
+        <ContextMenu.Item disabled>Archive</ContextMenu.Item>
+      </ContextMenu.Content>
+    </ContextMenu.Root>
   ))}
 </Flex>
 ```

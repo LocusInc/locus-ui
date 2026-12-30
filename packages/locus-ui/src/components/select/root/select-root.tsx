@@ -26,6 +26,8 @@ import {
   RadiusPropDefs,
   RadiusProps,
   RoundnessPropDef,
+  SizeProp,
+  SizePropDef,
 } from "../../../props";
 import {
   filterChildren,
@@ -51,7 +53,8 @@ interface AllSelectRootProps
     BlurProps,
     ShadowProps,
     OpacityProps,
-    RadiusProps {}
+    RadiusProps,
+    SizeProp {}
 
 const ALLOWED_CHILDREN = [
   SelectLabel.displayName!,
@@ -110,7 +113,8 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     ShadowPropDefs,
     OpacityPropDefs,
     RadiusPropDefs,
-    RoundnessPropDef
+    RoundnessPropDef,
+    SizePropDef,
   );
 
   const id = useId();
@@ -154,6 +158,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
         color,
         blur: props.blur,
         shadow: props.shadow,
+        size: props.size,
         opacity,
         value,
         displayValue: selected?.children,

@@ -63,7 +63,7 @@
     from var(--input-fill) r g b / calc(alpha * var(--input-opacity))
   );
   color: var(--gray-12, currentColor);
-  font-size: medium;
+  font-size: var(--control-font-size, medium);
   line-height: 1.5;
 
   &:not([data-variant="clear"]) {
@@ -84,25 +84,33 @@
   &[data-size="xs"] {
     --input-padding-y: calc(1px * var(--lcs-spacing, 1));
     --input-padding-x: calc(2px * var(--lcs-spacing, 1));
-    font-size: x-small;
   }
 
   &[data-size="sm"] {
     --input-padding-y: calc(2px * var(--lcs-spacing, 1));
     --input-padding-x: calc(4px * var(--lcs-spacing, 1));
-    font-size: small;
   }
 
   &[data-size="lg"] {
     --input-padding-y: calc(6px * var(--lcs-spacing, 1));
     --input-padding-x: calc(12px * var(--lcs-spacing, 1));
-    font-size: large;
   }
 
   &[data-size="xl"] {
     --input-padding-y: calc(8px * var(--lcs-spacing, 1));
     --input-padding-x: calc(16px * var(--lcs-spacing, 1));
-    font-size: x-large;
+  }
+
+  &:has(> input.input-field) {
+    min-height: var(--lcs-control-height);
+
+    & > .input-field {
+      align-self: stretch;
+      padding-block: min(
+        var(--input-padding-y),
+        max(0px, (var(--lcs-control-height) - 1.5em - 2px) / 2)
+      );
+    }
   }
 
   &[data-variant="solid"] {

@@ -7,13 +7,16 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  min-height: 32px;
+  box-sizing: border-box;
+  min-height: var(--lcs-control-height);
+  font-size: var(--control-font-size);
+  line-height: 1.5;
   max-height: fit-content;
   width: 160px;
   min-width: 0;
   max-width: 100%;
   gap: calc(8px * var(--lcs-spacing));
-  padding: calc(4px * var(--lcs-spacing)) calc(8px * var(--lcs-spacing));
+  padding: 0 calc(8px * var(--lcs-spacing, 1));
   outline: none;
 
   &[data-state="open"] {
@@ -31,6 +34,8 @@
 
   .select-trigger-icon {
     flex-shrink: 0;
+    width: var(--lcs-control-icon-size);
+    height: var(--lcs-control-icon-size);
     transition: transform 150ms ease-in-out;
   }
 

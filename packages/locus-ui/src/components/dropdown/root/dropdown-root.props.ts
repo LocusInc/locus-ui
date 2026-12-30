@@ -3,7 +3,7 @@ import {
   GetPropDefTypes,
   PropDef,
 } from "../../../props/prop-def";
-import { DropdownVariant } from "../dropdown-context";
+import { Sizes } from "../../../props/size.prop";
 
 const DropdownVariants = ["solid", "outlined", "muted"] as const;
 
@@ -14,7 +14,19 @@ const DropdownRootPropsDefs = {
   variant: {
     type: "enum",
     values: DropdownVariants,
-  } satisfies PropDef<DropdownVariant>,
+  } satisfies PropDef<(typeof DropdownVariants)[number]>,
+
+  /**
+   * Sets the row height, text, and icon size for styled menu items.
+   * Submenus inherit their parent’s size unless overridden. The top-level
+   * default is "md". Trigger buttons and custom content size independently.
+   *
+   * @example size="sm"
+   */
+  size: {
+    type: "enum | string",
+    values: Sizes,
+  } satisfies PropDef<(typeof Sizes)[number]>,
 
   /**
    * Controls the open state of the dropdown.
@@ -37,9 +49,7 @@ const DropdownRootPropsDefs = {
    */
   onOpenChange: {
     type: "function",
-  } satisfies FunctionPropDef<(open: boolean) => void> as FunctionPropDef<
-    (open: boolean) => void
-  >,
+  } as FunctionPropDef<(open: boolean) => void>,
 } as const;
 
 type DropdownRootInternalProps = GetPropDefTypes<

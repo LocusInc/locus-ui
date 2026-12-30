@@ -9,23 +9,8 @@
 
 .tabs-root[data-variant] > .tabs-list {
   gap: calc(4px * var(--tabs-spacing));
-  font-size: medium;
-}
-
-.tabs-root[data-size="xs"] > .tabs-list {
-  font-size: x-small;
-}
-
-.tabs-root[data-size="sm"] > .tabs-list {
-  font-size: small;
-}
-
-.tabs-root[data-size="lg"] > .tabs-list {
-  font-size: large;
-}
-
-.tabs-root[data-size="xl"] > .tabs-list {
-  font-size: x-large;
+  align-items: center;
+  font-size: var(--control-font-size);
 }
 
 .tabs-root[data-variant="clear"] > :is(.tabs-list, .tabs-end-slot) {

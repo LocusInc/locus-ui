@@ -2,6 +2,7 @@ import { ViewSourceLink } from "@/components/markdown/view-source-link";
 import {
   Box,
   Button,
+  CheckMark,
   ChevronRight,
   Dropdown,
   Text,
@@ -102,6 +103,36 @@ Dropdown content supports `solid`, `outlined`, and `muted` variants.
         <Dropdown.Item>Duplicate</Dropdown.Item>
         <Dropdown.Separator />
         <Dropdown.Item destructive>Delete</Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  ))}
+</Flex>
+```
+
+### Sizes
+
+Set `size` on `Dropdown.Root` to scale menu rows, text, and icons. The default
+is `md`. Submenus inherit the parent size unless you set their own. Set the
+trigger button’s size separately. Custom content keeps its own sizing.
+
+```jsx
+<Flex gap="3" align="center" wrap="wrap">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Dropdown.Root key={size} variant="outlined" size={size}>
+      <Dropdown.Trigger asChild>
+        <Button variant="outlined" size={size}>{size.toUpperCase()}</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item leadingIcon={<CheckMark />}>Mark done</Dropdown.Item>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <Dropdown.Item trailingIcon={<ChevronRight />}>Move to</Dropdown.Item>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Inbox</Dropdown.Item>
+            <Dropdown.Item>Archive</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
       </Dropdown.Content>
     </Dropdown.Root>
   ))}

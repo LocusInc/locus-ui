@@ -78,6 +78,30 @@ Choose `solid`, `outlined`, `muted`, or `clear`. Omit `variant` for native butto
 </Flex>
 ```
 
+### Sizes
+
+Set `size` on `Tabs.Root` to scale the triggers and their icons. The default is
+`md`. Give a button in `Tabs.EndSlot` the same size to align it with the tabs.
+Explicit icon dimensions take precedence.
+
+```jsx
+<Flex direction="column" gap="5" className="w-full">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Tabs.Root key={size} variant="muted" size={size} className="w-full">
+      <Tabs.List aria-label={`Tasks (${size})`}>
+        <Tabs.Trigger value="done" icon={<CheckMark />} count={4}>Done</Tabs.Trigger>
+        <Tabs.Trigger value="open" count={2}>Open</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.EndSlot>
+        <Button variant="outlined" size={size}>Add</Button>
+      </Tabs.EndSlot>
+      <Tabs.Content value="done">{size.toUpperCase()} · Four tasks completed</Tabs.Content>
+      <Tabs.Content value="open">{size.toUpperCase()} · Two tasks remaining</Tabs.Content>
+    </Tabs.Root>
+  ))}
+</Flex>
+```
+
 ### Sticky end slot
 
 Place `Tabs.EndSlot` after `Tabs.List` and before any separator. The slot stays

@@ -157,6 +157,29 @@ submission. Resetting the form restores the uncontrolled default.
 
 ## Examples
 
+### Sizes
+
+Set `size` on `Select.Root` to size the trigger, options, and checkmark together.
+The trigger matches other [controls](/docs/properties/size#control-sizes).
+At the default `md` size, the trigger is at least 40px tall and each option is
+at least 32px tall. Longer labels wrap onto additional lines.
+
+```jsx
+<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Select.Root key={size} size={size} variant="outlined" defaultValue="apple">
+      <Select.Label position="top">Fruit ({size.toUpperCase()})</Select.Label>
+      <Select.Trigger />
+      <Select.Content>
+        <Select.Item value="apple">Apple</Select.Item>
+        <Select.Item value="banana">Banana</Select.Item>
+        <Select.Item value="mango">Mango</Select.Item>
+      </Select.Content>
+    </Select.Root>
+  ))}
+</Flex>
+```
+
 ### Label Positions
 
 Set `position` on `Select.Label` to `top`, `bottom`, `left`, `right`, or `inside`.

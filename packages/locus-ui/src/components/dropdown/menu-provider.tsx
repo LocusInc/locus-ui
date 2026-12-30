@@ -16,6 +16,7 @@ type MenuProviderProps = DropdownRootInternalProps & {
 export function MenuProvider({
   children,
   variant,
+  size,
   open: openProp,
   defaultOpen,
   onOpenChange,
@@ -94,6 +95,7 @@ export function MenuProvider({
   const contextValue = {
     treeId,
     variant: inheritedVariant,
+    size: size ?? parentDropdown?.size,
     open,
     onOpenChange: setOpen,
     close,

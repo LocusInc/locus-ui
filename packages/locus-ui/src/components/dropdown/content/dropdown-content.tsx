@@ -20,6 +20,7 @@ import {
   OpacityProps,
   PaddingPropDefs,
   PaddingProps,
+  SizePropDef,
 } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
 import { focusContent } from "../utils/dropdown-focus";
@@ -58,13 +59,10 @@ type DropdownContentProps = AllDropdownContentProps &
  */
 const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
   (props, forwardedRef) => {
+    const context = useDropdownContext();
+    const resolvedVariant = props.variant ?? context.variant;
     const {
       mode = "menu",
-      variant,
-      color,
-      blur,
-      shadow,
-      opacity,
       side,
       align = "start",
       sideOffset = "4",
@@ -72,20 +70,20 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       className,
       dataAttrs,
       style,
-      children,
-      onKeyDown,
-      ...rest
+      nativeProps: { children, onKeyDown, ...rest },
     } = getComponentProps(
-      props,
+      {
+        ...props,
+        size: resolvedVariant && props.mode !== "custom" ? context.size : undefined,
+      },
       DropdownContentPropsDefs,
       ColorPropDef,
       BlurPropDefs,
       ShadowPropDefs,
       OpacityPropDefs,
       PaddingPropDefs,
+      SizePropDef,
     );
-    const context = useDropdownContext();
-    const resolvedVariant = variant ?? context.variant;
     const direction =
       rest.dir ??
       context.triggerRef.current?.closest("[dir]")?.getAttribute("dir") ??

@@ -2,8 +2,10 @@
   display: flex;
   align-items: center;
   gap: calc(8px * var(--lcs-spacing, 1));
-  min-height: 32px;
-  padding: calc(6px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
+  box-sizing: border-box;
+  min-height: var(--lcs-menu-item-height, 32px);
+  padding-inline: calc(8px * var(--lcs-spacing, 1));
+  line-height: 1.5;
   border-radius: min(var(--lcs-radius), 8px);
   cursor: pointer;
   outline: none;
@@ -11,6 +13,8 @@
   color: var(--gray-12);
 
   & > .text {
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: inherit;
   }
 }
@@ -60,9 +64,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
+  flex: none;
+  min-width: var(--lcs-control-icon-size, 16px);
+
+  & > kbd {
+    font-size: max(0.75rem, 0.875em);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
 }
 
 .dropdown-content[data-variant][data-mode="menu"] .dropdown-item-trailing-icon {

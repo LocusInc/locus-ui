@@ -1,5 +1,10 @@
-import { GetPropDefTypes, PropDef } from "../../../props/prop-def";
-import { DropdownRootPropsDefs, DropdownVariants } from "../../dropdown/root/dropdown-root.props";
+import {
+  FunctionPropDef,
+  GetPropDefTypes,
+  PropDef,
+} from "../../../props/prop-def";
+import { Sizes } from "../../../props/size.prop";
+import { DropdownVariants } from "../../dropdown/root/dropdown-root.props";
 
 const ContextMenuVariants = DropdownVariants;
 
@@ -13,14 +18,31 @@ const ContextMenuRootPropDefs = {
     values: ContextMenuVariants,
   } satisfies PropDef<(typeof ContextMenuVariants)[number]>,
 
-  /** Controls whether the menu is open. */
-  open: DropdownRootPropsDefs.open,
+  /**
+   * Sets the row height, text, and icon size for styled menu items.
+   * The default is "md". The context menu target keeps its own dimensions.
+   *
+   * @example size="sm"
+   */
+  size: {
+    type: "enum | string",
+    values: Sizes,
+  } satisfies PropDef<(typeof Sizes)[number]>,
 
-  /** Initial visibility when uncontrolled. */
-  defaultOpen: DropdownRootPropsDefs.defaultOpen,
+  /** Controls whether the context menu is open. */
+  open: {
+    type: "boolean",
+  } satisfies PropDef<boolean>,
 
-  /** Called when the menu requests a visibility change. */
-  onOpenChange: DropdownRootPropsDefs.onOpenChange,
+  /** Sets the initial open state of an uncontrolled context menu. */
+  defaultOpen: {
+    type: "boolean",
+  } satisfies PropDef<boolean>,
+
+  /** Called when the context menu requests a change to its open state. */
+  onOpenChange: {
+    type: "function",
+  } as FunctionPropDef<(open: boolean) => void>,
 } as const;
 
 type ContextMenuRootInternalProps = GetPropDefTypes<typeof ContextMenuRootPropDefs>;

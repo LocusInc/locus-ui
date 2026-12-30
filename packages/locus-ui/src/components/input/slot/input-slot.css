@@ -1,7 +1,7 @@
 .input[data-variant] {
   & > .input-slot {
     display: inline-flex;
-    align-items: stretch;
+    align-items: center;
     flex-shrink: 0;
     align-self: stretch;
     margin: 0;

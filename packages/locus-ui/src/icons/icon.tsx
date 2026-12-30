@@ -10,7 +10,11 @@ export type IconComponent = React.ForwardRefExoticComponent<
 >;
 
 /** Keep the SVG shape fixed while sharing native props and naming behavior. */
-export function createIcon(name: string, size: number, path: string): IconComponent {
+export function createIcon(
+  name: string,
+  size: number,
+  path: string,
+): IconComponent {
   const Icon = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => {
     const {
       color,
@@ -36,6 +40,9 @@ export function createIcon(name: string, size: number, path: string): IconCompon
         role={named ? "img" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
+        data-auto-size={
+          props.width == null && props.height == null ? "" : undefined
+        }
         {...rest}
       >
         <path d={path} fillRule="evenodd" clipRule="evenodd" />

@@ -12,7 +12,7 @@ import { ContextMenuRootInternalProps, ContextMenuRootPropDefs } from "./context
 type ContextMenuRootProps = ContextMenuRootInternalProps & { children: ReactNode };
 
 function ContextMenuRoot(props: ContextMenuRootProps) {
-  const { open, defaultOpen, onOpenChange, variant, children } =
+  const { open, defaultOpen, onOpenChange, variant, size, children } =
     getComponentProps(props, ContextMenuRootPropDefs);
   const [offset, setOffset] = useState<MenuOffset | null>(null);
   const parts = Children.toArray(children).filter(isValidElement<{ id?: string }>);
@@ -26,6 +26,7 @@ function ContextMenuRoot(props: ContextMenuRootProps) {
         defaultOpen={defaultOpen}
         onOpenChange={onOpenChange}
         variant={variant}
+        size={size}
         triggerId={trigger?.props.id}
         contentId={content?.props.id}
       >

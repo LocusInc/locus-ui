@@ -1,4 +1,4 @@
-import { Flex, TextArea } from "@locus-ui/components";
+import { CheckMark, Flex, TextArea } from "@locus-ui/components";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 import ReviewNote from "@/components/documentation/textarea-controlled";
 
@@ -188,13 +188,22 @@ Use `maxLength` to limit input and `showCount` to display the remaining count.
 
 ### Sizes
 
-`size` adjusts the text and padding independently of the row count.
+TextArea uses the same text and slot icon sizes as Input. Set `size` to adjust
+both along with the field padding. The default is `md`. Use `rows` to set the
+initial height and `autoGrow` to expand as you type.
 
 ```jsx
-<Flex gap="4" wrap="wrap">
+<Flex direction="column" gap="4" className="w-full">
   {["xs", "sm", "md", "lg", "xl"].map((size) => (
-    <TextArea.Root key={size} size={size} variant="outlined" rows={2}>
-      <TextArea.Label>{size}</TextArea.Label>
+    <TextArea.Root
+      key={size}
+      size={size}
+      variant="outlined"
+      rows={2}
+      placeholder="Describe the changes…"
+      startSlot={<TextArea.Slot px="2"><CheckMark /></TextArea.Slot>}
+    >
+      <TextArea.Label>Review notes ({size.toUpperCase()})</TextArea.Label>
     </TextArea.Root>
   ))}
 </Flex>

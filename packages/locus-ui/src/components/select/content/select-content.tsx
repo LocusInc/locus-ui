@@ -10,6 +10,7 @@ import {
   ShadowProps,
   OpacityPropDefs,
   RadiusProps,
+  SizePropDef,
   SpacingProp,
 } from "../../../props";
 import { getComponentProps } from "../../../utils/get-component-props";
@@ -31,18 +32,16 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
     const context = useSelectContext();
     const {
       className,
-      children,
-      position,
-      side = "bottom",
-      offset,
-      align = "center",
-      color,
-      blur,
-      shadow,
-      opacity,
+      nativeProps: {
+        children,
+        position,
+        side = "bottom",
+        offset,
+        align = "center",
+        ...rest
+      },
       dataAttrs,
       style,
-      ...rest
     } = getComponentProps(
       {
         ...props,
@@ -50,11 +49,13 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         blur: props.blur ?? context.blur,
         shadow: props.shadow ?? context.shadow,
         opacity: context.opacity,
+        size: context.variant ? context.size : undefined,
       },
       ColorPropDef,
       BlurPropDefs,
       ShadowPropDefs,
       OpacityPropDefs,
+      SizePropDef,
     );
 
     const { keyboard, triggerRef, rootRef, inside, variant, ariaProps } = context;

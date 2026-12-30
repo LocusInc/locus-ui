@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import type { ColorProp, ShadowProps } from "../../props";
+import type { ColorProp, ShadowProps, SizeProp } from "../../props";
 import type { SelectVariant } from "./root/select-root.props";
 import type { SelectOption } from "./utils/select-options";
 import type { useSelectKeyboard } from "./utils/use-select-keyboard";
 
-export interface SelectContextValue extends ShadowProps, ColorProp {
+export interface SelectContextValue extends ShadowProps, ColorProp, SizeProp {
   ariaProps: React.AriaAttributes;
   blur?: number;
   opacity?: number;

@@ -29,8 +29,14 @@
   &[data-state] {
     align-items: center;
     justify-content: space-between;
-    min-height: 32px;
-    padding: calc(4px * var(--lcs-spacing, 1)) calc(8px * var(--lcs-spacing, 1));
+    box-sizing: border-box;
+    min-height: var(--lcs-control-height);
+    font-size: var(--control-font-size);
+
+    & > .select-trigger {
+      min-height: 0;
+      align-self: stretch;
+    }
   }
 
   &:has(.select-trigger[data-state="open"]) {

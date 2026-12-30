@@ -5,12 +5,16 @@
 
 .accordion-header[data-variant] {
   display: flex;
+  box-sizing: border-box;
   width: 100%;
+  min-height: var(--lcs-control-height);
   align-items: center;
   justify-content: space-between;
   border: 0;
   color: inherit;
   font: inherit;
+  font-size: var(--control-font-size);
+  line-height: 1.5;
   text-align: start;
   cursor: pointer;
 
@@ -25,8 +29,19 @@
         calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
       )
   );
-  padding: calc(8px * var(--lcs-spacing, 1)) calc(12px * var(--lcs-spacing, 1));
+  padding-inline: calc(12px * var(--lcs-spacing, 1));
+  /* Reserve space for the divider when the item opens. */
+  padding-block: clamp(
+    0px,
+    (var(--lcs-control-height) - 1.5em - 1px) / 2,
+    8px * var(--lcs-spacing, 1)
+  );
   user-select: none;
+
+  & > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 
   &:focus-visible {
     outline: 2px solid var(--focus-ring, currentColor);
@@ -71,7 +86,7 @@
     justify-content: center;
     transition: transform 200ms ease;
     flex-shrink: 0;
-    margin-left: calc(8px * var(--lcs-spacing, 1));
+    margin-inline-start: calc(8px * var(--lcs-spacing, 1));
   }
 
   &[data-open="true"] {

@@ -1,15 +1,24 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Badge, Flex, Text } from "@locus-ui/components";
+import {
+  Badge,
+  Button,
+  CheckMark,
+  Dropdown,
+  Flex,
+  Input,
+  SegmentedControl,
+  Select,
+} from "@locus-ui/components";
 
 # Size Property
 
-Sets the size of a component. Supports predefined scale values and custom CSS sizes.
+Use `size` to scale a component. Styled controls default to `md`. Omit the variant to keep controls unstyled.
 
 ```jsx featured
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Badge size="md" variant="solid">
-    Medium
-  </Badge>
+  <Button size="md" variant="solid">
+    <CheckMark /> Save changes
+  </Button>
 </Flex>
 ```
 
@@ -19,11 +28,33 @@ Sets the size of a component. Supports predefined scale values and custom CSS si
 
 ### Size Scale
 
-The `size` prop accepts values `xs`, `sm`, `md`, `lg`, and `xl`.
+The five sizes share a scale for controls, icons, and menu items. Heights are
+minimums so labels can wrap and larger text can fit.
+
+<table className="w-full text-left text-sm tabular-nums [&_th]:py-2 [&_th]:pr-2 [&_td]:py-2 [&_tr]:border-b [&_tr]:border-(--gray-6)">
+  <caption className="pb-2 text-left font-semibold">Sizing in CSS pixels</caption>
+  <thead>
+    <tr>
+      <th scope="col">Size</th>
+      <th scope="col">Control height</th>
+      <th scope="col">Icon size</th>
+      <th scope="col">Menu row height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">xs</th><td>24</td><td>14</td><td>24</td></tr>
+    <tr><th scope="row">sm</th><td>32</td><td>16</td><td>28</td></tr>
+    <tr><th scope="row">md</th><td>40</td><td>18</td><td>32</td></tr>
+    <tr><th scope="row">lg</th><td>48</td><td>20</td><td>36</td></tr>
+    <tr><th scope="row">xl</th><td>56</td><td>24</td><td>40</td></tr>
+  </tbody>
+</table>
+
+Inline components such as Badge use the same size names with their own text and padding scale.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center">
+  <Flex gap="2" wrap="wrap" align="center">
     {["xs", "sm", "md", "lg", "xl"].map((size) => (
       <Badge key={size} size={size} variant="solid">
         {size.toUpperCase()}
@@ -33,16 +64,92 @@ The `size` prop accepts values `xs`, `sm`, `md`, `lg`, and `xl`.
 </Flex>
 ```
 
-### Custom Size
+### Control Sizes
 
-The `size` prop also accepts custom CSS values.
+Use the same size to align Button, Input, Select, and SegmentedControl.
+[Tabs triggers](/docs/components/tabs#sizes) and [Accordion headers](/docs/components/accordion#sizes)
+also use the control height. [TextArea](/docs/components/textarea#sizes) shares
+Input’s text and icon sizes and uses `rows` for its height.
 
 ```jsx
-<Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">
-  <Flex gap="2" align="center">
-    <Badge size="2.5rem" variant="solid">
-      Custom Size
-    </Badge>
-  </Flex>
+<Flex direction="column" gap="4" className="w-full">
+  {["xs", "sm", "md", "lg", "xl"].map((size) => (
+    <Flex key={size} align="center" wrap="wrap" gap="2">
+      <Button variant="solid" size={size}>
+        <CheckMark /> {size.toUpperCase()}
+      </Button>
+      <Input.Root
+        variant="outlined"
+        size={size}
+        htmlSize={4}
+        aria-label={`Search (${size})`}
+        placeholder="Find"
+        endSlot={<Input.Slot px="1"><kbd>/</kbd></Input.Slot>}
+      />
+      <Select.Root variant="outlined" size={size} placeholder="Sort" aria-label={`Sort (${size})`}>
+        <Select.Trigger style={{ width: 112 }} />
+        <Select.Content>
+          <Select.Item value="name">Name</Select.Item>
+          <Select.Item value="date">Date</Select.Item>
+        </Select.Content>
+      </Select.Root>
+      <SegmentedControl.Root variant="muted" size={size} defaultValue="all" aria-label={`Filter (${size})`}>
+        <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+        <SegmentedControl.Item value="new">New</SegmentedControl.Item>
+      </SegmentedControl.Root>
+    </Flex>
+  ))}
 </Flex>
+```
+
+### Menu Sizes
+
+[Select](/docs/components/select#sizes), [Dropdown](/docs/components/dropdown#sizes),
+and [ContextMenu](/docs/components/context-menu#sizes) use the menu row heights
+above. Set `size` on the root. Select sizes its trigger and options together.
+Dropdown submenus inherit the parent size. Set the size of a separate trigger
+button independently.
+
+```jsx
+<Flex gap="3" wrap="wrap" align="center">
+  {["sm", "md", "lg"].map((size) => (
+    <Dropdown.Root key={size} size={size} variant="outlined">
+      <Dropdown.Trigger asChild>
+        <Button size={size} variant="outlined">Actions ({size.toUpperCase()})</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item leadingIcon={<CheckMark />}>Mark done</Dropdown.Item>
+        <Dropdown.Item>Archive</Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  ))}
+</Flex>
+```
+
+### Custom Size
+
+A CSS length sets a custom minimum height on controls such as Button. Text
+and icons keep their default sizes.
+
+```jsx
+<Button size="3rem" variant="solid">
+  <CheckMark /> Save changes
+</Button>
+```
+
+### CSS Variables
+
+Override `--lcs-control-height` and `--lcs-control-icon-size` on a styled control.
+Explicit icon dimensions take precedence. For a menu rendered in a portal,
+apply `--lcs-menu-item-height` to the content element.
+
+```css code no-header
+.save-button {
+  --lcs-control-height: 44px;
+  --lcs-control-icon-size: 20px;
+}
+
+.actions-menu {
+  --lcs-menu-item-height: 36px;
+}
 ```
