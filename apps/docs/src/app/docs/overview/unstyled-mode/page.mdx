@@ -1,0 +1,92 @@
+import { Button, Flex } from "@locus-ui/components";
+
+# Unstyled Mode
+
+Omit `variant` on a control to use your own design. For example, an unstyled
+`Button` renders a native button and an unstyled `Accordion.Header` leaves the
+chevron up to you. Browser defaults and your app’s CSS still apply.
+
+## Import the stylesheet
+
+Import the library stylesheet once in your app’s entry point, before your
+own CSS. Keep this import even when you omit every variant. It provides
+structural rules for overlay positioning, panel visibility, and other behavior.
+
+```tsx
+import "@locus-ui/components/styles";
+```
+
+## Mix styled and unstyled controls
+
+Use [Theme](/docs/components/theme) to configure styled controls and choose
+a variant per control. Here the browser renders **Cancel** and Locus UI
+styles **Save**.
+
+```jsx
+<Flex align="center" gap="3">
+  <Button>Cancel</Button>
+  <Button variant="solid">Save</Button>
+</Flex>
+```
+
+For compound controls, set the variant on the root unless the component
+documents a different part, such as `Tooltip.Content`. The `clear` variant
+still applies styling. Explicit props such as `mt`, `px`, and `radius` can
+still apply when you omit the variant.
+
+## Style interactive states
+
+Pass a class to the part you want to style. Use the state attributes the
+component already exposes, such as `aria-expanded` on an accordion header
+or `data-highlighted` on a select option.
+
+```jsx code no-header
+<Accordion.Root>
+  <Accordion.Item value="shipping">
+    <Accordion.Header className="shipping-header">
+      Shipping details
+    </Accordion.Header>
+    <Accordion.Content>Delivery takes two business days.</Accordion.Content>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+```css
+.shipping-header {
+  padding: 0.5rem 0.75rem;
+}
+
+.shipping-header[aria-expanded="true"] {
+  font-weight: 700;
+}
+
+.shipping-header:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+```
+
+If your app uses Tailwind CSS, you can express the same states with utilities.
+
+```jsx code no-header
+<Accordion.Header className="px-3 py-2 aria-expanded:font-bold focus-visible:outline-2 focus-visible:outline-offset-2">
+  Shipping details
+</Accordion.Header>
+```
+
+## Structural CSS
+
+- **Portal** positions anchored overlays and fixed backdrops, and lets tall modal content scroll. Select, Dropdown, Context Menu, and Tooltip share this positioning.
+- **Dialog** prevents the page behind an open modal from scrolling.
+- **Tabs** keeps inactive panels hidden even when custom CSS sets their display.
+- **Skeleton** conceals loading content while preserving its space. Supply your own placeholder appearance.
+- **TextArea** supports `autoGrow` in browsers with `field-sizing: content`.
+- **Callout** keeps an empty live region mounted without reserving visible space.
+
+## Accessibility checks
+
+The controls keep their keyboard behavior and ARIA attributes. Give each
+control an accessible name and keep focus indicators visible, especially
+if your CSS resets browser defaults. Check text and control contrast against
+your backgrounds. Test long labels and menus at narrow widths, and make
+sure keyboard users can reach every option when content scrolls.

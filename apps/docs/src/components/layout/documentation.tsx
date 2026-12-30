@@ -275,6 +275,7 @@ const mail = [
 const overview = [
   { name: "About", path: "/docs/overview/about" },
   { name: "Getting Started", path: "/docs/overview/getting-started" },
+  { name: "Unstyled Mode", path: "/docs/overview/unstyled-mode" },
 ];
 
 const layout = [
