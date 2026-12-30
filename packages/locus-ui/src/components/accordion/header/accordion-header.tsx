@@ -100,9 +100,11 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
         }}
       >
         <span>{children}</span>
-        <span className="accordion-header-indicator" aria-hidden="true">
-          <ChevronDown />
-        </span>
+        {root.variant && (
+          <span className="accordion-header-indicator" aria-hidden="true">
+            <ChevronDown />
+          </span>
+        )}
       </button>
     </Heading>
   );

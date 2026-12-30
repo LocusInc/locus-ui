@@ -205,7 +205,10 @@ Use `Accordion.Item open` for initial expansion. For controlled behavior, pass
 
 ### Variants
 
-Accordion supports `solid`, `outlined`, `muted`, and `clear`.
+Accordion supports `solid`, `outlined`, `muted`, and `clear`. Omit `variant` on
+`Accordion.Root` for unstyled headers without a chevron. To add your own
+indicator, place it inside `Accordion.Header` and style it using the header’s
+`[data-open="true"]` selector. Set `aria-hidden="true"` on decorative icons.
 
 ```jsx
 <Flex
