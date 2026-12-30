@@ -2,7 +2,7 @@
   color: inherit;
 }
 
-.checkbox-group-root {
+.checkbox-group-root[data-variant] {
   display: flex;
   flex-direction: column;
   gap: calc(8px * var(--lcs-spacing, 1));

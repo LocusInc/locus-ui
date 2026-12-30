@@ -37,16 +37,16 @@
 /* Direction */
 
 @breakpoints {
-  [data-direction="row"] {
+  :where(.flex, .lcs-container)[data-direction="row"] {
     flex-direction: row;
   }
-  [data-direction="column"] {
+  :where(.flex, .lcs-container)[data-direction="column"] {
     flex-direction: column;
   }
-  [data-direction="row-reverse"] {
+  :where(.flex, .lcs-container)[data-direction="row-reverse"] {
     flex-direction: row-reverse;
   }
-  [data-direction="column-reverse"] {
+  :where(.flex, .lcs-container)[data-direction="column-reverse"] {
     flex-direction: column-reverse;
   }
 }
