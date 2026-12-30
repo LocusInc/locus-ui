@@ -1,3 +1,15 @@
+@layer components {
+  :where(.button[data-variant][data-loading="true"]) {
+    position: relative;
+  }
+}
+
+@keyframes lcs-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 .button[data-variant] {
   box-shadow: var(--lcs-shadow, none);
   --button-rest: var(--primary-4);
@@ -63,7 +75,34 @@
 
   &:disabled,
   &[data-readonly="true"] {
-    cursor: not-allowed !important;
+    cursor: not-allowed;
+  }
+
+  &[data-loading="true"] {
+    cursor: progress;
+
+    /* Keep the label in layout and in the accessible name. */
+    & > span {
+      opacity: 0;
+    }
+
+    & > .button-spinner {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: var(--lcs-control-icon-size, 18px);
+      height: var(--lcs-control-icon-size, 18px);
+      pointer-events: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: lcs-button-spin 800ms steps(8) infinite;
+      }
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        color: GrayText;
+      }
+    }
   }
 
   &[data-size="xs"] {

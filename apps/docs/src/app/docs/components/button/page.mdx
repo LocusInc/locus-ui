@@ -1,3 +1,4 @@
+import SaveButton from "@/components/documentation/button-loading";
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
 import { Button, Flex } from "@locus-ui/components";
 
@@ -90,6 +91,11 @@ surrounding surface. Override `--focus-ring` on the button if needed.
 A `readonly` button stays in the tab order and announces that it is unavailable
 through `aria-disabled`. Use `disabled` to skip it when tabbing. Neither state
 allows activation.
+
+Use `loading` while an action is in progress. The button keeps its accessible name,
+sets `aria-busy`, and uses native `disabled` to prevent activation and leave the tab
+order. When loading ends, the button becomes available again unless `disabled`
+is also set.
 
 For buttons that toggle between two states, use `aria-pressed` to communicate the current state.
 
@@ -190,6 +196,55 @@ Each variant has its own disabled styling.
   ))}
 </Flex>
 ```
+
+### Loading
+
+Activate **Save changes** to simulate a two-second save. The button uses its
+disabled styling and a progress cursor. The spinner replaces the visible label
+without resizing the button. The badge uses `role="status"` to announce
+progress and completion.
+
+export const loadingCode = `"use client";
+
+import { useEffect, useState } from "react";
+import { Badge, Button, Flex } from "@locus-ui/components";
+
+export default function SaveButton() {
+  const [status, setStatus] = useState("Unsaved");
+  const loading = status === "Saving…";
+
+  useEffect(() => {
+    if (!loading) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setStatus("Saved"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
+
+  return (
+    <Flex align="center" gap="3" wrap="wrap">
+      <Badge
+        role="status"
+        variant="muted"
+        color={status === "Saved" ? "success" : "secondary"}
+        className="min-w-[9ch] justify-center"
+      >
+        {status}
+      </Badge>
+      <Button variant="solid" loading={loading} onClick={() => setStatus("Saving…")}>
+        Save changes
+      </Button>
+    </Flex>
+  );
+}`;
+
+<PreviewBox code={loadingCode} px={{ initial: "4", xs: "8" }}>
+  <SaveButton />
+</PreviewBox>
+
+The spinner stays still when reduced motion is enabled. Omit `variant` to keep
+the original content visible and style the busy state with `[data-loading="true"]`.
 
 ### High Contrast
 

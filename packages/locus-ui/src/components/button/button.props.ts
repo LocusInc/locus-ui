@@ -31,6 +31,15 @@ const ButtonRootPropsDefs = {
   } satisfies PropDef<boolean>,
 
   /**
+   * Disables the button and marks it as busy until loading ends.
+   * Styled buttons show a spinner in place of the label.
+   */
+  loading: {
+    type: "boolean",
+    dataAttr: "loading",
+  } satisfies PropDef<boolean>,
+
+  /**
    * Prevents activation while keeping the button focusable.
    * @default undefined
    */

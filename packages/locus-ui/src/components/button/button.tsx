@@ -44,12 +44,38 @@ interface AllButtonRootProps
 type ButtonRootProps = AllButtonRootProps &
   ButtonHTMLAttributes<HTMLButtonElement>;
 
+function ButtonSpinner() {
+  return (
+    <svg
+      className="button-spinner"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    >
+      {Array.from({ length: 8 }, (_, index) => (
+        <line
+          key={index}
+          x1="12"
+          y1="2"
+          x2="12"
+          y2="6.5"
+          transform={`rotate(${-45 * index} 12 12)`}
+          opacity={1 - index * 0.12}
+        />
+      ))}
+    </svg>
+  );
+}
+
 const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   const {
     className,
     style,
     dataAttrs,
     disabled,
+    loading,
     readonly,
     nativeProps: {
       type = "button",
@@ -62,7 +88,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
       ...rest
     },
   } = getComponentProps(
-    props,
+    props.loading ? { ...props, disabled: true } : props,
     ButtonRootPropsDefs,
     ColorPropDef,
     MarginPropDefs,
@@ -75,6 +101,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   );
 
   const [hovered, setHovered] = useState(false);
+  const blocked = readonly || loading;
 
   function handleMouseEnter(event: MouseEvent<HTMLButtonElement>) {
     setHovered(true);
@@ -88,7 +115,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
 
   // Block activation before nested handlers or native form actions can run.
   function handleClickCapture(event: MouseEvent<HTMLButtonElement>) {
-    if (readonly) {
+    if (blocked) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -98,7 +125,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
   }
 
   function handleKeyCapture(event: KeyboardEvent<HTMLButtonElement>) {
-    if (readonly && (event.key === "Enter" || event.key === " ")) {
+    if (blocked && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -121,6 +148,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
       style={style}
       data-hovered={hovered && !disabled && !readonly ? true : undefined}
       disabled={disabled}
+      aria-busy={loading ? true : rest["aria-busy"]}
       aria-disabled={readonly && !disabled ? true : rest["aria-disabled"]}
       onClickCapture={handleClickCapture}
       onKeyDownCapture={handleKeyCapture}
@@ -129,6 +157,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
       onMouseLeave={handleMouseLeave}
     >
       <span>{children}</span>
+      {loading && dataAttrs["data-variant"] && <ButtonSpinner />}
     </button>
   );
 });
