@@ -244,9 +244,9 @@ const SideBarLinks = ({
               href={component.path}
               aria-current={isActive ? "page" : undefined}
               onNavigate={() => onNavigate?.(component.path)}
-              className={`${styles.navLink} ${styles.sidebarLink} rounded-r-lg pl-2`}
+              className={`${styles.navLink} ${styles.sidebarLink} rounded-r-lg pl-6 -indent-2`}
             >
-              <Text as="span" px="2" style={{ color: "inherit" }}>
+              <Text as="span" style={{ color: "inherit" }}>
                 {component.name}
               </Text>
             </Link>

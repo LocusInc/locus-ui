@@ -1,3 +1,35 @@
+@layer components {
+  :where(.segmented-control-root[data-variant]) {
+    width: var(--segment-width, fit-content);
+  }
+}
+
+@breakpoints {
+  .segmented-control-root[data-variant][data-layout="content"] {
+    --segment-width: fit-content;
+    --segment-display: flex;
+  }
+
+  .segmented-control-root[data-variant][data-layout="equal"] {
+    --segment-width: 100%;
+    --segment-display: grid;
+  }
+
+  .segmented-control-root[data-variant][data-segment-wrap="wrap"] {
+    --segment-wrap: wrap;
+    --segment-overflow: visible;
+    --segment-min-width: 0px;
+    --segment-focus-offset: 1px;
+  }
+
+  .segmented-control-root[data-variant][data-segment-wrap="nowrap"] {
+    --segment-wrap: nowrap;
+    --segment-overflow: auto;
+    --segment-min-width: max-content;
+    --segment-focus-offset: -2px;
+  }
+}
+
 .segmented-control-root[data-variant] {
   --segment-gap: calc(3px * var(--lcs-spacing, 1));
   --segment-radius: var(--lcs-radius, 4px);
@@ -8,30 +40,40 @@
   /* Keep each radio at least 24px tall, including at compact sizes. */
   --segment-inset: clamp(0px, (var(--lcs-control-height) - 24px) / 2, var(--segment-gap));
 
-  display: flex;
-  flex-flow: row wrap;
   min-inline-size: 0;
   border: 0;
   margin: 0;
   box-sizing: border-box;
-  width: fit-content;
   max-width: 100%;
-  gap: var(--segment-gap);
   background: var(--gray-3);
   border-radius: calc(var(--segment-radius) + var(--segment-gap));
-  padding: var(--segment-inset) var(--segment-gap);
-
-  &[data-layout="equal"] {
-    width: 100%;
-    container-type: inline-size;
-
-    > .segmented-control-item {
-      flex: 1 1 0;
-    }
-  }
+  padding: 0;
 
   &[data-color] {
     --segment-accent: var(--color-9);
     --segment-text: var(--color-11);
   }
+}
+
+.segmented-control-viewport {
+  overflow-x: var(--segment-overflow, visible);
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.segmented-control-track {
+  display: var(--segment-display, flex);
+  flex-wrap: var(--segment-wrap, wrap);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  font-size: var(--control-font-size);
+  min-width: var(--segment-min-width, 0px);
+  box-sizing: border-box;
+  gap: var(--segment-gap);
+  padding: var(--segment-inset) var(--segment-gap);
+}
+
+/* Use percentage bases for wrapped equal rows so the final row keeps the same widths. */
+.segmented-control-viewport[data-columns] > .segmented-control-track {
+  display: flex;
 }

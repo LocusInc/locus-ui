@@ -36,13 +36,29 @@ const SegmentedControlRootPropDefs = {
     dataAttr: "variant",
   } satisfies PropDef<(typeof SegmentedControlVariants)[number]>,
 
-  /** Fit each label or divide the available width evenly. */
+  /**
+   * Fit each label or divide the available width evenly.
+   * @example layout={{ initial: "equal", md: "content" }}
+   */
   layout: {
     type: "enum",
     values: ["content", "equal"],
     default: "content",
     dataAttr: "layout",
+    responsive: true,
   } satisfies PropDef<"content" | "equal">,
+
+  /**
+   * Wrap choices onto more rows or scroll horizontally in a single row.
+   * @example wrap={{ initial: "nowrap", md: "wrap" }}
+   */
+  wrap: {
+    type: "enum",
+    values: ["wrap", "nowrap"],
+    default: "wrap",
+    dataAttr: "segment-wrap",
+    responsive: true,
+  } satisfies PropDef<"wrap" | "nowrap">,
 } as const;
 
 type SegmentedControlRootInternalProps = GetPropDefTypes<

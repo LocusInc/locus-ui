@@ -31,9 +31,15 @@ selected value with a form.
 ## Accessibility
 
 Name the group with `aria-label` or `aria-labelledby`. Each segment uses a native radio
-input. **Tab** enters the group, **arrow keys** select the next enabled option, and
-**Space** selects a focused option. The focus ring shows keyboard focus independently
-of the selected style.
+input. The focus ring shows which option has keyboard focus, even when a different
+option is selected.
+
+**Navigation** — Use **Tab** or **Shift+Tab** to move through enabled options and
+leave the group at either end. The **arrow keys** wrap around the group.
+**Home** and **End** focus the first and last enabled options.
+
+**Selection** — Press **Space** or **Enter** to select the focused option.
+Moving focus alone keeps the current selection.
 
 ## Examples
 
@@ -59,8 +65,9 @@ Choose `solid`, `outlined`, `muted`, or `clear`. Omit `variant` for native radio
 ### Equal widths
 
 The default `layout="content"` fits each label. Use `layout="equal"` to divide
-the available width evenly. Counts wrap below labels in narrow spaces. At 14rem
-or less, the choices stack so each label has the full width.
+the available width evenly. Equal-width groups fill their container by default.
+When wrapping is enabled, narrow groups move choices onto more rows. At 14rem
+of available space or less, the choices stack.
 
 ```jsx
 <Flex className="w-full max-w-80">
@@ -71,6 +78,53 @@ or less, the choices stack so each label has the full width.
   </SegmentedControl.Root>
 </Flex>
 ```
+
+### Responsive layout
+
+Use `w-full`, `w-fit`, or a CSS width on the root to size the group independently
+of its choices. This example uses equal widths on small screens and fits each
+label from the Locus UI `md` breakpoint (1024px). The matching default Tailwind
+breakpoint is `lg`.
+
+```jsx
+<SegmentedControl.Root
+  variant="muted"
+  layout={{ initial: "equal", md: "content" }}
+  className="w-full lg:w-fit"
+  defaultValue="all"
+  aria-label="Release type"
+>
+  <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+  <SegmentedControl.Item value="movies">Movies</SegmentedControl.Item>
+  <SegmentedControl.Item value="tv">TV shows</SegmentedControl.Item>
+</SegmentedControl.Root>
+```
+
+### Wrapping and scrolling
+
+The default `wrap="wrap"` lets choices move onto additional rows. Use
+`wrap="nowrap"` to keep one horizontally scrollable row. Try the arrow keys
+to move through the choices. The focused choice stays in view.
+
+```jsx
+<Flex className="w-full max-w-80">
+  <SegmentedControl.Root
+    variant="outlined"
+    className="w-full"
+    wrap="nowrap"
+    defaultValue="inbox"
+    aria-label="Task status"
+  >
+    <SegmentedControl.Item value="inbox" count={12}>Inbox</SegmentedControl.Item>
+    <SegmentedControl.Item value="active">In progress</SegmentedControl.Item>
+    <SegmentedControl.Item value="blocked" disabled>Blocked</SegmentedControl.Item>
+    <SegmentedControl.Item value="done" icon={<CheckMark />}>Completed</SegmentedControl.Item>
+  </SegmentedControl.Root>
+</Flex>
+```
+
+To scroll on smaller screens and wrap on wider ones, use
+`wrap={{ initial: "nowrap", md: "wrap" }}`.
 
 ### Icons, counts, and disabled choices
 
