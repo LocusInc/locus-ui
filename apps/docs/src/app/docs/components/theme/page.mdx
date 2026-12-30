@@ -147,7 +147,40 @@ Use the `colors` prop to override theme color tokens. You can provide a flat obj
 
 Set `gray` and `mix` directly on `Theme` or inside `colors`. Use `colors.light` and `colors.dark` for separate values by appearance. `gray` sets the base color for the gray scale and defaults to `#808080`. `mix` sets the base share of each theme color in its mixed scale and defaults to 30, with a range of 0 to 100. The accent steps and the first text step use a stronger mix. The second text step stays closer to gray.
 
-Each scale has 12 steps for backgrounds (1–3), interactables (4–6), borders (7–8), accents (9–10), and text (11–12). The gray scale runs from dark to light in dark mode and light to dark in light mode. Use `--gray-1` through `--gray-12` as full CSS colors. The same numbered tokens are available for `primary`, `secondary`, `tertiary`, `success`, `danger`, `warning`, and `info`.
+Use `--gray-1` through `--gray-12` directly for neutral colors. The scale runs
+from light to dark in light mode and reverses in dark mode. Keep the same step
+when the appearance changes. The other palettes follow the same numbering,
+so a solid primary action uses `--primary-9` and its hover state uses `--primary-10`.
+
+**Backgrounds**
+
+- `--gray-1` — Page background.
+- `--gray-2` — A subtle layer above the page, such as a dialog.
+- `--gray-3` — Panels, menus, and tooltips.
+
+**Controls**
+
+- `--gray-4` — Resting fill for inputs and accordion headers.
+- `--gray-5` — Hover fill or a more prominent resting fill, such as a select trigger.
+- `--gray-6` — Active or expanded fill, and tracks or indicators that need stronger contrast.
+
+**Borders**
+
+- `--gray-7` — Dividers between related items.
+- `--gray-8` — Outlines around fields, panels, and controls.
+
+**Accents**
+
+- `--gray-9` — Solid fill for a neutral action.
+- `--gray-10` — Hover fill for a solid neutral action.
+
+**Text**
+
+- `--gray-11` — Secondary text, such as hints and placeholders.
+- `--gray-12` — Body text, headings, and other high-emphasis content.
+
+Check text and control contrast against the actual background, especially with
+custom palettes or transparency.
 
 Import `ThemeColors` to iterate through the palette names.
 

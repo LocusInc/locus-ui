@@ -1,68 +1,111 @@
 "use client";
 
-import { Box, Text, ThemeColors as themeColors } from "@locus-ui/components";
-import { useId } from "react";
+import { Separator, Text, ThemeColors as themeColors, Tooltip } from "@locus-ui/components";
+import { type KeyboardEvent, useId, useState } from "react";
 import { ScrollableTable } from "./scrollable-table";
 import styles from "./color-scale-table.module.css";
 
 const groups = [
-  { title: "Background", levels: [1, 2, 3] },
-  { title: "Interactables", levels: [4, 5, 6] },
-  { title: "Borders", levels: [7, 8] },
-  { title: "Accents", levels: [9, 10] },
-  { title: "Text", levels: [11, 12] },
+  { title: "Backgrounds", uses: ["Page", "Layer", "Panel"] },
+  { title: "Controls", uses: ["Rest", "Hover", "Active"] },
+  { title: "Borders", uses: ["Divider", "Outline"] },
+  { title: "Accents", uses: ["Solid", "Hover"] },
+  { title: "Text", uses: ["Muted", "Body"] },
 ];
 
-const steps = groups.flatMap(({ title, levels }) =>
-  levels.map((level, index) => ({ title, level, groupStart: index === 0 })),
-);
+const steps = groups.flatMap(({ title, uses }) =>
+  uses.map((usage) => ({ title, usage })),
+).map((step, index) => ({ ...step, level: index + 1 }));
+
+function handleSwatchKeyDown(event: KeyboardEvent<HTMLTableSectionElement>) {
+  if (event.altKey || event.ctrlKey || event.metaKey || !(event.target instanceof HTMLButtonElement)) {
+    return;
+  }
+
+  const cell = event.target.closest("td");
+  const row = cell?.closest("tr");
+  if (!cell || !row) {
+    return;
+  }
+
+  let y = row.sectionRowIndex;
+  let x = cell.cellIndex;
+  switch (event.key) {
+    case "ArrowLeft":
+      x--;
+      break;
+    case "ArrowRight":
+      x++;
+      break;
+    case "ArrowUp":
+      y--;
+      break;
+    case "ArrowDown":
+      y++;
+      break;
+    default:
+      return;
+  }
+
+  event.preventDefault();
+  event.currentTarget.rows[y]?.cells[x]?.querySelector("button")?.focus();
+}
 
 export function ColorScaleTable() {
   const id = useId();
+  const [active, setActive] = useState("--gray-1");
 
   return (
     <ScrollableTable
-      caption="Theme color scales by usage and step"
-      className={`${styles.table} w-full min-w-xl table-fixed`}
+      caption="Theme color scales by usage and step. Use the arrow keys to explore swatches."
+      className={`${styles.table} w-full min-w-[44rem] table-fixed`}
     >
       <colgroup className="w-20" />
-      {groups.map(({ title, levels }) => (
-        <colgroup key={title} span={levels.length} />
+      {groups.map(({ title, uses }) => (
+        <colgroup key={title} span={uses.length} />
       ))}
       <thead>
         <tr>
-          <th scope="col" rowSpan={2}>
-            <span className="sr-only">Color</span>
+          <th scope="col">
+            <Text as="span" size="sm" weight="semibold">Color</Text>
+            <Separator variant="solid" decorative mt="2" />
           </th>
-          {groups.map(({ title, levels }) => (
+          {groups.map(({ title, uses }) => (
             <th
               key={title}
               id={`${id}-${title}`}
               scope="colgroup"
-              colSpan={levels.length}
+              colSpan={uses.length}
             >
               <Text as="span" size="sm" weight="semibold">
                 {title}
               </Text>
+              <Separator variant="solid" decorative mt="2" />
             </th>
           ))}
         </tr>
         <tr>
-          {steps.map(({ level, groupStart }) => (
+          <th scope="row">
+            <Text as="span" size="sm" weight="normal" className="opacity-70">Step</Text>
+            <Text as="span" size="xs" weight="normal">Usage</Text>
+          </th>
+          {steps.map(({ level, usage }) => (
             <th
               key={level}
               id={`${id}-step-${level}`}
               scope="col"
-              data-group-start={groupStart || undefined}
             >
               <Text as="span" size="sm" weight="normal" className="opacity-70">
                 <span className="sr-only">Step </span>{level}
+              </Text>
+              <Text as="span" size="xs" weight="normal">
+                {usage}
               </Text>
             </th>
           ))}
         </tr>
       </thead>
-      <tbody>
+      <tbody onKeyDown={handleSwatchKeyDown}>
         {themeColors.map((token) => (
           <tr key={token}>
             <th id={`${id}-${token}`} scope="row">
@@ -70,22 +113,23 @@ export function ColorScaleTable() {
                 {token[0].toUpperCase() + token.slice(1)}
               </Text>
             </th>
-            {steps.map(({ title, level, groupStart }) => {
+            {steps.map(({ title, level, usage }) => {
               const variable = `--${token}-${level}`;
               return (
                 <td
                   key={level}
                   headers={`${id}-${token} ${id}-${title} ${id}-step-${level}`}
-                  data-group-start={groupStart || undefined}
                 >
-                  <Box
-                    aria-hidden="true"
-                    title={variable}
-                    radius="sm"
-                    className={`${styles.swatch} h-10 ring-1 ring-inset ring-(--gray-3)`}
-                    style={{ backgroundColor: `var(${variable})` }}
-                  />
-                  <span className="sr-only">{variable}</span>
+                  <Tooltip.Root side="top" openOnClick>
+                    <Tooltip.Trigger
+                      aria-label={`${token} ${level}, ${usage}`}
+                      tabIndex={active === variable ? 0 : -1}
+                      onFocus={() => setActive(variable)}
+                      className={`${styles.swatch} rounded-sm ring-1 ring-inset ring-(--gray-3)`}
+                      style={{ backgroundColor: `var(${variable})` }}
+                    />
+                    <Tooltip.Content variant="outlined">{variable}</Tooltip.Content>
+                  </Tooltip.Root>
                 </td>
               );
             })}
