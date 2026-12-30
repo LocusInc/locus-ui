@@ -1,9 +1,6 @@
-.tabs-root {
+.tabs-root[data-variant] {
   min-width: 0;
   max-width: 100%;
-}
-
-.tabs-root[data-variant] {
   --tabs-accent: var(--primary-9);
   --tabs-text: var(--primary-11);
   --tabs-muted-rest: var(--primary-4);

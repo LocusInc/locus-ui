@@ -1,6 +1,9 @@
+"use client";
+
 import clsx from "clsx";
 import type { ComponentProps } from "react";
 import { Separator } from "../../separator";
+import { useTabsContext } from "../tabs-context";
 
 type TabsSeparatorProps = Omit<
   ComponentProps<typeof Separator>,
@@ -9,11 +12,13 @@ type TabsSeparatorProps = Omit<
 
 /** A decorative horizontal line between the tab list and its panels. */
 function TabsSeparator({ className, ...props }: TabsSeparatorProps) {
+  const { variant } = useTabsContext();
+
   return (
     <Separator
       {...props}
       className={clsx("tabs-separator", className)}
-      variant="solid"
+      variant={variant ? "solid" : undefined}
       decorative
     />
   );

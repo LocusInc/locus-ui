@@ -1,4 +1,4 @@
-.tabs-root > .tabs-separator {
+.tabs-root[data-variant] > .tabs-separator {
   --separator-line: var(--gray-6);
 }
 

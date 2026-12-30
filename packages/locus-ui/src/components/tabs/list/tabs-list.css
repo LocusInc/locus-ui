@@ -1,13 +1,10 @@
-.tabs-list {
+.tabs-root[data-variant] > .tabs-list {
   display: flex;
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
-}
-
-.tabs-root[data-variant] > .tabs-list {
   gap: calc(4px * var(--tabs-spacing));
   align-items: center;
   font-size: var(--control-font-size);

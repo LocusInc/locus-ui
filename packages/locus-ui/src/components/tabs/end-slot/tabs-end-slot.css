@@ -1,5 +1,5 @@
 /* Only the list scrolls. The actions keep their own space in the same row. */
-.tabs-root:has(> .tabs-end-slot:not([hidden])) {
+.tabs-root[data-variant]:has(> .tabs-end-slot:not([hidden])) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) fit-content(50%);
 
@@ -8,7 +8,7 @@
   }
 }
 
-.tabs-end-slot:not([hidden]) {
+.tabs-root[data-variant] > .tabs-end-slot:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
