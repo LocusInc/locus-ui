@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  AspectRatio,
   Badge,
   Checkbox,
   Button,
@@ -24,6 +25,33 @@ import {
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function AspectRatios() {
+  const image = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120">' +
+    '<rect width="240" height="120" fill="teal"/><circle cx="60" cy="60" r="40" fill="gold"/></svg>',
+  );
+
+  return (
+    <>
+      <AspectRatio ratio={{ initial: 1, xs: "4/3", sm: 1.5, md: "16/9", lg: 2, xl: "3/1" }}>
+        <Flex align="center" justify="center">
+          <Text>Responsive</Text>
+        </Flex>
+      </AspectRatio>
+      <Flex wrap="wrap" gap="2">
+        {[undefined, "contain", "fill", "none", "scale-down"].map((fit) => (
+          <AspectRatio key={fit ?? "cover"} fit={fit} style={{ width: 100 }} radius="md">
+            <img src={image} alt="Sun" />
+          </AspectRatio>
+        ))}
+        <AspectRatio ratio={2} position="left top" style={{ width: 100 }}>
+          <video poster={image} aria-label="Preview" />
+        </AspectRatio>
+      </Flex>
+    </>
+  );
+}
 
 function ProgressBars() {
   const downloaded = { value: 0.3 };
@@ -363,6 +391,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "aspect-ratio") {
+    return <AspectRatios />;
+  }
   if (kind === "progress") {
     return <ProgressBars />;
   }

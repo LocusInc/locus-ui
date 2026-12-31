@@ -279,6 +279,7 @@ const overview = [
 ];
 
 const layout = [
+  { name: "Aspect Ratio", path: "/docs/layout/aspect-ratio" },
   { name: "Box", path: "/docs/layout/box" },
   { name: "Container", path: "/docs/layout/container" },
   { name: "Flex", path: "/docs/layout/flex" },

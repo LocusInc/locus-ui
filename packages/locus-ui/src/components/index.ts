@@ -1,4 +1,5 @@
 export { Accordion } from "./accordion";
+export { AspectRatio } from "./aspect-ratio";
 export { Badge } from "./badge";
 export { Box } from "./box";
 export { Button } from "./button";

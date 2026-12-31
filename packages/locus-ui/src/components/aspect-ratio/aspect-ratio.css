@@ -1,0 +1,68 @@
+@layer components {
+  .lcs-aspect-ratio {
+    /* Keep flex siblings from stretching the frame out of proportion. */
+    align-self: start;
+    width: 100%;
+    width: stretch;
+  }
+}
+
+.lcs-aspect-ratio {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: auto;
+
+  &[data-shadow]:not([data-shadow="theme"]) {
+    box-shadow: var(--lcs-shadow);
+  }
+
+  &[data-opacity]:not([data-opacity="theme"]) {
+    opacity: var(--opacity);
+  }
+
+  & > :only-child,
+  & > picture > img {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  & > :is(img, video),
+  & > picture > img {
+    display: block;
+    object-fit: var(--lcs-media-fit, cover);
+    object-position: var(--lcs-media-position, center);
+  }
+
+  &[data-fit="cover"] {
+    --lcs-media-fit: cover;
+  }
+
+  &[data-fit="contain"] {
+    --lcs-media-fit: contain;
+  }
+
+  &[data-fit="fill"] {
+    --lcs-media-fit: fill;
+  }
+
+  &[data-fit="none"] {
+    --lcs-media-fit: none;
+  }
+
+  &[data-fit="scale-down"] {
+    --lcs-media-fit: scale-down;
+  }
+}
+
+@breakpoints {
+  .lcs-ratio {
+    aspect-ratio: var(--custom-ratio);
+  }
+}

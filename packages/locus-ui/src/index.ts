@@ -1,5 +1,6 @@
 export {
   Accordion,
+  AspectRatio,
   Badge,
   Box,
   Button,

@@ -35,6 +35,11 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("aspect-ratio-" + appearance, async ({ page }) => {
+    await render(page, 320, 650, { kind: "aspect-ratio", appearance });
+    await capture(page, "aspect-ratio-" + appearance);
+  });
+
   test("accordion-slots-" + appearance, async ({ page }) => {
     await render(page, 320, 300, { kind: "accordion-slots", appearance, variant: "muted" });
     await capture(page, "accordion-slots-" + appearance);
@@ -114,6 +119,29 @@ for (const appearance of ["light", "dark"]) {
     await capture(page, "rounded-" + appearance);
   });
 }
+
+test("aspect ratio sizes media and layout content at each breakpoint", async ({ page }) => {
+  await render(page, 320, 700, { kind: "aspect-ratio", appearance: "light" });
+  const frame = page.locator(".lcs-aspect-ratio").first();
+  const images = page.getByRole("img", { name: "Sun" });
+  await expect(images).toHaveCount(5);
+  for (const [index, mode] of ["cover", "contain", "fill", "none", "scale-down"].entries()) {
+    const image = images.nth(index);
+    await expect(image).toHaveCSS("object-fit", mode);
+    await expect(image).toHaveCSS("width", "100px");
+    await expect(image).toHaveCSS("height", "100px");
+  }
+  await expect(page.locator("video")).toHaveCSS("height", "50px");
+  await expect(page.locator("video")).toHaveCSS("object-position", "0% 0%");
+  await expect(page.locator("[ratio], [fit], [position]")).toHaveCount(0);
+
+  for (const [width, ratio] of [[320, 1], [520, 4 / 3], [768, 1.5], [1024, 16 / 9], [1280, 2], [1640, 3]]) {
+    await page.setViewportSize({ width, height: 800 });
+    const bounds = await frame.boundingBox();
+    expect(bounds.height).toBeCloseTo(bounds.width / ratio, 1);
+    expect(await frame.locator(":scope > .flex").boundingBox()).toEqual(bounds);
+  }
+});
 
 test("progress bars exclude decorative fills from completion but include them in layout", async ({ page }) => {
   await render(page, 320, 260, { kind: "progress", appearance: "light" });

@@ -1,0 +1,102 @@
+import { ViewSourceLink } from "@/components/markdown/view-source-link";
+import { AspectRatio, Box, Flex, Text } from "@locus-ui/components";
+
+# Aspect Ratio
+
+Reserve space for an image, video, or layout as its width changes.
+
+```jsx featured
+<AspectRatio ratio="16/9" radius="lg" shadow="md" className="w-full max-w-xs">
+  <img src="/background.svg" alt="Layered waves" />
+</AspectRatio>
+```
+
+<ViewSourceLink href="https://github.com/LocusInc/locus-ui/tree/main/packages/locus-ui/src/components/aspect-ratio" />
+
+## Anatomy
+
+```jsx code no-header
+<AspectRatio />
+```
+
+## Accessibility
+
+**Images** — Describe informative images with `alt`. Use `alt=""` for decorative
+images. Choose `fit="contain"` when cropping could hide important details.
+
+**Content** — Keep captions outside the frame so they can wrap at larger text
+sizes. The frame adds no role or keyboard handlers.
+
+## Examples
+
+### Ratios
+
+The default frame is square. Pass a number or a CSS ratio string to set the
+width relative to the height. Set a width and leave the height automatic.
+
+```jsx
+<Flex wrap="wrap" gap="4" align="start" justify="center">
+  {[1, "4/3", "16/9"].map((ratio) => (
+    <AspectRatio key={ratio} ratio={ratio} radius="md" className="w-32 bg-(--gray-4)">
+      <Flex align="center" justify="center">
+        <Text>{ratio}</Text>
+      </Flex>
+    </AspectRatio>
+  ))}
+</Flex>
+```
+
+### Media Fit
+
+Images and videos fill the frame. The default `cover` crops the edges.
+Use `contain` to show the whole image or `fill` to stretch it. With `none`,
+media keeps its original size. With `scale-down`, it shrinks only when needed.
+
+```jsx
+<Flex gap="4" wrap="wrap" justify="center">
+  {["cover", "contain", "fill", "none", "scale-down"].map((fit) => (
+    <Flex key={fit} direction="column" gap="2" align="center">
+      <AspectRatio fit={fit} radius="md" className="w-32 bg-(--gray-4)">
+        <img src="/background.svg" alt="" />
+      </AspectRatio>
+      <Text>{fit}</Text>
+    </Flex>
+  ))}
+</Flex>
+```
+
+### Position
+
+Use `position` to keep a focal point in view. The default is `center`.
+
+```jsx
+<Flex gap="4" wrap="wrap" justify="center">
+  {["left", "center", "right"].map((position) => (
+    <Box key={position}>
+      <AspectRatio ratio="3/4" position={position} radius="md" className="w-24">
+        <img src="/background.svg" alt="" />
+      </AspectRatio>
+      <Text>{position}</Text>
+    </Box>
+  ))}
+</Flex>
+```
+
+### Responsive Content
+
+Resize the viewport to switch from a square to a widescreen frame at the
+`md` breakpoint. Wrap multiple elements in one layout component such as
+[Flex](/docs/layout/flex). The layout fills the frame and its text can wrap.
+
+```jsx
+<AspectRatio
+  ratio={{ initial: 1, md: "16/9" }}
+  className="w-full max-w-xs bg-(--gray-3)"
+  radius="md"
+>
+  <Flex direction="column" align="center" justify="center" gap="2" p="3">
+    <Text weight="semibold">Video unavailable</Text>
+    <Text>Try again later.</Text>
+  </Flex>
+</AspectRatio>
+```

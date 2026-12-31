@@ -29,6 +29,11 @@ type NumberPropDef = {
   dataAttrDefault?: string;
 };
 
+type StringOrNumberPropDef = {
+  type: "string | number";
+  className: string;
+};
+
 type ReactNodePropDef<T = React.ReactNode> = {
   type: "reactNode";
   required?: boolean;
@@ -77,6 +82,7 @@ type BasePropDef<T = any> =
   | BooleanPropDef
   | StringPropDef
   | NumberPropDef
+  | StringOrNumberPropDef
   | ReactNodePropDef<T>
   | EnumPropDef<T>
   | EnumOrStringPropDef<T & string>
@@ -90,37 +96,36 @@ type PropDef<T = any> = (BasePropDef<T> | ResponsivePropDef<T>) & {
   nullable?: boolean;
 };
 
-type GetPropDefType<Def> = Def extends BooleanPropDef
+type ScalarPropValues = {
+  boolean: boolean;
+  string: string;
+  number: number;
+  "string | number": string | number;
+};
+
+type GetPropDefType<Def> = Def extends { type: infer Kind extends keyof ScalarPropValues }
   ? Def extends ResponsivePropDef
-    ? Responsive<boolean>
-    : boolean
-  : Def extends StringPropDef
-    ? Def extends ResponsivePropDef
-      ? Responsive<string>
-      : string
-    : Def extends NumberPropDef
-      ? Def extends ResponsivePropDef
-        ? Responsive<number>
-        : number
-      : Def extends ReactNodePropDef<infer Type>
-        ? Type
-        : Def extends FunctionPropDef<infer Fn>
-          ? Fn
-          : Def extends EnumOrStringPropDef<infer Type>
-            ? Def extends ResponsivePropDef<infer Type extends string>
-              ? Responsive<Union<string, Type>>
-              : Union<string, Type>
-            : Def extends ValueOrArrayPropDef<infer Type>
-              ? Def extends ResponsivePropDef<infer Type>
-                ? Responsive<Type | Type[]>
-                : Type | Type[]
-              : Def extends EnumPropDef<infer Type>
-                ? Def extends ResponsivePropDef<infer Type>
-                  ? Responsive<Type>
-                  : Type
-                : Def extends ArrayPropDef<infer Item>
-                  ? readonly Item[]
-                  : never;
+    ? Responsive<ScalarPropValues[Kind]>
+    : ScalarPropValues[Kind]
+  : Def extends ReactNodePropDef<infer Type>
+    ? Type
+    : Def extends FunctionPropDef<infer Fn>
+      ? Fn
+      : Def extends EnumOrStringPropDef<infer Type>
+        ? Def extends ResponsivePropDef<infer Type extends string>
+          ? Responsive<Union<string, Type>>
+          : Union<string, Type>
+        : Def extends ValueOrArrayPropDef<infer Type>
+          ? Def extends ResponsivePropDef<infer Type>
+            ? Responsive<Type | Type[]>
+            : Type | Type[]
+          : Def extends EnumPropDef<infer Type>
+            ? Def extends ResponsivePropDef<infer Type>
+              ? Responsive<Type>
+              : Type
+            : Def extends ArrayPropDef<infer Item>
+              ? readonly Item[]
+              : never;
 
 type GetPropDefTypes<P> = {
   [K in keyof P]?: P[K] extends { nullable: true }

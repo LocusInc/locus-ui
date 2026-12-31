@@ -21,8 +21,14 @@ test("the packed library supports Vite, TypeScript and CommonJS consumers", asyn
   const entry = join(root, "main.tsx");
   writeFileSync(join(root, "package.json"), JSON.stringify({ type: "module" }));
   writeFileSync(entry, `
-    import { Button, CheckMark, IconButton, Kbd, Spinner, type ThemeAppearance } from "@locus-ui/components";
+    import { AspectRatio, Button, CheckMark, IconButton, Kbd, Spinner, type ThemeAppearance } from "@locus-ui/components";
 
+    export const frame = <AspectRatio ratio={{ initial: 1, md: "16/9" }} fit="contain" position="top" />;
+    export const numeric = <AspectRatio ratio={16 / 9} />;
+    // @ts-expect-error Unknown breakpoint.
+    const invalidRatio = <AspectRatio ratio={{ mobile: "4/3" }} />;
+    // @ts-expect-error Fitting modes follow CSS object-fit.
+    const invalidFit = <AspectRatio fit="crop" />;
     export const appearance: ThemeAppearance = "dark";
     export const control: typeof Button = Button;
     export const spinner = <Spinner variant="ring" size="48px" label="Loading" />;

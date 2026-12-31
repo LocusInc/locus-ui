@@ -111,13 +111,13 @@ export function getComponentProps<
     const applyValue = (propValue: any, breakpoint?: string) => {
       const usedBreakpoint = breakpoint ? `-${breakpoint}` : "";
 
-      if (prop.type === "enum" || prop.type === "enum | string") {
+      if (prop.type === "enum" || prop.type === "enum | string" || prop.type === "string | number") {
         if (propValue !== null && propValue !== undefined) {
           if (!breakpoint) {
             extractedProps[key] = propValue;
           }
 
-          if (!prop.values.includes(propValue)) {
+          if (prop.type === "string | number" || !prop.values.includes(propValue)) {
             const transformedValue =
               "transform" in prop && prop.transform
                 ? prop.transform(propValue)

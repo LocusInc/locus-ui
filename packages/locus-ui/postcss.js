@@ -1,5 +1,7 @@
 const postcss = require("postcss");
 
+const customClass = /^\.lcs-[a-z-]+$/;
+
 const breakpoints = [
   ["initial", "0px"],
   ["xs", "520px"],
@@ -14,22 +16,22 @@ module.exports = (opts = {}) => {
     postcssPlugin: "postcss-breakpoint-data-attrs",
 
     Once(root) {
-      const dataAttrRules = [];
+      const responsiveRules = [];
 
       // Find all @breakpoints at-rules and process them
       root.walkAtRules("breakpoints", (atRule) => {
-        // Clone and insert all children before the at-rule, tracking data-attr rules
+        // Clone and insert all children before the at-rule, tracking responsive rules
         atRule.nodes.forEach((node) => {
           const clonedNode = node.clone();
           atRule.before(clonedNode);
 
-          // If it's a rule with data attributes, track it for breakpoint generation
+          // Custom values use a class and CSS variable with matching breakpoint suffixes.
           if (clonedNode.type === "rule") {
             const hasDataAttr = clonedNode.selector.match(
               /\[data-(?!theme-)([a-z-]+)="([^"]+)"\]/
             );
-            if (hasDataAttr) {
-              dataAttrRules.push(clonedNode);
+            if (hasDataAttr || customClass.test(clonedNode.selector)) {
+              responsiveRules.push(clonedNode);
             }
           }
         });
@@ -39,17 +41,18 @@ module.exports = (opts = {}) => {
       });
 
       // If no rules to process, exit early
-      if (dataAttrRules.length === 0) {
+      if (responsiveRules.length === 0) {
         return;
       }
 
       // Generate breakpoint-specific versions for value selectors
-      let lastInsertedRule = dataAttrRules[dataAttrRules.length - 1];
+      let lastInsertedRule = responsiveRules[responsiveRules.length - 1];
 
       breakpoints.forEach(([breakpoint, width]) => {
-        dataAttrRules.forEach((rule) => {
+        responsiveRules.forEach((rule) => {
           // Create a new selector with the breakpoint suffix
-          const newSelector = rule.selector.replace(
+          const custom = customClass.test(rule.selector);
+          const newSelector = custom ? `${rule.selector}-${breakpoint}` : rule.selector.replace(
             /\[data-(?!theme-)([a-z-]+)="([^"]+)"\]/g,
             `[data-$1-${breakpoint}="$2"]`
           );
@@ -58,6 +61,12 @@ module.exports = (opts = {}) => {
           const mediaRule = rule.clone({
             selector: newSelector,
           });
+
+          if (custom) {
+            mediaRule.walkDecls((decl) => {
+              decl.value = decl.value.replace(/var\((--custom-[\w-]+)\)/g, `var($1-${breakpoint})`);
+            });
+          }
 
           // Create @media at-rule with min-width
           const mediaAtRule = postcss.atRule({
