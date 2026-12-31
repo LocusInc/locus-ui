@@ -1,5 +1,5 @@
 import { ViewSourceLink } from "@/components/markdown/view-source-link";
-import { Accordion, Container, Text, Flex } from "@locus-ui/components";
+import { Accordion, Badge, Button, Checkbox, Container, Text, Flex } from "@locus-ui/components";
 
 # Accordion
 
@@ -172,7 +172,9 @@ Show and hide sections of related content using keyboard-accessible headings.
 Each header renders a button inside a heading. Set `headingLevel` on
 `Accordion.Root` to match your page hierarchy (1–6, default 3). You can
 override it on an individual `Accordion.Header`. Use text or inline elements
-inside the button. Place links and other controls in the panel.
+inside the button. Put independent controls in `startSlot` or `endSlot`
+so they sit outside the heading and its button. Give each control its own
+accessible name.
 
 The button automatically exposes its expanded state and references the panel.
 Set `region` on `Accordion.Content` to make a substantial panel a landmark
@@ -272,6 +274,50 @@ content keeps its own text size.
   ))}
 </Flex>
 ```
+
+### Header Slots
+
+Place controls before the title with `startSlot` or between the title and the
+chevron with `endSlot`. Both slots stay visible when the section is closed.
+Select a season, then press **Reset** to clear
+the selection without changing which sections are open.
+
+```jsx
+<form className="w-full">
+  <Accordion.Root variant="muted" multiple headingLevel={4}>
+    <Accordion.Item value="season-1">
+      <Accordion.Header
+        startSlot={
+          <Checkbox.Root variant="outlined" aria-label="Select season 1" />
+        }
+        endSlot={
+          <Badge variant="muted" color="success">Downloaded</Badge>
+        }
+      >
+        Season 1
+      </Accordion.Header>
+      <Accordion.Content>All 10 episodes are available offline.</Accordion.Content>
+    </Accordion.Item>
+    <Accordion.Item value="season-2">
+      <Accordion.Header
+        startSlot={
+          <Checkbox.Root variant="outlined" aria-label="Select season 2" />
+        }
+        endSlot={
+          <Button variant="outlined" size="sm" type="reset">Reset</Button>
+        }
+      >
+        Season 2
+      </Accordion.Header>
+      <Accordion.Content>3 of 8 episodes are available offline.</Accordion.Content>
+    </Accordion.Item>
+  </Accordion.Root>
+</form>
+```
+
+**Tab** and **Shift+Tab** visit the controls in document order. Arrow keys
+on a toggle skip the slots. Setting `disabled` on `Accordion.Header` disables
+only the toggle. Disable individual controls separately when needed.
 
 ### Multiple Open
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  Badge,
+  Checkbox,
   Button,
   CheckMark,
   ChevronDown,
@@ -21,6 +23,49 @@ import {
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function AccordionSlots({ variant }) {
+  const [attempts, setAttempts] = useState(0);
+
+  return (
+    <Accordion.Root variant={variant} multiple>
+      <Accordion.Item value="first" open>
+        <Accordion.Header
+          startSlot={<Checkbox.Root variant="outlined" aria-label="Select season 1" />}
+          endSlot={<Badge variant="muted" color="success">Downloaded</Badge>}
+        >
+          Season 1
+        </Accordion.Header>
+        <Accordion.Content>10 episodes</Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="second">
+        <Accordion.Header
+          endSlot={
+            <Flex align="center" wrap="wrap" gap="2">
+              <Badge variant="muted">Pending</Badge>
+              <Button variant="outlined" size="sm" onClick={() => setAttempts(attempts + 1)}>
+                Retry {attempts}
+              </Button>
+            </Flex>
+          }
+        >
+          Season 2 with bonus episodes
+        </Accordion.Header>
+        <Accordion.Content>8 episodes</Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="third">
+        <Accordion.Header disabled startSlot={<Checkbox.Root aria-label="Select season 3" />}>
+          Season 3
+        </Accordion.Header>
+        <Accordion.Content>Unavailable</Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="fourth">
+        <Accordion.Header>Season 4</Accordion.Header>
+        <Accordion.Content>Coming soon</Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
 
 function Spinners() {
   return (
@@ -285,6 +330,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "accordion-slots") {
+    return <AccordionSlots variant={variant} />;
+  }
   if (kind === "spinner") {
     return <Spinners />;
   }

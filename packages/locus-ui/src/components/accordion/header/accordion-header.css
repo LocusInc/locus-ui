@@ -1,6 +1,89 @@
-.accordion-item[data-variant] > :where(h1, h2, h3, h4, h5, h6) {
+:is(.accordion-item, .accordion-header-row)[data-variant] > :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
   font: inherit;
+}
+
+.accordion-header-row[data-variant] {
+  display: flex;
+  flex-wrap: wrap;
+
+  & > :where(h1, h2, h3, h4, h5, h6) {
+    flex: 1 1 6.5rem;
+    min-width: 0;
+  }
+
+  & > :where(.accordion-header-start, .accordion-header-end) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    padding-block: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  & > .accordion-header-start {
+    padding-inline-start: calc(12px * var(--lcs-spacing, 1));
+  }
+
+  & > .accordion-header-end {
+    margin-inline-start: auto;
+  }
+
+  /* Keep the chevron in the toggle while reserving space beyond the end slot. */
+  &:has(> .accordion-header-end) {
+    --indicator-width: calc(var(--lcs-control-icon-size, 18px) + 24px * var(--lcs-spacing, 1));
+    position: relative;
+    padding-inline-end: var(--indicator-width);
+
+    & > * > .accordion-header > .accordion-header-indicator {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: var(--indicator-width);
+      margin-inline-start: 0;
+    }
+  }
+
+  & > * > .accordion-header {
+    height: 100%;
+
+    &:not(:enabled:hover, :focus) {
+      background-color: transparent;
+    }
+  }
+}
+
+:is(.accordion-header, .accordion-header-row)[data-variant] {
+  --accordion-header: var(--accordion-rest);
+  --accordion-header-fill: var(--accordion-header);
+  --accordion-header-alpha: 0.6;
+
+  background-color: rgb(
+    from var(--accordion-header-fill) r g b /
+      var(
+        --opacity,
+        calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
+      )
+  );
+
+  &[data-variant="solid"] {
+    --accordion-header-alpha: 0.95;
+  }
+
+  &[data-variant="outlined"],
+  &[data-variant="muted"] {
+    --accordion-header-alpha: 0.6;
+  }
+
+  &[data-variant="clear"]:not(:enabled:hover) {
+    background-color: transparent;
+  }
+
+  &[data-open="true"] {
+    --accordion-header: var(--accordion-open);
+  }
 }
 
 .accordion-header[data-variant] {
@@ -18,17 +101,6 @@
   text-align: start;
   cursor: pointer;
 
-  --accordion-header: var(--accordion-rest);
-  --accordion-header-fill: var(--accordion-header);
-  --accordion-header-alpha: 0.6;
-
-  background-color: rgb(
-    from var(--accordion-header-fill) r g b /
-      var(
-        --opacity,
-        calc(var(--accordion-header-alpha) * (100% - var(--transparency, 0%)))
-      )
-  );
   padding-inline: calc(12px * var(--lcs-spacing, 1));
   /* Reserve space for the divider when the item opens. */
   padding-block: clamp(
@@ -58,19 +130,6 @@
     --accordion-header-alpha: 0.2;
   }
 
-  &[data-variant="solid"] {
-    --accordion-header-alpha: 0.95;
-  }
-
-  &[data-variant="outlined"],
-  &[data-variant="muted"] {
-    --accordion-header-alpha: 0.6;
-  }
-
-  &[data-variant="clear"]:not(:enabled:hover) {
-    background-color: transparent;
-  }
-
   &[data-variant="solid"]:focus,
   &[data-variant="muted"]:focus {
     --accordion-header-fill: var(--accordion-hover);
@@ -86,28 +145,31 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 200ms ease;
     flex-shrink: 0;
     margin-inline-start: calc(8px * var(--lcs-spacing, 1));
+
+    & > svg {
+      transition: transform 200ms ease;
+    }
   }
 
-  &[data-open="true"] {
-    --accordion-header: var(--accordion-open);
+  &[data-open="true"] .accordion-header-indicator > svg {
+    transform: rotate(180deg);
+  }
+}
 
-    &[data-variant="solid"],
-    &[data-variant="muted"] {
-      border-bottom: 1px solid
-        color-mix(in srgb, var(--accordion-divider) 20%, transparent);
-    }
+/* Draw one divider across the entire header, including both slots. */
+.accordion-header-row[data-open="true"],
+.accordion-item > * > .accordion-header[data-open="true"] {
+  &[data-variant="solid"],
+  &[data-variant="muted"] {
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 20%, transparent);
+  }
 
-    &[data-variant="outlined"] {
-      border-bottom: 1px solid
-        color-mix(in srgb, var(--accordion-divider) 50%, transparent);
-    }
-
-    .accordion-header-indicator {
-      transform: rotate(180deg);
-    }
+  &[data-variant="outlined"] {
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--accordion-divider) 50%, transparent);
   }
 }
 
@@ -118,7 +180,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accordion-header[data-variant] .accordion-header-indicator {
+  .accordion-header[data-variant] .accordion-header-indicator > svg {
     transition: none;
   }
 }

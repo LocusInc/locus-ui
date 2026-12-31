@@ -32,7 +32,8 @@ function navigate(event: KeyboardEvent<HTMLButtonElement>) {
 
   const buttons = Array.from(
     root.querySelectorAll<HTMLButtonElement>(
-      ":scope > .accordion-item > * > button.accordion-header:enabled",
+      ":scope > .accordion-item > * > button.accordion-header:enabled, " +
+      ":scope > .accordion-item > .accordion-header-row > * > button.accordion-header:enabled",
     ),
   );
   const index = buttons.indexOf(event.currentTarget);
@@ -64,6 +65,8 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
   const item = useAccordionItemContext();
   const {
     headingLevel = root.headingLevel,
+    startSlot,
+    endSlot,
     className,
     children,
     dataAttrs,
@@ -73,7 +76,7 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
   } = getComponentProps(props, AccordionHeaderPropDefs);
   const Heading = `h${headingLevel}` as const;
 
-  return (
+  const heading = (
     <Heading>
       <button
         {...rest}
@@ -107,6 +110,20 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
         )}
       </button>
     </Heading>
+  );
+
+  const hasStart = startSlot != null && typeof startSlot !== "boolean";
+  const hasEnd = endSlot != null && typeof endSlot !== "boolean";
+  if (!hasStart && !hasEnd) {
+    return heading;
+  }
+
+  return (
+    <div className="accordion-header-row" data-variant={root.variant} data-open={item.open}>
+      {hasStart && <div className="accordion-header-start">{startSlot}</div>}
+      {heading}
+      {hasEnd && <div className="accordion-header-end">{endSlot}</div>}
+    </div>
   );
 };
 AccordionHeader.displayName = "Accordion.Header";

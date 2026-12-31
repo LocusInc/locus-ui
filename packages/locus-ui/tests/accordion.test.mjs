@@ -55,7 +55,7 @@ test("Accordion accessibility in Chrome", async (t) => {
 
   assert.equal(await style(first, "outlineStyle"), "solid");
   assert.equal(await style(panel, "transitionDuration"), "0s");
-  const icon = first.locator(".accordion-header-indicator");
+  const icon = first.locator(".accordion-header-indicator > svg");
   assert.equal(await style(icon, "transitionDuration"), "0s");
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
   assert.equal(await style(first, "outlineWidth"), "2px");

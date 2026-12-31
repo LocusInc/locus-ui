@@ -35,6 +35,11 @@ async function capture(page, name) {
 }
 
 for (const appearance of ["light", "dark"]) {
+  test("accordion-slots-" + appearance, async ({ page }) => {
+    await render(page, 320, 300, { kind: "accordion-slots", appearance, variant: "muted" });
+    await capture(page, "accordion-slots-" + appearance);
+  });
+
   test("spinner-" + appearance, async ({ page }) => {
     await render(page, 320, 200, { kind: "spinner", appearance });
     await capture(page, "spinner-" + appearance);
@@ -109,6 +114,76 @@ for (const appearance of ["light", "dark"]) {
     await capture(page, "rounded-" + appearance);
   });
 }
+
+test("accordion end slots precede the clickable chevron in both directions", async ({ page }) => {
+  await render(page, 520, 320, { kind: "accordion-slots", appearance: "light", variant: "muted" });
+  const toggle = page.getByRole("button", { name: "Season 1" });
+  const indicator = toggle.locator(".accordion-header-indicator");
+  const slot = page.locator(".accordion-header-end").first();
+
+  for (const direction of ["ltr", "rtl"]) {
+    await page.locator("main").evaluate((node, dir) => {
+      node.dir = dir;
+    }, direction);
+    const icon = await indicator.boundingBox();
+    const end = await slot.boundingBox();
+    if (direction === "ltr") {
+      expect(end.x + end.width).toBeLessThanOrEqual(icon.x);
+    } else {
+      expect(icon.x + icon.width).toBeLessThanOrEqual(end.x);
+    }
+
+    await indicator.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", direction === "ltr" ? "false" : "true");
+  }
+});
+
+test("accordion slots are independent of toggles and keyboard navigation", async ({ page }) => {
+  await render(page, 520, 320, { kind: "accordion-slots", appearance: "light", variant: "outlined" });
+  const first = page.getByRole("button", { name: "Season 1" });
+  const second = page.getByRole("button", { name: "Season 2 with bonus episodes" });
+  const last = page.getByRole("button", { name: "Season 4" });
+  const select = page.getByRole("checkbox", { name: "Select season 1" });
+  const retry = page.getByRole("button", { name: /Retry/ });
+
+  await expect(page.getByRole("heading", { name: "Season 1", exact: true })).toHaveCount(1);
+  await expect(page.locator("h3 .accordion-header-start, h3 .accordion-header-end")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(select).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(select).toBeChecked();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(second).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(retry).toHaveText("Retry 1");
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Shift+Tab");
+  await expect(second).toBeFocused();
+  await page.keyboard.press("Space");
+  await retry.click();
+  await expect(retry).toHaveText("Retry 2");
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  const third = page.getByRole("checkbox", { name: "Select season 3" });
+  await expect(third).toBeFocused();
+  await third.click();
+  await expect(third).toBeChecked();
+  await expect(page.getByRole("button", { name: "Season 3" })).toBeDisabled();
+  await second.press("ArrowDown");
+  await expect(last).toBeFocused();
+  await last.press("Home");
+  await expect(first).toBeFocused();
+  await first.press("End");
+  await expect(last).toBeFocused();
+});
 
 test("spinner sizing, status, keyboard focus and motion preferences", async ({ page }) => {
   await render(page, 320, 200, { kind: "spinner", appearance: "light" });
