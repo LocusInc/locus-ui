@@ -123,9 +123,9 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
         return;
       }
 
-      // Form reset does not fire a change event. Read the restored state afterward.
+      // A microtask can run before the browser restores the native checked state.
       function handleReset(event: Event) {
-        queueMicrotask(() => {
+        setTimeout(() => {
           if (!event.defaultPrevented && inputRef.current) {
             setUncontrolled(inputRef.current.checked);
           }

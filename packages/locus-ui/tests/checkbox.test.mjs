@@ -72,6 +72,7 @@ test("Checkbox accessibility in Chrome", async (t) => {
   assert.equal(await page.locator("output").innerText(), "3");
   await page.getByText("Reset").click();
   assert.ok(await box("Read").isChecked());
+  await mark("Read").locator("svg").waitFor({ state: "attached", timeout: 2000 });
   assert.equal(await box("Terms").isChecked(), false);
   assert.ok(await box("Edit").isChecked());
   await page.getByText("Focus edit").click();
