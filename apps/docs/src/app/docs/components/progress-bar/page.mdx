@@ -171,7 +171,8 @@ The progress bar component uses the `color` prop to allow for predefined and cus
 
 ### Stacking
 
-When you supply `ProgressBar.Fill` children, their values determine the total.
+When you supply `ProgressBar.Fill` children, the bar reports the sum of
+non-decorative fills. A numeric `value` on the root is ignored.
 This example reports 60% complete. Use `aria-valuetext` to describe what the
 segments represent without relying on color.
 
@@ -191,9 +192,31 @@ segments represent without relying on color.
 </Flex>
 ```
 
+### Segmented Downloads
+
+Set `decorative` on a fill to show upcoming work without counting it toward completion.
+Here, the first segment shows 30% downloaded and the second shows 20% queued.
+The bar reports 30% complete, and `getValueText` receives `0.3`.
+
+```jsx
+<Flex direction="column" gap="2" className="w-full">
+  <Text>30% downloaded · 20% queued</Text>
+  <ProgressBar.Root
+    aria-label="Download progress"
+    variant="solid"
+    size="xl"
+  >
+    <ProgressBar.Fill value={0.3} color="success" />
+    <ProgressBar.Fill value={0.2} color="warning" decorative />
+  </ProgressBar.Root>
+</Flex>
+```
+
 ### Over Stacking
 
-If the total exceeds 1, the bar reports 100% and scales each segment proportionally. Negative values count as zero.
+If the fills add up to more than 1, their widths scale proportionally to fit.
+Decorative fills participate in scaling. Reported completion uses the original
+non-decorative values, capped at 100%. Negative values count as zero.
 
 ```jsx
 <Flex gap="4" wrap="wrap" align="center" justify="center" className="w-full">

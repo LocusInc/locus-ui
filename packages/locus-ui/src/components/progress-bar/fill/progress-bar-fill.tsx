@@ -15,21 +15,21 @@ interface AllProgressBarFillProps
   extends ProgressBarFillInternalProps, ColorProp, MarginProps, SizeProp {}
 
 /**
- * A visual segment of the progress reported by ProgressBar.Root.
+ * A visual segment of the progress bar. The root reports completion.
  */
 type ProgressBarFillProps = AllProgressBarFillProps &
   HTMLAttributes<HTMLDivElement>;
 
 const ProgressBarFill: FC<ProgressBarFillProps> = (props) => {
   const context = useContext(ProgressBarContext);
-  const { value, color, style, className, dataAttrs, ...rest } =
+  const { value, style, className, dataAttrs, nativeProps } =
     getComponentProps(
       { ...props, color: props.color ?? context?.color },
       ProgressBarFillPropsDefs,
       ColorPropDef,
     );
 
-  const fraction = getFillValue(value) / Math.max(1, context?.totalValue ?? 1);
+  const fraction = getFillValue(value) / Math.max(1, context?.fillTotal ?? 1);
   const width = context?.indeterminate
     ? undefined
     : `${toPercentage(fraction)}%`;
@@ -40,7 +40,7 @@ const ProgressBarFill: FC<ProgressBarFillProps> = (props) => {
       style={{ ...style, width }}
       className={clsx("progress-bar-fill", className)}
       {...dataAttrs}
-      {...rest}
+      {...nativeProps}
       aria-hidden="true"
     />
   );

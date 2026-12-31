@@ -14,6 +14,7 @@ import {
   IconButton,
   Input,
   Kbd,
+  ProgressBar,
   SegmentedControl,
   Select,
   Spinner,
@@ -23,6 +24,38 @@ import {
   Theme,
   Tooltip,
 } from "@locus-ui/components";
+
+function ProgressBars() {
+  const downloaded = { value: 0.3 };
+  const queued = { value: 0.2, decorative: true };
+
+  return (
+    <Flex direction="column" gap="3">
+      {[
+        { name: "Download", fills: [downloaded, queued] },
+        { name: "Combined", value: 0.9, fills: [downloaded, { value: 0.2 }] },
+        { name: "Queued", value: 0.5, fills: [{ value: 0.3, decorative: true }, queued] },
+        { name: "Unknown", value: null, fills: [downloaded, queued] },
+        { name: "Scaled", fills: [{ value: 0.8 }, { value: 0.8, decorative: true }] },
+        { name: "Full", fills: [{ value: 0.75 }, { value: 0.75 }] },
+        { name: "Single", value: 0.7 },
+        { name: "Empty" },
+      ].map(({ name, value, fills }) => (
+        <ProgressBar.Root
+          key={name}
+          aria-label={name}
+          variant="solid"
+          value={value}
+          getValueText={(fraction) => `${fraction * 10} of 10 files`}
+        >
+          {fills?.map((fill, index) => (
+            <ProgressBar.Fill key={index} {...fill} color={index === 0 ? "success" : "warning"} />
+          ))}
+        </ProgressBar.Root>
+      ))}
+    </Flex>
+  );
+}
 
 function AccordionSlots({ variant }) {
   const [attempts, setAttempts] = useState(0);
@@ -330,6 +363,9 @@ function Responsive() {
 }
 
 function Example({ kind, size, variant }) {
+  if (kind === "progress") {
+    return <ProgressBars />;
+  }
   if (kind === "accordion-slots") {
     return <AccordionSlots variant={variant} />;
   }

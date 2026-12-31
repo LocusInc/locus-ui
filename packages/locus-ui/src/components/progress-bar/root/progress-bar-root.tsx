@@ -81,17 +81,25 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
   const fills = indeterminate
     ? []
     : validChildren.filter(isValidElement<ProgressBarFillProps>);
-  const totalValue = fills.length
-    ? fills.reduce((sum, fill) => sum + getFillValue(fill.props.value), 0)
-    : Math.min(1, getFillValue(value));
-  const progress = Number(Math.min(1, totalValue).toPrecision(15));
+
+  let fillTotal = 0;
+  let completion = fills.length ? 0 : getFillValue(value);
+  for (const fill of fills) {
+    const fraction = getFillValue(fill.props.value);
+    fillTotal += fraction;
+    if (!fill.props.decorative) {
+      completion += fraction;
+    }
+  }
+
+  const progress = Number(Math.min(1, completion).toPrecision(15));
   const valueText =
     nativeProps["aria-valuetext"] ??
     (indeterminate ? undefined : getValueText?.(progress));
 
   return (
     <ProgressBarContext.Provider
-      value={{ color, variant, totalValue, indeterminate }}
+      value={{ color, variant, fillTotal, indeterminate }}
     >
       <div
         {...nativeProps}

@@ -5,7 +5,7 @@ import React from "react";
 export interface ProgressBarContextValue {
   color?: string;
   variant?: string;
-  totalValue: number;
+  fillTotal: number;
   indeterminate: boolean;
 }
 

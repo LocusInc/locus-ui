@@ -17,14 +17,16 @@ const ProgressBarRootPropsDefs = {
   } satisfies PropDef<(typeof ProgressBarVariants)[number]>,
 
   /**
-   * Completion from 0 to 1. Use null when the amount of work is unknown.
+   * Completion from 0 to 1 when no fills are provided. With fills, the root
+   * reports the sum of non-decorative segments. Use null to override all
+   * fills and show indeterminate progress.
    */
   value: {
     type: "number",
     nullable: true,
   } satisfies PropDef<number>,
 
-  /** Describe the normalized fraction for assistive technology. */
+  /** Describe the reported completion fraction for assistive technology. */
   getValueText: {
     type: "function",
   } satisfies FunctionPropDef<(value: number) => string> as FunctionPropDef<

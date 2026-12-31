@@ -115,6 +115,39 @@ for (const appearance of ["light", "dark"]) {
   });
 }
 
+test("progress bars exclude decorative fills from completion but include them in layout", async ({ page }) => {
+  await render(page, 320, 260, { kind: "progress", appearance: "light" });
+  const bar = (name) => page.getByRole("progressbar", { name, exact: true });
+  await expect(page.getByRole("progressbar")).toHaveCount(8);
+  await expect(page.locator(".progress-bar-fill:not([aria-hidden=true])")).toHaveCount(0);
+
+  for (const [name, percent, widths] of [
+    ["Download", 30, [30, 20]],
+    ["Combined", 50, [30, 20]],
+    ["Queued", 0, [30, 20]],
+    ["Scaled", 80, [50, 50]],
+    ["Full", 100, [50, 50]],
+    ["Single", 70, [70]],
+    ["Empty", 0, [0]],
+  ]) {
+    const root = bar(name);
+    await expect(root).toHaveAttribute("aria-valuenow", String(percent));
+    await expect(root).toHaveAttribute("aria-valuetext", `${percent / 10} of 10 files`);
+    const rendered = await root.evaluate((track) => {
+      const width = track.getBoundingClientRect().width;
+      return Array.from(track.children, (fill) =>
+        Math.round(100 * fill.getBoundingClientRect().width / width),
+      );
+    });
+    expect(rendered).toEqual(widths);
+  }
+
+  await expect(bar("Unknown")).toHaveAttribute("data-indeterminate", "true");
+  await expect(bar("Unknown")).not.toHaveAttribute("aria-valuenow");
+  await expect(bar("Unknown")).not.toHaveAttribute("aria-valuetext");
+  await expect(bar("Unknown").locator(".progress-bar-fill")).toHaveCount(1);
+});
+
 test("accordion end slots precede the clickable chevron in both directions", async ({ page }) => {
   await render(page, 520, 320, { kind: "accordion-slots", appearance: "light", variant: "muted" });
   const toggle = page.getByRole("button", { name: "Season 1" });
