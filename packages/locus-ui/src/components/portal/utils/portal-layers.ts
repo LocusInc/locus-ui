@@ -16,6 +16,7 @@ let unlock: (() => void) | undefined;
 
 function activeLayers() {
   const index = layers.findLastIndex((layer) => layer.modal);
+
   return index < 0 ? [] : layers.slice(index);
 }
 
@@ -26,6 +27,7 @@ function syncBackground() {
   const nodes = document.body.querySelectorAll(
     ":scope > :not([data-portal-region]), :scope > [data-portal-region] > *",
   );
+
   for (const node of Array.from(nodes)) {
     if (!(node instanceof HTMLElement) || node.matches("script, style, link")) {
       continue;
@@ -35,6 +37,7 @@ function syncBackground() {
       ({ content }) =>
         node === content || node.dataset.portalBackdrop === content.id,
     );
+
     if (active.length && !allowed && !node.inert) {
       node.inert = true;
       madeInert.add(node);
@@ -48,6 +51,7 @@ function updateModal() {
   if (!layers.some((layer) => layer.modal)) {
     unlock?.();
     unlock = undefined;
+
     return;
   }
 
@@ -55,21 +59,26 @@ function updateModal() {
     const root = document.documentElement;
     const overflow = root.style.overflow;
     const bodyOverflow = document.body.style.overflow;
+
     root.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
     const observer = new MutationObserver(syncBackground);
+
     observer.observe(document.body, { childList: true });
     unlock = () => {
       observer.disconnect();
       root.style.overflow = overflow;
       document.body.style.overflow = bodyOverflow;
+
       for (const node of madeInert) {
         node.inert = false;
       }
+
       madeInert.clear();
     };
   }
+
   syncBackground();
 }
 
@@ -82,6 +91,7 @@ function handleKeyDown(event: KeyboardEvent) {
     layers.at(-1)?.dismiss();
   } else if (event.key === "Tab") {
     const active = activeLayers();
+
     if (active.length) {
       trapTab(
         event,
@@ -96,6 +106,7 @@ const clickLayers = new WeakMap<MouseEvent, PortalLayer>();
 
 function rememberLayer(event: MouseEvent) {
   const layer = layers.at(-1);
+
   if (layer) {
     clickLayers.set(event, layer);
   }
@@ -103,6 +114,7 @@ function rememberLayer(event: MouseEvent) {
 
 function handleClick(event: MouseEvent) {
   const layer = clickLayers.get(event);
+
   if (
     !layer ||
     layer !== layers.at(-1) ||
@@ -133,6 +145,7 @@ export function registerPortal(layer: PortalLayer) {
   const { content, modal, trigger, initialFocus } = layer;
   const previous = document.activeElement;
   const opener = trigger ?? (previous instanceof HTMLElement ? previous : null);
+
   layers.push(layer);
   document.addEventListener("keydown", handleKeyDown);
   document.addEventListener("click", rememberLayer, true);
@@ -141,6 +154,7 @@ export function registerPortal(layer: PortalLayer) {
   if (modal) {
     focusDialog(content, initialFocus);
   }
+
   updateModal();
 
   return () => {
@@ -149,13 +163,16 @@ export function registerPortal(layer: PortalLayer) {
       (trigger &&
         (content.contains(document.activeElement) ||
           document.activeElement === document.body));
+
     layers.splice(layers.indexOf(layer), 1);
     updateModal();
+
     if (!layers.length) {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("click", rememberLayer, true);
       document.removeEventListener("click", handleClick);
     }
+
     if (restore && opener?.isConnected) {
       opener.focus({ preventScroll: true });
     }

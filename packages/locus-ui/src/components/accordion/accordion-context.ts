@@ -16,11 +16,13 @@ export const AccordionContext =
 
 export function useAccordionContext() {
   const context = React.useContext(AccordionContext);
+
   if (!context) {
     throw new Error(
       "Accordion components must be used within an Accordion.Root",
     );
   }
+
   return context;
 }
 
@@ -37,8 +39,10 @@ export const AccordionItemContext =
 
 export function useAccordionItemContext() {
   const context = React.useContext(AccordionItemContext);
+
   if (!context) {
     throw new Error("Accordion.Header and Accordion.Content require Accordion.Item");
   }
+
   return context;
 }

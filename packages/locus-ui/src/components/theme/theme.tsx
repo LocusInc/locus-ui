@@ -36,7 +36,9 @@ const darkScheme = "(prefers-color-scheme: dark)";
 
 function subscribeToAppearance(notify: () => void) {
   const query = window.matchMedia?.(darkScheme);
+
   query?.addEventListener("change", notify);
+
   return () => query?.removeEventListener("change", notify);
 }
 
@@ -66,6 +68,7 @@ function useResolvedAppearance(
   if (appearance === "system") {
     return dark ? "dark" : "light";
   }
+
   return appearance === "inherit" ? inherited : appearance;
 }
 

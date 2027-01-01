@@ -1,6 +1,7 @@
 import { GetPropDefTypes, PropDef } from "../../../props";
 
 const labelPositions = ["top", "left", "right", "bottom", "inside"] as const;
+
 type InputLabelPosition = (typeof labelPositions)[number];
 
 const InputLabelPropDefs = {

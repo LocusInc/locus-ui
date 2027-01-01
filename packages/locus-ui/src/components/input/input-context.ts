@@ -12,9 +12,11 @@ const InputContext = createContext<{
 
 function useInputContext() {
   const context = useContext(InputContext);
+
   if (!context) {
     throw new Error("Input.Label must be used within an Input.Root");
   }
+
   return context;
 }
 

@@ -51,6 +51,7 @@ const Code = forwardRef<HTMLElement, CodeRootProps>((props, ref) => {
     />
   );
 });
+
 Code.displayName = "Code";
 
 export { Code };

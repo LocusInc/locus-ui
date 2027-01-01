@@ -13,6 +13,7 @@ export default function SaveButton() {
     }
 
     const timer = window.setTimeout(() => setStatus("Saved"), 2000);
+
     return () => window.clearTimeout(timer);
   }, [loading]);
 

@@ -11,6 +11,7 @@ export function usePortalContainer(open: boolean, grouped: boolean) {
   useLayoutEffect(() => {
     if (!open || !grouped) {
       setContainer(open ? document.body : null);
+
       return;
     }
 
@@ -29,6 +30,7 @@ export function usePortalContainer(open: boolean, grouped: boolean) {
 
     return () => {
       users--;
+
       if (users === 0) {
         overlayRegion?.remove();
         overlayRegion = undefined;

@@ -11,6 +11,7 @@ export default function ReviewNote() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
     if (defer && !note.trim()) {
       setError("Explain why the review needs more time.");
       field.current?.focus();

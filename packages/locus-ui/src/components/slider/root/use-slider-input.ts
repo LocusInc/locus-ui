@@ -25,6 +25,7 @@ const adjustmentKeys = new Set([
 
 function decimalPlaces(value: number) {
   const [number, exponent = "0"] = String(value).split("e");
+
   return Math.max(0, (number.split(".")[1]?.length ?? 0) - Number(exponent));
 }
 
@@ -49,6 +50,7 @@ export function useSliderInput(
   const step = props.step && props.step > 0 ? props.step : 1;
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const inputRef = useRef<HTMLInputElement>(null);
+
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   // Round to a valid step before formatting the value or positioning the thumb.
@@ -72,6 +74,7 @@ export function useSliderInput(
 
   useLayoutEffect(() => {
     const owner = inputRef.current?.form;
+
     if (!owner || value !== undefined) {
       return;
     }
@@ -85,11 +88,13 @@ export function useSliderInput(
     }
 
     owner.addEventListener("reset", handleReset);
+
     return () => owner.removeEventListener("reset", handleReset);
   }, [value, form]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     onKeyDown?.(event);
+
     // Native key repeat handles held arrows, including RTL and range limits.
     if (readonly && adjustmentKeys.has(event.key)) {
       event.preventDefault();
@@ -98,6 +103,7 @@ export function useSliderInput(
 
   function handlePointerDown(event: PointerEvent<HTMLInputElement>) {
     onPointerDown?.(event);
+
     if (readonly && !event.defaultPrevented) {
       event.preventDefault();
       event.currentTarget.focus();
@@ -110,9 +116,11 @@ export function useSliderInput(
     }
 
     const next = event.currentTarget.valueAsNumber;
+
     if (value === undefined) {
       setUncontrolled(next);
     }
+
     onValueChange?.(next);
     onChange?.(event);
   }

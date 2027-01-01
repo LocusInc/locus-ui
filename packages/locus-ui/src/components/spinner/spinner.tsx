@@ -75,6 +75,7 @@ const Spinner = forwardRef<HTMLSpanElement, SpinnerRootProps>((props, ref) => {
     </span>
   );
 });
+
 Spinner.displayName = "Spinner";
 
 export { Spinner };

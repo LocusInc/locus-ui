@@ -20,8 +20,8 @@ import { TooltipTriggerInternalProps } from "./tooltip-trigger.props";
 
 export interface TooltipTriggerProps
   extends
-    TooltipTriggerInternalProps,
-    ButtonHTMLAttributes<HTMLButtonElement> {}
+  TooltipTriggerInternalProps,
+  ButtonHTMLAttributes<HTMLButtonElement> {}
 
 const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
   (props, ref) => {
@@ -52,6 +52,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     const setRefs = useCallback(
       (node: HTMLButtonElement | null) => {
         triggerRef.current = node;
+
         for (const target of [ref, childRef]) {
           if (typeof target === "function") {
             target(node);
@@ -66,6 +67,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     function handlePointerEnter(event: PointerEvent<HTMLButtonElement>) {
       childProps?.onPointerEnter?.(event);
       onPointerEnter?.(event);
+
       if (!event.defaultPrevented && event.pointerType !== "touch") {
         context.enter();
       }
@@ -74,6 +76,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     function handlePointerLeave(event: PointerEvent<HTMLButtonElement>) {
       childProps?.onPointerLeave?.(event);
       onPointerLeave?.(event);
+
       if (!event.defaultPrevented && event.pointerType !== "touch") {
         context.leave();
       }
@@ -82,6 +85,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     function handleFocus(event: FocusEvent<HTMLButtonElement>) {
       childProps?.onFocus?.(event);
       onFocus?.(event);
+
       if (
         !event.defaultPrevented &&
         event.currentTarget.matches(":focus-visible")
@@ -93,6 +97,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     function handleBlur(event: FocusEvent<HTMLButtonElement>) {
       childProps?.onBlur?.(event);
       onBlur?.(event);
+
       if (!event.defaultPrevented) {
         context.blur();
       }
@@ -101,6 +106,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       childProps?.onClick?.(event);
       onClick?.(event);
+
       if (!event.defaultPrevented) {
         context.click();
       }
@@ -143,6 +149,7 @@ const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
     );
   },
 );
+
 TooltipTrigger.displayName = "Tooltip.Trigger";
 
 export { TooltipTrigger };

@@ -31,11 +31,13 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 
     const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
       props.onClick?.(event);
+
       if (event.defaultPrevented) {
         return;
       }
 
       event.currentTarget.focus({ preventScroll: true });
+
       if (keyboard.open) {
         keyboard.close();
       } else {
@@ -45,6 +47,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 
     const handleKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (event) => {
       props.onKeyDown?.(event);
+
       if (!event.defaultPrevented) {
         keyboard.onKeyDown(event);
       }
@@ -85,6 +88,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
     );
   },
 );
+
 SelectTrigger.displayName = "Select.Trigger";
 
 export type { AllSelectTriggerProps, SelectTriggerProps };

@@ -22,6 +22,7 @@ export function useControllableState<T>({
       if (!isControlled) {
         setState(value);
       }
+
       onChange?.(value);
     },
     [isControlled, onChange],

@@ -14,10 +14,12 @@ export const ProgressBarContext =
 
 export function useProgressBarContext() {
   const context = React.useContext(ProgressBarContext);
+
   if (!context) {
     throw new Error(
       "ProgressBar components must be used within a ProgressBar.Root",
     );
   }
+
   return context;
 }

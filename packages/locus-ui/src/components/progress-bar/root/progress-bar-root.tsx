@@ -34,13 +34,13 @@ import {
 
 interface AllProgressBarRootProps
   extends
-    ProgressBarRootInternalProps,
-    BlurProps,
-    ShadowProps,
-    ColorProp,
-    MarginProps,
-    RadiusProps,
-    SizeProp {}
+  ProgressBarRootInternalProps,
+  BlurProps,
+  ShadowProps,
+  ColorProp,
+  MarginProps,
+  RadiusProps,
+  SizeProp {}
 
 const ALLOWED_CHILDREN = [ProgressBarFill.displayName!];
 
@@ -84,9 +84,12 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
 
   let fillTotal = 0;
   let completion = fills.length ? 0 : getFillValue(value);
+
   for (const fill of fills) {
     const fraction = getFillValue(fill.props.value);
+
     fillTotal += fraction;
+
     if (!fill.props.decorative) {
       completion += fraction;
     }
@@ -120,6 +123,7 @@ const ProgressBarRoot: FC<ProgressBarRootProps> = (props) => {
     </ProgressBarContext.Provider>
   );
 };
+
 ProgressBarRoot.displayName = "ProgressBar.Root";
 
 export type { AllProgressBarRootProps, ProgressBarRootProps };

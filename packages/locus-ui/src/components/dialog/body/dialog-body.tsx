@@ -16,6 +16,7 @@ const DialogBody = forwardRef<HTMLDivElement, DialogBodyProps>(
     );
   },
 );
+
 DialogBody.displayName = "Dialog.Body";
 
 export { DialogBody };

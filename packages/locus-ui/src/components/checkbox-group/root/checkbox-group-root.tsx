@@ -13,7 +13,7 @@ import { useCheckBoxGroupValue } from "./use-checkbox-group-value";
 
 interface AllCheckBoxGroupRootProps
   extends CheckBoxGroupRootInternalProps, MarginProps,
-    Omit<CheckBoxGroupAppearance, "variant" | "highContrast"> {}
+  Omit<CheckBoxGroupAppearance, "variant" | "highContrast"> {}
 
 type CheckBoxGroupRootProps = AllCheckBoxGroupRootProps &
   Omit<ComponentPropsWithoutRef<"fieldset">, keyof AllCheckBoxGroupRootProps>;
@@ -69,6 +69,7 @@ const CheckBoxGroupRoot = forwardRef<HTMLFieldSetElement, CheckBoxGroupRootProps
     );
   },
 );
+
 CheckBoxGroupRoot.displayName = "CheckBoxGroup";
 
 export type { AllCheckBoxGroupRootProps, CheckBoxGroupRootProps };

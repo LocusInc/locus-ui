@@ -5,6 +5,7 @@ import {
 } from "../../../props/prop-def";
 
 const selectVariants = ["outlined", "solid", "clear"] as const;
+
 type SelectVariant = (typeof selectVariants)[number];
 
 const SelectRootPropsDefs = {

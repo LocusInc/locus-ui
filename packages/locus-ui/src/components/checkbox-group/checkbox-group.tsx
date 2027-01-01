@@ -5,6 +5,7 @@ import { CheckBoxGroupRoot, CheckBoxGroupRootProps } from "./root/checkbox-group
 const CheckBoxGroupComponent = forwardRef<HTMLFieldSetElement, CheckBoxGroupRootProps>(
   (props, ref) => <CheckBoxGroupRoot {...props} ref={ref} />,
 );
+
 CheckBoxGroupComponent.displayName = "CheckBoxGroup";
 
 export const CheckBoxGroup = Object.assign(CheckBoxGroupComponent, {

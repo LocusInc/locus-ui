@@ -43,6 +43,7 @@ const GridComponent = React.forwardRef<HTMLElement, GridProps<GridElement>>(
     });
   },
 );
+
 GridComponent.displayName = "Grid";
 
 export const Grid = GridComponent as GridComponent;

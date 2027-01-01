@@ -23,6 +23,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         js: "javascript",
         sh: "bash",
       };
+
       return (
         <CodeBox
           title={
@@ -87,6 +88,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
 function slugify(children: ReactNode): string {
   const text = typeof children === "string" ? children : "";
+
   return text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")

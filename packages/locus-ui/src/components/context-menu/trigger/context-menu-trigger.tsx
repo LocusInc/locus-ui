@@ -28,6 +28,7 @@ const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
 
     const setRefs = useCallback((node: HTMLDivElement | null) => {
       triggerRef.current = node;
+
       if (typeof ref === "function") {
         ref(node);
       } else if (ref) {
@@ -37,6 +38,7 @@ const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
 
     function show(offset: MenuOffset | null) {
       setOffset(offset);
+
       if (!open) {
         onOpenChange(true);
       }
@@ -44,20 +46,25 @@ const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
 
     function handleContextMenu(event: MouseEvent<HTMLDivElement>) {
       onContextMenu?.(event);
+
       if (disabled || event.defaultPrevented) {
         return;
       }
+
       event.preventDefault();
       const rect = event.currentTarget.getBoundingClientRect();
+
       // The portal measures offsets from the trigger's bottom left corner.
       show({ x: event.clientX - rect.left, y: event.clientY - rect.bottom });
     }
 
     function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
       onKeyDown?.(event);
+
       if (disabled || event.defaultPrevented || event.target !== event.currentTarget) {
         return;
       }
+
       if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
         event.preventDefault();
         show(null);
@@ -85,6 +92,7 @@ const ContextMenuTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
     );
   },
 );
+
 ContextMenuTrigger.displayName = "ContextMenu.Trigger";
 
 export { ContextMenuTrigger };

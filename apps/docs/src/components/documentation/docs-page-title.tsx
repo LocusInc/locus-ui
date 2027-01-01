@@ -9,6 +9,7 @@ export function DocsPageTitle({
   ...props
 }: ComponentProps<"h1">) {
   const pathname = usePathname();
+
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
       <h1 {...props} className={`text-4xl font-bold ${className ?? ""}`}>

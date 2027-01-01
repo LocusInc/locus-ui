@@ -13,8 +13,10 @@ export const ContextMenuContext = createContext<ContextMenuPosition | null>(null
 
 export function useContextMenuPosition() {
   const position = useContext(ContextMenuContext);
+
   if (!position) {
     throw new Error("ContextMenu parts must be inside ContextMenu.Root.");
   }
+
   return position;
 }

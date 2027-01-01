@@ -32,10 +32,12 @@ function hasMessage(child: ReactNode): boolean {
   if (typeof child === "string") {
     return child.trim().length > 0;
   }
+
   if (isValidElement<{ children?: ReactNode }>(child) &&
     (matchesComponent(child.type, CalloutTitle) || matchesComponent(child.type, CalloutDescription))) {
     return Children.toArray(child.props.children).some(hasMessage);
   }
+
   return child != null && typeof child !== "boolean";
 }
 
@@ -71,6 +73,7 @@ const CalloutRoot = forwardRef<HTMLDivElement, CalloutRootProps>((props, ref) =>
   const message: ReactNode[] = [];
   const actions: ReactNode[] = [];
   let dismiss: ReactNode;
+
   for (const child of Children.toArray(nativeProps.children)) {
     if (isValidElement(child) && matchesComponent(child.type, CalloutDismiss)) {
       dismiss = child;
@@ -83,6 +86,7 @@ const CalloutRoot = forwardRef<HTMLDivElement, CalloutRootProps>((props, ref) =>
 
   const show = visible && message.length > 0;
   const role = announcement === "urgent" ? "alert" : announcement === "polite" ? "status" : undefined;
+
   if (!show && !role) {
     return null;
   }
@@ -110,6 +114,7 @@ const CalloutRoot = forwardRef<HTMLDivElement, CalloutRootProps>((props, ref) =>
     </CalloutContext.Provider>
   );
 });
+
 CalloutRoot.displayName = "Callout.Root";
 
 export { CalloutRoot };

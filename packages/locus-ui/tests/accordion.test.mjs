@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Accordion accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -14,7 +15,9 @@ test("Accordion accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -29,18 +32,23 @@ test("Accordion accessibility in Chrome", async (t) => {
   const press = (key) => page.keyboard.press(key);
 
   await button("First").waitFor();
+
   for (const [name, level] of [["First", 3], ["Last", 4], ["Account", 2]]) {
     assert.equal(await page.getByRole("heading", { name, level }).count(), 1);
   }
 
   const panelId = await button("First").getAttribute("aria-controls");
+
   assert.ok(panelId);
   const panel = page.locator(`[id="${panelId}"]`);
+
   assert.equal(await panel.getAttribute("inert"), "");
   assert.equal(await panel.getAttribute("role"), null);
   const session = await page.context().newCDPSession(page);
+
   async function hasTextbox() {
     const { nodes } = await session.send("Accessibility.getFullAXTree");
+
     return nodes.some((node) => !node.ignored && node.role?.value === "textbox");
   }
 
@@ -56,6 +64,7 @@ test("Accordion accessibility in Chrome", async (t) => {
   assert.equal(await style(first, "outlineStyle"), "solid");
   assert.equal(await style(panel, "transitionDuration"), "0s");
   const icon = first.locator(".accordion-header-indicator > svg");
+
   assert.equal(await style(icon, "transitionDuration"), "0s");
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
   assert.equal(await style(first, "outlineWidth"), "2px");
@@ -91,10 +100,12 @@ test("Accordion accessibility in Chrome", async (t) => {
   // Without a variant, the browser supplies the heading and button styles.
   const account = button("Account");
   const heading = page.getByRole("heading", { name: "Account" });
+
   assert.equal(await style(account, "display"), await style(button("Close"), "display"));
   assert.notEqual(await style(heading, "marginTop"), "0px");
 
   const region = page.getByRole("region", { name: "Account" });
+
   assert.equal(await style(region, "display"), "block");
   assert.equal(await region.getAttribute("id"), "account-panel");
   assert.equal(await region.getAttribute("aria-labelledby"), "account-header");

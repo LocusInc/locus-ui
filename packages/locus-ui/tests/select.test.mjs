@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Select accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -14,7 +15,9 @@ test("Select accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -136,6 +139,7 @@ test("Select accessibility in Chrome", async (t) => {
   for (const position of ["top", "bottom", "left", "right", "inside"]) {
     const label = page.getByText(position, { exact: true });
     const trigger = combo(position);
+
     assert.equal(await label.evaluate((node) => node.closest("label").htmlFor), await trigger.getAttribute("id"));
     await label.click();
     await list.waitFor();

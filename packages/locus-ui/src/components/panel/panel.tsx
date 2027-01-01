@@ -25,14 +25,14 @@ import { PanelElement, PanelInternalProps, PanelPropsDefs } from "./panel.props"
 
 interface PanelExternalProps
   extends
-    ShadowProps,
-    MarginProps,
-    OpacityProps,
-    PaddingProps,
-    SpacingProp,
-    RadiusProps,
-    RoundnessProp,
-    ColorProp {
+  ShadowProps,
+  MarginProps,
+  OpacityProps,
+  PaddingProps,
+  SpacingProp,
+  RadiusProps,
+  RoundnessProp,
+  ColorProp {
   blur?: number | string;
 }
 
@@ -72,6 +72,7 @@ const PanelComponent = React.forwardRef<HTMLElement, PanelProps<PanelElement>>(
     });
   },
 );
+
 PanelComponent.displayName = "Panel";
 
 export const Panel = PanelComponent as PanelComponent;

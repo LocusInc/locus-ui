@@ -47,12 +47,14 @@ const AccordionItem: FC<AccordionItemProps> = (props) => {
   function toggle() {
     if (!context.multiple) {
       context.setValue(open ? null : value);
+
       return;
     }
 
     const next = open
       ? selected.filter((entry) => entry !== value)
       : [...selected, value];
+
     context.setValue(next.length ? next : null);
   }
 
@@ -90,6 +92,7 @@ const AccordionItem: FC<AccordionItemProps> = (props) => {
     </AccordionItemContext.Provider>
   );
 };
+
 AccordionItem.displayName = "Accordion.Item";
 
 export type { AccordionItemProps, AllAccordionItemProps };

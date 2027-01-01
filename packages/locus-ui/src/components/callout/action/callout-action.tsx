@@ -22,6 +22,7 @@ const CalloutAction = forwardRef<HTMLButtonElement, CalloutActionProps>(
     );
   },
 );
+
 CalloutAction.displayName = "Callout.Action";
 
 export { CalloutAction };

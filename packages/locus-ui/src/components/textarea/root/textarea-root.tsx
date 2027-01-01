@@ -37,6 +37,7 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
     } = getComponentProps(props, TextAreaRootPropsDefs);
     const { value, defaultValue, maxLength, form } = rest;
     const textarea = useRef<HTMLTextAreaElement>(null);
+
     useImperativeHandle(ref, () => textarea.current!, []);
 
     const [length, setLength] = useState(() => textLength(defaultValue));
@@ -54,11 +55,13 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
     useLayoutEffect(() => {
       const field = textarea.current;
       const owner = field?.form;
+
       if (!field || !counting || controlled) {
         return;
       }
 
       setLength(field.value.length);
+
       if (!owner) {
         return;
       }
@@ -73,6 +76,7 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
       }
 
       owner.addEventListener("reset", handleReset);
+
       return () => owner.removeEventListener("reset", handleReset);
     }, [controlled, counting, form]);
 
@@ -80,6 +84,7 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
       if (counting && !controlled) {
         setLength(event.currentTarget.value.length);
       }
+
       onChange?.(event);
     }
 
@@ -92,9 +97,9 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
         style={
           autoGrow
             ? {
-                minHeight: `${rows}lh`,
-                maxHeight: `${Math.max(rows, maxRows)}lh`,
-              }
+              minHeight: `${rows}lh`,
+              maxHeight: `${Math.max(rows, maxRows)}lh`,
+            }
             : undefined
         }
         onChange={handleChange}
@@ -102,6 +107,7 @@ const TextAreaRoot = forwardRef<HTMLTextAreaElement, TextAreaRootProps>(
     );
   },
 );
+
 TextAreaRoot.displayName = "TextArea.Root";
 
 export { TextAreaRoot };

@@ -23,6 +23,7 @@ function TabsSeparator({ className, ...props }: TabsSeparatorProps) {
     />
   );
 }
+
 TabsSeparator.displayName = "Tabs.Separator";
 
 export { TabsSeparator };

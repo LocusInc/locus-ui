@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("TextArea and Input in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -19,7 +20,9 @@ test("TextArea and Input in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -51,6 +54,7 @@ test("TextArea and Input in Chrome", async (t) => {
   const label = page.getByText("Disabled", { exact: true });
   const labelBefore = await label.boundingBox();
   const disabledBefore = await field("Disabled").boundingBox();
+
   await field("Read-only note").evaluate((node) => {
     node.style.height = "320px";
   });
@@ -76,6 +80,7 @@ test("TextArea and Input in Chrome", async (t) => {
   );
 
   const pasted = "Line one\nLine two\nLine three";
+
   await note.fill(pasted);
   await note.selectText();
   await page.keyboard.press("ControlOrMeta+c");
@@ -95,6 +100,7 @@ test("TextArea and Input in Chrome", async (t) => {
   const lineHeight = await reason.evaluate((node) =>
     parseFloat(getComputedStyle(node).lineHeight),
   );
+
   assert.equal(await height(), initial + 2 * lineHeight);
   assert.ok(
     await reason.evaluate((node) => node.scrollHeight > node.clientHeight),

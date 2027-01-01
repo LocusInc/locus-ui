@@ -13,6 +13,7 @@ const RadioGroupLabel = forwardRef<HTMLLegendElement, RadioGroupLabelProps>(
     </legend>
   ),
 );
+
 RadioGroupLabel.displayName = "RadioGroup.Label";
 
 export type { RadioGroupLabelProps };

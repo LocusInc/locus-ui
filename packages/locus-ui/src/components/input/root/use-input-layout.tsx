@@ -124,14 +124,17 @@ function useInputLayout<T extends InputLayoutProps>(props: T, counter?: ReactNod
   const hasError = hasContent(error?.props.children);
   const invalid = hasError || rest["aria-invalid"];
   const describedBy = new Set(rest["aria-describedby"]?.match(/\S+/g));
+
   if (hasContent(description?.props.children)) {
     describedBy.add(descriptionId);
   }
+
   if (hasError) {
     describedBy.add(errorId);
   }
 
   const counterId = `${inputId}-count`;
+
   if (counter != null) {
     describedBy.add(counterId);
   }

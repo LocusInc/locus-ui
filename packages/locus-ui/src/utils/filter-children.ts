@@ -70,9 +70,11 @@ function normalizeName(name: string): string {
  */
 function getPayload(type: unknown): Record<string, unknown> | undefined {
   const payload = (type as Record<string, unknown>)?._payload;
+
   if (payload && typeof payload === "object") {
     return payload as Record<string, unknown>;
   }
+
   return undefined;
 }
 
@@ -83,12 +85,15 @@ function getPayload(type: unknown): Record<string, unknown> | undefined {
  */
 function getPayloadExportName(type: unknown): string | undefined {
   const payload = getPayload(type);
+
   if (payload?.status === "resolved_module" && Array.isArray(payload.value)) {
     const name = (payload.value as unknown[])[2];
+
     if (typeof name === "string") {
       return name;
     }
   }
+
   return undefined;
 }
 
@@ -101,12 +106,15 @@ function getPayloadResolvedValue(
   type: unknown,
 ): React.ComponentType | undefined {
   const payload = getPayload(type);
+
   if (payload?.status === "fulfilled" && payload.value != null) {
     const val = payload.value;
+
     if (typeof val === "function" || typeof val === "object") {
       return val as React.ComponentType;
     }
   }
+
   return undefined;
 }
 
@@ -142,20 +150,25 @@ export function filterChildren(
     // where the export name e.g. "SwitchLabel" differs from the displayName
     // e.g. "Switch.Label")
     const exportName = getPayloadExportName(childType);
+
     if (exportName && normalizedAllowed.includes(normalizeName(exportName))) {
       return true;
     }
 
     // Match by resolved value from a fulfilled RSC lazy reference
     const resolved = getPayloadResolvedValue(childType);
+
     if (resolved) {
       if (allowedTypes?.includes(resolved)) {
         return true;
       }
+
       const resolvedName = resolved.displayName;
+
       if (resolvedName && allowedDisplayNames.includes(resolvedName)) {
         return true;
       }
+
       if (
         resolvedName &&
         normalizedAllowed.includes(normalizeName(resolvedName))
@@ -177,6 +190,7 @@ export function filterChildren(
     if (strict) {
       throw new Error(message);
     }
+
     console.warn(message);
 
     return false;
@@ -198,6 +212,7 @@ export function matchesComponent(
 
   const childDisplayName = (childType as React.ComponentType)?.displayName;
   const componentDisplayName = component.displayName;
+
   if (
     childDisplayName &&
     componentDisplayName &&
@@ -207,6 +222,7 @@ export function matchesComponent(
   }
 
   const exportName = getPayloadExportName(childType);
+
   if (
     exportName &&
     componentDisplayName &&
@@ -217,10 +233,12 @@ export function matchesComponent(
 
   // Match by resolved value from a fulfilled RSC lazy reference
   const resolved = getPayloadResolvedValue(childType);
+
   if (resolved) {
     if (resolved === component) {
       return true;
     }
+
     if (
       resolved.displayName &&
       componentDisplayName &&

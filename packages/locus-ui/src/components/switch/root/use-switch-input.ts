@@ -31,6 +31,7 @@ export function useSwitchInput(
   } = props;
   const generatedId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   const [uncontrolled, setUncontrolled] = useState(defaultChecked);
@@ -38,12 +39,14 @@ export function useSwitchInput(
 
   useLayoutEffect(() => {
     const input = inputRef.current;
+
     if (!input) {
       return;
     }
 
     input.defaultChecked = controlled ?? defaultChecked;
     const owner = input.form;
+
     if (!owner || controlled !== undefined) {
       return;
     }
@@ -58,6 +61,7 @@ export function useSwitchInput(
     }
 
     owner.addEventListener("reset", handleReset);
+
     return () => owner.removeEventListener("reset", handleReset);
   }, [controlled, defaultChecked, form]);
 
@@ -69,8 +73,10 @@ export function useSwitchInput(
     onClick(event: React.MouseEvent<HTMLInputElement>) {
       if (readonly) {
         event.preventDefault();
+
         return;
       }
+
       onClick?.(event);
     },
     onChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -79,9 +85,11 @@ export function useSwitchInput(
       }
 
       const next = event.currentTarget.checked;
+
       if (controlled === undefined) {
         setUncontrolled(next);
       }
+
       onCheckedChange?.(next);
       onChange?.(event);
     },

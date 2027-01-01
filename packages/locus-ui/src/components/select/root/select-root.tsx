@@ -48,13 +48,13 @@ import {
 
 interface AllSelectRootProps
   extends SelectRootInternalProps,
-    ColorProp,
-    MarginProps,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    RadiusProps,
-    SizeProp {}
+  ColorProp,
+  MarginProps,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  RadiusProps,
+  SizeProp {}
 
 const ALLOWED_CHILDREN = [
   SelectLabel.displayName!,
@@ -128,9 +128,11 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
   const { value, selected, keyboard, triggerRef, nativeRef, error, setError } =
     useSelect(props, options, disabled);
   const accessible = { ...ariaProps, ...getComponentProps(triggerProps ?? {}).ariaProps };
+
   if (!accessible["aria-label"] && !accessible["aria-labelledby"]) {
     accessible["aria-labelledby"] = labelId;
   }
+
   if (error) {
     accessible["aria-invalid"] = true;
     accessible["aria-describedby"] = [accessible["aria-describedby"], errorId]
@@ -144,6 +146,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
   const handleInvalid = (event: InvalidEvent<HTMLSelectElement>) => {
     event.preventDefault();
     const select = event.currentTarget;
+
     setError(select.validationMessage);
 
     if (!select.form || select.form.querySelector(":invalid") === select) {
@@ -214,6 +217,7 @@ const SelectRoot: FC<SelectRootProps> = (props) => {
     </SelectContext.Provider>
   );
 };
+
 SelectRoot.displayName = "Select.Root";
 
 export type { AllSelectRootProps, SelectRootProps };

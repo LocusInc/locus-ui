@@ -46,6 +46,7 @@ const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>((props, ref) =>
     </div>
   );
 });
+
 TabsContent.displayName = "Tabs.Content";
 
 export { TabsContent };

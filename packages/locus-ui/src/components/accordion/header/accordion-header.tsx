@@ -26,6 +26,7 @@ function navigate(event: KeyboardEvent<HTMLButtonElement>) {
   }
 
   const root = event.currentTarget.closest(".accordion-root");
+
   if (!root) {
     return;
   }
@@ -91,12 +92,14 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
         className={clsx("accordion-header", className)}
         onClick={(event) => {
           onClick?.(event);
+
           if (!event.defaultPrevented) {
             item.toggle();
           }
         }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
+
           if (!event.defaultPrevented) {
             navigate(event);
           }
@@ -114,6 +117,7 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
 
   const hasStart = startSlot != null && typeof startSlot !== "boolean";
   const hasEnd = endSlot != null && typeof endSlot !== "boolean";
+
   if (!hasStart && !hasEnd) {
     return heading;
   }
@@ -126,6 +130,7 @@ const AccordionHeader: FC<AccordionHeaderProps> = (props) => {
     </div>
   );
 };
+
 AccordionHeader.displayName = "Accordion.Header";
 
 export type { AccordionHeaderProps, AllAccordionHeaderProps };

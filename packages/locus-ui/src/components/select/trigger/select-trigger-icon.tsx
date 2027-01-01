@@ -5,6 +5,7 @@ const SelectTriggerIcon: React.FC<React.SVGAttributes<SVGElement>> = (
   props
 ) => {
   const { className, ...rest } = props;
+
   return (
     <svg
       className={clsx("select-trigger-icon", className)}

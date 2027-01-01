@@ -51,5 +51,6 @@ export function createIcon(
   });
 
   Icon.displayName = name;
+
   return Icon;
 }

@@ -32,15 +32,15 @@ import { ButtonRootInternalProps, ButtonRootPropsDefs } from "./button.props";
 
 interface AllButtonRootProps
   extends
-    ButtonRootInternalProps,
-    ColorProp,
-    MarginProps,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    PaddingProps,
-    RadiusProps,
-    SizeProp {}
+  ButtonRootInternalProps,
+  ColorProp,
+  MarginProps,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  PaddingProps,
+  RadiusProps,
+  SizeProp {}
 
 type ButtonRootProps = AllButtonRootProps &
   ButtonHTMLAttributes<HTMLButtonElement>;
@@ -96,6 +96,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     if (blocked) {
       event.preventDefault();
       event.stopPropagation();
+
       return;
     }
 
@@ -106,6 +107,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     if (blocked && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       event.stopPropagation();
+
       return;
     }
 
@@ -151,6 +153,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonRootProps>((props, ref) => {
     </button>
   );
 });
+
 Button.displayName = "Button";
 
 export type { AllButtonRootProps, ButtonRootProps };

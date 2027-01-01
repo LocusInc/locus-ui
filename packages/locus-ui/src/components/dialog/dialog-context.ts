@@ -13,8 +13,10 @@ export const DialogContext = createContext<DialogContextValue | null>(null);
 
 export function useDialogContext() {
   const context = useContext(DialogContext);
+
   if (!context) {
     throw new Error("Dialog parts must be inside Dialog.Root.");
   }
+
   return context;
 }

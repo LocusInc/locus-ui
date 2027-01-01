@@ -23,13 +23,13 @@ import {
 
 interface AllTooltipContentProps
   extends
-    TooltipContentInternalProps,
-    ColorProp,
-    MarginProps,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    SizeProp {}
+  TooltipContentInternalProps,
+  ColorProp,
+  MarginProps,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  SizeProp {}
 
 /**
  * Descriptive, non-interactive content associated with the trigger.
@@ -71,6 +71,7 @@ const TooltipContent: FC<TooltipContentProps> = (props) => {
 
   function handlePointerEnter(event: PointerEvent<HTMLDivElement>) {
     onPointerEnter?.(event);
+
     if (!event.defaultPrevented && event.pointerType !== "touch") {
       context.enter();
     }
@@ -78,6 +79,7 @@ const TooltipContent: FC<TooltipContentProps> = (props) => {
 
   function handlePointerLeave(event: PointerEvent<HTMLDivElement>) {
     onPointerLeave?.(event);
+
     if (!event.defaultPrevented && event.pointerType !== "touch") {
       context.leave();
     }
@@ -104,6 +106,7 @@ const TooltipContent: FC<TooltipContentProps> = (props) => {
     </div>
   );
 };
+
 TooltipContent.displayName = "Tooltip.Content";
 
 export type { AllTooltipContentProps, TooltipContentProps };

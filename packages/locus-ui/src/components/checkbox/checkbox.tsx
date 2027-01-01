@@ -6,6 +6,7 @@ import { CheckboxRoot, CheckboxRootProps } from "./root/checkbox-root";
 const CheckboxComponent = forwardRef<HTMLInputElement, CheckboxRootProps>(
   (props, ref) => <CheckboxRoot {...props} ref={ref} />,
 );
+
 CheckboxComponent.displayName = "Checkbox";
 
 export const Checkbox = Object.assign(CheckboxComponent, {

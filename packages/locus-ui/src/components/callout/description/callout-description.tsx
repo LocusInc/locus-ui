@@ -15,6 +15,7 @@ const CalloutDescription = forwardRef<HTMLDivElement, CalloutDescriptionProps>(
     />
   ),
 );
+
 CalloutDescription.displayName = "Callout.Description";
 
 export { CalloutDescription };

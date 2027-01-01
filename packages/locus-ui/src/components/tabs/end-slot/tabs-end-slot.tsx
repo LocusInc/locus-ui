@@ -22,6 +22,7 @@ const TabsEndSlot = forwardRef<HTMLDivElement, TabsEndSlotProps>((props, ref) =>
     />
   );
 });
+
 TabsEndSlot.displayName = "Tabs.EndSlot";
 
 export { TabsEndSlot };

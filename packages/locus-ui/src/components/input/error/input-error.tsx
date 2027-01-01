@@ -17,6 +17,7 @@ const InputError = forwardRef<HTMLDivElement, InputErrorProps>(
     />
   ),
 );
+
 InputError.displayName = "Input.Error";
 
 export { InputError };

@@ -14,8 +14,10 @@ function mergeHandlers(
   props: PortalActionProps,
 ) {
   const merged = { ...props } as Record<string, any>;
+
   for (const [key, handler] of Object.entries(props)) {
     const childHandler = child.props[key];
+
     if (
       /^on[A-Z]/.test(key) &&
       typeof handler === "function" &&
@@ -27,6 +29,7 @@ function mergeHandlers(
       };
     }
   }
+
   return merged;
 }
 
@@ -48,6 +51,7 @@ export function createPortalAction(action: "Trigger" | "Close") {
           if (isTrigger) {
             triggerRef.current = node;
           }
+
           for (const ref of [forwardedRef, childRef]) {
             if (typeof ref === "function") {
               ref(node);
@@ -60,6 +64,7 @@ export function createPortalAction(action: "Trigger" | "Close") {
       );
 
       const merged = child ? mergeHandlers(child, props) : props;
+
       function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
         if (
           props.disabled ||
@@ -68,11 +73,14 @@ export function createPortalAction(action: "Trigger" | "Close") {
             "true"
         ) {
           event.preventDefault();
+
           return;
         }
 
         const onClick = merged.onClick ?? child?.props.onClick;
+
         onClick?.(event);
+
         if (!event.defaultPrevented) {
           onOpenChange?.(isTrigger && !open);
         }
@@ -109,6 +117,8 @@ export function createPortalAction(action: "Trigger" | "Close") {
       );
     },
   );
+
   Action.displayName = `Portal.${action}`;
+
   return Action;
 }

@@ -12,6 +12,7 @@ const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
 
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       onClick?.(event);
+
       if (!event.defaultPrevented) {
         trigger.current = event.currentTarget;
         setOpen(true);
@@ -29,6 +30,7 @@ const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
     );
   },
 );
+
 DialogTrigger.displayName = "Dialog.Trigger";
 
 export { DialogTrigger };

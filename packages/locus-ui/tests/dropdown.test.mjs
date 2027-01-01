@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Dropdown accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -18,7 +19,9 @@ test("Dropdown accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -34,6 +37,7 @@ test("Dropdown accessibility in Chrome", async (t) => {
   const press = (key) => page.keyboard.press(key);
   const actions = button("Actions");
   const calls = () => page.evaluate(() => window.calls);
+
   async function focused(locator) {
     await locator.waitFor();
     assert.ok(
@@ -117,6 +121,7 @@ test("Dropdown accessibility in Chrome", async (t) => {
   await focused(item("Edit"));
   await press("ArrowDown");
   await focused(item("Export"));
+
   for (const key of ["ArrowLeft", "Escape"]) {
     await press("ArrowRight");
     await focused(item("CSV"));
@@ -128,6 +133,7 @@ test("Dropdown accessibility in Chrome", async (t) => {
     await focused(item("Export"));
     assert.equal(await page.getByRole("menu").count(), 1);
   }
+
   await press("Enter");
   await focused(item("CSV"));
   await press("Enter");
@@ -148,9 +154,11 @@ test("Dropdown accessibility in Chrome", async (t) => {
   assert.equal(await page.getByRole("menu").count(), 0);
 
   const filters = button("Filters");
+
   assert.equal(await filters.getAttribute("aria-haspopup"), null);
   await filters.click();
   const input = page.getByRole("textbox");
+
   await focused(input);
   await press("ArrowDown");
   await press("a");
@@ -188,6 +196,7 @@ test("Dropdown accessibility in Chrome", async (t) => {
   assert.deepEqual(
     await item("Edit").evaluate((node) => {
       const style = getComputedStyle(node);
+
       return [style.outlineWidth, style.animationName, node.offsetHeight >= 24];
     }),
     ["2px", "none", true],

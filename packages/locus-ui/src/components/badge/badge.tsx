@@ -22,15 +22,15 @@ import { BadgeRootInternalProps, BadgeRootPropsDefs } from "./badge.props";
 
 interface AllBadgeRootProps
   extends
-    BadgeRootInternalProps,
-    ColorProp,
-    MarginProps,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    PaddingProps,
-    RadiusProps,
-    SizeProp {}
+  BadgeRootInternalProps,
+  ColorProp,
+  MarginProps,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  PaddingProps,
+  RadiusProps,
+  SizeProp {}
 
 type BadgeRootProps = AllBadgeRootProps & React.HTMLAttributes<HTMLSpanElement>;
 

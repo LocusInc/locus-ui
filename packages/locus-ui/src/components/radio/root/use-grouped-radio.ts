@@ -5,6 +5,7 @@ import type { RadioRootProps } from "./radio-root";
 
 export function useGroupedRadio(props: RadioRootProps): RadioRootProps {
   const group = useRadioGroupContext();
+
   if (!group) {
     return props;
   }
@@ -16,6 +17,7 @@ export function useGroupedRadio(props: RadioRootProps): RadioRootProps {
     if (checked) {
       onValueChange?.(option);
     }
+
     props.onCheckedChange?.(checked);
   }
 

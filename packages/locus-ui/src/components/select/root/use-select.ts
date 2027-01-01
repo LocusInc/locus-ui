@@ -19,6 +19,7 @@ export function useSelect(
     if (controlled === undefined) {
       setUncontrolled(next);
     }
+
     onValueChange?.(next);
   }
 
@@ -28,6 +29,7 @@ export function useSelect(
     if (disabled) {
       keyboard.close();
     }
+
     if (disabled || !required || value) {
       setError("");
     }
@@ -36,6 +38,7 @@ export function useSelect(
   useLayoutEffect(() => {
     const select = nativeRef.current;
     const form = select?.form;
+
     if (!select || !form) {
       return;
     }
@@ -43,9 +46,11 @@ export function useSelect(
     // The browser restores defaultSelected after dispatching the reset event.
     const initial = controlled ?? defaultValue;
     const resetValue = options.has(initial) ? initial : "";
+
     for (const option of Array.from(select.options)) {
       option.defaultSelected = option.value === resetValue;
     }
+
     select.value = value;
 
     function reset(event: Event) {
@@ -53,6 +58,7 @@ export function useSelect(
         if (event.defaultPrevented || !nativeRef.current) {
           return;
         }
+
         setError("");
         keyboard.close();
         setUncontrolled(defaultValue);
@@ -60,6 +66,7 @@ export function useSelect(
     }
 
     form.addEventListener("reset", reset);
+
     return () => form.removeEventListener("reset", reset);
   }, [controlled, defaultValue, options, value]);
 

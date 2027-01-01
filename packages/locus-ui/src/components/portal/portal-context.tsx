@@ -24,9 +24,11 @@ interface PortalContextProps extends PortalContextValue {}
 
 function usePortalContext() {
   const context = React.useContext(PortalContext);
+
   if (!context) {
     throw new Error("`usePortalContext` must be used within a `Portal.Root`");
   }
+
   return context;
 }
 

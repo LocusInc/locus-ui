@@ -5,6 +5,7 @@ import type { CheckboxRootProps } from "./checkbox-root";
 
 export function useGroupedCheckbox(props: CheckboxRootProps): CheckboxRootProps {
   const group = useCheckBoxGroupContext();
+
   if (!group) {
     return props;
   }

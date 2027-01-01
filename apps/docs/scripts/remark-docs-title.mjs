@@ -13,6 +13,7 @@ export default function remarkDocsTitle() {
 
   return (tree, file) => {
     const page = file.path?.replaceAll("\\", "/").split("/src/app/docs/").at(1);
+
     if (!page || !/(^|\/)page\.mdx?$/.test(page)) {
       return;
     }
@@ -21,6 +22,7 @@ export default function remarkDocsTitle() {
       (node) => node.type === "heading" && node.depth === 1,
     );
     const name = heading && headingText(heading).trim();
+
     if (!name) {
       return;
     }
@@ -29,6 +31,7 @@ export default function remarkDocsTitle() {
     // The documentation index covers both products, and the product
     // introductions already use the product name as their heading.
     let suffix = product;
+
     if (!page.includes("/")) {
       suffix = "Locus";
     } else if (name === product) {
@@ -39,6 +42,7 @@ export default function remarkDocsTitle() {
     const declaration = processor.parse(
       `export const metadata = ${JSON.stringify(metadata)};`,
     );
+
     tree.children.unshift(...declaration.children);
   };
 }

@@ -7,6 +7,7 @@ import { RadioRoot, RadioRootProps } from "./root/radio-root";
 const RadioComponent = forwardRef<HTMLInputElement, RadioRootProps>(
   (props, ref) => <RadioRoot {...props} ref={ref} />,
 );
+
 RadioComponent.displayName = "Radio";
 
 export const Radio = Object.assign(RadioComponent, {

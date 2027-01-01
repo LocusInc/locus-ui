@@ -38,11 +38,13 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
 
     React.useLayoutEffect(() => {
       const item = itemRef.current;
+
       if (!positioned || !highlighted || !item) {
         return;
       }
 
       const viewport = item.closest<HTMLElement>(".select-viewport");
+
       if (viewport) {
         scrollItemIntoView(viewport, item);
       }
@@ -58,6 +60,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       }
 
       nativeProps.onClick?.(event);
+
       if (!event.defaultPrevented) {
         keyboard.choose(option.value);
         context.triggerRef.current?.focus({ preventScroll: true });
@@ -66,6 +69,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
 
     const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = (event) => {
       nativeProps.onMouseMove?.(event);
+
       if (!option.disabled && !highlighted && !event.defaultPrevented) {
         keyboard.setHighlight(option.value);
       }
@@ -99,6 +103,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
     );
   },
 );
+
 SelectItem.displayName = "Select.Item";
 
 export type { AllSelectItemProps, SelectItemProps };

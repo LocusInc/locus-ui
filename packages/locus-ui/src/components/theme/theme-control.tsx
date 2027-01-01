@@ -83,6 +83,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
     function handleKeyDown(event: KeyboardEvent) {
       const target = event.target;
       const control = visible ? dialogRef.current : triggerRef.current;
+
       if (
         !event.altKey ||
         event.code !== "KeyT" ||
@@ -106,6 +107,7 @@ export function ThemeControl({ position = "bottom" }: ThemeControlProps) {
     }
 
     document.addEventListener("keydown", handleKeyDown);
+
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [visible]);
 

@@ -42,6 +42,7 @@ const InputSlot = forwardRef<HTMLDivElement, InputSlotProps>((props, ref) => {
     />
   );
 });
+
 InputSlot.displayName = "Input.Slot";
 
 export { InputSlot };

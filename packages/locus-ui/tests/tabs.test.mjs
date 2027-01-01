@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Tabs accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -18,7 +19,9 @@ test("Tabs accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -35,6 +38,7 @@ test("Tabs accessibility in Chrome", async (t) => {
   const visibleInList = (name) => tab(name).evaluate((node) => {
     const row = node.parentElement.getBoundingClientRect();
     const box = node.getBoundingClientRect();
+
     return box.left >= row.left - 1 && box.right <= row.right + 1;
   });
 
@@ -44,9 +48,11 @@ test("Tabs accessibility in Chrome", async (t) => {
   assert.ok(await tab("Locked").isDisabled());
   assert.equal(await tab("Model").locator(".tabs-count").innerText(), "0");
   assert.notEqual(await tab("Model").getAttribute("id"), await tab("View").getAttribute("id"));
+
   for (const trigger of await page.getByRole("tab").all()) {
     assert.ok(await trigger.evaluate((node) => {
       const content = document.getElementById(node.getAttribute("aria-controls"));
+
       return content.getAttribute("aria-labelledby") === node.id &&
         content.hidden === (node.getAttribute("aria-selected") !== "true");
     }));
@@ -67,8 +73,10 @@ test("Tabs accessibility in Chrome", async (t) => {
   assert.equal(await selected("Model"), "true");
 
   const search = page.getByRole("textbox", { name: "Find drawing" });
+
   await search.fill("A-12");
   const viewer = page.getByRole("tabpanel", { name: "Model" });
+
   assert.equal(await viewer.getAttribute("tabindex"), "-1");
   await viewer.evaluate((node) => { node.scrollTop = 95; });
   await tab("Model").focus();
@@ -93,6 +101,7 @@ test("Tabs accessibility in Chrome", async (t) => {
   await page.waitForFunction(() => {
     const row = document.querySelector('[aria-label="Review"]');
     const active = row.querySelector('[aria-selected="true"]');
+
     return active.getBoundingClientRect().right <= row.getBoundingClientRect().right + 1;
   });
   assert.ok(await visibleInList("Drawings"));

@@ -16,6 +16,7 @@ const InputDescription = forwardRef<HTMLDivElement, InputDescriptionProps>(
     />
   ),
 );
+
 InputDescription.displayName = "Input.Description";
 
 export { InputDescription };

@@ -66,6 +66,7 @@ const TextComponent = React.forwardRef<HTMLElement, TextProps<TextElement>>(
     );
   },
 );
+
 TextComponent.displayName = "Text";
 
 export const Text = TextComponent as TextComponent;

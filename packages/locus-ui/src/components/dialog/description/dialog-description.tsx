@@ -20,6 +20,7 @@ const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProp
     );
   },
 );
+
 DialogDescription.displayName = "Dialog.Description";
 
 export { DialogDescription };

@@ -8,9 +8,11 @@ export function useDropdownTypeahead() {
     const previous = now - buffer.current.time < 500 ? buffer.current.text : "";
     const letter = key.toLocaleLowerCase();
     const text = previous === letter ? letter : previous + letter;
+
     buffer.current = { text, time: now };
 
     const start = Math.max(0, index + (text === letter ? 1 : 0));
+
     for (let offset = 0; offset < items.length; offset++) {
       const item = items[(start + offset) % items.length];
       const label =
@@ -18,6 +20,7 @@ export function useDropdownTypeahead() {
         item.querySelector("[data-dropdown-label]")?.textContent ??
         item.textContent ??
         "";
+
       if (label.trim().toLocaleLowerCase().startsWith(text)) {
         return item;
       }

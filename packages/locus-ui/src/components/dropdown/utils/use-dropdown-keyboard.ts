@@ -23,6 +23,7 @@ export function useDropdownKeyboard(
     }
 
     onKeyDown?.(event);
+
     if (event.defaultPrevented || event.nativeEvent.isComposing) {
       return;
     }
@@ -32,6 +33,7 @@ export function useDropdownKeyboard(
       submenuKey(triggerRef.current) === "ArrowRight"
         ? "ArrowLeft"
         : "ArrowRight";
+
     if (
       key === "Escape" ||
       (mode === "menu" && parentDropdown && key === back)
@@ -40,6 +42,7 @@ export function useDropdownKeyboard(
       event.stopPropagation();
       context.close();
       triggerRef.current?.focus({ preventScroll: true });
+
       return;
     }
 
@@ -50,17 +53,22 @@ export function useDropdownKeyboard(
     const items = getFocusTargets(event.currentTarget, mode);
     const index = items.indexOf(event.target as HTMLElement);
     let target: HTMLElement | undefined;
+
     switch (key) {
       case "Tab":
         target = items[index + (event.shiftKey ? -1 : 1)];
+
         if (!target) {
           // Let native Tab continue from the trigger, outside the portal.
           context.closeTree();
+
           return;
         }
+
         if (mode === "custom") {
           return;
         }
+
         break;
       case "Home":
         target = items[0];
@@ -84,16 +92,20 @@ export function useDropdownKeyboard(
         ) {
           return;
         }
+
         event.preventDefault();
         const match = search(key, items, index);
+
         if (match) {
           focusMenuItem(event.currentTarget, match);
         }
+
         return;
     }
 
     reset();
     event.preventDefault();
+
     if (target) {
       focusMenuItem(event.currentTarget, target);
     }

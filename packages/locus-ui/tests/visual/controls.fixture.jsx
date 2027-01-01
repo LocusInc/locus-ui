@@ -394,30 +394,39 @@ function Example({ kind, size, variant }) {
   if (kind === "aspect-ratio") {
     return <AspectRatios />;
   }
+
   if (kind === "progress") {
     return <ProgressBars />;
   }
+
   if (kind === "accordion-slots") {
     return <AccordionSlots variant={variant} />;
   }
+
   if (kind === "spinner") {
     return <Spinners />;
   }
+
   if (kind === "kbd") {
     return <Keycaps />;
   }
+
   if (kind === "button-icons") {
     return <ButtonIcons />;
   }
+
   if (kind === "icon-button") {
     return <IconButtons />;
   }
+
   if (kind === "responsive") {
     return <Responsive />;
   }
+
   if (kind === "select") {
     return <ProjectSelect size={size} variant={variant} className="wide" />;
   }
+
   if (kind === "dropdown" || kind === "context-menu") {
     return <Actions kind={kind} size={size} variant={variant} />;
   }
@@ -439,6 +448,7 @@ function Example({ kind, size, variant }) {
 }
 
 const { appearance, radius, ...example } = window.fixture;
+
 createRoot(document.getElementById("root")).render(
   <Theme appearance={appearance} radius={radius}>
     <main>

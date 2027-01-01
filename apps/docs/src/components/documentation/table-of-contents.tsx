@@ -30,6 +30,7 @@ export const TableOfContents = () => {
 
   useLayoutEffect(() => {
     const links = linksRef.current;
+
     if (!links) {
       return;
     }
@@ -38,6 +39,7 @@ export const TableOfContents = () => {
       const activeLink = links.querySelector<HTMLAnchorElement>(
         '[aria-current="location"]',
       );
+
       if (!activeLink) {
         return;
       }
@@ -46,6 +48,7 @@ export const TableOfContents = () => {
         top: activeLink.offsetTop,
         height: activeLink.offsetHeight,
       };
+
       setIndicator((previous) =>
         previous?.top === next.top && previous.height === next.height
           ? previous
@@ -55,8 +58,10 @@ export const TableOfContents = () => {
 
     updateIndicator();
     const observer = new ResizeObserver(updateIndicator);
+
     observer.observe(links);
     links.querySelectorAll("a").forEach((link) => observer.observe(link));
+
     return () => observer.disconnect();
   }, [activeId, headings]);
 
@@ -98,11 +103,13 @@ export const TableOfContents = () => {
 
       for (const { id } of headings) {
         const el = document.getElementById(id);
+
         if (!el) {
           continue;
         }
 
         const top = el.getBoundingClientRect().top;
+
         if (top <= offset) {
           currentId = id;
         } else if (!atEnd || top >= root.clientHeight) {
@@ -119,9 +126,11 @@ export const TableOfContents = () => {
 
     const handleHashChange = () => {
       const id = window.location.hash.slice(1);
+
       if (headings.some((heading) => heading.id === id)) {
         document.getElementById(id)?.focus({ preventScroll: true });
       }
+
       updateActiveHeading();
     };
 

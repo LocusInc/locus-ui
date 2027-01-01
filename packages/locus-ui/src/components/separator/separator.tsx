@@ -15,11 +15,11 @@ import { SeparatorInternalProps, SeparatorPropsDefs } from "./separator.props";
 
 interface AllSeparatorProps
   extends
-    SeparatorInternalProps,
-    ColorProp,
-    MarginProps,
-    OpacityProps,
-    PaddingProps {}
+  SeparatorInternalProps,
+  ColorProp,
+  MarginProps,
+  OpacityProps,
+  PaddingProps {}
 
 type SeparatorProps = AllSeparatorProps &
   Omit<React.HTMLAttributes<HTMLDivElement>, "tabIndex">;
@@ -51,6 +51,7 @@ const Separator: FC<SeparatorProps> = (props) => {
     />
   );
 };
+
 Separator.displayName = "Separator";
 
 export type { AllSeparatorProps, SeparatorProps };

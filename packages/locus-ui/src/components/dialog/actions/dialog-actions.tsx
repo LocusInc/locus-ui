@@ -16,6 +16,7 @@ const DialogActions = forwardRef<HTMLDivElement, DialogActionsProps>(
     );
   },
 );
+
 DialogActions.displayName = "Dialog.Actions";
 
 export { DialogActions };

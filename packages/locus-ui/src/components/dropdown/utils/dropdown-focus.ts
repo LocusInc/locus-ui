@@ -29,11 +29,13 @@ export function focusContent(
 ) {
   const targets = getFocusTargets(content, mode);
   const target = edge === "last" ? targets[targets.length - 1] : targets[0];
+
   focusMenuItem(content, target);
 }
 
 export function focusMenuItem(content: HTMLElement, target?: HTMLElement) {
   (target ?? content).focus({ preventScroll: true });
+
   if (target) {
     scrollItemIntoView(content, target);
   }

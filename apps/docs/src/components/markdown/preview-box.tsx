@@ -48,6 +48,7 @@ export const PreviewBox = ({
     index: number,
   ) {
     let next: number;
+
     switch (event.key) {
       case "ArrowRight":
         next = (index + 1) % sources.length;
@@ -64,6 +65,7 @@ export const PreviewBox = ({
       default:
         return;
     }
+
     event.preventDefault();
     setActiveTab(next);
     tabs.current[next]?.focus();

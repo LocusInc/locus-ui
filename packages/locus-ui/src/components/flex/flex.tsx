@@ -43,6 +43,7 @@ const FlexComponent = React.forwardRef<HTMLElement, FlexProps<FlexElement>>(
     });
   },
 );
+
 FlexComponent.displayName = "Flex";
 
 export const Flex = FlexComponent as FlexComponent;

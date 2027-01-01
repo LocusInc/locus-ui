@@ -24,6 +24,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     nativeProps.onKeyDown?.(event);
+
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
       return;
     }
@@ -33,15 +34,18 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
       list.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]:enabled'),
     );
     const index = buttons.indexOf(event.target as HTMLButtonElement);
+
     if (index < 0) {
       return;
     }
 
     let next: number;
+
     switch (event.key) {
       case " ":
         // Native buttons also synthesize a click on Space. Activate only on Enter.
         event.preventDefault();
+
         return;
       case "Home":
         next = 0;
@@ -53,16 +57,20 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
       case "ArrowRight": {
         const rtl = getComputedStyle(list).direction === "rtl";
         const step = (event.key === "ArrowRight") !== rtl ? 1 : -1;
+
         next = (index + step + buttons.length) % buttons.length;
         break;
       }
+
       default:
         return;
     }
 
     event.preventDefault();
     const target = buttons[next];
+
     target.focus({ preventScroll: true });
+
     if (activationMode === "automatic") {
       select(target.value);
     }
@@ -70,6 +78,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
 
   function handleFocus(event: React.FocusEvent<HTMLDivElement>) {
     nativeProps.onFocus?.(event);
+
     if (event.target instanceof HTMLButtonElement) {
       setFocused(event.target.value);
     }
@@ -77,6 +86,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
 
   function handleBlur(event: React.FocusEvent<HTMLDivElement>) {
     nativeProps.onBlur?.(event);
+
     if (!event.currentTarget.contains(event.relatedTarget)) {
       setFocused(null);
     }
@@ -99,6 +109,7 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>((props, ref) => {
     </TabStopContext.Provider>
   );
 });
+
 TabsList.displayName = "Tabs.List";
 
 export { TabsList };

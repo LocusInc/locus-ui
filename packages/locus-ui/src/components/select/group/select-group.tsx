@@ -36,6 +36,7 @@ const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
     );
   },
 );
+
 SelectGroup.displayName = "Select.Group";
 
 export type { AllSelectGroupProps, SelectGroupProps };

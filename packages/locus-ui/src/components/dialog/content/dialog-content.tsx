@@ -26,6 +26,7 @@ type DialogContentProps = DialogContentInternalProps & RadiusProps & ShadowProps
 
 function outside(dialog: HTMLDialogElement, x: number, y: number) {
   const rect = dialog.getBoundingClientRect();
+
   return x < rect.left || x > rect.right || y < rect.top || y > rect.bottom;
 }
 
@@ -44,6 +45,7 @@ function wrapFocus(event: KeyboardEvent<HTMLDialogElement>) {
   );
   const first = controls[0];
   const last = controls[controls.length - 1];
+
   if (!first || event.target === dialog || event.target === (event.shiftKey ? first : last)) {
     event.preventDefault();
     (event.shiftKey ? last : first)?.focus();
@@ -76,13 +78,16 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
+
     if (!open || !dialog) {
       return;
     }
 
     const opener = trigger.current ?? document.activeElement;
     const target = focus.current.initialFocus?.();
+
     dialog.showModal();
+
     if (target && dialog.contains(target)) {
       target.focus({ preventScroll: true });
     }
@@ -90,9 +95,11 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
     return () => {
       dialog.close();
       trigger.current = null;
+
       if (opener instanceof HTMLElement && opener.isConnected && opener !== document.body) {
         opener.focus({ preventScroll: true });
       }
+
       if (document.activeElement === document.body) {
         focus.current.fallbackFocus?.()?.focus({ preventScroll: true });
       }
@@ -107,7 +114,9 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
   function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
     onCancel?.(event);
     const dismiss = closeOnEscape && !event.defaultPrevented;
+
     event.preventDefault();
+
     if (dismiss) {
       setOpen(false);
     }
@@ -115,6 +124,7 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
 
   function handleClose(event: SyntheticEvent<HTMLDialogElement>) {
     onClose?.(event);
+
     if (open && !event.currentTarget.open) {
       setOpen(false);
     }
@@ -128,10 +138,12 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
 
   function handleClick(event: MouseEvent<HTMLDialogElement>) {
     onClick?.(event);
+
     if (closeOnBackdrop && backdropPress.current && !event.defaultPrevented &&
       event.target === event.currentTarget && outside(event.currentTarget, event.clientX, event.clientY)) {
       setOpen(false);
     }
+
     backdropPress.current = false;
   }
 
@@ -152,6 +164,7 @@ const DialogContent = forwardRef<HTMLDialogElement, DialogContentProps>((props, 
     />
   );
 });
+
 DialogContent.displayName = "Dialog.Content";
 
 export { DialogContent };

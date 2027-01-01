@@ -14,14 +14,18 @@ export function parseColor(value: string): string {
 
   // Hex color: #RGB or #RRGGBB
   const hexMatch = trimmed.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+
   if (hexMatch) {
     let hex = hexMatch[1];
+
     if (hex.length === 3) {
       hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
     }
+
     const r = parseInt(hex.slice(0, 2), 16);
     const g = parseInt(hex.slice(2, 4), 16);
     const b = parseInt(hex.slice(4, 6), 16);
+
     return `${r}, ${g}, ${b}`;
   }
 
@@ -29,6 +33,7 @@ export function parseColor(value: string): string {
   const rgbMatch = trimmed.match(
     /^rgba?\(\s*(\d{1,3}(?:\.\d+)?%?)\s*[,\s]\s*(\d{1,3}(?:\.\d+)?%?)\s*[,\s]\s*(\d{1,3}(?:\.\d+)?%?)\s*(?:[,/]\s*[\d.]+%?\s*)?\)$/,
   );
+
   if (rgbMatch) {
     return rgbMatch
       .slice(1)

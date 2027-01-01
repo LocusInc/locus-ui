@@ -27,8 +27,8 @@ import {
  */
 interface AllDropdownTriggerProps
   extends
-    DropdownTriggerInternalProps,
-    ButtonHTMLAttributes<HTMLButtonElement> {}
+  DropdownTriggerInternalProps,
+  ButtonHTMLAttributes<HTMLButtonElement> {}
 
 /**
  * Props for the dropdown trigger button or child trigger element.
@@ -69,6 +69,7 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     const setRefs = useCallback(
       (node: HTMLButtonElement | null) => {
         triggerRef.current = node;
+
         for (const ref of [forwardedRef, childRef]) {
           if (typeof ref === "function") {
             ref(node);
@@ -92,11 +93,13 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       if (disabled) {
         event.preventDefault();
+
         return;
       }
 
       child?.props.onClick?.(event);
       onClick?.(event);
+
       if (event.defaultPrevented) {
         return;
       }
@@ -115,6 +118,7 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
 
       child?.props.onKeyDown?.(event);
       onKeyDown?.(event);
+
       if (event.defaultPrevented) {
         return;
       }
@@ -146,6 +150,7 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
 
       child?.props.onMouseEnter?.(event);
       onMouseEnter?.(event);
+
       if (parentDropdown && !open && !event.defaultPrevented) {
         show("first");
       }
@@ -178,6 +183,7 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
 
     if (child) {
       const trigger = cloneElement(child, triggerProps);
+
       // A submenu trigger is an item in the outer menu.
       return parentDropdown ? (
         <DropdownContext.Provider value={parentDropdown}>
@@ -195,6 +201,7 @@ const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     );
   },
 );
+
 DropdownTrigger.displayName = "Dropdown.Trigger";
 
 export type { AllDropdownTriggerProps, DropdownTriggerProps };

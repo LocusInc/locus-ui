@@ -76,6 +76,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     const setRefs = useCallback(
       (node: HTMLDivElement | null) => {
         contentRef.current = node;
+
         if (typeof ref === "function") {
           ref(node);
         } else if (ref) {
@@ -161,6 +162,7 @@ const PortalContent = forwardRef<HTMLDivElement, PortalContentProps>(
     return ReactDOM.createPortal(content, container);
   },
 );
+
 PortalContent.displayName = "Portal.Content";
 
 export type { AllPortalContentProps, PortalContentProps };

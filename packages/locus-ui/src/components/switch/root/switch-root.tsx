@@ -41,13 +41,13 @@ import {
 
 interface AllSwitchRootProps
   extends
-    SwitchRootInternalProps,
-    AlignProp,
-    BlurProps,
-    ShadowProps,
-    ColorProp,
-    MarginProps,
-    SizeProp {}
+  SwitchRootInternalProps,
+  AlignProp,
+  BlurProps,
+  ShadowProps,
+  ColorProp,
+  MarginProps,
+  SizeProp {}
 
 const ALLOWED_CHILDREN = [
   SwitchLabel.displayName!,
@@ -162,6 +162,7 @@ const SwitchRoot = forwardRef<HTMLInputElement, SwitchRootProps>(
     );
   },
 );
+
 SwitchRoot.displayName = "Switch.Root";
 
 export type { AllSwitchRootProps, SwitchRootProps };

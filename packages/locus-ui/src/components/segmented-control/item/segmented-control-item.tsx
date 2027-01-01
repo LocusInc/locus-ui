@@ -33,6 +33,7 @@ const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedControlItemPr
     const group = useSegmentedControlContext();
     const checked = group.value === undefined ? undefined : group.value === value;
     const inputRef = useRef<HTMLInputElement>(null);
+
     useImperativeHandle(ref, () => inputRef.current!, []);
 
     // Native resets must preserve the current controlled selection.
@@ -47,6 +48,7 @@ const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedControlItemPr
         if (event.currentTarget.checked) {
           group.onValueChange?.(value);
         }
+
         onChange?.(event);
       }
     }
@@ -84,6 +86,7 @@ const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedControlItemPr
     );
   },
 );
+
 SegmentedControlItem.displayName = "SegmentedControl.Item";
 
 export { SegmentedControlItem };

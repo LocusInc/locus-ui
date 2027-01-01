@@ -34,14 +34,14 @@ import { useRadioInput } from "./use-radio-input";
 
 interface AllRadioRootProps
   extends
-    RadioRootInternalProps,
-    AlignProp,
-    BlurProps,
-    ColorProp,
-    MarginProps,
-    OpacityProps,
-    ShadowProps,
-    SizeProp {}
+  RadioRootInternalProps,
+  AlignProp,
+  BlurProps,
+  ColorProp,
+  MarginProps,
+  OpacityProps,
+  ShadowProps,
+  SizeProp {}
 
 type RadioRootProps = AllRadioRootProps &
   WithOptionalStrictChildren<
@@ -113,6 +113,7 @@ const RadioRoot = forwardRef<HTMLInputElement, RadioRootProps>(
     );
   },
 );
+
 RadioRoot.displayName = "Radio";
 
 export type { AllRadioRootProps, RadioRootProps };

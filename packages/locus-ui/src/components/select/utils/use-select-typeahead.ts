@@ -9,12 +9,15 @@ export function useSelectTypeahead() {
     const previous = now - buffer.current.time < 500 ? buffer.current.text : "";
     const letter = key.toLocaleLowerCase();
     const text = previous === letter ? letter : previous + letter;
+
     buffer.current = { text, time: now };
 
     // Continue matching the current option for a prefix, cycle for repeated letters.
     const start = Math.max(0, index + (text === letter ? 1 : 0));
+
     for (let offset = 0; offset < options.length; offset++) {
       const option = options[(start + offset) % options.length];
+
       if (option.text.toLocaleLowerCase().startsWith(text)) {
         return option;
       }

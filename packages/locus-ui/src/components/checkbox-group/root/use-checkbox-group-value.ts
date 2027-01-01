@@ -11,6 +11,7 @@ export function useCheckBoxGroupValue(
   ref: ForwardedRef<HTMLFieldSetElement>,
 ) {
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
+
   useImperativeHandle(ref, () => fieldsetRef.current!, []);
 
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
@@ -19,6 +20,7 @@ export function useCheckBoxGroupValue(
 
   useLayoutEffect(() => {
     const owner = fieldsetRef.current?.form;
+
     if (!owner || controlled) {
       return;
     }
@@ -33,6 +35,7 @@ export function useCheckBoxGroupValue(
     }
 
     owner.addEventListener("reset", handleReset);
+
     return () => owner.removeEventListener("reset", handleReset);
   }, [controlled, defaultValue, form]);
 
@@ -44,6 +47,7 @@ export function useCheckBoxGroupValue(
     if (!controlled) {
       setUncontrolled(next);
     }
+
     onValueChange?.(next);
   }
 

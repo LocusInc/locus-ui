@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Checkbox group accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -21,7 +22,9 @@ test("Checkbox group accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -44,6 +47,7 @@ test("Checkbox group accessibility in Chrome", async (t) => {
   const radii = () => page.locator(".checkbox-indicator").evaluateAll(
     (nodes) => [...new Set(nodes.map((node) => getComputedStyle(node).borderRadius))],
   );
+
   assert.deepEqual(await radii(), ["6px"]);
   await form.evaluate((node) => {
     node.style.setProperty("--lcs-radius", "0px");
@@ -59,6 +63,7 @@ test("Checkbox group accessibility in Chrome", async (t) => {
   assert.deepEqual(await radii(), ["0px"]);
 
   const group = page.getByRole("group", { name: "Permissions" });
+
   assert.equal(await group.evaluate((node) => getComputedStyle(node).flexDirection), "row");
   assert.equal(await box("Read").getAttribute("data-variant"), "outlined");
   assert.equal(await box("Edit").getAttribute("data-variant"), "solid");

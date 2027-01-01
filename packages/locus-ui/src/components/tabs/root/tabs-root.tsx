@@ -102,6 +102,7 @@ const TabsRoot = forwardRef<HTMLDivElement, TabsRootProps>((props, ref) => {
     </TabsContext.Provider>
   );
 });
+
 TabsRoot.displayName = "Tabs.Root";
 
 export { TabsRoot };

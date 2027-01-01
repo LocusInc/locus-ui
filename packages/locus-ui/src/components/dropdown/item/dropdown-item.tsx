@@ -76,16 +76,20 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
     function handleClick(event: MouseEvent<HTMLElement>) {
       if (disabled) {
         event.preventDefault();
+
         return;
       }
 
       const previousFocus = document.activeElement;
+
       onClick?.(event);
+
       if (event.defaultPrevented || dropdownTrigger) {
         return;
       }
 
       onSelect?.(event);
+
       if (closeOnSelect && !event.defaultPrevented) {
         context.closeTree(document.activeElement === previousFocus);
       }
@@ -94,8 +98,10 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
     function handleMouseDown(event: MouseEvent<HTMLElement>) {
       if (disabled) {
         event.preventDefault();
+
         return;
       }
+
       onMouseDown?.(event);
     }
 
@@ -105,6 +111,7 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
         if (!context.contentRef.current?.contains(document.activeElement)) {
           event.currentTarget.focus({ preventScroll: true });
         }
+
         setHovered(true);
         onMouseEnter?.(event);
       }
@@ -132,6 +139,7 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
       }
 
       onKeyDown?.(event);
+
       if (
         !event.defaultPrevented &&
         !dropdownTrigger &&
@@ -188,6 +196,7 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
     );
   },
 );
+
 DropdownItem.displayName = "Dropdown.Item";
 
 export type { AllDropdownItemProps, DropdownItemProps };

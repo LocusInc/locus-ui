@@ -29,12 +29,12 @@ import {
 
 interface AllAccordionRootProps
   extends
-    AccordionRootInternalProps,
-    ColorProp,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    SizeProp {
+  AccordionRootInternalProps,
+  ColorProp,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  SizeProp {
   /** @deprecated Use opacity instead. Opacity is 100 minus transparency. */
   transparency?: number;
 }

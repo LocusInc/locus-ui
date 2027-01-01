@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Switch accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -14,7 +15,9 @@ test("Switch accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -54,6 +57,7 @@ test("Switch accessibility in Chrome", async (t) => {
   await press("Enter");
   assert.equal(await control("Alerts").isChecked(), false);
   const off = await thumb("Alerts").boundingBox();
+
   await press("Space");
   assert.ok((await thumb("Alerts").boundingBox()).x > off.x);
   assert.deepEqual(await entries(), [
@@ -91,6 +95,7 @@ test("Switch accessibility in Chrome", async (t) => {
   assert.equal(await control("Locked").isChecked(), false);
 
   const size = await control("Audio").boundingBox();
+
   assert.ok(size.width >= 24 && size.height >= 24);
   assert.equal(await style(track("Audio"), "transitionDuration"), "0s");
   assert.equal(await style(thumb("Audio"), "transitionDuration"), "0s");
@@ -103,6 +108,7 @@ test("Switch accessibility in Chrome", async (t) => {
   ]) {
     const label = await page.getByText(name, { exact: true }).boundingBox();
     const toggle = await control(name).boundingBox();
+
     assert.equal(label[axis] < toggle[axis], before, name);
   }
 
@@ -113,7 +119,9 @@ test("Switch accessibility in Chrome", async (t) => {
   const session = await page.context().newCDPSession(page);
   const { nodes } = await session.send("Accessibility.getFullAXTree");
   const switches = nodes.filter((node) => node.role?.value === "switch");
+
   assert.equal(switches.length, 7);
   const alerts = switches.find((node) => node.name?.value === "Alerts");
+
   assert.equal(alerts.properties.find((prop) => prop.name === "checked").value.value, "true");
 });

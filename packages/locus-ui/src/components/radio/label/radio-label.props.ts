@@ -1,6 +1,7 @@
 import { GetPropDefTypes, PropDef } from "../../../props";
 
 const labelPositions = ["top", "left", "right", "bottom"] as const;
+
 type LabelPosition = (typeof labelPositions)[number];
 
 const RadioLabelPropDefs = {

@@ -32,6 +32,7 @@ const AccordionContent: FC<AccordionContentProps> = (props) => {
 
   useLayoutEffect(() => {
     const panel = panelRef.current;
+
     if (!open && panel?.contains(panel.ownerDocument.activeElement)) {
       triggerRef.current?.focus();
     }
@@ -57,18 +58,19 @@ const AccordionContent: FC<AccordionContentProps> = (props) => {
         <div>
           {composite
             ? Children.map(children, (child) => {
-                if (typeof child === "string" || typeof child === "number") {
-                  return <span data-skeleton="text">{child}</span>;
-                }
+              if (typeof child === "string" || typeof child === "number") {
+                return <span data-skeleton="text">{child}</span>;
+              }
 
-                return child;
-              })
+              return child;
+            })
             : children}
         </div>
       </div>
     </div>
   );
 };
+
 AccordionContent.displayName = "Accordion.Content";
 
 export type { AccordionContentProps, AllAccordionContentProps };

@@ -12,6 +12,7 @@ const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
 
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       onClick?.(event);
+
       if (!event.defaultPrevented) {
         setOpen(false);
       }
@@ -26,6 +27,7 @@ const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
     );
   },
 );
+
 DialogClose.displayName = "Dialog.Close";
 
 export { DialogClose };

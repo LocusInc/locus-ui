@@ -35,6 +35,7 @@ function ContextMenuRoot(props: ContextMenuRootProps) {
     </ContextMenuContext.Provider>
   );
 }
+
 ContextMenuRoot.displayName = "ContextMenu.Root";
 
 export { ContextMenuRoot };

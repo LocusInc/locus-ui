@@ -18,6 +18,7 @@ const InputRoot = forwardRef<HTMLInputElement, InputRootProps>(
     );
   },
 );
+
 InputRoot.displayName = "Input.Root";
 
 export { InputRoot };

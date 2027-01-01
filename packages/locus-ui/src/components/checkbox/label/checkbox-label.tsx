@@ -40,6 +40,7 @@ const CheckboxLabel = React.forwardRef<HTMLLabelElement, CheckboxLabelProps>(
     );
   },
 );
+
 CheckboxLabel.displayName = "Checkbox.Label";
 
 export type { AllCheckboxLabelProps, CheckboxLabelProps };

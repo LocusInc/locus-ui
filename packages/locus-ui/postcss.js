@@ -23,6 +23,7 @@ module.exports = (opts = {}) => {
         // Clone and insert all children before the at-rule, tracking responsive rules
         atRule.nodes.forEach((node) => {
           const clonedNode = node.clone();
+
           atRule.before(clonedNode);
 
           // Custom values use a class and CSS variable with matching breakpoint suffixes.
@@ -30,6 +31,7 @@ module.exports = (opts = {}) => {
             const hasDataAttr = clonedNode.selector.match(
               /\[data-(?!theme-)([a-z-]+)="([^"]+)"\]/
             );
+
             if (hasDataAttr || customClass.test(clonedNode.selector)) {
               responsiveRules.push(clonedNode);
             }

@@ -39,12 +39,12 @@ import {
  */
 interface AllDropdownContentProps
   extends
-    DropdownContentInternalProps,
-    ColorProp,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    PaddingProps {}
+  DropdownContentInternalProps,
+  ColorProp,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  PaddingProps {}
 
 /**
  * Props for the portal-backed dropdown content container.
@@ -59,6 +59,7 @@ const DropdownSurface = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement
   (props, ref) => {
     const { contentRef, initialFocus, mode } = useDropdownContext();
     const positioned = useContext(PortalPositionedContext);
+
     useImperativeHandle(ref, () => contentRef.current!, [contentRef]);
 
     useLayoutEffect(() => {
@@ -70,6 +71,7 @@ const DropdownSurface = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement
     return <div {...props} ref={contentRef} />;
   },
 );
+
 DropdownSurface.displayName = "DropdownSurface";
 
 /**
@@ -161,6 +163,7 @@ const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
     );
   },
 );
+
 DropdownContent.displayName = "Dropdown.Content";
 
 export type {

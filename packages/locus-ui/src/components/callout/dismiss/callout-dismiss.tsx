@@ -13,6 +13,7 @@ const CalloutDismiss = forwardRef<HTMLButtonElement, CalloutDismissProps>(
 
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       onClick?.(event);
+
       if (!event.defaultPrevented) {
         callout.dismiss();
       }
@@ -34,6 +35,7 @@ const CalloutDismiss = forwardRef<HTMLButtonElement, CalloutDismissProps>(
     );
   },
 );
+
 CalloutDismiss.displayName = "Callout.Dismiss";
 
 export { CalloutDismiss };

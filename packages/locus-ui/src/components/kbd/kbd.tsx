@@ -54,6 +54,7 @@ const Kbd = forwardRef<HTMLElement, KbdRootProps>((props, ref) => {
     </kbd>
   );
 });
+
 Kbd.displayName = "Kbd";
 
 export { Kbd };

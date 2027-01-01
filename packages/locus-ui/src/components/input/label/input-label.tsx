@@ -40,6 +40,7 @@ const InputLabel = forwardRef<HTMLLabelElement, InputLabelProps>(
     );
   },
 );
+
 InputLabel.displayName = "Input.Label";
 
 export { InputLabel };

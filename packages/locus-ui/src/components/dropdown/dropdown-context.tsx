@@ -45,9 +45,11 @@ export const DropdownContext =
  */
 export function useDropdownContext() {
   const context = React.useContext(DropdownContext);
+
   if (!context) {
     throw new Error("Dropdown components must be used within a Dropdown.Root");
   }
+
   return context;
 }
 

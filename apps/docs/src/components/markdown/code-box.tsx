@@ -127,7 +127,9 @@ function CopyCodeButton({
     if (status === "idle") {
       return;
     }
+
     const timer = setTimeout(() => setStatus("idle"), 2000);
+
     return () => clearTimeout(timer);
   }, [status]);
 
@@ -141,11 +143,11 @@ function CopyCodeButton({
   const Control = themed ? Button : "button";
   const controlProps = themed
     ? {
-        variant: "clear" as const,
-        size: "sm" as const,
-        className:
+      variant: "clear" as const,
+      size: "sm" as const,
+      className:
           "absolute top-1/2 right-2 z-10 grid min-h-8 min-w-8 -translate-y-1/2 place-items-center",
-      }
+    }
     : { className: "code-copy" };
 
   return (
@@ -216,6 +218,7 @@ function splitHighlightedLines(html: string): string[] {
 
     const tagRegex = /<(\/?)span([^>]*)>/g;
     let match;
+
     while ((match = tagRegex.exec(line)) !== null) {
       if (match[1] === "/") {
         openTags.pop();
@@ -225,6 +228,7 @@ function splitHighlightedLines(html: string): string[] {
     }
 
     const suffix = "</span>".repeat(openTags.length);
+
     result.push(prefix + line + suffix);
   }
 

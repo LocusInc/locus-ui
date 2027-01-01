@@ -29,6 +29,7 @@ export function useTooltip({
   const changeOpen = useCallback(
     (next: boolean) => {
       setPending(null);
+
       if (open !== next) {
         setOpen(next);
       }
@@ -57,12 +58,15 @@ export function useTooltip({
     }
 
     const next = pending === "open";
+
     if (open === next) {
       setPending(null);
+
       return;
     }
 
     const timer = setTimeout(() => changeOpen(next), next ? delay : closeDelay);
+
     return () => clearTimeout(timer);
   }, [pending, open, delay, closeDelay, changeOpen]);
 
@@ -78,12 +82,14 @@ export function useTooltip({
           event.preventDefault();
           event.stopPropagation();
         }
+
         dismiss();
       }
     }
 
     function handleOutside(event: PointerEvent) {
       const target = event.target as Node;
+
       if (
         !triggerRef.current?.contains(target) &&
         !contentRef.current?.contains(target)
@@ -94,6 +100,7 @@ export function useTooltip({
 
     document.addEventListener("keydown", handleEscape, true);
     document.addEventListener("pointerdown", handleOutside, true);
+
     return () => {
       document.removeEventListener("keydown", handleEscape, true);
       document.removeEventListener("pointerdown", handleOutside, true);
@@ -111,7 +118,9 @@ export function useTooltip({
     if (!hovered.current) {
       return;
     }
+
     hovered.current = false;
+
     if (!focused.current && !clicked.current) {
       setPending(open ? "close" : null);
     }
@@ -127,6 +136,7 @@ export function useTooltip({
   function blur() {
     focused.current = false;
     clicked.current = false;
+
     if (!hovered.current) {
       changeOpen(false);
     }
@@ -136,6 +146,7 @@ export function useTooltip({
     if (!openOnClick) {
       return;
     }
+
     if (open) {
       dismiss();
     } else {

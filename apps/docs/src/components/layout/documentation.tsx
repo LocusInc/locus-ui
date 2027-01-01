@@ -28,6 +28,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
 
     // Match the md breakpoint used by the desktop navigation.
     const desktop = window.matchMedia("(min-width: 48rem)");
+
     function closeOnDesktop() {
       if (desktop.matches) {
         focusDesktopNav.current = true;
@@ -36,6 +37,7 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
     }
 
     desktop.addEventListener("change", closeOnDesktop);
+
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [sidebarOpen]);
 
@@ -51,10 +53,12 @@ const DocsLayout = ({ children }: DocsLayoutProps) => {
       const link =
         nav?.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ??
         nav?.querySelector("a");
+
       link?.focus();
     } else if (destination.current === pathname) {
       destination.current = null;
       const content = document.getElementById("main-content");
+
       content?.focus({ preventScroll: true });
       content?.scrollIntoView({ block: "start" });
     }

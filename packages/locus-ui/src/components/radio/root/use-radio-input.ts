@@ -20,6 +20,7 @@ export function useRadioInput(
   const { id, onChange, onCheckedChange, ...nativeProps } = props;
   const generatedId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   // A native form reset bypasses React's change handler.

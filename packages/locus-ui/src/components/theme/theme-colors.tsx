@@ -89,6 +89,7 @@ export function resolveColors(
     resolveColor(key);
 
     const value = resolved[key];
+
     if (Object.hasOwn(themeColorPresets, value)) {
       resolved[key] =
         themeColorPresets[value as keyof typeof themeColorPresets];

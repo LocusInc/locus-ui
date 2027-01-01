@@ -44,13 +44,13 @@ import { useSliderInput } from "./use-slider-input";
 
 interface AllSliderRootProps
   extends
-    SliderRootInternalProps,
-    BlurProps,
-    ColorProp,
-    MarginProps,
-    RadiusProps,
-    ShadowProps,
-    SizeProp {}
+  SliderRootInternalProps,
+  BlurProps,
+  ColorProp,
+  MarginProps,
+  RadiusProps,
+  ShadowProps,
+  SizeProp {}
 
 /**
  * A native range input with a themed track, fill, and thumb.
@@ -149,6 +149,7 @@ const SliderRoot = forwardRef<HTMLInputElement, SliderRootProps>(
     );
   },
 );
+
 SliderRoot.displayName = "Slider.Root";
 
 export type { AllSliderRootProps, SliderRootProps };

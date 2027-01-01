@@ -9,16 +9,20 @@ import { build } from "vite";
 test("the packed library supports Vite, TypeScript and CommonJS consumers", async (t) => {
   // Keep peer dependencies available while resolving the library from the tarball.
   const root = mkdtempSync(join(process.cwd(), ".consumer-"));
+
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
   const library = join(root, "node_modules/@locus-ui/components");
+
   mkdirSync(library, { recursive: true });
   const archive = execFileSync("npm", ["pack", "--silent", "--pack-destination", root], {
     encoding: "utf8",
   }).trim();
+
   execFileSync("tar", ["-xf", join(root, archive), "-C", library, "--strip-components=1"]);
 
   const entry = join(root, "main.tsx");
+
   writeFileSync(join(root, "package.json"), JSON.stringify({ type: "module" }));
   writeFileSync(entry, `
     import { AspectRatio, Button, CheckMark, IconButton, Kbd, Spinner, type ThemeAppearance } from "@locus-ui/components";
@@ -49,6 +53,7 @@ test("the packed library supports Vite, TypeScript and CommonJS consumers", asyn
   `);
 
   const require = createRequire(entry);
+
   execFileSync(process.execPath, [
     require.resolve("typescript/bin/tsc"),
     "--noEmit", "--strict", "--skipLibCheck", "--module", "esnext",

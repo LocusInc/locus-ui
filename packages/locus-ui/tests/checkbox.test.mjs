@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Checkbox accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -14,7 +15,9 @@ test("Checkbox accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -87,11 +90,13 @@ test("Checkbox accessibility in Chrome", async (t) => {
   const session = await page.context().newCDPSession(page);
   const { nodes } = await session.send("Accessibility.getFullAXTree");
   const mixed = nodes.find((node) => node.name?.value === "Mixed");
+
   assert.equal(mixed.properties.find((prop) => prop.name === "checked").value.value, "mixed");
 
   for (const [name, side] of [["Edit", "left"], ["Fixed", "right"]]) {
     const label = await page.getByText(name, { exact: true }).boundingBox();
     const control = await box(name).boundingBox();
+
     assert.equal(label.x < control.x, side === "left");
   }
 

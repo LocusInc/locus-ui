@@ -103,6 +103,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
     );
   },
 );
+
 SelectContent.displayName = "Select.Content";
 
 export type { AllSelectContentProps, SelectContentProps };

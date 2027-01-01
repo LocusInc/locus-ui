@@ -46,14 +46,14 @@ import {
 
 interface AllCheckboxRootProps
   extends
-    CheckboxRootInternalProps,
-    AlignProp,
-    ColorProp,
-    MarginProps,
-    BlurProps,
-    ShadowProps,
-    OpacityProps,
-    SizeProp {}
+  CheckboxRootInternalProps,
+  AlignProp,
+  ColorProp,
+  MarginProps,
+  BlurProps,
+  ShadowProps,
+  OpacityProps,
+  SizeProp {}
 
 const ALLOWED_CHILDREN = [
   CheckboxLabel.displayName!,
@@ -105,6 +105,7 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const inputRef = useRef<HTMLInputElement>(null);
+
     useImperativeHandle(ref, () => inputRef.current!, [variant]);
 
     const [uncontrolled, setUncontrolled] = useState(defaultChecked);
@@ -112,6 +113,7 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
 
     useLayoutEffect(() => {
       const input = inputRef.current;
+
       if (!input) {
         return;
       }
@@ -119,6 +121,7 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
       input.indeterminate = indeterminate;
       input.defaultChecked = controlled ?? defaultChecked;
       const form = input.form;
+
       if (!form || controlled !== undefined) {
         return;
       }
@@ -133,6 +136,7 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
       }
 
       form.addEventListener("reset", handleReset);
+
       return () => form.removeEventListener("reset", handleReset);
     }, [controlled, defaultChecked, indeterminate, nativeProps.form, variant]);
 
@@ -173,8 +177,10 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
             onClick(event) {
               if (readonly) {
                 event.preventDefault();
+
                 return;
               }
+
               onClick?.(event);
             },
             onChange(event) {
@@ -183,11 +189,14 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
               }
 
               const next = event.currentTarget.checked;
+
               // Browsers clear the mixed state on activation, even when controlled.
               event.currentTarget.indeterminate = indeterminate;
+
               if (controlled === undefined) {
                 setUncontrolled(next);
               }
+
               onCheckedChange?.(next);
               onChange?.(event);
             },
@@ -207,6 +216,7 @@ const CheckboxRoot = forwardRef<HTMLInputElement, CheckboxRootProps>(
     );
   },
 );
+
 CheckboxRoot.displayName = "Checkbox.Root";
 
 export type { AllCheckboxRootProps, CheckboxRootProps };

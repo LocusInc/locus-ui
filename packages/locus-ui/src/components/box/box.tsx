@@ -17,10 +17,10 @@ import { BoxElement, BoxInternalProps, BoxPropsDefs } from "./box.props";
 
 interface BoxExternalProps
   extends MarginProps,
-    PaddingProps,
-    SpacingProp,
-    RadiusProps,
-    RoundnessProp {}
+  PaddingProps,
+  SpacingProp,
+  RadiusProps,
+  RoundnessProp {}
 
 type BoxProps<T extends BoxElement = "div"> = Omit<BoxInternalProps, "as"> &
   BoxExternalProps & { as?: T } & Omit<
@@ -54,6 +54,7 @@ const BoxComponent = React.forwardRef<HTMLElement, BoxProps<BoxElement>>(
     });
   },
 );
+
 BoxComponent.displayName = "Box";
 
 export const Box = BoxComponent as BoxComponent;

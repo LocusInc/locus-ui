@@ -15,9 +15,11 @@ function readText(children: ReactNode): string {
     if (typeof child === "string" || typeof child === "number") {
       return String(child);
     }
+
     if (isValidElement<{ children?: ReactNode }>(child)) {
       return readText(child.props.children);
     }
+
     return "";
   }).join("");
 }
@@ -31,12 +33,15 @@ export function collectOptions(children: ReactNode, listId: string) {
       if (!isValidElement<SelectItemProps>(child)) {
         return;
       }
+
       if (!matchesComponent(child.type, SelectItem)) {
         visit(child.props.children);
+
         return;
       }
 
       const { value, textValue, children: label, disabled, id } = child.props;
+
       if (value) {
         options.set(value, {
           id: id ?? `${listId}-option-${encodeURIComponent(value)}`,
@@ -50,5 +55,6 @@ export function collectOptions(children: ReactNode, listId: string) {
   }
 
   visit(children);
+
   return options;
 }

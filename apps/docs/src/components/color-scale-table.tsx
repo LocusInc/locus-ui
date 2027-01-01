@@ -24,12 +24,14 @@ function handleSwatchKeyDown(event: KeyboardEvent<HTMLTableSectionElement>) {
 
   const cell = event.target.closest("td");
   const row = cell?.closest("tr");
+
   if (!cell || !row) {
     return;
   }
 
   let y = row.sectionRowIndex;
   let x = cell.cellIndex;
+
   switch (event.key) {
     case "ArrowLeft":
       x--;
@@ -115,6 +117,7 @@ export function ColorScaleTable() {
             </th>
             {steps.map(({ title, level, usage }) => {
               const variable = `--${token}-${level}`;
+
               return (
                 <td
                   key={level}

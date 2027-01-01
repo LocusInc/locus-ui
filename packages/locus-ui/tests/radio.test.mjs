@@ -5,6 +5,7 @@ import { chromium } from "playwright-core";
 
 test("Radio button accessibility in Chrome", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
+
   t.after(() => browser.close());
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const { outputFiles } = await build({
@@ -18,7 +19,9 @@ test("Radio button accessibility in Chrome", async (t) => {
     outdir: "out",
     jsx: "automatic",
   });
+
   await page.setContent('<div id="root"></div>');
+
   for (const file of outputFiles) {
     if (file.path.endsWith(".css")) {
       await page.addStyleTag({ content: file.text });
@@ -65,6 +68,7 @@ test("Radio button accessibility in Chrome", async (t) => {
   assert.equal(await dotWidth("Weekly"), 0);
 
   const skeleton = page.locator(".skeleton");
+
   assert.ok(await skeleton.locator('[data-skeleton="text"]').isVisible());
   assert.ok(await skeleton.locator('[data-skeleton="block"]').isVisible());
   assert.equal(await skeleton.locator(".radio-dot").evaluate(

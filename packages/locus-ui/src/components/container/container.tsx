@@ -35,6 +35,7 @@ const ContainerComponent = React.forwardRef<
     style: { maxWidth, ...style },
   });
 });
+
 ContainerComponent.displayName = "Container";
 
 export const Container = ContainerComponent as ContainerComponent;

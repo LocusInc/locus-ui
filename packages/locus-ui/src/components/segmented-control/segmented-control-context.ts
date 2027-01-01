@@ -17,6 +17,7 @@ const SegmentedControlContext = createContext<SegmentedControlContextValue | nul
 
 function useSegmentedControlContext() {
   const context = useContext(SegmentedControlContext);
+
   if (!context) {
     throw new Error("SegmentedControl.Item must be used inside SegmentedControl.Root");
   }

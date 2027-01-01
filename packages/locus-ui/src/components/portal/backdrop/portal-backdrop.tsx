@@ -46,9 +46,11 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
     );
 
     const [mounted, setMounted] = React.useState(false);
+
     React.useEffect(() => setMounted(true), []);
 
     const container = context.open && mounted && globalThis?.document?.body;
+
     if (!container) {
       return null;
     }
@@ -72,6 +74,7 @@ const PortalBackdrop = React.forwardRef<HTMLDivElement, PortalBackdropProps>(
     );
   },
 );
+
 PortalBackdrop.displayName = "Portal.Backdrop";
 
 export type { AllPortalBackdropProps, PortalBackdropProps };

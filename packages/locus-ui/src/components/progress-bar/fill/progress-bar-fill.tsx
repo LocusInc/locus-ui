@@ -45,6 +45,7 @@ const ProgressBarFill: FC<ProgressBarFillProps> = (props) => {
     />
   );
 };
+
 ProgressBarFill.displayName = "ProgressBar.Fill";
 
 export type { AllProgressBarFillProps, ProgressBarFillProps };

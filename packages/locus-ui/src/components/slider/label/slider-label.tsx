@@ -27,6 +27,7 @@ const SliderLabel = forwardRef<HTMLLabelElement, SliderLabelProps>((props, ref) 
     </label>
   );
 });
+
 SliderLabel.displayName = "Slider.Label";
 
 export type { SliderLabelProps };

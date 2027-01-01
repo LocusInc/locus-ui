@@ -46,6 +46,7 @@ export function MenuProvider({
 
   function closeTree(restoreFocus = true) {
     close();
+
     if (parentDropdown) {
       parentDropdown.closeTree(restoreFocus);
     } else if (restoreFocus) {
@@ -57,11 +58,13 @@ export function MenuProvider({
     if (!open) {
       initialFocus.current = "first";
       setActiveId(null);
+
       return;
     }
 
     function handleOutside(event: PointerEvent) {
       const target = event.target;
+
       if (
         target instanceof Element &&
         !target.closest(`[data-dropdown-tree="${treeId}"]`)
@@ -71,13 +74,16 @@ export function MenuProvider({
     }
 
     document.addEventListener("pointerdown", handleOutside, true);
+
     return () =>
       document.removeEventListener("pointerdown", handleOutside, true);
   }, [open, close, treeId]);
 
   const parentContent = parentDropdown?.contentRef;
+
   useEffect(() => {
     const menu = parentContent?.current;
+
     if (!open || !menu) {
       return;
     }
@@ -89,6 +95,7 @@ export function MenuProvider({
     }
 
     menu.addEventListener("focusin", handleParentFocus);
+
     return () => menu.removeEventListener("focusin", handleParentFocus);
   }, [open, parentContent, close]);
 

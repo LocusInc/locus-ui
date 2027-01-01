@@ -15,6 +15,7 @@ const CalloutTitle = forwardRef<HTMLElement, CalloutTitleProps>(
     />
   ),
 );
+
 CalloutTitle.displayName = "Callout.Title";
 
 export { CalloutTitle };

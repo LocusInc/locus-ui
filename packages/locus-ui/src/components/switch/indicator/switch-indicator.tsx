@@ -41,6 +41,7 @@ const SwitchIndicator = React.forwardRef<HTMLSpanElement, SwitchIndicatorProps>(
     );
   },
 );
+
 SwitchIndicator.displayName = "Switch.Indicator";
 
 export type { AllSwitchIndicatorProps, SwitchIndicatorProps };

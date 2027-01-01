@@ -13,7 +13,7 @@ import {
 
 interface AllRadioGroupRootProps
   extends RadioGroupRootInternalProps, MarginProps,
-    Omit<RadioContextValue, "inputProps" | "variant" | "highContrast"> {}
+  Omit<RadioContextValue, "inputProps" | "variant" | "highContrast"> {}
 
 type RadioGroupRootProps = AllRadioGroupRootProps &
   Omit<ComponentPropsWithoutRef<"fieldset">, keyof AllRadioGroupRootProps | "role">;
@@ -63,6 +63,7 @@ const RadioGroupRoot = forwardRef<HTMLFieldSetElement, RadioGroupRootProps>(
     );
   },
 );
+
 RadioGroupRoot.displayName = "RadioGroup";
 
 export type { AllRadioGroupRootProps, RadioGroupRootProps };

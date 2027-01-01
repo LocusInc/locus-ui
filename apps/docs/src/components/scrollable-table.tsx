@@ -23,6 +23,7 @@ export function ScrollableTable({
   useEffect(() => {
     const container = containerRef.current;
     const table = tableRef.current;
+
     if (!container || !table) {
       return;
     }
@@ -30,8 +31,10 @@ export function ScrollableTable({
     const observer = new ResizeObserver(() => {
       setOverflowing(container.scrollWidth > container.clientWidth);
     });
+
     observer.observe(container);
     observer.observe(table);
+
     return () => observer.disconnect();
   }, []);
 

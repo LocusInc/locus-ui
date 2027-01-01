@@ -48,10 +48,12 @@ export function useAnchorPosition({
 
     if (!anchor || !content || !enabled) {
       setPosition(null);
+
       return;
     }
 
     const anchorRect = anchor.getBoundingClientRect();
+
     // Apply the anchor width before measuring content that may wrap to fit.
     content.style.setProperty("--lcs-anchor-width", `${anchorRect.width}px`);
     const contentRect = content.getBoundingClientRect();
@@ -121,6 +123,7 @@ export function useAnchorPosition({
   React.useLayoutEffect(() => {
     if (!enabled) {
       setPosition(null);
+
       return;
     }
 
@@ -131,6 +134,7 @@ export function useAnchorPosition({
     function attach() {
       const anchor = anchorRef.current;
       const content = contentRef.current;
+
       if (anchor && content) {
         updatePosition();
         observer.observe(anchor, { box: "border-box" });
@@ -148,6 +152,7 @@ export function useAnchorPosition({
       if (frame !== undefined) {
         cancelAnimationFrame(frame);
       }
+
       observer.disconnect();
       window.removeEventListener("scroll", updatePosition, true);
       window.removeEventListener("resize", updatePosition);

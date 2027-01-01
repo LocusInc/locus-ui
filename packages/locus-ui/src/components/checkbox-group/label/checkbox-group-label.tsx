@@ -13,6 +13,7 @@ const CheckBoxGroupLabel = forwardRef<HTMLLegendElement, CheckBoxGroupLabelProps
     </legend>
   ),
 );
+
 CheckBoxGroupLabel.displayName = "CheckBoxGroup.Label";
 
 export type { CheckBoxGroupLabelProps };

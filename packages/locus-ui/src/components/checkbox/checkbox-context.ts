@@ -23,8 +23,10 @@ export const CheckboxContext = React.createContext<CheckboxContextValue | null>(
 
 export function useCheckboxContext() {
   const context = React.useContext(CheckboxContext);
+
   if (!context) {
     throw new Error("Checkbox components must be used within a Checkbox.Root");
   }
+
   return context;
 }

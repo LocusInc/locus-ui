@@ -8,12 +8,14 @@ function revealChoice(viewport: HTMLElement) {
   }
 
   const radio = viewport.querySelector("input:focus") ?? viewport.querySelector("input:checked");
+
   if (!radio) {
     return;
   }
 
   const bounds = viewport.getBoundingClientRect();
   const item = radio.getBoundingClientRect();
+
   if (item.left < bounds.left) {
     viewport.scrollLeft += item.left - bounds.left;
   } else if (item.right > bounds.right) {
@@ -35,7 +37,9 @@ function updateLayout(viewport: HTMLElement, track: HTMLElement) {
   const columns = width <= 14 * rem ? 1 : Math.max(1, Math.floor((width + gap) / (minimum + gap)));
 
   const multipleRows = wrap && equal && columns < track.childElementCount;
+
   viewport.toggleAttribute("data-columns", multipleRows);
+
   if (multipleRows) {
     track.style.setProperty("--segment-columns", String(columns));
   } else {
@@ -43,6 +47,7 @@ function updateLayout(viewport: HTMLElement, track: HTMLElement) {
   }
 
   viewport.toggleAttribute("data-compact", wrap && equal && width > 14 * rem && width <= 22 * rem);
+
   if (wrap) {
     track.style.removeProperty("--segment-available");
   } else {
@@ -58,14 +63,17 @@ export function useSegmentViewport(variant: string | undefined, children: ReactN
   useLayoutEffect(() => {
     const viewport = ref.current;
     const track = viewport?.firstElementChild;
+
     if (!viewport || !(track instanceof HTMLElement)) {
       return;
     }
 
     const update = () => updateLayout(viewport, track);
     const reveal = () => revealChoice(viewport);
+
     update();
     const observer = new ResizeObserver(update);
+
     observer.observe(viewport);
     observer.observe(track);
     viewport.addEventListener("focusin", reveal);

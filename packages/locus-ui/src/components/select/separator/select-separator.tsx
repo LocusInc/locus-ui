@@ -17,6 +17,7 @@ const SelectSeparator = React.forwardRef<HTMLDivElement, SelectSeparatorProps>(
     );
   }
 );
+
 SelectSeparator.displayName = "Select.Separator";
 
 export type { SelectSeparatorProps };

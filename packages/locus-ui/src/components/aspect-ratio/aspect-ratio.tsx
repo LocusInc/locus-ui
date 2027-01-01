@@ -38,6 +38,7 @@ const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>((props, ref) =>
     />
   );
 });
+
 AspectRatio.displayName = "AspectRatio";
 
 export { AspectRatio };

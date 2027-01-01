@@ -76,7 +76,7 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
   const child = trigger?.asChild
     ? Children.toArray(trigger.children).find(
         isValidElement<HTMLAttributes<HTMLElement>>,
-      )
+    )
     : undefined;
 
   return (
@@ -94,6 +94,7 @@ const DropdownRoot: FC<DropdownRootProps> = (props) => {
     </MenuProvider>
   );
 };
+
 DropdownRoot.displayName = "Dropdown.Root";
 
 export type { AllDropdownRootProps, DropdownRootProps };

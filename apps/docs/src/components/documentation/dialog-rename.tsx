@@ -17,22 +17,27 @@ export default function RenameSheet() {
     if (saving) {
       return;
     }
+
     if (next) {
       setDraft(name);
       setError("");
       setFailed(false);
     }
+
     setOpen(next);
   }
 
   async function save(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
     if (saving) {
       return;
     }
+
     if (!draft.trim()) {
       setError("Enter a sheet name.");
       input.current?.focus();
+
       return;
     }
 
@@ -40,12 +45,15 @@ export default function RenameSheet() {
     setError("");
     await new Promise((resolve) => setTimeout(resolve, 700));
     setSaving(false);
+
     if (!failed) {
       setFailed(true);
       setError("Couldn’t save your changes. Try again.");
       input.current?.focus();
+
       return;
     }
+
     setName(draft.trim());
     setOpen(false);
   }

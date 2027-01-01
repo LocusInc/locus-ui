@@ -25,6 +25,7 @@ const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>((props, ref)
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     nativeProps.onClick?.(event);
+
     if (!event.defaultPrevented) {
       select(value);
     }
@@ -55,6 +56,7 @@ const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>((props, ref)
     </button>
   );
 });
+
 TabsTrigger.displayName = "Tabs.Trigger";
 
 export { TabsTrigger };

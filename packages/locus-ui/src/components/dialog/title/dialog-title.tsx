@@ -20,6 +20,7 @@ const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
     );
   },
 );
+
 DialogTitle.displayName = "Dialog.Title";
 
 export { DialogTitle };
