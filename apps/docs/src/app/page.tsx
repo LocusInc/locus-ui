@@ -60,7 +60,7 @@ export default function Home() {
               name: "Locus Mail",
               color: "secondary",
               href: "/mail",
-              pkg: "@locus-ui/mail",
+              pkg: "@locus/mail",
               repository: "https://github.com/LocusInc/locus-mail",
               description:
                 "Write emails in React, preview them locally, and send through a typed API.",

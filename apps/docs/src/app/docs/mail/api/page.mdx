@@ -1,6 +1,6 @@
 # API reference
 
-Import the public API from `@locus-ui/mail`. See [getting started](/docs/mail) for a complete template and [sending emails](/docs/mail/sending) for an end-to-end send.
+Import the public API from `@locus/mail`. See [getting started](/docs/mail) for a complete template and [sending emails](/docs/mail/sending) for an end-to-end send.
 
 ## email
 
@@ -24,7 +24,7 @@ The returned definition exposes:
 `renderPreview(Component, props)` renders an email component directly. It returns an object containing `html`. It does not load application data or send a message.
 
 ```tsx
-import { renderPreview } from "@locus-ui/mail";
+import { renderPreview } from "@locus/mail";
 import WelcomeEmail from "./emails/welcome.email";
 
 const { html } = renderPreview(WelcomeEmail, { firstName: "Wally" });
@@ -55,7 +55,7 @@ Requests use a 30-second timeout. Provider failures throw `ResendDeliveryError`,
 Implement this interface to use a different delivery provider:
 
 ```ts
-import type { MailTransport } from "@locus-ui/mail";
+import type { MailTransport } from "@locus/mail";
 
 const transport: MailTransport = {
   name: "my-provider",

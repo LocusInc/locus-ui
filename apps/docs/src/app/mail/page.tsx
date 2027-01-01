@@ -54,7 +54,7 @@ export default function MailPage() {
               JSON data, switch preview widths, and inspect or export the HTML
               without setting up a separate app.
             </Text>
-            <InstallPanel command="npm install @locus-ui/mail" />
+            <InstallPanel command="npm install @locus/mail" />
             <InstallPanel title="Preview" command="npx locus-mail" />
           </Box>
           <MailShowcase />

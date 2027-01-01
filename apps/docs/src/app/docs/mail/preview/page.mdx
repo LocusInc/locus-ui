@@ -41,7 +41,7 @@ npx locus-mail --root . --path 'emails/**/*.email.tsx' --port 4110
 Use `npx locus-mail --help` for all options. For a one-off preview without installing the package locally:
 
 ```sh
-npx --package @locus-ui/mail locus-mail
+npx --package @locus/mail locus-mail
 ```
 
 ## Preview a template
@@ -55,7 +55,7 @@ Switch between desktop and mobile widths, inspect the generated HTML, or export 
 Add `locus-mail.config.mjs` to your project to enable **Send a test email**:
 
 ```js
-import { createResendTransport, defineConfig } from "@locus-ui/mail";
+import { createResendTransport, defineConfig } from "@locus/mail";
 
 export default defineConfig({
   previewSend: {

@@ -8,7 +8,7 @@ Create a Resend API key and verify your sending domain. Set `RESEND_API_KEY` and
 
 ```ts
 // mailer.ts
-import { createMailer, createResendTransport } from "@locus-ui/mail";
+import { createMailer, createResendTransport } from "@locus/mail";
 
 export const mailer = createMailer({
   from: process.env.MAIL_FROM!,
@@ -26,7 +26,7 @@ The mapper owns validation, data loading, the recipient, the subject, and the pl
 
 ```ts
 // send-welcome-email.ts
-import { email } from "@locus-ui/mail";
+import { email } from "@locus/mail";
 import { mailer } from "./mailer";
 import WelcomeEmail from "./emails/welcome.email";
 
